@@ -1,5 +1,13 @@
 # Lịch sử phiên bản FinHub
 
+## [1.2.1] — 2026-12-27
+- Bổ sung bộ file tham khảo đầu vào cho OPERA VAT CONTROL và POS 3-WAY RECONCILIATION.
+- Bổ sung liên kết tải workbook mẫu Cost Report, Cost Food, Cost Beverage và file tham khảo cho HOTEL COST & SALES.
+- Bổ sung chức năng tạo/tải mẫu Excel 18 cột cho BEETRACT INVENTORY CONVERTER.
+- Mở rộng kiểm tra tự động: phân tích cú pháp JavaScript nhúng của 13 công cụ và xác minh đường dẫn tài nguyên mẫu.
+- Các công cụ nhận dữ liệu xuất từ phần mềm hoặc XML/PDF linh hoạt được ghi rõ là không dùng mẫu Excel trống thay thế báo cáo gốc.
+
+
 ## [1.2.0] — 2026-12-27
 - Thêm khu vực “Bạn muốn làm gì hôm nay?” để lọc công cụ theo tình huống công việc.
 - Bổ sung tên hiển thị tiếng Việt bên cạnh tên gốc, kèm mô tả ngắn ngay trong danh sách.
