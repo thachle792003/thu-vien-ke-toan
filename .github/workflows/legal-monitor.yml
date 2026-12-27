@@ -43,6 +43,7 @@ jobs:
           git add legal-monitor/state.json legal-monitor/latest.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh daily legal monitoring status"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           else
             echo "No monitoring data changes to commit."
