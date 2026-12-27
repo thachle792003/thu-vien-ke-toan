@@ -9,11 +9,16 @@ const LATEST=path.join(DIR,"latest.json"), HISTORY=path.join(DIR,"history.json")
 const TIMEOUT_MS=25000, HISTORY_LIMIT=90;
 
 function decodeXml(s=""){return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim()}
+function readRssTag(block,tag){
+ const escaped=tag.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
+ const match=block.match(new RegExp("<"+escaped+"[^>]*>([\\s\\S]*?)</"+escaped+">","i"));
+ return match?decodeXml(match[1]):"";
+}
 export function parseRss(xml){
  const out=[];
- for(const m of xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)){
-  const b=m[1],read=tag=>decodeXml((b.match(new RegExp("<"+tag+"\\b[^>]*>([\s\S]*?)<\\/"+tag+">","i"))||[, ""])[1]);
-  const title=read("title"),url=read("link"),pubDate=read("pubDate"),description=read("description");
+ const blocks=xml.match(/<item[^>]*>[\\s\\S]*?<\\/item>/gi)||[];
+ for(const block of blocks){
+  const title=readRssTag(block,"title"),url=readRssTag(block,"link"),pubDate=readRssTag(block,"pubDate"),description=readRssTag(block,"description");
   if(title&&url)out.push({title,url,pubDate,description:description.slice(0,450)});
  }
  return out;
