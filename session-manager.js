@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const SESSION_DATA = {
+  "smart-query": { indexedDB:["smart_query_v1_db"] },
   "smart-audit": { localStorageKeys:["smartaudit_user_prefs","sa13_templates","sa13_ap","sa13_tax_profile","sa13_dark","SmartAudit_BCTC_TT99_Mapping_v2","sa-sidebar-collapsed","sa-nav-labels"], indexedDB:["smartaudit","SmartAuditTemplateLibrary","SmartAudit_ExtModules_v1"] },
   "tncn-tax-return": { indexedDB:["tncn05"] },
   "pin-financial-intelligence": { localStorageKeys:["pin_mapping_profiles","pin_custom_kb"], localStoragePrefixes:["pin_materiality_","pin_tb_map_","pin_thresholds_"] },

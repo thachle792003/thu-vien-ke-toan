@@ -136,6 +136,81 @@
       ]
     },
     {
+      "id": "ai-file-preprocessor",
+      "overview": "Đọc nhiều loại tài liệu và chuyển nội dung thành Markdown để phục vụ tra cứu, phân tích hoặc đưa vào quy trình AI.",
+      "sections": [
+        {
+          "title": "1. Chọn tài liệu",
+          "steps": [
+            "Bấm Chọn tài liệu hoặc kéo thả nhiều tệp vào vùng nhận.",
+            "Các định dạng được khai báo gồm TXT, MD, CSV, JSON, XML, HTML/HTM, LOG, PDF, DOCX, XLSX/XLSM, PPTX và một số định dạng ảnh.",
+            "Kiểm tra danh sách tệp đã chọn và loại bỏ tệp không cần xử lý bằng Xóa danh sách."
+          ]
+        },
+        {
+          "title": "2. Chuyển đổi",
+          "steps": [
+            "Chọn có ghi nguồn và cảnh báo vào Markdown hay không.",
+            "Bấm Chuyển sang Markdown và đợi công cụ xử lý xong.",
+            "Đọc phần xem trước, kiểm tra thứ tự trang/bảng, nội dung trích xuất và các cảnh báo đối với tài liệu scan hoặc ảnh mờ."
+          ]
+        },
+        {
+          "title": "3. Lưu kết quả",
+          "steps": [
+            "Bấm Tải .md để lưu Markdown về máy tính hoặc Sao chép để chuyển sang ứng dụng khác.",
+            "Đặt tên file theo tài liệu nguồn và kỳ xử lý để dễ truy xuất."
+          ],
+          "notes": [
+            "Kết quả trích xuất có thể thiếu cấu trúc hoặc sai ký tự với PDF scan/ảnh chất lượng thấp; cần kiểm tra lại nội dung quan trọng.",
+            "Công cụ không tự lưu tệp nguồn hoặc Markdown vào FinHub. Tệp tải xuống vẫn nằm trong máy tính."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-for-all-v2",
+      "overview": "Công cụ đối chiếu Excel đa mục đích, hỗ trợ ghép nhiều file, đối chiếu sao kê ngân hàng/hóa đơn và một số tác vụ lập tờ khai theo các luồng tích hợp.",
+      "sections": [
+        {
+          "title": "1. Chọn loại công việc",
+          "steps": [
+            "Tại màn hình đầu, chọn nghiệp vụ cần làm: đối chiếu hai bộ dữ liệu, sao kê ngân hàng, hóa đơn hoặc luồng tờ khai được hiển thị.",
+            "Đọc phần mô tả và chọn mẫu phù hợp; nếu không có mẫu đúng, chọn Không dùng mẫu để tự thiết lập."
+          ]
+        },
+        {
+          "title": "2. Nạp và thiết lập dữ liệu",
+          "steps": [
+            "Nạp một hoặc nhiều tệp Excel/CSV vào từng bên đối chiếu.",
+            "Kiểm tra Sheet, dòng tiêu đề và tên bảng; chọn cách ghép theo tên cột hoặc theo vị trí cột.",
+            "Thiết lập cột khóa để ghép dòng và cột cần so sánh; kiểm tra định dạng ngày, số và các tùy chọn làm sạch.",
+            "Nếu một khóa có nhiều dòng, chọn cách xử lý phù hợp và kiểm tra cảnh báo trùng khóa."
+          ]
+        },
+        {
+          "title": "3. Rà soát kết quả",
+          "steps": [
+            "Kiểm tra các nhóm đã khớp, ghép cần xem lại và giao dịch chưa khớp.",
+            "Dùng bộ lọc và chức năng liên kết thủ công khi đã xác định đúng cặp giao dịch.",
+            "Với đối chiếu hóa đơn hoặc sao kê, kiểm tra số tiền, ngày, mã tham chiếu và ghi chú giải trình."
+          ]
+        },
+        {
+          "title": "4. Xuất dữ liệu",
+          "steps": [
+            "Xuất dữ liệu gộp hoặc kết quả đối chiếu theo nút tương ứng.",
+            "Nếu sử dụng luồng tờ khai, kiểm tra lại kỳ, chỉ tiêu và tổng số liệu trước khi xuất file.",
+            "Mở file kết quả và đối chiếu với báo cáo nguồn."
+          ],
+          "notes": [
+            "Không bật điền giá trị ô gộp xuống nếu cột đó chứa số tiền hoặc dữ liệu không nên kế thừa.",
+            "Mẫu và thiết lập lưu trong trình duyệt sẽ được dọn khi rời phiên. Hãy xuất file kết quả cần giữ về máy."
+          ]
+        }
+      ]
+    },
+    {
       "id": "smart-audit",
       "overview": "Bộ công cụ đa phân hệ hỗ trợ xử lý dữ liệu kế toán, đối chiếu, thuế, ngân hàng, kho, tài sản, công nợ và khóa sổ; có dashboard, ngoại lệ và báo cáo.",
       "sections": [
@@ -173,6 +248,51 @@
       ]
     },
     {
+      "id": "pin-financial-intelligence",
+      "overview": "Phân tích báo cáo tài chính theo doanh nghiệp và kỳ kế toán; hỗ trợ chuẩn hóa dữ liệu, mapping tài khoản, phân tích thanh khoản, đòn bẩy, lợi nhuận, dòng tiền, liên kết báo cáo và rủi ro kiểm toán.",
+      "sections": [
+        {
+          "title": "1. Tạo hồ sơ doanh nghiệp và kỳ",
+          "steps": [
+            "Mở mục 1. Doanh nghiệp & Kỳ.",
+            "Tạo hoặc chọn doanh nghiệp, sau đó tạo kỳ báo cáo với ngày bắt đầu, ngày kết thúc và số ngày phù hợp.",
+            "Chọn ngành nghề để hệ thống sử dụng các chỉ tiêu và góc nhìn phân tích phù hợp."
+          ]
+        },
+        {
+          "title": "2. Nạp dữ liệu và mapping",
+          "steps": [
+            "Mở mục 2. Nhập dữ liệu & Mapping.",
+            "Nạp các tệp nguồn được hỗ trợ như XLSX, XLSM, CSV, TSV, JSON hoặc PDF.",
+            "Kiểm tra bản xem trước, nhận diện bảng và các trường dữ liệu; xử lý các mục trong Mapping & Hàng đợi Review.",
+            "Rà soát mapping tài khoản, mã chỉ tiêu và số dư; không chấp nhận mapping chưa rõ nguồn hoặc chưa đúng bản chất."
+          ]
+        },
+        {
+          "title": "3. Phân tích và truy vết",
+          "steps": [
+            "Mở Tổng quan BCTC & Biến động để xem quy mô và thay đổi giữa các kỳ.",
+            "Kiểm tra truy xuất tài khoản Nợ/Có giữa BCTC và CĐPS.",
+            "Lần lượt xem thanh khoản, đòn bẩy, lợi nhuận, hiệu quả & vốn lưu động, dòng tiền và chất lượng lợi nhuận.",
+            "Mở Phân tích liên báo cáo, rủi ro kiểm toán & thủ tục để xem các tín hiệu bất thường, cơ sở dẫn liệu và thủ tục đề xuất.",
+            "Dùng tìm kiếm toàn cục để tra nhanh chỉ tiêu, tài khoản hoặc mã phân tích."
+          ]
+        },
+        {
+          "title": "4. Xuất báo cáo",
+          "steps": [
+            "Kiểm tra dữ liệu đầu vào đã sử dụng, vị trí nguồn, các mục thiếu dữ liệu và ngoại lệ.",
+            "Mở Báo cáo & Xuất Excel/PDF và xuất báo cáo sau khi mapping đã được kiểm tra.",
+            "Lưu file xuất ra máy tính kèm dữ liệu nguồn và bằng chứng đối chiếu."
+          ],
+          "notes": [
+            "Kết quả cảnh báo là tín hiệu cần kiểm tra, không phải kết luận kiểm toán hoặc xác nhận tuân thủ.",
+            "Mapping tùy chỉnh và kho tri thức trong trình duyệt sẽ được dọn khi rời phiên; nếu cần giữ lại, hãy xuất báo cáo/bản sao lưu riêng trước khi thoát."
+          ]
+        }
+      ]
+    },
+    {
       "id": "tncn-tax-return",
       "overview": "Lập tờ khai thuế TNCN quý và quyết toán năm từ bảng lương, danh sách mã số thuế và dữ liệu người phụ thuộc; hỗ trợ ghép cột và xuất các biểu mẫu Excel.",
       "sections": [
@@ -203,6 +323,40 @@
           "notes": [
             "Không dùng số liệu tự động nếu chưa đối chiếu bảng lương, MST và hồ sơ người phụ thuộc.",
             "Phiên FinHub sẽ tự dọn dữ liệu trình duyệt khi rời công cụ. Hãy tải các tệp kết quả cần giữ về máy tính."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax-return-summary",
+      "overview": "Tổng hợp dữ liệu tờ khai thuế GTGT và TNCN đã nộp từ nhiều tệp XML; theo dõi tình trạng nộp, lọc theo năm và xuất bảng tổng hợp Excel.",
+      "sections": [
+        {
+          "title": "1. Nhập tờ khai XML",
+          "steps": [
+            "Bấm Chọn file XML và chọn một hoặc nhiều tệp tờ khai GTGT/TNCN.",
+            "Kiểm tra kết quả lần nhập vừa rồi và tình trạng nhận diện từng tệp.",
+            "Khi phát hiện tệp trùng, chọn Bỏ qua các file trùng để không nhập lặp; chỉ chọn ghi đè khi đã xác định cần thay dữ liệu cũ."
+          ]
+        },
+        {
+          "title": "2. Kiểm tra dữ liệu tổng hợp",
+          "steps": [
+            "Mở Bước 2 – Xem báo cáo tổng hợp.",
+            "Lọc theo năm, kiểm tra tình trạng nộp và dữ liệu từng tờ khai.",
+            "Rà soát các dòng bị ẩn, chỉ tiêu cần sửa tên hoặc cần đối chiếu; kiểm tra lại XML gốc nếu số liệu bất thường."
+          ]
+        },
+        {
+          "title": "3. Xuất kết quả",
+          "steps": [
+            "Chọn các tờ khai cần tải XML hoặc xuất bảng tổng hợp.",
+            "Bấm Xuất Excel và kiểm tra số tờ khai, kỳ kê khai, chỉ tiêu và tổng số liệu.",
+            "Lưu file Excel kết quả theo năm và loại thuế."
+          ],
+          "notes": [
+            "Nút Lưu dữ liệu trong công cụ lưu trạng thái trong trình duyệt; FinHub sẽ tự dọn trạng thái đó khi rời phiên. Hãy xuất Excel hoặc lưu XML về máy để giữ hồ sơ.",
+            "Không xóa toàn bộ dữ liệu hoặc ghi đè khi chưa có bản xuất dự phòng."
           ]
         }
       ]
@@ -277,51 +431,6 @@
       ]
     },
     {
-      "id": "pin-financial-intelligence",
-      "overview": "Phân tích báo cáo tài chính theo doanh nghiệp và kỳ kế toán; hỗ trợ chuẩn hóa dữ liệu, mapping tài khoản, phân tích thanh khoản, đòn bẩy, lợi nhuận, dòng tiền, liên kết báo cáo và rủi ro kiểm toán.",
-      "sections": [
-        {
-          "title": "1. Tạo hồ sơ doanh nghiệp và kỳ",
-          "steps": [
-            "Mở mục 1. Doanh nghiệp & Kỳ.",
-            "Tạo hoặc chọn doanh nghiệp, sau đó tạo kỳ báo cáo với ngày bắt đầu, ngày kết thúc và số ngày phù hợp.",
-            "Chọn ngành nghề để hệ thống sử dụng các chỉ tiêu và góc nhìn phân tích phù hợp."
-          ]
-        },
-        {
-          "title": "2. Nạp dữ liệu và mapping",
-          "steps": [
-            "Mở mục 2. Nhập dữ liệu & Mapping.",
-            "Nạp các tệp nguồn được hỗ trợ như XLSX, XLSM, CSV, TSV, JSON hoặc PDF.",
-            "Kiểm tra bản xem trước, nhận diện bảng và các trường dữ liệu; xử lý các mục trong Mapping & Hàng đợi Review.",
-            "Rà soát mapping tài khoản, mã chỉ tiêu và số dư; không chấp nhận mapping chưa rõ nguồn hoặc chưa đúng bản chất."
-          ]
-        },
-        {
-          "title": "3. Phân tích và truy vết",
-          "steps": [
-            "Mở Tổng quan BCTC & Biến động để xem quy mô và thay đổi giữa các kỳ.",
-            "Kiểm tra truy xuất tài khoản Nợ/Có giữa BCTC và CĐPS.",
-            "Lần lượt xem thanh khoản, đòn bẩy, lợi nhuận, hiệu quả & vốn lưu động, dòng tiền và chất lượng lợi nhuận.",
-            "Mở Phân tích liên báo cáo, rủi ro kiểm toán & thủ tục để xem các tín hiệu bất thường, cơ sở dẫn liệu và thủ tục đề xuất.",
-            "Dùng tìm kiếm toàn cục để tra nhanh chỉ tiêu, tài khoản hoặc mã phân tích."
-          ]
-        },
-        {
-          "title": "4. Xuất báo cáo",
-          "steps": [
-            "Kiểm tra dữ liệu đầu vào đã sử dụng, vị trí nguồn, các mục thiếu dữ liệu và ngoại lệ.",
-            "Mở Báo cáo & Xuất Excel/PDF và xuất báo cáo sau khi mapping đã được kiểm tra.",
-            "Lưu file xuất ra máy tính kèm dữ liệu nguồn và bằng chứng đối chiếu."
-          ],
-          "notes": [
-            "Kết quả cảnh báo là tín hiệu cần kiểm tra, không phải kết luận kiểm toán hoặc xác nhận tuân thủ.",
-            "Mapping tùy chỉnh và kho tri thức trong trình duyệt sẽ được dọn khi rời phiên; nếu cần giữ lại, hãy xuất báo cáo/bản sao lưu riêng trước khi thoát."
-          ]
-        }
-      ]
-    },
-    {
       "id": "fo-cash-flow-forecast",
       "overview": "Dự báo dòng tiền khách sạn theo dữ liệu Front Office/Smile FO, theo dõi thu chi theo ngày, tuần, tháng, năm và so sánh kịch bản dự báo với thực tế.",
       "sections": [
@@ -357,34 +466,38 @@
       ]
     },
     {
-      "id": "ai-file-preprocessor",
-      "overview": "Đọc nhiều loại tài liệu và chuyển nội dung thành Markdown để phục vụ tra cứu, phân tích hoặc đưa vào quy trình AI.",
+      "id": "hotel-cost-sales",
+      "overview": "Tự động hóa tổng hợp Cost và Sales khách sạn; hỗ trợ nạp template, mapping POS/recipe, quy tắc xử lý, kiểm tra ngoại lệ và xuất các báo cáo cost.",
       "sections": [
         {
-          "title": "1. Chọn tài liệu",
+          "title": "1. Nạp dữ liệu và template",
           "steps": [
-            "Bấm Chọn tài liệu hoặc kéo thả nhiều tệp vào vùng nhận.",
-            "Các định dạng được khai báo gồm TXT, MD, CSV, JSON, XML, HTML/HTM, LOG, PDF, DOCX, XLSX/XLSM, PPTX và một số định dạng ảnh.",
-            "Kiểm tra danh sách tệp đã chọn và loại bỏ tệp không cần xử lý bằng Xóa danh sách."
+            "Mở Nạp dữ liệu & Template, nạp các file nguồn theo loại dữ liệu được yêu cầu và template báo cáo.",
+            "Kiểm tra tên file, Sheet, cấu trúc cột và tiến độ nhận diện.",
+            "Nếu có bảng phân loại món hoặc mapping riêng, nạp dữ liệu mapping theo đúng định dạng công cụ."
           ]
         },
         {
-          "title": "2. Chuyển đổi",
+          "title": "2. Mapping và quy tắc",
           "steps": [
-            "Chọn có ghi nguồn và cảnh báo vào Markdown hay không.",
-            "Bấm Chuyển sang Markdown và đợi công cụ xử lý xong.",
-            "Đọc phần xem trước, kiểm tra thứ tự trang/bảng, nội dung trích xuất và các cảnh báo đối với tài liệu scan hoặc ảnh mờ."
+            "Mở Mapping để tìm mã POS, tên món, Menu code, Recipe code hoặc Smile code.",
+            "Xử lý các dòng chưa mapping; xác nhận mapping theo bằng chứng từ menu/recipe và dữ liệu vận hành.",
+            "Kiểm tra Quy tắc xử lý, lựa chọn giữ số âm/VOID/RETURN trong net và tùy chọn loại dòng có mô tả VOID.",
+            "Chỉ xác nhận mapping sau khi kiểm tra dòng đã chọn và kết quả dự kiến."
           ]
         },
         {
-          "title": "3. Lưu kết quả",
+          "title": "3. Xử lý, Audit và xuất báo cáo",
           "steps": [
-            "Bấm Tải .md để lưu Markdown về máy tính hoặc Sao chép để chuyển sang ứng dụng khác.",
-            "Đặt tên file theo tài liệu nguồn và kỳ xử lý để dễ truy xuất."
+            "Mở Xử lý & Kiểm tra, bấm Chạy xử lý và kiểm tra Tóm tắt xử lý cùng Nhật ký hệ thống.",
+            "Chạy Auto Audit & Exception Center để xem các sai lệch hoặc ngoại lệ cần xử lý.",
+            "Xuất riêng Cost Food, Cost Beverage, Cost Report và file đối chiếu/NVL theo nhu cầu.",
+            "Nếu cần giữ mapping, dùng Backup Mapping JSON để tải bản sao lưu; phiên trình duyệt sẽ được dọn khi rời công cụ."
           ],
           "notes": [
-            "Kết quả trích xuất có thể thiếu cấu trúc hoặc sai ký tự với PDF scan/ảnh chất lượng thấp; cần kiểm tra lại nội dung quan trọng.",
-            "Công cụ không tự lưu tệp nguồn hoặc Markdown vào FinHub. Tệp tải xuống vẫn nằm trong máy tính."
+            "Không tự loại VOID/RETURN nếu chưa xác định chính sách net revenue/cost áp dụng cho báo cáo.",
+            "Mapping ảnh hưởng trực tiếp đến phân loại cost; cần người phụ trách kiểm tra trước khi dùng báo cáo chính thức.",
+            "Tệp mapping JSON tải về máy có thể được nạp lại ở phiên sau; FinHub không giữ mapping trong trình duyệt giữa các phiên."
           ]
         }
       ]
@@ -425,114 +538,105 @@
       ]
     },
     {
-      "id": "one-for-all-v2",
-      "overview": "Công cụ đối chiếu Excel đa mục đích, hỗ trợ ghép nhiều file, đối chiếu sao kê ngân hàng/hóa đơn và một số tác vụ lập tờ khai theo các luồng tích hợp.",
+      "id": "payroll-slip",
+      "overview": "Tạo phiếu lương hàng loạt từ bảng lương Excel. Công cụ hỗ trợ chọn mẫu Word/PDF, ghép cột dữ liệu, xem trước từng nhân viên, xuất PDF/Word và lưu báo cáo lương theo tháng.",
       "sections": [
         {
-          "title": "1. Chọn loại công việc",
+          "title": "1. Chọn tháng và nạp bảng lương",
+          "intro": "Chọn kỳ lương cần lập, sau đó nạp bảng lương Excel của kỳ đó.",
           "steps": [
-            "Tại màn hình đầu, chọn nghiệp vụ cần làm: đối chiếu hai bộ dữ liệu, sao kê ngân hàng, hóa đơn hoặc luồng tờ khai được hiển thị.",
-            "Đọc phần mô tả và chọn mẫu phù hợp; nếu không có mẫu đúng, chọn Không dùng mẫu để tự thiết lập."
-          ]
-        },
-        {
-          "title": "2. Nạp và thiết lập dữ liệu",
-          "steps": [
-            "Nạp một hoặc nhiều tệp Excel/CSV vào từng bên đối chiếu.",
-            "Kiểm tra Sheet, dòng tiêu đề và tên bảng; chọn cách ghép theo tên cột hoặc theo vị trí cột.",
-            "Thiết lập cột khóa để ghép dòng và cột cần so sánh; kiểm tra định dạng ngày, số và các tùy chọn làm sạch.",
-            "Nếu một khóa có nhiều dòng, chọn cách xử lý phù hợp và kiểm tra cảnh báo trùng khóa."
-          ]
-        },
-        {
-          "title": "3. Rà soát kết quả",
-          "steps": [
-            "Kiểm tra các nhóm đã khớp, ghép cần xem lại và giao dịch chưa khớp.",
-            "Dùng bộ lọc và chức năng liên kết thủ công khi đã xác định đúng cặp giao dịch.",
-            "Với đối chiếu hóa đơn hoặc sao kê, kiểm tra số tiền, ngày, mã tham chiếu và ghi chú giải trình."
-          ]
-        },
-        {
-          "title": "4. Xuất dữ liệu",
-          "steps": [
-            "Xuất dữ liệu gộp hoặc kết quả đối chiếu theo nút tương ứng.",
-            "Nếu sử dụng luồng tờ khai, kiểm tra lại kỳ, chỉ tiêu và tổng số liệu trước khi xuất file.",
-            "Mở file kết quả và đối chiếu với báo cáo nguồn."
+            "Chọn tháng và năm lập phiếu lương ở bước đầu tiên.",
+            "Nạp tệp Excel bảng lương và chọn Sheet chứa danh sách nhân viên.",
+            "Kiểm tra dòng tiêu đề, cột mã nhân viên, họ tên và các cột số liệu lương.",
+            "Nếu Sheet không được nhận diện đúng, chọn lại Sheet hoặc bật tùy chọn hiển thị Sheet không có cột mã nhân viên."
           ],
           "notes": [
-            "Không bật điền giá trị ô gộp xuống nếu cột đó chứa số tiền hoặc dữ liệu không nên kế thừa.",
-            "Mẫu và thiết lập lưu trong trình duyệt sẽ được dọn khi rời phiên. Hãy xuất file kết quả cần giữ về máy."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "tax-return-summary",
-      "overview": "Tổng hợp dữ liệu tờ khai thuế GTGT và TNCN đã nộp từ nhiều tệp XML; theo dõi tình trạng nộp, lọc theo năm và xuất bảng tổng hợp Excel.",
-      "sections": [
-        {
-          "title": "1. Nhập tờ khai XML",
-          "steps": [
-            "Bấm Chọn file XML và chọn một hoặc nhiều tệp tờ khai GTGT/TNCN.",
-            "Kiểm tra kết quả lần nhập vừa rồi và tình trạng nhận diện từng tệp.",
-            "Khi phát hiện tệp trùng, chọn Bỏ qua các file trùng để không nhập lặp; chỉ chọn ghi đè khi đã xác định cần thay dữ liệu cũ."
+            "Giữ nguyên tệp bảng lương gốc; nên làm việc trên bản sao đã kiểm tra.",
+            "Công cụ tạo phiếu từ dữ liệu bảng lương, không thay thế việc tính và phê duyệt bảng lương."
           ]
         },
         {
-          "title": "2. Kiểm tra dữ liệu tổng hợp",
+          "title": "2. Chọn mẫu phiếu lương",
+          "intro": "Dùng mẫu có sẵn hoặc nạp mẫu Word/PDF theo biểu mẫu đang áp dụng.",
           "steps": [
-            "Mở Bước 2 – Xem báo cáo tổng hợp.",
-            "Lọc theo năm, kiểm tra tình trạng nộp và dữ liệu từng tờ khai.",
-            "Rà soát các dòng bị ẩn, chỉ tiêu cần sửa tên hoặc cần đối chiếu; kiểm tra lại XML gốc nếu số liệu bất thường."
-          ]
-        },
-        {
-          "title": "3. Xuất kết quả",
-          "steps": [
-            "Chọn các tờ khai cần tải XML hoặc xuất bảng tổng hợp.",
-            "Bấm Xuất Excel và kiểm tra số tờ khai, kỳ kê khai, chỉ tiêu và tổng số liệu.",
-            "Lưu file Excel kết quả theo năm và loại thuế."
+            "Chọn mẫu phiếu lương có sẵn hoặc tải mẫu Word (.docx) lên.",
+            "Nếu dùng PDF, kiểm tra các vùng dữ liệu và vị trí cần điền trước khi tiếp tục.",
+            "Dùng chức năng đổi mẫu Word/PDF khi cần thay đổi biểu mẫu."
           ],
           "notes": [
-            "Nút Lưu dữ liệu trong công cụ lưu trạng thái trong trình duyệt; FinHub sẽ tự dọn trạng thái đó khi rời phiên. Hãy xuất Excel hoặc lưu XML về máy để giữ hồ sơ.",
-            "Không xóa toàn bộ dữ liệu hoặc ghi đè khi chưa có bản xuất dự phòng."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hotel-cost-sales",
-      "overview": "Tự động hóa tổng hợp Cost và Sales khách sạn; hỗ trợ nạp template, mapping POS/recipe, quy tắc xử lý, kiểm tra ngoại lệ và xuất các báo cáo cost.",
-      "sections": [
-        {
-          "title": "1. Nạp dữ liệu và template",
-          "steps": [
-            "Mở Nạp dữ liệu & Template, nạp các file nguồn theo loại dữ liệu được yêu cầu và template báo cáo.",
-            "Kiểm tra tên file, Sheet, cấu trúc cột và tiến độ nhận diện.",
-            "Nếu có bảng phân loại món hoặc mapping riêng, nạp dữ liệu mapping theo đúng định dạng công cụ."
+            "Mẫu tùy chỉnh cần được kiểm tra hiển thị và căn chỉnh trước khi tạo hàng loạt.",
+            "Không dùng mẫu chứa thông tin cá nhân thật làm mẫu công khai."
           ]
         },
         {
-          "title": "2. Mapping và quy tắc",
+          "title": "3. Ghép nối cột Excel với mẫu",
+          "intro": "Liên kết từng trường trên phiếu lương với cột tương ứng trong bảng lương.",
           "steps": [
-            "Mở Mapping để tìm mã POS, tên món, Menu code, Recipe code hoặc Smile code.",
-            "Xử lý các dòng chưa mapping; xác nhận mapping theo bằng chứng từ menu/recipe và dữ liệu vận hành.",
-            "Kiểm tra Quy tắc xử lý, lựa chọn giữ số âm/VOID/RETURN trong net và tùy chọn loại dòng có mô tả VOID.",
-            "Chỉ xác nhận mapping sau khi kiểm tra dòng đã chọn và kết quả dự kiến."
-          ]
-        },
-        {
-          "title": "3. Xử lý, Audit và xuất báo cáo",
-          "steps": [
-            "Mở Xử lý & Kiểm tra, bấm Chạy xử lý và kiểm tra Tóm tắt xử lý cùng Nhật ký hệ thống.",
-            "Chạy Auto Audit & Exception Center để xem các sai lệch hoặc ngoại lệ cần xử lý.",
-            "Xuất riêng Cost Food, Cost Beverage, Cost Report và file đối chiếu/NVL theo nhu cầu.",
-            "Nếu cần giữ mapping, dùng Backup Mapping JSON để tải bản sao lưu; phiên trình duyệt sẽ được dọn khi rời công cụ."
+            "Kiểm tra gợi ý ghép nối tự động giữa trường trên mẫu và cột Excel.",
+            "Với trường ghép sai hoặc chưa có gợi ý, chọn ghép thủ công và chỉ định đúng cột nguồn.",
+            "Kiểm tra các trường số tiền, ngày tháng, mã nhân viên, họ tên và nội dung cần hiển thị.",
+            "Thiết lập năm, dấu phân cách hàng nghìn và cách hiển thị ô trống theo nhu cầu.",
+            "Chọn Lưu cấu hình cho tháng sau nếu muốn tái sử dụng mapping."
           ],
           "notes": [
-            "Không tự loại VOID/RETURN nếu chưa xác định chính sách net revenue/cost áp dụng cho báo cáo.",
-            "Mapping ảnh hưởng trực tiếp đến phân loại cost; cần người phụ trách kiểm tra trước khi dùng báo cáo chính thức.",
-            "Tệp mapping JSON tải về máy có thể được nạp lại ở phiên sau; FinHub không giữ mapping trong trình duyệt giữa các phiên."
+            "Không mặc định chấp nhận toàn bộ gợi ý tự động; phải kiểm tra từng trường quan trọng.",
+            "Nếu cấu trúc bảng lương thay đổi, rà soát lại mapping trước khi xuất."
+          ]
+        },
+        {
+          "title": "4. Xem trước và kiểm tra",
+          "intro": "Rà soát phiếu của từng nhân viên trước khi tạo file hàng loạt.",
+          "steps": [
+            "Mở Xem trước phiếu lương và chuyển qua từng nhân viên.",
+            "Dùng bộ lọc chỉ hiện dòng có vấn đề để kiểm tra trường thiếu hoặc dữ liệu không hợp lệ.",
+            "Kiểm tra tổng số nhân viên, nội dung, số liệu, trang in và cách ngắt trang.",
+            "Quay lại bước ghép nối để sửa các trường sai trước khi xuất."
+          ],
+          "notes": [
+            "Đối chiếu tổng số nhân viên và các chỉ tiêu tiền lương với bảng lương đã được duyệt.",
+            "Không gửi phiếu lương trước khi người phụ trách xác nhận kết quả."
+          ]
+        },
+        {
+          "title": "5. Xuất phiếu lương",
+          "intro": "Chọn định dạng xuất phù hợp với quy trình lưu trữ và gửi phiếu.",
+          "steps": [
+            "Chọn In / Lưu PDF gộp để tạo một tệp PDF nhiều trang.",
+            "Chọn Tải ZIP: mỗi người một PDF nếu cần tách phiếu theo nhân viên.",
+            "Chọn Tải ZIP: mỗi người một file Word nếu cần tiếp tục chỉnh sửa.",
+            "Mở thử một số file kết quả và kiểm tra tên file, số trang, font và dữ liệu."
+          ],
+          "notes": [
+            "Lưu kết quả vào thư mục có phân quyền phù hợp.",
+            "Không ghi đè bản phiếu lương đã được phê duyệt nếu chưa có bản lưu dự phòng."
+          ]
+        },
+        {
+          "title": "6. Báo cáo và lưu trữ 12 tháng",
+          "intro": "Công cụ có chức năng lưu tháng và tổng hợp báo cáo lương theo 12 tháng.",
+          "steps": [
+            "Chọn Lưu tháng này sau khi hoàn tất kiểm tra.",
+            "Mở Báo cáo lương 12 tháng hoặc Lưu trữ 12 tháng để xem lại các kỳ đã lưu.",
+            "Dùng chức năng tải Excel báo cáo khi cần tổng hợp hoặc đối chiếu.",
+            "Nếu thay đổi bảng lương tháng sau, tạo kỳ mới và kiểm tra cấu hình mapping được áp dụng."
+          ],
+          "notes": [
+            "Dữ liệu lịch sử và cấu hình được lưu trong bộ nhớ trình duyệt để phục vụ chức năng lưu trữ.",
+            "FinHub không tự xóa dữ liệu lịch sử của công cụ này khi đóng phiên; dùng chức năng quản lý dữ liệu trong công cụ khi muốn sao lưu hoặc xóa."
+          ]
+        },
+        {
+          "title": "7. Sao lưu và bảo vệ dữ liệu",
+          "intro": "Dữ liệu lương là thông tin nhạy cảm; cần quản lý bản sao và thiết bị sử dụng.",
+          "steps": [
+            "Dùng Lưu dữ liệu về máy để tạo bản sao lưu.",
+            "Dùng Tải dữ liệu cũ lên để khôi phục bản sao đã lưu.",
+            "Chỉ dùng Xóa toàn bộ dữ liệu khi đã xác nhận không còn cần dữ liệu lịch sử.",
+            "Không tải bảng lương, phiếu lương hoặc dữ liệu nhân viên thật lên repository GitHub công khai."
+          ],
+          "notes": [
+            "Công cụ tải thư viện từ CDN khi thư viện cục bộ không có; cần kết nối Internet để nạp các thư viện dự phòng.",
+            "Không chia sẻ máy đang lưu dữ liệu lương nếu chưa xóa hoặc sao lưu dữ liệu theo đúng quy trình."
           ]
         }
       ]

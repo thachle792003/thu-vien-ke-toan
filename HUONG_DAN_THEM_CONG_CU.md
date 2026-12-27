@@ -19,9 +19,9 @@ thu-vien-ke-toan/
 ## 2. Thêm file HTML
 
 1. Tạo thư mục mới trong `tools/`, dùng tên ngắn, không dấu, viết thường và nối bằng dấu gạch ngang.
-2. Đưa file HTML của công cụ vào thư mục đó.
-3. Đặt tên file chính là `index.html`.
-4. Giữ nguyên các file CSS, JavaScript, hình ảnh hoặc thư viện đi kèm trong cùng thư mục hoặc thư mục con tương ứng. Không xóa hay đổi tên các tài nguyên mà HTML đang tham chiếu.
+2. Đưa file HTML của công cụ vào thư mục đó.\n3. Chọn một biểu tượng trong `assets/tool-covers.svg` và khai báo trường `image` trong `tools.json`.
+4. Đặt tên file chính là `index.html`.
+5. Giữ nguyên các file CSS, JavaScript, hình ảnh hoặc thư viện đi kèm trong cùng thư mục hoặc thư mục con tương ứng. Không xóa hay đổi tên các tài nguyên mà HTML đang tham chiếu.
 
 Ví dụ: `tools/doi-chieu-ota/index.html`.
 
@@ -39,7 +39,8 @@ Mở `tools.json`, thêm một object vào mảng JSON. Thay dấu ngoặc vuôn
   "filename": "index.html",
   "path": "./tools/doi-chieu-ota/index.html",
   "desc": "Mô tả ngắn về công cụ",
-  "icon": "OTA"
+  "icon": "OTA",
+  "image": "./assets/tool-covers.svg#smart-query"
 }
 ```
 
@@ -55,7 +56,7 @@ Mở `tools.json`, thêm một object vào mảng JSON. Thay dấu ngoặc vuôn
 | `filename` | Tên file chính, thường là `index.html` |
 | `path` | Đường dẫn tương đối từ thư mục gốc website |
 | `desc` | Mô tả trên thẻ |
-| `icon` | Chữ/ký hiệu ngắn hiển thị trên biểu tượng |
+| `icon` | Ký hiệu dự phòng khi chưa có ảnh |\n| `image` | Đường dẫn ảnh SVG đại diện trong `assets/` |
 
 **Lưu ý:** `id` phải duy nhất. Có thể dùng `index.html` cho tất cả thư mục công cụ vì FinHub nhận diện mỗi công cụ bằng `id` và đường dẫn riêng.
 

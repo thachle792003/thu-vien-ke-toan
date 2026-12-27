@@ -1,1 +1,26 @@
-# thu-vien-ke-toan
+# FinHub — Thư viện công cụ kế toán
+
+FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vận hành khách sạn chạy trên trình duyệt.
+
+**Website:** https://thachle792003.github.io/thu-vien-ke-toan/
+
+## Cấu trúc repository
+
+- `tools/`: các công cụ HTML đang được FinHub khai báo và sử dụng.
+- `assets/tool-covers.svg`: bộ ảnh SVG đại diện cho từng công cụ.
+- `resources/`: tài liệu hướng dẫn và tệp tham khảo đi kèm.
+- `archive/source-packages/`: gói nguồn được giữ lại để dự phòng.
+- `archive/pending-review/`: gói chưa đủ dữ liệu để xác định công cụ bên trong; chưa đưa vào FinHub.
+- `backups/`: bản sao lưu giao diện cũ.
+- `tools.json`: danh mục công cụ.
+- `guides.json`: hướng dẫn theo từng công cụ.
+
+## Thêm công cụ mới
+
+Xem [Hướng dẫn thêm công cụ](HUONG_DAN_THEM_CONG_CU.md). Mỗi công cụ cần có thư mục riêng trong `tools/<tool-id>/`, file `index.html`, ảnh đại diện và một mục hướng dẫn tương ứng.
+
+## Lưu ý dữ liệu
+
+Repository và GitHub Pages này là công khai. Không tải lên bảng lương thật, dữ liệu nhân viên, hóa đơn, thông tin nhà cung cấp, dữ liệu khách sạn, mật khẩu, token hoặc dữ liệu kế toán nội bộ. Các công cụ xử lý trong trình duyệt không đồng nghĩa với việc dữ liệu đã được bảo vệ khỏi người sử dụng chung thiết bị.
+
+Các gói trong `archive/pending-review/` chưa được kiểm tra nội dung và không được khai báo trong FinHub.
