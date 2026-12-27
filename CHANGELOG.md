@@ -3,9 +3,11 @@
 ## [1.4.0] — 2026-12-27
 - Thu gọn thống kê đầu trang thành một dòng tổng số công cụ; bỏ hai thẻ thống kê còn lại.
 - Bỏ khu vực “Dùng gần đây” và “Bộ lối tắt theo ca việc” khỏi giao diện.
-- Thêm góc “Rà soát pháp lý” dạng thu gọn, liệt kê các công cụ thuế/VAT đã khai báo căn cứ pháp lý.
-- Checklist hằng ngày tách hai bước: kiểm tra hiệu lực/cập nhật văn bản và đối chiếu biểu mẫu, mapping, công thức/logic trong công cụ.
-- Trạng thái rà soát được lưu trên trình duyệt hiện tại; không tự động xác nhận tuân thủ và không thay thế việc kiểm tra nguồn chính thức.
+- Thêm góc “Rà soát pháp lý” dạng thu gọn, liệt kê công cụ thuế/VAT đã khai báo căn cứ pháp lý.
+- GitHub Actions tự chạy lúc 07:00 hằng ngày (giờ Việt Nam), kiểm tra thay đổi nội dung tại các trang nguồn chính thức đã khai báo và tìm kết quả mới từ nguồn pháp luật chính thức theo nhóm văn bản/lĩnh vực.
+- Tự cập nhật trạng thái, thời điểm kiểm tra, cảnh báo thay đổi, kết quả mới và lỗi truy cập nguồn vào `legal-monitor/latest.json` để website hiển thị.
+- Lưu dấu vết so sánh giữa các lần chạy trong `legal-monitor/state.json`; có thể chạy lại thủ công bằng workflow_dispatch.
+- Cảnh báo là tín hiệu sàng lọc, không phải kết luận pháp lý hoặc bảo đảm phát hiện toàn bộ văn bản mới; người dùng vẫn cần xác minh văn bản gốc, hiệu lực và tác động đến công thức/mẫu/mapping.
 - Giữ nguyên 13 công cụ, thao tác mở/tải/hướng dẫn trong chi tiết và Dark Mode.
 
 ## [1.3.0] — 2026-12-27
