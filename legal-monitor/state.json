@@ -3,7 +3,7 @@
   "sources": {
     "tt-89-2026": {
       "hash": "0d6bc5ec3b49298217693379a30a7c016cddb26d2605133f315090772f19d727",
-      "checkedAt": "2026-12-27T12:38:07.602Z",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
       "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC"
     },
@@ -22,26 +22,26 @@
   },
   "queries": {
     "q-tt89": {
-      "checkedAt": "2026-12-27T12:38:07.602Z",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
       "seenUrls": []
     },
     "q-nd398": {
-      "checkedAt": "2026-12-27T12:38:07.602Z",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
       "seenUrls": []
     },
     "q-nq43": {
-      "checkedAt": "2026-12-27T12:38:07.602Z",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
       "seenUrls": []
     },
     "q-tncn": {
-      "checkedAt": "2026-12-27T12:38:07.602Z",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
       "seenUrls": []
     },
     "q-vat": {
-      "checkedAt": "2026-12-27T12:38:07.602Z",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
       "seenUrls": []
     }
   },
-  "lastRunAt": "2026-12-27T12:38:07.602Z",
+  "lastRunAt": "2026-12-27T12:39:21.374Z",
   "lastStatus": "ok"
 }
