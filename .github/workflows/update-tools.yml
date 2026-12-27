@@ -53,7 +53,7 @@ jobs:
                       group = parts[0].upper() if len(parts) >= 2 else "Chung"
                       version = ""
                       for p in parts:
-                          if re.match(r"^v\\d", p, re.I):
+                          if re.match(r"^v\d", p, re.I):
                               version = p
                       clean_name = " ".join(
                           p.replace("-", " ") for p in parts if p != version
