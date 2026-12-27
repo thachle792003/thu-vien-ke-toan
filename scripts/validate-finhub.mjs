@@ -22,7 +22,15 @@ try {
     const file = path.resolve(tool.path.replace(/^\.\//, ""));
     if (!fs.existsSync(file)) fail(`Missing tool file: ${tool.path}`);
     const imagePath = tool.image.split("#")[0].replace(/^\.\//, "");
-    if (!fs.existsSync(path.resolve(imagePath))) fail(`Missing tool cover: ${tool.image}`);
+    const coverFile = path.resolve(imagePath);
+    if (!fs.existsSync(coverFile)) fail(`Missing tool cover: ${tool.image}`);
+    else {
+      const coverId = tool.image.split("#")[1];
+      const coverSvg = fs.readFileSync(coverFile, "utf8");
+      if (!coverId || !coverSvg.includes(`<symbol id="${coverId}"`)) {
+        fail(`Missing SVG symbol for tool cover: ${tool.image}`);
+      }
+    }
   }
 
   const guideIds = new Set(guides.map((x) => x.id));
