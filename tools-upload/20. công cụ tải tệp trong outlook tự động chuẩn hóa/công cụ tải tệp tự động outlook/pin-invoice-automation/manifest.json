@@ -1,0 +1,142 @@
+{
+  "manifest_version": 3,
+  "name": "PIN Invoice Automation",
+  "version": "3.2.0",
+  "description": "Hệ thống quản lý, quét tự động, đối chiếu thông minh, kiểm tra trùng và lưu trữ hóa đơn đầu vào tích hợp Outlook Web.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://outlook.office.com/*",
+    "https://outlook.office365.com/*",
+    "https://outlook.live.com/*",
+    "https://outlook.cloud.microsoft/*",
+    "https://*.office.net/*",
+    "https://*.meinvoice.vn/*",
+    "https://*.viettel.vn/*",
+    "https://*.ehoadon.vn/*",
+    "https://*.bkav.com.vn/*",
+    "https://*.vnpt-invoice.com.vn/*",
+    "https://*.vnpt-invoice.vn/*",
+    "https://*.fpt.com.vn/*",
+    "https://*.easyinvoice.vn/*",
+    "https://*.easyinvoice.com.vn/*",
+    "https://*.softdreams.vn/*",
+    "https://*.minvoice.vn/*",
+    "https://*.gdt.gov.vn/*",
+    "https://*.cyberbill.vn/*",
+    "https://*.hilo.com.vn/*",
+    "https://*.hiloinvoice.vn/*",
+    "https://*.equanlyhoadon.vn/*",
+    "https://*.wininvoice.vn/*",
+    "https://*.vin-hoadon.com/*",
+    "https://*.vinhoadon.com/*",
+    "https://*.xuathoadon.vn/*",
+    "https://*.efy.com.vn/*",
+    "https://*.ihoadon.vn/*",
+    "https://*.newca.vn/*",
+    "https://*.newhoadon.vn/*",
+    "https://*.matbao.in/*",
+    "https://*.thaison.vn/*",
+    "https://*.einvoice.vn/*",
+    "https://*.fastinvoice.vn/*",
+    "https://*.icorp.vn/*",
+    "https://*.hoadon30s.vn/*",
+    "https://*.smartsign.com.vn/*",
+    "https://*.mobifoneinvoice.vn/*",
+    "https://*.cmcinvoice.vn/*",
+    "https://*.ts24.com.vn/*",
+    "https://*.evat.vn/*",
+    "https://*.vnpayinvoice.vn/*",
+    "https://*.vietinvoice.vn/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PIN Invoice Automation",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.cloud.microsoft/*"
+      ],
+      "js": [
+        "outlook-locator.js",
+        "outlook-adapter.js",
+        "invoice-detector.js",
+        "content-outlook.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.meinvoice.vn/*",
+        "https://*.viettel.vn/*",
+        "https://*.ehoadon.vn/*",
+        "https://*.bkav.com.vn/*",
+        "https://*.vnpt-invoice.com.vn/*",
+        "https://*.vnpt-invoice.vn/*",
+        "https://*.fpt.com.vn/*",
+        "https://*.easyinvoice.vn/*",
+        "https://*.easyinvoice.com.vn/*",
+        "https://*.softdreams.vn/*",
+        "https://*.minvoice.vn/*",
+        "https://*.gdt.gov.vn/*",
+        "https://*.cyberbill.vn/*",
+        "https://*.hilo.com.vn/*",
+        "https://*.hiloinvoice.vn/*",
+        "https://*.equanlyhoadon.vn/*",
+        "https://*.wininvoice.vn/*",
+        "https://*.vin-hoadon.com/*",
+        "https://*.vinhoadon.com/*",
+        "https://*.xuathoadon.vn/*",
+        "https://*.efy.com.vn/*",
+        "https://*.ihoadon.vn/*",
+        "https://*.newca.vn/*",
+        "https://*.newhoadon.vn/*",
+        "https://*.matbao.in/*",
+        "https://*.thaison.vn/*",
+        "https://*.einvoice.vn/*",
+        "https://*.fastinvoice.vn/*",
+        "https://*.icorp.vn/*",
+        "https://*.hoadon30s.vn/*",
+        "https://*.smartsign.com.vn/*",
+        "https://*.mobifoneinvoice.vn/*",
+        "https://*.cmcinvoice.vn/*",
+        "https://*.ts24.com.vn/*",
+        "https://*.evat.vn/*",
+        "https://*.vnpayinvoice.vn/*",
+        "https://*.vietinvoice.vn/*"
+      ],
+      "js": [
+        "portal-helper.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
