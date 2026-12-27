@@ -1,5 +1,13 @@
 # Lịch sử phiên bản FinHub
 
+## [1.4.0] — 2026-12-27
+- Thu gọn thống kê đầu trang thành một dòng tổng số công cụ; bỏ hai thẻ thống kê còn lại.
+- Bỏ khu vực “Dùng gần đây” và “Bộ lối tắt theo ca việc” khỏi giao diện.
+- Thêm góc “Rà soát pháp lý” dạng thu gọn, liệt kê các công cụ thuế/VAT đã khai báo căn cứ pháp lý.
+- Checklist hằng ngày tách hai bước: kiểm tra hiệu lực/cập nhật văn bản và đối chiếu biểu mẫu, mapping, công thức/logic trong công cụ.
+- Trạng thái rà soát được lưu trên trình duyệt hiện tại; không tự động xác nhận tuân thủ và không thay thế việc kiểm tra nguồn chính thức.
+- Giữ nguyên 13 công cụ, thao tác mở/tải/hướng dẫn trong chi tiết và Dark Mode.
+
 ## [1.3.0] — 2026-12-27
 - Thêm mục “Dùng gần đây”, lưu tối đa 5 công cụ mở gần nhất trên thiết bị.
 - Thêm phím tắt `/` và `Ctrl + K` để chuyển nhanh đến ô tìm kiếm.
