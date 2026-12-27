@@ -93,7 +93,17 @@
     "category": "Báo Cáo",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Lập tờ khai thuế thu nhập cá nhân"
+    "displayName": "Lập tờ khai thuế thu nhập cá nhân",
+    "releaseBadge": "Mới",
+    "policySourcesCheckedAt": "27/12/2026",
+    "policyReviewStatus": "Đã tra cứu nguồn công khai; chưa rà soát độc lập toàn bộ biểu mẫu và logic",
+    "policySources": [
+      {
+        "label": "Bộ Tài chính – hỏi đáp về thuế TNCN năm 2026",
+        "url": "https://portal.mof.gov.vn/hoidapcstc/home/cthoidap/160075"
+      }
+    ],
+    "policyNote": "Lưu ý: cần rà soát hướng dẫn có hiệu lực cho từng kỳ tính thuế trước khi sử dụng kết quả chính thức."
   },
   {
     "name": "TỔNG HỢP TỜ KHAI GTGT & TNCN",
@@ -109,7 +119,20 @@
     "category": "Báo Cáo",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Tổng hợp tờ khai thuế"
+    "displayName": "Tổng hợp tờ khai thuế",
+    "policySourcesCheckedAt": "27/12/2026",
+    "policyReviewStatus": "Đã tra cứu nguồn công khai; chưa rà soát độc lập toàn bộ mapping chỉ tiêu",
+    "policySources": [
+      {
+        "label": "Bộ Tài chính – Nghị định 398/2026/NĐ-CP",
+        "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16"
+      },
+      {
+        "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC",
+        "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
+      }
+    ],
+    "policyNote": "Ngày tra cứu nguồn không thay thế việc xác minh biểu mẫu, mã chỉ tiêu và kỳ áp dụng."
   },
   {
     "name": "OPERA VAT CONTROL",
@@ -125,7 +148,16 @@
     "category": "Doanh Thu",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Đối chiếu doanh thu OPERA và hóa đơn VAT"
+    "displayName": "Đối chiếu doanh thu OPERA và hóa đơn VAT",
+    "policySourcesCheckedAt": "27/12/2026",
+    "policyReviewStatus": "Đã tra cứu thông tin chính sách GTGT công khai; chưa rà soát độc lập toàn bộ logic đối chiếu",
+    "policySources": [
+      {
+        "label": "Bộ Tài chính – chính sách giảm 2% GTGT hết hạn 31/12/2026",
+        "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent"
+      }
+    ],
+    "policyNote": "Khi đối chiếu hóa đơn qua năm 2027, kiểm tra nhóm hàng hóa/dịch vụ và thời điểm áp dụng; không mặc định mọi giao dịch đều chuyển từ 8% lên 10%."
   },
   {
     "name": "POS 3-WAY RECONCILIATION",
