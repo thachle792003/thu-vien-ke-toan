@@ -10,10 +10,11 @@
 1. Có tài khoản Cloudflare ở gói Free và quyền quản trị tài khoản.
 2. Tạo Worker từ cấu hình `wrangler.jsonc` hoặc để GitHub Actions tạo Worker khi deploy.
 3. Sau khi Worker được tạo, lấy URL `https://finhub-team.<subdomain>.workers.dev`.
-4. Trong Cloudflare Zero Trust, tạo Access application loại Self-hosted cho đúng hostname Worker.
-5. Chọn đăng nhập bằng One-time PIN (Email OTP), tạo Allow policy và chỉ thêm email thành viên được duyệt.
-6. Bật bảo vệ cả production Worker domain; không tạo ngoại lệ cho đường dẫn `/tools`, `/tools-upload`, JSON hoặc HTML.
-7. Thử truy cập bằng cửa sổ riêng tư và một email không nằm trong Allow list. Truy cập phải bị chặn.
+4. Mở Workers & Pages > chọn Worker `finhub-team` > tab Access > Protect this Worker behind Access.
+5. Chọn `All traffic` để bảo vệ production và preview; không chỉ bảo vệ trang chủ.
+6. Trong Cloudflare Zero Trust, bật One-time PIN (Email OTP), tạo Allow policy và chỉ thêm email thành viên được duyệt.
+7. Không tạo bypass cho đường dẫn `/tools`, `/tools-upload`, JSON hoặc HTML. Worker cũng tự trả 403 nếu không nhận được danh tính đã xác thực từ Worker-level Access.
+8. Thử truy cập bằng cửa sổ riêng tư và một email không nằm trong Allow list. Truy cập phải bị chặn.
 
 ## GitHub Actions Secrets
 Tạo hai repository secrets:
@@ -21,6 +22,9 @@ Tạo hai repository secrets:
 - `CLOUDFLARE_ACCOUNT_ID`: Account ID của Cloudflare.
 
 Workflow `.github/workflows/deploy-cloudflare.yml` chỉ deploy khi có commit vào `main` hoặc chạy thủ công. Chưa cấu hình secrets thì workflow sẽ không thể deploy.
+
+## Cơ chế fail-closed
+`worker.js` kiểm tra `ctx.access` và danh tính email trước khi trả bất kỳ static asset nào. Nếu Worker-level Access chưa được bật hoặc không có danh tính hợp lệ, Worker trả HTTP 403. Vì vậy, sau khi deploy nhưng trước khi bật Access, website sẽ tạm thời không mở được thay vì bị công khai.
 
 ## Chuyển đổi an toàn
 - Giữ GitHub Pages hiện tại trong giai đoạn thử nghiệm.
