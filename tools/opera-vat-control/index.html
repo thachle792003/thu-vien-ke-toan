@@ -18,7 +18,17 @@
 <div class="field"><label for="journal">3. Journal</label><input id="journal" type="file" accept=".xlsx"><small>46 cột, header theo Journal OPERA.</small></div>
 <div class="field"><label for="grid">4. Bảng kê hóa đơn</label><input id="grid" type="file" accept=".xlsx,.xls"><small>Giữ cột H – Địa chỉ người mua; nhận diện dòng hóa đơn từ STT và số hóa đơn.</small></div>
 </div>
-<div class="actions"><button id="validate">Kiểm tra dữ liệu</button><button id="export" disabled>Xuất workbook FINAL</button><button class="secondary" id="reset">Xóa lựa chọn</button></div>
+<div class="template-downloads" style="margin-top:14px;padding:12px;border:1px solid #dce4ee;border-radius:9px;background:#f8fafc">
+ <b style="display:block;margin-bottom:7px">Tải bộ file mẫu tham khảo (tháng 11/2026)</b>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+ <a class="secondary" download href="../../resources/opera-vat-control/OPERA_VAT_CONTROL%20-%20Nov%202026.xlsx">Workbook OPERA VAT CONTROL (5 sheet)</a>
+ <a class="secondary" download href="../../resources/opera-vat-control/foliotax_04_30698365.xlsx">FolioTax</a>
+ <a class="secondary" download href="../../resources/opera-vat-control/journal.xlsx">Journal</a>
+ <a class="secondary" download href="../../resources/opera-vat-control/Grid%20(31)%20%20b%E1%BA%A3ng%20k%C3%AA.xlsx">Bảng kê hóa đơn</a>
+ </div>
+ <small style="display:block;margin-top:8px;color:#68778c;line-height:1.45">Các tệp trên là dữ liệu tham khảo để thử cấu trúc và luồng xử lý, không phải dữ liệu kỳ hiện tại. Khi làm thật, hãy thay bằng báo cáo xuất từ OPERA và bảng kê hóa đơn của kỳ cần đối chiếu. Workbook mẫu phải giữ đủ 5 sheet và công thức gốc.</small>
+ </div>
+ <div class="actions"><button id="validate">Kiểm tra dữ liệu</button><button id="export" disabled>Xuất workbook FINAL</button><button class="secondary" id="reset">Xóa lựa chọn</button></div>
 <div id="status" class="status">Chưa chọn đủ file. Chọn 4 file để kiểm tra.</div></section>
 <section class="card"><h2>2. Quy tắc xử lý trong V1.6.10 NUMERIC DATA FINAL FIX</h2><ul>
 <li><b>FO:</b> BILL_NO là khóa chính. Các dòng lặp cùng BILL_NO chỉ lấy một bản ghi sau khi kiểm tra trường tổng; không cộng lặp. Company để trống vì nguồn FolioTax thực tế không có C_T_S_NAME.</li>
