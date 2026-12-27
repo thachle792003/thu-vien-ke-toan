@@ -51,10 +51,18 @@ try {
     await home.keyboard.press("Control+k");
     if (await home.locator("#searchInput").evaluate(el => document.activeElement !== el)) throw new Error("Ctrl+K shortcut did not focus search");
 
+    if (await home.locator('[data-view="guide"]').count()) throw new Error("Standalone guide navigation should be removed");
     const firstCategory = home.locator("[data-category]").first();
     await firstCategory.click();
-    await home.locator("[data-help]").first().click();
-    if (await home.locator("#guideOverlay").evaluate(el => el.classList.contains("hidden"))) throw new Error("Tool help button did not open guide");
+    const firstToolToggle = home.locator("[data-tool-toggle]").first();
+    const firstToolId = await firstToolToggle.getAttribute("data-tool-toggle");
+    await firstToolToggle.click();
+    const toolDetail = home.locator('[data-tool-detail="' + firstToolId + '"]');
+    if (!(await toolDetail.locator("[data-open-tool]").count())) throw new Error("Tool action panel is missing Open Tool");
+    if (!(await toolDetail.locator('a[download]').count())) throw new Error("Tool action panel is missing Download HTML");
+    if (!(await toolDetail.locator("[data-guide-action]").count())) throw new Error("Tool action panel is missing Guide");
+    await toolDetail.locator("[data-guide-action]").click();
+    if (await home.locator("#guideOverlay").evaluate(el => el.classList.contains("hidden"))) throw new Error("Per-tool Guide action did not open guide");
     if (!(await home.locator("[data-guide-modal-open]").count())) throw new Error("Guide modal has no Open Tool link");
     await home.locator("[data-guide-modal-close]").click();
 
@@ -62,16 +70,14 @@ try {
     await home.evaluate(() => document.addEventListener("click", e => {
       if (e.target.closest("[data-open-tool], [data-guide-modal-open], [data-guide-open-tool]")) e.preventDefault();
     }, true));
-    const firstToolToggle = home.locator("[data-tool-toggle]").first();
-    const firstToolId = await firstToolToggle.getAttribute("data-tool-toggle");
-    await firstToolToggle.click();
-    await home.locator('[data-open-tool="' + firstToolId + '"]').click();
+    await toolDetail.locator("[data-open-tool]").click();
     let recentIds = await home.evaluate(() => JSON.parse(localStorage.getItem("finhub_recent_v1") || "[]"));
     if (!recentIds.includes(firstToolId) || !(await home.locator("#recentList .recent-item").count())) throw new Error("Opening a tool did not populate recent tools");
-    await home.locator("[data-help]").first().click();
+    await toolDetail.locator("[data-guide-action]").click();
     await home.locator("[data-guide-modal-open]").click();
     recentIds = await home.evaluate(() => JSON.parse(localStorage.getItem("finhub_recent_v1") || "[]"));
     if (recentIds[0] !== firstToolId) throw new Error("Opening a tool from its guide did not update recent tools");
+    await home.locator("[data-guide-modal-close]").click();
 
     const categoryButtons = home.locator("[data-category]");
     const categoryCount = await categoryButtons.count();
