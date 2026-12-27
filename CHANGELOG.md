@@ -1,5 +1,12 @@
 # Lịch sử phiên bản FinHub
 
+## [1.6.0] — 2026-12-27
+- Bổ sung trang Cài đặt GitHub: cấu hình repository/branch/thư mục đích và quản lý PAT trong localStorage hoặc sessionStorage.
+- Hỗ trợ kéo thả, chọn nhiều file/chọn thư mục; lọc định dạng, đường dẫn nguy hiểm và file trên 2 MB.
+- Nạp theo Git Data API thành một commit, tạo nhánh import mặc định, sinh IMPORT_REQUEST.md và tùy chọn mở Pull Request.
+- Tách GitHub API thành services/githubSync.js; token không nằm trong mã nguồn hoặc file commit.
+
+
 ## [1.5.1] — 2026-12-27
 - Loại bỏ khu vực “Bạn muốn làm gì hôm nay?” và toàn bộ CSS/JavaScript chỉ phục vụ khu vực này.
 - Chuẩn hóa 15 công cụ thành 5 nhóm nghiệp vụ thống nhất; đồng bộ danh mục, bộ lọc hướng dẫn và kiểm thử.
