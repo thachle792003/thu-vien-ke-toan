@@ -58,6 +58,12 @@ try {
     if (!(await home.locator("[data-guide-modal-open]").count())) throw new Error("Guide modal has no Open Tool link");
     await home.locator("[data-guide-modal-close]").click();
 
+    const categoryButtons = home.locator("[data-category]");
+    const categoryCount = await categoryButtons.count();
+    for (let i = 0; i < categoryCount; i++) {
+      const button = categoryButtons.nth(i);
+      if (await button.getAttribute("aria-expanded") !== "true") await button.click();
+    }
     await home.locator('[data-tool-toggle="tncn-tax-return"]').click();
     const taxDetail = home.locator('[data-tool-detail="tncn-tax-return"]');
     if (!(await taxDetail.innerText()).includes("27/12/2026")) throw new Error("TNCN policy source check date missing");
