@@ -42,6 +42,17 @@ async function fetchText(url) {
   return { body: await response.text(), finalUrl, contentType: response.headers.get("content-type") || "" };
 }
 function writeJson(file, data) { fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8"); }
+function normalizeSourceBody(text) {
+  return text
+    .replace(/<script\\b[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style\\b[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<svg\\b[\\s\\S]*?<\\/svg>/gi, " ")
+    .replace(/<!--[\\s\\S]*?-->/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
+    .replace(/\\s+/g, " ").trim();
+}
 function sha256(text) { return crypto.createHash("sha256").update(text).digest("hex"); }
 function uniqueAlerts(alerts) {
   const seen = new Set();
@@ -58,7 +69,7 @@ async function run() {
     try {
       const result = await fetchText(source.url);
       if (!isOfficialUrl(result.finalUrl, watchlist.officialDomains)) throw new Error("Redirect tới domain không nằm trong danh sách nguồn chính thức: " + new URL(result.finalUrl).hostname);
-      const hash = sha256(result.body), previous = state.sources[source.id];
+      const hash = sha256(normalizeSourceBody(result.body)), previous = state.sources[source.id];
       const changed = !!previous && previous.hash !== hash;
       if (changed) alerts.push({
         type: "source_changed", severity: "warning", sourceId: source.id,
@@ -104,7 +115,7 @@ async function run() {
 
   const baseline = !state.lastRunAt;
   const unique = uniqueAlerts(alerts);
-  const status = failureCount === 0 ? (unique.length ? "warning" : "ok") : successCount ? "partial" : "error";
+  const status = baseline ? "pending" : failureCount === 0 ? (unique.length ? "warning" : "ok") : successCount ? "partial" : "error";
   const latest = {
     schemaVersion: 1, runAt, timezone: "UTC (07:00 giờ Việt Nam theo lịch chạy)",
     status, baseline,
@@ -122,7 +133,7 @@ async function run() {
   writeJson(STATE_PATH, state);
   writeJson(LATEST_PATH, latest);
   console.log(JSON.stringify({ status, baseline, counts: latest.counts, errors }, null, 2));
-  if (status === "error") process.exitCode = 1;
+
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   run().catch(error => { console.error(error); process.exitCode = 1; });
