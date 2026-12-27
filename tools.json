@@ -13,7 +13,18 @@
     "category": "Đối Chiếu",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Đối chiếu và xử lý dữ liệu Excel"
+    "displayName": "Đối chiếu và xử lý dữ liệu Excel",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "confirmed",
+    "legalReviewStatus": "Đã phát hiện căn cứ trong mã nguồn; cần đối chiếu phiên bản văn bản",
+    "legalReferences": [
+      "TT78/2021/TT-BTC",
+      "Nghị định 123/2020/NĐ-CP"
+    ],
+    "legalTopics": [
+      "Hóa đơn điện tử",
+      "Thuế GTGT"
+    ]
   },
   {
     "name": "AI FILE PREPROCESSOR",
@@ -29,7 +40,14 @@
     "category": "Khác",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Đọc và chuyển đổi tài liệu"
+    "displayName": "Đọc và chuyển đổi tài liệu",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "unreviewed",
+    "legalReviewStatus": "Chưa rà soát đầy đủ mã nguồn và tài liệu hướng dẫn",
+    "legalReferences": [],
+    "legalTopics": [
+      "Chưa xác định"
+    ]
   },
   {
     "name": "ONE FOR ALL",
@@ -45,7 +63,16 @@
     "category": "Đối Chiếu",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Đối chiếu Excel đa năng"
+    "displayName": "Đối chiếu Excel đa năng",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "unreviewed",
+    "legalReviewStatus": "Chưa rà soát đầy đủ mã nguồn và tài liệu hướng dẫn",
+    "legalReferences": [],
+    "legalTopics": [
+      "Hóa đơn",
+      "Thuế",
+      "Kế toán"
+    ]
   },
   {
     "name": "SMART AUDIT",
@@ -61,7 +88,18 @@
     "category": "Đối Chiếu",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Kiểm toán và kiểm soát kế toán"
+    "displayName": "Kiểm toán và kiểm soát kế toán",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "confirmed",
+    "legalReviewStatus": "Có khung kế toán TT99/2025 và TT200; cần xác minh phạm vi áp dụng",
+    "legalReferences": [
+      "Thông tư 99/2025/TT-BTC",
+      "Thông tư 200/2014/TT-BTC"
+    ],
+    "legalTopics": [
+      "Chế độ kế toán doanh nghiệp",
+      "Báo cáo tài chính"
+    ]
   },
   {
     "name": "PIN FINANCIAL INTELLIGENCE",
@@ -77,7 +115,18 @@
     "category": "Báo Cáo",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Phân tích báo cáo tài chính"
+    "displayName": "Phân tích báo cáo tài chính",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "confirmed",
+    "legalReviewStatus": "Có bộ quy tắc kế toán TT99/2025; cần rà soát ngày áp dụng",
+    "legalReferences": [
+      "Thông tư 99/2025/TT-BTC",
+      "Thông tư 200/2014/TT-BTC"
+    ],
+    "legalTopics": [
+      "Báo cáo tài chính",
+      "Chế độ kế toán"
+    ]
   },
   {
     "name": "LẬP TỜ KHAI THUẾ TNCN",
@@ -105,7 +154,17 @@
     ],
     "policyNote": "Lưu ý: cần rà soát hướng dẫn có hiệu lực cho từng kỳ tính thuế trước khi sử dụng kết quả chính thức.",
     "legalReviewRequired": true,
-    "legalReviewFrequency": "daily"
+    "legalReviewFrequency": "daily",
+    "legalCoverageLevel": "confirmed",
+    "legalReviewStatus": "Có căn cứ thuế TNCN và biểu mẫu tờ khai; cần xác minh biểu mẫu theo kỳ",
+    "legalReferences": [
+      "Thông tư 80/2021/TT-BTC",
+      "Văn bản hướng dẫn thuế TNCN hiện hành"
+    ],
+    "legalTopics": [
+      "Thuế TNCN",
+      "Mẫu 05/KK-TNCN"
+    ]
   },
   {
     "name": "TỔNG HỢP TỜ KHAI GTGT & TNCN",
@@ -136,7 +195,18 @@
     ],
     "policyNote": "Ngày tra cứu nguồn không thay thế việc xác minh biểu mẫu, mã chỉ tiêu và kỳ áp dụng.",
     "legalReviewRequired": true,
-    "legalReviewFrequency": "daily"
+    "legalReviewFrequency": "daily",
+    "legalCoverageLevel": "confirmed",
+    "legalReviewStatus": "Có mapping tờ khai GTGT/TNCN và tham chiếu TT80/TT89; cần rà soát mẫu",
+    "legalReferences": [
+      "Thông tư 80/2021/TT-BTC",
+      "Thông tư 89/2026/TT-BTC"
+    ],
+    "legalTopics": [
+      "Thuế GTGT",
+      "Thuế TNCN",
+      "Mã chỉ tiêu tờ khai"
+    ]
   },
   {
     "name": "OPERA VAT CONTROL",
@@ -163,7 +233,16 @@
     ],
     "policyNote": "Khi đối chiếu hóa đơn qua năm 2027, kiểm tra nhóm hàng hóa/dịch vụ và thời điểm áp dụng; không mặc định mọi giao dịch đều chuyển từ 8% lên 10%.",
     "legalReviewRequired": true,
-    "legalReviewFrequency": "daily"
+    "legalReviewFrequency": "daily",
+    "legalCoverageLevel": "confirmed",
+    "legalReviewStatus": "Có xử lý dữ liệu hóa đơn và thuế suất VAT; cần xác minh quy tắc theo giao dịch",
+    "legalReferences": [
+      "Luật Thuế GTGT và văn bản hướng dẫn hiện hành"
+    ],
+    "legalTopics": [
+      "Thuế GTGT",
+      "Thuế suất hóa đơn"
+    ]
   },
   {
     "name": "POS 3-WAY RECONCILIATION",
@@ -179,7 +258,15 @@
     "category": "Đối Chiếu",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Đối chiếu 3 báo cáo POS"
+    "displayName": "Đối chiếu 3 báo cáo POS",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "unreviewed",
+    "legalReviewStatus": "Chưa rà soát đầy đủ mã nguồn và tài liệu hướng dẫn",
+    "legalReferences": [],
+    "legalTopics": [
+      "Hóa đơn",
+      "Thuế suất POS"
+    ]
   },
   {
     "name": "FO CASH FLOW FORECAST",
@@ -195,7 +282,15 @@
     "category": "Báo Cáo",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Dự báo dòng tiền khách sạn"
+    "displayName": "Dự báo dòng tiền khách sạn",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "potential",
+    "legalReviewStatus": "Có nhóm thuế trong phân loại dòng tiền; cần xác minh có quy tắc pháp lý cố định không",
+    "legalReferences": [],
+    "legalTopics": [
+      "Nộp thuế",
+      "Dòng tiền"
+    ]
   },
   {
     "name": "HOTEL COST & SALES AUTOMATION",
@@ -211,7 +306,15 @@
     "category": "Chi Phí",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Tổng hợp Cost và Sales khách sạn"
+    "displayName": "Tổng hợp Cost và Sales khách sạn",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "potential",
+    "legalReviewStatus": "Có trường dữ liệu VAT/Tax; cần xác định phần nào áp dụng quy định pháp luật",
+    "legalReferences": [],
+    "legalTopics": [
+      "Thuế GTGT",
+      "Giá vốn và phân loại chi phí"
+    ]
   },
   {
     "name": "BEETRACT INVENTORY CONVERTER",
@@ -227,7 +330,16 @@
     "category": "Khác",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Chuyển đổi dữ liệu kiểm kê Beetract"
+    "displayName": "Chuyển đổi dữ liệu kiểm kê Beetract",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "unreviewed",
+    "legalReviewStatus": "Chưa rà soát đầy đủ mã nguồn và tài liệu hướng dẫn",
+    "legalReferences": [],
+    "legalTopics": [
+      "Tài sản",
+      "Công cụ dụng cụ",
+      "Kiểm kê"
+    ]
   },
   {
     "id": "payroll-slip",
@@ -243,6 +355,17 @@
     "category": "Chi Phí",
     "lastReviewedAt": null,
     "legalBasisStatus": "Chưa rà soát độc lập",
-    "displayName": "Tạo phiếu lương hàng loạt"
+    "displayName": "Tạo phiếu lương hàng loạt",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "potential",
+    "legalReviewStatus": "Có trường tính thuế TNCN và bảo hiểm; cần xác minh công thức và kỳ áp dụng",
+    "legalReferences": [
+      "Văn bản thuế TNCN hiện hành",
+      "Văn bản BHXH hiện hành"
+    ],
+    "legalTopics": [
+      "Thuế TNCN",
+      "BHXH/BHYT/BHTN"
+    ]
   }
 ]
