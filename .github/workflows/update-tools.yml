@@ -17,25 +17,43 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Scan tools folder and build tools.json
+      - name: Merge discovered tools with curated tools.json
         run: |
           python3 - << 'EOF'
           import os, json, re
 
-          tools_dir = "tools"
+          manifest_path = "tools.json"
+          try:
+              with open(manifest_path, "r", encoding="utf-8") as f:
+                  existing = json.load(f)
+          except (FileNotFoundError, json.JSONDecodeError):
+              existing = []
+
+          # Preserve curated metadata and manually registered tools.
           items = []
+          known_paths = set()
+          for item in existing:
+              path = item.get("path")
+              if path and path not in known_paths:
+                  items.append(item)
+                  known_paths.add(path)
+
+          tools_dir = "tools"
           if os.path.isdir(tools_dir):
               for root, _, files in os.walk(tools_dir):
                   for fname in sorted(files):
                       if fname.lower() in ("readme.md", "readme.txt", ".gitkeep"):
                           continue
                       rel_path = os.path.join(root, fname).replace("\\", "/")
+                      public_path = "./" + rel_path
+                      if public_path in known_paths:
+                          continue
                       stem, ext = os.path.splitext(fname)
                       parts = stem.split("_")
                       group = parts[0].upper() if len(parts) >= 2 else "Chung"
                       version = ""
                       for p in parts:
-                          if re.match(r"^v\d", p, re.I):
+                          if re.match(r"^v\\d", p, re.I):
                               version = p
                       clean_name = " ".join(
                           p.replace("-", " ") for p in parts if p != version
@@ -50,10 +68,12 @@ jobs:
                           "version": version,
                           "ext": ext.lower() or "file",
                           "filename": fname,
-                          "path": "./" + rel_path
+                          "path": public_path,
+                          "id": re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-")
                       })
+                      known_paths.add(public_path)
 
-          with open("tools.json", "w", encoding="utf-8") as f:
+          with open(manifest_path, "w", encoding="utf-8") as f:
               json.dump(items, f, ensure_ascii=False, indent=2)
           EOF
 
