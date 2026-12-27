@@ -1,5 +1,11 @@
 # Lịch sử phiên bản FinHub
 
+## [1.2.0] — 2026-12-27
+- Thêm khu vực “Bạn muốn làm gì hôm nay?” để lọc công cụ theo tình huống công việc.
+- Bổ sung tên hiển thị tiếng Việt bên cạnh tên gốc, kèm mô tả ngắn ngay trong danh sách.
+- Giữ nguyên ID, đường dẫn, chức năng, phân nhóm, hướng dẫn và dữ liệu cá nhân hiện có.
+
+
 Dùng Semantic Versioning (MAJOR.MINOR.PATCH). Mỗi bản phát hành cập nhật đồng bộ `VERSION.json`, phiên bản giao diện, cache PWA và mục này. Dùng Git commit/tag để khôi phục bản cũ.
 
 ## [1.1.0] — 2026-12-27
