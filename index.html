@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện Công cụ Kế toán Khách sạn</title>
+  <style>
+    :root { --bg:#f4f6f9; --card:#fff; --text:#1e293b; --muted:#64748b; --accent:#2563eb; --border:#e2e8f0; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    input[type="search"] { flex: 1; min-width: 240px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem; background: #fff; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { padding: 8px 14px; border: 1px solid var(--border); background: #fff; border-radius: 999px; cursor: pointer; font-size: 0.85rem; color: var(--text); }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; background: #eff6ff; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+    .badge.ver { background: #f1f5f9; color: #334155; }
+    .card h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+    .card p { margin: 0; font-size: 0.84rem; color: var(--muted); word-break: break-word; }
+    .btn { margin-top: auto; display: inline-block; text-align: center; padding: 9px 12px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+    .empty { background: #fff; border: 1px dashed var(--border); border-radius: 14px; padding: 32px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Thư viện Công cụ Kế toán</h1>
+        <p class="subtitle">Tự động cập nhật từ thư mục <code>tools/</code> trên GitHub</p>
+      </div>
+      <div id="count" class="badge ver">0 công cụ</div>
+    </header>
+
+    <div class="controls">
+      <input type="search" id="search" placeholder="Tìm theo tên công cụ, nhóm (OTA, F&B, thuế...) hoặc đuôi file..." />
+      <div class="filters" id="filters"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    let allTools = [];
+    let activeExt = 'Tất cả';
+
+    async function loadTools() {
+      const grid = document.getElementById('grid');
+      try {
+        const res = await fetch('./tools.json?t=' + Date.now());
+        allTools = await res.json();
+        renderFilters();
+        renderTools();
+      } catch (e) {
+        grid.innerHTML = '<div class="empty">Chưa tải được danh sách <b>tools.json</b>. Hãy thả file tool đầu tiên vào thư mục <code>tools/</code> rồi chờ GitHub Actions cập nhật.</div>';
+      }
+    }
+
+    function renderFilters() {
+      const exts = ['Tất cả', ...new Set(allTools.map(t => t.ext).filter(Boolean))];
+      const wrap = document.getElementById('filters');
+      wrap.innerHTML = exts.map(ext =>
+        `<button class="filter-btn ${ext === activeExt ? 'active' : ''}" onclick="setFilter('${ext}')">${ext}</button>`
+      ).join('');
+    }
+
+    function setFilter(ext) {
+      activeExt = ext;
+      renderFilters();
+      renderTools();
+    }
+
+    function renderTools() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const filtered = allTools.filter(t => {
+        const matchExt = activeExt === 'Tất cả' || t.ext === activeExt;
+        const matchQ = !q || [t.name, t.group, t.filename, t.ext].join(' ').toLowerCase().includes(q);
+        return matchExt && matchQ;
+      });
+      document.getElementById('count').textContent = `${filtered.length} công cụ`;
+      const grid = document.getElementById('grid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">Chưa có công cụ nào khớp. Hãy thả file vào thư mục <code>tools/</code> trên GitHub!</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(t => `
+        <div class="card">
+          <div class="badges">
+            <span class="badge">${t.group || 'Chung'}</span>
+            <span class="badge ver">${t.ext}</span>
+            ${t.version ? `<span class="badge ver">${t.version}</span>` : ''}
+          </div>
+          <h3>${t.name}</h3>
+          <p>${t.filename}</p>
+          <a class="btn" href="${t.path}" target="_blank">Mở công cụ</a>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('search').addEventListener('input', renderTools);
+    loadTools();
+  </script>
+</body>
+</html>
