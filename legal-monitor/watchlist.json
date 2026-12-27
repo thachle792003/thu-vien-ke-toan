@@ -141,10 +141,21 @@
     {
       "id": "q-file-privacy",
       "toolIds": [
-        "ai-file-preprocessor"
+        "ai-file-preprocessor",
+        "pin-invoice-automation",
+        "hoadonxml"
       ],
       "label": "Quy định bảo vệ dữ liệu cá nhân khi xử lý tài liệu",
       "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:chinhphu.vn bảo vệ dữ liệu cá nhân xử lý dữ liệu tài liệu 2026 2027"
+    },
+    {
+      "id": "q-invoice-data-privacy",
+      "toolIds": [
+        "pin-invoice-automation",
+        "hoadonxml"
+      ],
+      "label": "Bảo vệ dữ liệu cá nhân và dữ liệu hóa đơn điện tử",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:chinhphu.vn bảo vệ dữ liệu cá nhân xử lý email hóa đơn điện tử lưu trữ dữ liệu 2026 2027"
     }
   ]
 }

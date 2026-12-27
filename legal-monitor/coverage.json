@@ -185,6 +185,32 @@
         "BHXH/BHYT/BHTN"
       ],
       "reviewRequired": true
+    },
+    {
+      "id": "pin-invoice-automation",
+      "name": "Tự động hóa hóa đơn Outlook",
+      "level": "potential",
+      "status": "Có xử lý email, tệp hóa đơn và dữ liệu nhà cung cấp; cần rà soát bảo vệ dữ liệu và quyền truy cập.",
+      "references": [],
+      "topics": [
+        "Hóa đơn điện tử",
+        "Dữ liệu email",
+        "Bảo vệ dữ liệu cá nhân"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hoadonxml",
+      "name": "Tải XML hóa đơn từ Cổng thuế",
+      "level": "potential",
+      "status": "Truy cập phiên đăng nhập Cổng thuế và xử lý dữ liệu hóa đơn; cần rà soát phạm vi dữ liệu và lưu trữ.",
+      "references": [],
+      "topics": [
+        "Hóa đơn điện tử",
+        "Dữ liệu thuế",
+        "Bảo vệ dữ liệu cá nhân"
+      ],
+      "reviewRequired": true
     }
   ]
 }

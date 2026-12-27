@@ -1,5 +1,15 @@
 # Lịch sử phiên bản FinHub
 
+## [1.5.0] — 2026-12-27
+- Tích hợp PIN Invoice Automation v3.4.0 và HoaDonXML v2.0.2 dưới dạng tiện ích Chrome/Edge; FinHub kiểm tra kết nối và chỉ mở Dashboard khi xác minh đúng tên, ID và phiên bản.
+- Bổ sung hướng dẫn cài đặt lần đầu; các lần sau tự kết nối khi extension đã cài và phản hồi đúng.
+- Tách liên kết tải extension qua GitHub Releases, không đưa gói ZIP vào mã nguồn website.
+- Tăng cường launcher: chỉ hiển thị thông báo bằng text, không chèn dữ liệu phản hồi extension qua HTML động.
+- Giới hạn external message bridge theo origin FinHub/localhost; sửa phản hồi phiên bản PIN thành 3.4.0 và loại bỏ optional host permission https://*/* không được sử dụng.
+- Bổ sung cảnh báo về dữ liệu Outlook lưu trong extension và việc gửi PDF scan/ảnh đến Google Gemini khi bật OCR.
+- Mở rộng phạm vi giám sát pháp lý và kiểm thử từ 13 lên 15 công cụ.
+
+
 ## [1.4.1] — 2026-12-27
 - Mở rộng danh mục rà soát pháp lý đủ 13 công cụ; phân biệt căn cứ đã nhận diện, có khả năng chịu tác động và chưa rà soát đầy đủ.
 - Bổ sung inventory căn cứ/nhóm chủ đề pháp lý theo từng công cụ; không mặc định công cụ chưa rà soát là không có căn cứ pháp lý.

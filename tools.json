@@ -367,5 +367,59 @@
       "Thuế TNCN",
       "BHXH/BHYT/BHTN"
     ]
+  },
+  {
+    "id": "pin-invoice-automation",
+    "name": "PIN INVOICE AUTOMATION",
+    "displayName": "Tự động hóa hóa đơn Outlook",
+    "group": "Hóa đơn & công nợ",
+    "version": "V3.4.0",
+    "ext": "Extension",
+    "filename": "index.html",
+    "path": "./tools/pin-invoice-automation/index.html",
+    "desc": "Quét email Outlook và quản lý hóa đơn; cần cài tiện ích Chrome/Edge.",
+    "icon": "PIN",
+    "image": "./assets/tool-covers.svg#pin-invoice-automation",
+    "category": "Đối Chiếu",
+    "installType": "extension",
+    "releaseUrl": "https://github.com/thachle792003/thu-vien-ke-toan/releases/latest",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "potential",
+    "legalReviewStatus": "Có xử lý email, tệp hóa đơn và dữ liệu nhà cung cấp; cần rà soát bảo vệ dữ liệu và quyền truy cập.",
+    "legalReferences": [],
+    "legalTopics": [
+      "Hóa đơn điện tử",
+      "Dữ liệu email",
+      "Bảo vệ dữ liệu cá nhân"
+    ]
+  },
+  {
+    "id": "hoadonxml",
+    "name": "HOADONXML",
+    "displayName": "Tải XML hóa đơn từ Cổng thuế",
+    "group": "Thuế & hóa đơn",
+    "version": "V2.0.2",
+    "ext": "Extension",
+    "filename": "index.html",
+    "path": "./tools/hoadonxml/index.html",
+    "desc": "Tải hàng loạt XML hóa đơn từ Cổng thuế; cần cài tiện ích Chrome/Edge.",
+    "icon": "XML",
+    "image": "./assets/tool-covers.svg#hoadonxml",
+    "category": "Khác",
+    "installType": "extension",
+    "releaseUrl": "https://github.com/thachle792003/thu-vien-ke-toan/releases/latest",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "potential",
+    "legalReviewStatus": "Truy cập phiên đăng nhập Cổng thuế và xử lý dữ liệu hóa đơn; cần rà soát phạm vi dữ liệu và lưu trữ.",
+    "legalReferences": [],
+    "legalTopics": [
+      "Hóa đơn điện tử",
+      "Dữ liệu thuế",
+      "Bảo vệ dữ liệu cá nhân"
+    ]
   }
 ]
