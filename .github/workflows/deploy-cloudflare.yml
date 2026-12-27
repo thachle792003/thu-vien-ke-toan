@@ -1,0 +1,34 @@
+name: Deploy FinHub to Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "tools.json"
+      - "guides.json"
+      - "session.html"
+      - "session-manager.js"
+      - "worker.js"
+      - "wrangler.jsonc"
+      - ".assetsignore"
+      - "tools/**"
+      - "tools-upload/**"
+      - ".github/workflows/deploy-cloudflare.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Deploy Worker and static assets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
