@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
+import { execFileSync } from "node:child_process";
 
 const root = process.cwd();
 const mime = {
@@ -63,6 +64,7 @@ try {
         ]);
         const filePath = await download.path();
         if (!filePath || fs.statSync(filePath).size < 1000) throw new Error("File mẫu Excel tải xuống rỗng hoặc quá nhỏ");
+        execFileSync("unzip", ["-t", filePath], { stdio: "pipe" });
       }
 
       const sampleLinks = await page.locator('a[download][href^="../../resources/"]').evaluateAll(as =>
