@@ -1,5 +1,15 @@
 # Lịch sử phiên bản FinHub
 
+## [1.3.0] — 2026-12-27
+- Thêm mục “Dùng gần đây”, lưu tối đa 5 công cụ mở gần nhất trên thiết bị.
+- Thêm phím tắt `/` và `Ctrl + K` để chuyển nhanh đến ô tìm kiếm.
+- Tích hợp thao tác `Mở công cụ`, `Tải HTML` và `Hướng dẫn` trong phần mở rộng của từng công cụ; bỏ mục Hướng dẫn riêng trên thanh điều hướng để tiết kiệm không gian.
+- Thêm hộp “Có gì mới” theo phiên bản và badge “Mới” cho công cụ TNCN đang dùng nhãn TT89/2026.
+- Bổ sung ngày tra cứu nguồn chính sách công khai và liên kết nguồn chính thức cho ba công cụ thuế; trạng thái chưa rà soát độc lập vẫn được hiển thị rõ.
+- Nhắc xuất thiết lập khi ghim từ 5 công cụ trở lên; bổ sung sao lưu/khôi phục lịch sử gần đây và các bộ lối tắt.
+- Cho phép tạo, sửa, xóa và chạy bộ lối tắt theo ca việc từ các công cụ đã ghim.
+- Giữ nguyên Dark Mode hiện có, không tạo thêm cơ chế giao diện trùng lặp.
+
 ## [1.2.1] — 2026-12-27
 - Bổ sung bộ file tham khảo đầu vào cho OPERA VAT CONTROL và POS 3-WAY RECONCILIATION.
 - Bổ sung liên kết tải workbook mẫu Cost Report, Cost Food, Cost Beverage và file tham khảo cho HOTEL COST & SALES.
