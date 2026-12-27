@@ -25,7 +25,9 @@ try {
   for (const id of guideIds) if (!ids.includes(id)) fail(`Guide references unknown tool ID: ${id}`);
 
   for (const file of ["worker.js", "session-manager.js"]) {
-    new vm.Script(fs.readFileSync(file, "utf8"), { filename: file });
+    const source = fs.readFileSync(file, "utf8");
+    const parseable = file === "worker.js" ? source.replace(/^\\s*export\\s+default\\s+/, "const worker = ") : source;
+    new vm.Script(parseable, { filename: file });
   }
 
   const html = fs.readFileSync("index.html", "utf8");
