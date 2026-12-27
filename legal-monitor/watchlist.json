@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "description": "Danh mục nguồn và truy vấn giám sát pháp lý cho các công cụ FinHub. Truy vấn phát hiện chỉ tạo tín hiệu cần rà soát, không thay thế việc xác minh văn bản gốc và hiệu lực.",
+  "officialDomains": [
+    "vbpl.vn",
+    "vanban.chinhphu.vn",
+    "congbao.chinhphu.vn",
+    "mof.gov.vn",
+    "gdt.gov.vn",
+    "quochoi.vn",
+    "chinhphu.vn",
+    "baochinhphu.vn"
+  ],
+  "sources": [
+    {
+      "id": "tt-89-2026",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC",
+      "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
+      "kind": "official-document"
+    },
+    {
+      "id": "nd-398-2026",
+      "toolIds": [
+        "tax-return-summary"
+      ],
+      "label": "Bộ Tài chính – thông tin Nghị định 398/2026/NĐ-CP",
+      "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
+      "kind": "official-policy"
+    },
+    {
+      "id": "vat-policy-2027",
+      "toolIds": [
+        "opera-vat-control"
+      ],
+      "label": "Bộ Tài chính – thông tin chính sách giảm 2% GTGT",
+      "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
+      "kind": "official-policy"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "label": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn \"89/2026/TT-BTC\""
+    },
+    {
+      "id": "q-nd398",
+      "toolIds": [
+        "tax-return-summary"
+      ],
+      "label": "Nghị định 398/2026/NĐ-CP và văn bản liên quan",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:chinhphu.vn \"398/2026/NĐ-CP\""
+    },
+    {
+      "id": "q-nq43",
+      "toolIds": [
+        "tax-return-summary"
+      ],
+      "label": "Nghị quyết 43/2026/QH16 và văn bản liên quan",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn \"43/2026/QH16\""
+    },
+    {
+      "id": "q-tncn",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "label": "Văn bản mới về thuế thu nhập cá nhân",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:mof.gov.vn văn bản mới thuế thu nhập cá nhân 2026 2027"
+    },
+    {
+      "id": "q-vat",
+      "toolIds": [
+        "opera-vat-control",
+        "tax-return-summary"
+      ],
+      "label": "Văn bản mới về thuế giá trị gia tăng và giảm thuế",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:mof.gov.vn văn bản mới thuế giá trị gia tăng giảm 2% 2027"
+    }
+  ]
+}
