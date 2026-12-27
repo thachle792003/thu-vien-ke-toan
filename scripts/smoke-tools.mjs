@@ -47,7 +47,7 @@ try {
     if (!(await home.locator(".library-count").innerText()).includes("15")) throw new Error("Compact tool count is missing");
     if (!(await home.locator("#legalReviewPanel").count())) throw new Error("Missing legal review panel");
     await home.locator("#legalReviewPanel").evaluate(el => el.open = true);
-    if (await home.locator(".legal-review-item").count() !== 15) throw new Error("Expected legal coverage for all 13 tools");
+    if (await home.locator(".legal-review-item").count() !== 15) throw new Error("Expected legal coverage for all 15 tools");
     if (!(await home.locator("#legalMonitorLastRun").count())) throw new Error("Missing automatic legal monitor status");
     if (await home.locator("[data-legal-check], .legal-check").count()) throw new Error("Manual legal confirmation controls should be removed");
     if (!(await home.locator('#legalReviewList a[href*="vbpl.vn"]').count())) throw new Error("Legal monitor panel is missing official source links");
