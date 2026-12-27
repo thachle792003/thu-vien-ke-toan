@@ -15,6 +15,18 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 - `tools.json`: danh mục công cụ.
 - `guides.json`: hướng dẫn theo từng công cụ.
 
+## Phiên bản
+
+- Phiên bản hiện tại: **1.1.0** (`VERSION.json`).
+- Lịch sử thay đổi: `CHANGELOG.md`; Git commit là mốc khôi phục.
+- Dùng Semantic Versioning: MAJOR thay đổi không tương thích, MINOR thêm tính năng, PATCH sửa lỗi.
+
+## Cấu hình tùy chọn
+
+- `config.js`: điền URL Google Form vào `feedbackFormUrl` và mã GA4 vào `ga4MeasurementId`. Để trống thì analytics tắt; nút góp ý báo chưa cấu hình.
+- PWA lưu bộ khung FinHub; dữ liệu công cụ theo cơ chế riêng.
+- Sao lưu JSON chỉ gồm mục ghim, giao diện và Profile, không gồm dữ liệu nghiệp vụ.
+
 ## Thêm công cụ mới
 
 Xem [Hướng dẫn thêm công cụ](HUONG_DAN_THEM_CONG_CU.md). Mỗi công cụ cần có thư mục riêng trong `tools/<tool-id>/`, file `index.html`, ảnh đại diện và một mục hướng dẫn tương ứng.
