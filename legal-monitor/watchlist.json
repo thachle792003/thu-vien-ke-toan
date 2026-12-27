@@ -137,6 +137,14 @@
       ],
       "label": "Kế toán, tài sản, hàng tồn kho và chi phí",
       "query": "site:vbpl.vn OR site:vanban.chinhphu.vn thông tư chế độ kế toán tài sản cố định công cụ dụng cụ hàng tồn kho 2026 2027"
+    },
+    {
+      "id": "q-file-privacy",
+      "toolIds": [
+        "ai-file-preprocessor"
+      ],
+      "label": "Quy định bảo vệ dữ liệu cá nhân khi xử lý tài liệu",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:chinhphu.vn bảo vệ dữ liệu cá nhân xử lý dữ liệu tài liệu 2026 2027"
     }
   ]
 }
