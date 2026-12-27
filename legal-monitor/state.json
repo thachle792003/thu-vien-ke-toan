@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "sources": {
     "tt-89-2026": {
-      "hash": "5e549329a40513d94b24f02936dd243e24d5ed899453c0bfcd32da8135dc6d57",
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "hash": "bdb1c27df35bd4b5e0cbc111b9c739bf14133100569db7122f8b36c549b4990f",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
       "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC"
     },
@@ -22,54 +22,54 @@
   },
   "queries": {
     "q-tt89": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-nd398": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-nq43": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-tncn": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-vat": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-tt78-nd123": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-tt99": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-payroll": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-hotel-vat": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-accounting": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-file-privacy": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     },
     "q-invoice-data-privacy": {
-      "checkedAt": "2026-12-27T13:47:40.952Z",
+      "checkedAt": "2026-12-27T14:32:55.256Z",
       "seenUrls": []
     }
   },
-  "lastRunAt": "2026-12-27T13:47:40.952Z",
-  "lastStatus": "ok"
+  "lastRunAt": "2026-12-27T14:32:55.256Z",
+  "lastStatus": "warning"
 }
