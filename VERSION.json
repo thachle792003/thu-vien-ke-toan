@@ -1,9 +1,9 @@
 {
   "name": "FinHub",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "releaseDate": "2026-12-27",
   "baselineVersion": "1.0.0",
   "baselineCommit": "99ae633d6386a5688b78d06ee02bda9d2e29c6fd",
   "releaseType": "minor",
-  "notes": "Tích hợp PIN Invoice Automation và HoaDonXML dạng Chrome/Edge Extension; kiểm tra kết nối và phiên bản tự động; mở rộng giám sát pháp lý lên 15 công cụ; tăng cường giới hạn nguồn kết nối và minh bạch luồng dữ liệu Gemini OCR."
+  "notes": "Bổ sung trang Cài đặt và quy trình nạp file/thư mục lên GitHub qua Git Data API; mặc định tạo nhánh import và hỗ trợ Pull Request; token không nằm trong mã nguồn."
 }

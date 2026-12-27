@@ -43,6 +43,8 @@ try {
     await home.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "15", { timeout: 15000 });
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
+    if (await home.locator(".task-finder, [data-task], #activeTaskHint").count()) throw new Error("Removed task finder section is still present");
+    if (await home.locator("[data-category]").count() !== 5) throw new Error("Expected exactly five business categories");
     if (await home.locator("#recentList, #workSetList, #recentSection, #createWorkSetBtn, #favCount, #groupCount, .stats").count()) throw new Error("Removed bulky panels/stat cards are still present");
     if (!(await home.locator(".library-count").innerText()).includes("15")) throw new Error("Compact tool count is missing");
     if (!(await home.locator("#legalReviewPanel").count())) throw new Error("Missing legal review panel");
@@ -114,7 +116,13 @@ try {
     // Restore light theme for the rest of the isolated test.
     await home.locator("#avatarBtn").click();
     await home.locator("#themeBtn").click();
-    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "15-tool legal coverage inventory", "automatic daily legal monitor", "no manual legal confirmations", "official database links", "new badge", "backup reminder", "settings backup", "dark mode persistence"] });
+    await home.locator("#settingsMenuBtn").click();
+    await home.waitForURL("**/settings.html", { timeout: 10000 });
+    for (const id of ["#ghRepo", "#ghBaseBranch", "#ghDestination", "#ghToken", "#ghSessionOnly", "#ghCheck", "#ghDeleteToken", "#ghFilesInput", "#ghFolderInput", "#ghUpload", "#ghFileRows"]) {
+      if (!(await home.locator(id).count())) throw new Error("GitHub import settings missing control: " + id);
+    }
+    if (homeErrors.length) throw new Error("Settings page runtime: " + homeErrors.join(" | "));
+    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "15-tool legal coverage inventory", "automatic daily legal monitor", "no manual legal confirmations", "official source links", "settings backup", "dark mode persistence", "GitHub import settings navigation and controls"] });
   } catch (e) {
     failed = true;
     results.push({ tool: "finhub-homepage", result: "FAIL", error: e.message, pageErrors: homeErrors });
