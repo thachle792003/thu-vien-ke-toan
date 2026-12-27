@@ -7,7 +7,11 @@ Scope: 13 tools currently listed in `tools.json`.
 
 - Static JavaScript syntax scan: **PASS — 13/13 tools, 37 inline scripts parsed**.
 - Download-resource path check: **PASS — 12/12 resource links added in this change resolve to files already present in the repository**.
-- Browser interaction / real file import / exported workbook verification: **NOT RUN**. This environment did not provide an interactive browser session connected to the deployed website or a way to upload the repository's binary sample workbooks into each app. A syntax pass is not a functional pass.
+- Headless Chromium page-load smoke test: **PASS — 13/13 tools returned HTTP 200, rendered a non-empty page, and produced no uncaught page errors**.
+- POS built-in logic Self-Test: **PASS** in browser; check-number reconciliation, duplicate-column removal, 5 added Closed Checks fields and fill-down assertions passed.
+- Beetract sample template generation: **PASS** in browser; download event completed and file size exceeded 1 KB.
+- Sample-resource HTTP checks: **PASS — all 12 links returned successful responses**.
+- Full source-data import, processing, and exported-workbook reconciliation for every tool: **NOT RUN**. A page-load smoke test is not a full functional acceptance test.
 - No accounting calculations, mappings, formulas, or source data were intentionally changed.
 
 ## Tool-by-tool input assessment
