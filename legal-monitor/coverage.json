@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "title": "Phạm vi rà soát căn cứ pháp lý cho FinHub",
+  "note": "Phân loại dựa trên dấu hiệu tìm thấy trong mã nguồn/metadata hiện tại, không phải xác nhận tuân thủ. Công cụ chưa rà soát đầy đủ phải giữ trạng thái chưa xác định; không được xem là không có căn cứ pháp lý.",
+  "levels": {
+    "confirmed": "Đã phát hiện căn cứ hoặc quy tắc pháp lý trong mã nguồn",
+    "potential": "Có trường/chức năng có thể chịu tác động pháp lý; cần kiểm tra sâu",
+    "unreviewed": "Chưa rà soát đầy đủ; không được kết luận không liên quan"
+  },
+  "tools": [
+    {
+      "id": "smart-query",
+      "name": "Đối chiếu và xử lý dữ liệu Excel",
+      "level": "confirmed",
+      "status": "Đã phát hiện căn cứ trong mã nguồn; cần đối chiếu phiên bản văn bản",
+      "references": [
+        "TT78/2021/TT-BTC",
+        "Nghị định 123/2020/NĐ-CP"
+      ],
+      "topics": [
+        "Hóa đơn điện tử",
+        "Thuế GTGT"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "ai-file-preprocessor",
+      "name": "Đọc và chuyển đổi tài liệu",
+      "level": "unreviewed",
+      "status": "Chưa rà soát đầy đủ mã nguồn và tài liệu hướng dẫn",
+      "references": [],
+      "topics": [
+        "Chưa xác định"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "one-for-all-v2",
+      "name": "Đối chiếu Excel đa năng",
+      "level": "unreviewed",
+      "status": "Chưa rà soát đầy đủ mã nguồn và tài liệu hướng dẫn",
+      "references": [],
+      "topics": [
+        "Hóa đơn",
+        "Thuế",
+        "Kế toán"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "smart-audit",
+      "name": "Kiểm toán và kiểm soát kế toán",
+      "level": "confirmed",
+      "status": "Có khung kế toán TT99/2025 và TT200; cần xác minh phạm vi áp dụng",
+      "references": [
+        "Thông tư 99/2025/TT-BTC",
+        "Thông tư 200/2014/TT-BTC"
+      ],
+      "topics": [
+        "Chế độ kế toán doanh nghiệp",
+        "Báo cáo tài chính"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "pin-financial-intelligence",
+      "name": "Phân tích báo cáo tài chính",
+      "level": "confirmed",
+      "status": "Có bộ quy tắc kế toán TT99/2025; cần rà soát ngày áp dụng",
+      "references": [
+        "Thông tư 99/2025/TT-BTC",
+        "Thông tư 200/2014/TT-BTC"
+      ],
+      "topics": [
+        "Báo cáo tài chính",
+        "Chế độ kế toán"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "tncn-tax-return",
+      "name": "Lập tờ khai thuế thu nhập cá nhân",
+      "level": "confirmed",
+      "status": "Có căn cứ thuế TNCN và biểu mẫu tờ khai; cần xác minh biểu mẫu theo kỳ",
+      "references": [
+        "Thông tư 80/2021/TT-BTC",
+        "Văn bản hướng dẫn thuế TNCN hiện hành"
+      ],
+      "topics": [
+        "Thuế TNCN",
+        "Mẫu 05/KK-TNCN"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "tax-return-summary",
+      "name": "Tổng hợp tờ khai thuế",
+      "level": "confirmed",
+      "status": "Có mapping tờ khai GTGT/TNCN và tham chiếu TT80/TT89; cần rà soát mẫu",
+      "references": [
+        "Thông tư 80/2021/TT-BTC",
+        "Thông tư 89/2026/TT-BTC"
+      ],
+      "topics": [
+        "Thuế GTGT",
+        "Thuế TNCN",
+        "Mã chỉ tiêu tờ khai"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "opera-vat-control",
+      "name": "Đối chiếu doanh thu OPERA và hóa đơn VAT",
+      "level": "confirmed",
+      "status": "Có xử lý dữ liệu hóa đơn và thuế suất VAT; cần xác minh quy tắc theo giao dịch",
+      "references": [
+        "Luật Thuế GTGT và văn bản hướng dẫn hiện hành"
+      ],
+      "topics": [
+        "Thuế GTGT",
+        "Thuế suất hóa đơn"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "pos-3way-reconciliation",
+      "name": "Đối chiếu 3 báo cáo POS",
+      "level": "unreviewed",
+      "status": "Chưa rà soát đầy đủ mã nguồn và tài liệu hướng dẫn",
+      "references": [],
+      "topics": [
+        "Hóa đơn",
+        "Thuế suất POS"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "fo-cash-flow-forecast",
+      "name": "Dự báo dòng tiền khách sạn",
+      "level": "potential",
+      "status": "Có nhóm thuế trong phân loại dòng tiền; cần xác minh có quy tắc pháp lý cố định không",
+      "references": [],
+      "topics": [
+        "Nộp thuế",
+        "Dòng tiền"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hotel-cost-sales",
+      "name": "Tổng hợp Cost và Sales khách sạn",
+      "level": "potential",
+      "status": "Có trường dữ liệu VAT/Tax; cần xác định phần nào áp dụng quy định pháp luật",
+      "references": [],
+      "topics": [
+        "Thuế GTGT",
+        "Giá vốn và phân loại chi phí"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "beetract-inventory-converter",
+      "name": "Chuyển đổi dữ liệu kiểm kê Beetract",
+      "level": "unreviewed",
+      "status": "Chưa rà soát đầy đủ mã nguồn và tài liệu hướng dẫn",
+      "references": [],
+      "topics": [
+        "Tài sản",
+        "Công cụ dụng cụ",
+        "Kiểm kê"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "payroll-slip",
+      "name": "Tạo phiếu lương hàng loạt",
+      "level": "potential",
+      "status": "Có trường tính thuế TNCN và bảo hiểm; cần xác minh công thức và kỳ áp dụng",
+      "references": [
+        "Văn bản thuế TNCN hiện hành",
+        "Văn bản BHXH hiện hành"
+      ],
+      "topics": [
+        "Thuế TNCN",
+        "BHXH/BHYT/BHTN"
+      ],
+      "reviewRequired": true
+    }
+  ]
+}
