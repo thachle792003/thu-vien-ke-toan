@@ -1,0 +1,3526 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Cost & Sales Automation V7.0.5 Integrated</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f3f6fa;--panel:#fff;--ink:#16243a;--muted:#66778e;--line:#dfe7f0;--nav:#12243a;--nav2:#244260;--blue:#2e6dd8;--green:#18845b;--amber:#b7791f;--red:#c24141;--shadow:0 5px 22px rgba(19,42,69,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif}
+.app{display:flex;min-height:100vh}
+.sidebar{width:235px;position:fixed;inset:0 auto 0 0;background:var(--nav);color:#dbe7f5;padding:18px 13px;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:8px 10px 20px;border-bottom:1px solid #31465e;margin-bottom:14px}
+.logo{width:38px;height:38px;background:var(--blue);border-radius:11px;display:grid;place-items:center;color:white;font-weight:800}
+.brand strong{display:block}
+.brand small{color:#91a9c2}
+.nav-label{font-size:10px;color:#7891ac;text-transform:uppercase;letter-spacing:1px;padding:12px 10px 6px}
+.nav button{display:block;width:100%;border:0;background:transparent;color:#c6d5e5;padding:10px;border-radius:8px;text-align:left;cursor:pointer;margin:2px 0}
+.nav button:hover,.nav button.active{background:var(--nav2);color:#fff}
+.sidefoot{font-size:11px;color:#9ab0c7;margin-top:20px;padding:12px;border-top:1px solid #31465e}
+.main{margin-left:235px;width:calc(100% - 235px);padding:24px 28px 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.title{font-size:23px;font-weight:750}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:#9db8df}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.success{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:var(--red)}
+.btn.small{font-size:12px;padding:5px 8px}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,minmax(150px,1fr));margin-bottom:14px}
+.split{grid-template-columns:1.15fr .85fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:15px}
+.muted{color:var(--muted);font-size:12px}
+.klabel{color:var(--muted);font-size:12px}
+.kvalue{font-size:23px;font-weight:750;margin:5px 0}
+.note{padding:10px 12px;border-radius:8px;background:#edf4ff;color:#365b8c;border:1px solid #d6e5ff;margin-bottom:13px;font-size:12px}
+.warn{background:#fff7e8;border-color:#f0dfb9;color:#805c20}
+.tablewrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:760px;background:#fff}
+th,td{padding:8px 9px;border-bottom:1px solid #edf1f5;text-align:left;vertical-align:middle;font-size:12px}
+th{position:sticky;top:0;background:#f6f8fb;color:#53647a;z-index:2}
+td select,td input{width:100%;min-width:115px;padding:5px 6px;border:1px solid #d5dfeb;border-radius:6px;font:inherit;background:#fff}
+.badge{display:inline-block;padding:3px 7px;border-radius:14px;background:#eef2f7;color:#53657c;font-size:10px;font-weight:700}
+.badge.ok{background:#e6f5ee;color:#16784f}
+.badge.warn{background:#fff4dd;color:#986215}
+.badge.err{background:#fdecec;color:#a73333}
+.uploadgrid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.upload{border:1px dashed #bdcde0;background:#fbfdff;min-height:145px}
+.upload.loaded{border-style:solid;border-color:#a7d4c0;background:#f7fffb}
+.uploadname{font-weight:700}
+.filemeta{font-size:11px;color:var(--muted);margin:8px 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+.toolbar input,.toolbar select{padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.progress{height:7px;background:#e7edf4;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--blue);width:0;transition:width .25s}
+.checkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.check{border:1px solid var(--line);border-radius:8px;padding:9px;display:flex;gap:8px;align-items:center}
+.log{max-height:190px;overflow:auto;background:#101d2e;color:#d1e1f3;border-radius:8px;padding:10px;font:11px/1.55 Consolas,monospace}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+#mappingtable{max-height:68vh;overflow-x:auto;overflow-y:auto;background:#fff}
+#mappingtable table.mapping-simple{min-width:1520px;width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+#mappingtable .mapping-simple th{font-size:12px;white-space:normal;line-height:1.25;padding:10px 8px;background:#f2f6fb}
+#mappingtable .mapping-simple td{padding:8px;overflow-wrap:anywhere;background:#fff}
+#mappingtable .mapping-simple th:nth-child(1),#mappingtable .mapping-simple td:nth-child(1){position:sticky;left:0;z-index:7;width:42px;min-width:42px;text-align:center}
+#mappingtable .mapping-simple th:nth-child(2),#mappingtable .mapping-simple td:nth-child(2){position:sticky;left:42px;z-index:6;width:215px;min-width:215px}
+#mappingtable .mapping-simple th:nth-child(3),#mappingtable .mapping-simple td:nth-child(3){position:sticky;left:257px;z-index:6;width:135px;min-width:135px;border-right:1px solid var(--line)}
+#mappingtable .mapping-simple thead th:nth-child(1),#mappingtable .mapping-simple thead th:nth-child(2),#mappingtable .mapping-simple thead th:nth-child(3){z-index:9}
+#mappingtable .mapping-simple th:nth-child(4),#mappingtable .mapping-simple td:nth-child(4){width:65px}
+#mappingtable .mapping-simple th:nth-child(5),#mappingtable .mapping-simple td:nth-child(5){width:105px}
+#mappingtable .mapping-simple th:nth-child(6),#mappingtable .mapping-simple td:nth-child(6){width:125px}
+#mappingtable .mapping-simple th:nth-child(7),#mappingtable .mapping-simple td:nth-child(7){width:220px}
+#mappingtable .mapping-simple th:nth-child(8),#mappingtable .mapping-simple td:nth-child(8){width:210px}
+#mappingtable .mapping-simple th:nth-child(9),#mappingtable .mapping-simple td:nth-child(9){width:110px}
+#mappingtable .mapping-simple th:nth-child(10),#mappingtable .mapping-simple td:nth-child(10){width:248px}
+#mappingtable .mapping-simple th:nth-child(11),#mappingtable .mapping-simple td:nth-child(11){width:135px}
+#mappingtable .mapping-simple td select{box-sizing:border-box;min-width:0;width:100%;max-width:100%;padding:6px;font-size:11px}
+#mappingtable .mapping-simple .sub{display:block;color:#718198;font-size:10px;margin-top:3px;line-height:1.3}
+#mappingtable .mapping-simple .action-cell .btn{display:block;width:100%;margin:3px 0;justify-content:center;white-space:nowrap}
+#mappingtable .mapping-simple .field-hint{display:block;color:#1b5e9e;font-size:10px;margin-top:3px;line-height:1.3}
+#mappingtable .mapping-simple .warn-hint{display:block;color:#9a5b12;font-size:10px;margin-top:3px;line-height:1.3}
+
+@media(max-width:1050px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:18px}.kpis{grid-template-columns:repeat(2,1fr)}.uploadgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{position:relative;width:100%;height:auto}.app{display:block}.nav{display:grid;grid-template-columns:repeat(2,1fr)}.main{margin:0;width:100%;padding:14px}.split,.uploadgrid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">HC</div>
+      <div><strong>HOTEL COST</strong><small>Sales · Cost · NVL V6.5</small></div>
+    </div>
+    <div class="nav-label">Quy trình</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard">Tổng quan</button>
+      <button data-page="imports">Nạp dữ liệu & Template</button>
+      <button data-page="mapping">Mapping</button>
+      <button data-page="process">Xử lý & Kiểm tra</button>
+      <button data-page="outputs">Xuất báo cáo</button>
+      <button data-page="settings">Cài đặt</button>
+    </nav>
+    <div class="sidefoot">Xử lý trên trình duyệt · Giữ nguyên 100% công thức Template</div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="muted">Hotel Finance / Cost Control · V7.0.4 Final (v5)</div>
+        <div class="title" id="pagetitle">Tổng quan</div>
+      </div>
+      <div>
+        <span id="libstatus" class="badge warn">Đang tải Excel Engine</span>
+        <button class="btn" onclick="showPage('imports')">Nạp file</button>
+        <button class="btn primary" onclick="runProcess()">Xử lý</button>
+      </div>
+    </div>
+
+    <section class="page active" id="page-dashboard">
+      <div class="grid kpis">
+        <div class="card"><div class="klabel">Doanh thu POS (Report Line Total)</div><div class="kvalue" id="kpi-pos">—</div><div class="muted">Số liệu Transaction Detail</div></div>
+        <div class="card"><div class="klabel">Sales Mix – Gross Sales Total</div><div class="kvalue" id="kpi-mix">—</div><div class="muted">Tổng Gross Sales Total của Sales Mix</div></div>
+        <div class="card"><div class="klabel">Số lượng bán thuần</div><div class="kvalue" id="kpi-qty">—</div><div class="muted">Đã xử lý số âm</div></div>
+        <div class="card"><div class="klabel">Mã POS</div><div class="kvalue" id="kpi-items">—</div><div class="muted">Mã mặt hàng duy nhất</div></div>
+      </div>
+      <div class="grid split">
+        <div class="card">
+          <h3>Tiến độ nạp file & Mapping</h3>
+          <div id="checks" class="checkgrid"></div>
+          <div class="progress"><div id="progressbar"></div></div>
+          <div id="progresslabel" class="muted"></div>
+        </div>
+        <div class="card">
+          <h3>Tóm tắt xử lý</h3>
+          <div id="summary" class="empty">Nạp đủ file để bắt đầu.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>Nhật ký hệ thống</h3>
+        <div id="log" class="log">[INIT] V7.0.4 Final sẵn sàng — Tích hợp chuẩn template cost ALC Food FB, Cost Bev FB (TONG HOP NGUYEN VAT LIEU công thức SUMIF động) và Cost Report 5 sheet (Alacart Food, Alacart Beverage, Banquet, Minibar, Spa).</div>
+      </div>
+    </section>
+
+    <section class="page" id="page-imports">
+      <div class="note"><b>Cơ chế đồng bộ V7.0.4 Final:</b>
+        1. Nạp số lượng bán theo tháng vào <b>DASHBOARD</b> của <b>cost ALC Food FB</b> & <b>Cost Bev FB</b>.<br>
+        2. Sheet <b>TONG HOP NGUYEN VAT LIEU</b> tự động giữ & chuẩn hóa công thức <code>SUMIF</code> tính từ <b>COST CHI TIET</b> theo tháng (cột <code>L</code> với Food, cột <code>M</code> với Beverage).<br>
+        3. Lọc toàn bộ NVL có <b>SL xuất &gt; 0</b> để điền tự động sang <b>Alacart Food</b>, <b>Alacart Beverage</b>, kết hợp dữ liệu <b>Banquet</b>, <b>Minibar</b>, <b>Spa (kèm Laundry)</b> và <b>Revenue_FO smile</b> trong file <b>Cost Report</b> mà không ghi đè công thức gốc.
+      </div>
+      <div class="grid uploadgrid" id="uploadcards"></div>
+      <div class="card" style="margin-top:14px">
+        <h3>Thông tin tệp & cấu trúc Template / Dữ liệu tham chiếu đã nhận diện</h3>
+        <div id="importinfo" class="tablewrap"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-mapping">
+      <div class="note"><b>Mapping V6.5:</b> Đối chiếu <b>Item Number / Mã sheet / Mã công thức</b> trên Template Food &amp; Beverage với <b>Transaction Detail POS</b> và <b>MenuItems</b> để tự động tính SL bán, cập nhật công thức <b>TONG HOP NGUYEN VAT LIEU</b> và phân bổ đúng vào 5 sheet chi phí + doanh thu Cost Report.</div>
+      <div class="grid kpis" style="grid-template-columns:repeat(4,minmax(130px,1fr));margin-bottom:12px">
+        <div class="card"><div class="klabel">Tổng dòng mapping</div><div class="kvalue" id="map-kpi-total">0</div></div>
+        <div class="card"><div class="klabel">Tự động xác nhận</div><div class="kvalue" id="map-kpi-auto">0</div></div>
+        <div class="card"><div class="klabel">Chờ xác nhận</div><div class="kvalue" id="map-kpi-review">0</div></div>
+        <div class="card"><div class="klabel">Đã xác nhận</div><div class="kvalue" id="map-kpi-done">0</div></div>
+      </div>
+      <div class="toolbar">
+        <input id="mapfilter" placeholder="Tìm mã POS / tên món / Menu code / Recipe code / Smile" oninput="renderMapping()">
+        <select id="map-rc-filter" onchange="renderMapping()"><option value="">Tất cả Revenue Center</option></select>
+        <select id="map-daypart-filter" onchange="renderMapping()"><option value="">Tất cả Day Part</option></select>
+        <select id="map-coststatus-filter" onchange="renderMapping()"><option value="">Tất cả Cost Status</option><option>Confirmed</option><option>Review</option><option>Unmapped</option><option>No Recipe Required</option></select>
+        <select id="map-revstatus-filter" onchange="renderMapping()"><option value="">Tất cả Revenue Status</option><option>Confirmed</option><option>Review</option><option>Unmapped</option></select>
+        <select id="map-special-filter" onchange="renderMapping()"><option value="">Tất cả dòng</option><option value="review">Chỉ cần Review</option><option value="unmapped">Chưa Mapping</option><option value="low">Confidence thấp</option></select>
+        <select id="map-kind-filter" onchange="renderMapping()"><option value="">Tất cả nhóm Cost</option><option>Food</option><option>Beverage</option><option>Minibar</option><option>Banquet</option><option>FOC</option><option>ENT</option><option>Complimentary</option><option>Room</option><option>Laundry</option><option>Spa</option><option>Hotel Car</option><option>Service</option><option>Other</option><option>Unclassified</option></select>
+        <button class="btn primary" onclick="runUnifiedAutoMapping(true, true)">Tự động Mapping & Đồng bộ</button>
+        <button class="btn" onclick="confirmSelectedMappings()">Xác nhận dòng đã chọn</button>
+        <button class="btn" onclick="saveUnifiedMappings()">Lưu toàn bộ</button>
+        <button class="btn" onclick="downloadMappingTemplate()">Tải Mapping mẫu</button>
+        <label class="btn">Nạp Mapping<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="importMappingTable(this.files[0]);this.value=''"></label>
+      </div>
+      <div id="mappingtable" class="tablewrap"><div class="empty">Nạp Transaction Detail, Cost Report và Recipe Templates để bắt đầu Mapping.</div></div>
+      <div class="card" style="margin-top:14px">
+        <h3>Mapping History / Lịch sử thay đổi</h3>
+        <div class="toolbar">
+          <button class="btn" onclick="renderV5History()">Làm mới lịch sử</button>
+          <button class="btn" onclick="exportMappingJSON()">Backup Mapping JSON</button>
+          <label class="btn">Restore JSON<input type="file" accept=".json" hidden onchange="importMappingJSON(this.files[0]);this.value=''"></label>
+        </div>
+        <div id="mappinghistoryv5" class="tablewrap"><div class="empty">Chưa có lịch sử trong trình duyệt.</div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-process">
+      <div class="note warn">Transaction Detail đối chiếu Line Count với Report Line Count; chỉ khi khớp mới lấy Report Line Count tính SL. Doanh thu cơ sở lấy Report Line Total và đối chiếu với Sales Mix Gross Sales Total. Mọi công thức trong template được bảo toàn nguyên vẹn.</div>
+      <div class="card">
+        <h3>Quy tắc xử lý</h3>
+        <div class="toolbar">
+          <label><input type="checkbox" id="signed" checked> Giữ số âm/VOID/RETURN trong net</label>
+          <label><input type="checkbox" id="excludeVoid"> Loại dòng có mô tả VOID (chỉ khi đã kiểm tra)</label>
+          <button class="btn primary" onclick="runProcess()">Chạy xử lý</button>
+        </div>
+        <div id="processstatus" class="muted">Chưa chạy.</div>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>Phân loại từng mã POS</h3><div id="classification" class="tablewrap"></div></div>
+      <div class="card" style="margin-top:14px"><h3>Đối chiếu tổng số</h3><div id="checksout" class="tablewrap"></div></div>
+      <div class="card" style="margin-top:14px"><h3>Mapping / Recipe ngoại lệ</h3><div id="exceptions" class="tablewrap"></div></div>
+      <div class="card" style="margin-top:14px">
+        <h3>Auto Audit & Exception Center</h3>
+        <div class="toolbar">
+          <button class="btn" onclick="runAuditCenter()">Chạy kiểm tra Audit</button>
+          <button class="btn" onclick="exportAuditCenter()">Xuất Audit Excel</button>
+          <button class="btn" onclick="exportAuditCSV()">Xuất Audit CSV</button>
+        </div>
+        <div id="auditSummary" class="note">Chạy xử lý để tạo Audit.</div>
+        <div id="auditTable" class="tablewrap"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-outputs">
+      <div class="note"><b>Trình tự xuất báo cáo:</b>
+        1. Xuất <b>Cost Food</b> &amp; <b>Cost Beverage</b> (ghi SL bán vào <b>DASHBOARD</b>, giữ &amp; chuẩn hóa công thức <code>SUMIF</code> trong <b>TONG HOP NGUYEN VAT LIEU</b> để tự tính NVL xuất trong tháng).<br>
+        2. Xuất <b>Cost Report</b> (lọc các NVL có <b>SL xuất &gt; 0</b> từ Food/Beverage để điền vào <b>Alacart Food</b>, <b>Alacart Beverage</b>, đồng thời điền <b>Banquet</b>, <b>Minibar</b>, <b>Spa (kèm Laundry)</b> và <b>Revenue_FO smile</b>; giữ nguyên 100% công thức &amp; <code>Total Cost</code>).
+      </div>
+      <div class="grid uploadgrid">
+        <div class="card">
+          <h3>1. Cost Food (cost ALC Food FB)</h3>
+          <p class="muted">Ghi SL bán vào <b>DASHBOARD</b> (cột C), bảo toàn &amp; chuẩn hóa công thức <code>SUMIF</code> trong <b>TONG HOP NGUYEN VAT LIEU</b> tính NVL xuất trong tháng.</p>
+          <button class="btn primary" onclick="exportTemplate('food')">Xuất Cost Food</button>
+        </div>
+        <div class="card">
+          <h3>2. Cost Beverage (Cost Bev FB)</h3>
+          <p class="muted">Ghi SL bán vào <b>DASHBOARD</b> (cột D), chuẩn hóa công thức <code>SUMIF</code> trong <b>TONG HOP NGUYEN VAT LIEU</b> (trỏ về cột <code>M</code> định lượng theo SL bán) và giữ nguyên công thức gốc.</p>
+          <button class="btn primary" onclick="exportTemplate('bev')">Xuất Cost Beverage</button>
+        </div>
+        <div class="card">
+          <h3>3. Cost Report (Báo cáo chi phí các BP)</h3>
+          <p class="muted">Lấy từ <b>TONG HOP NGUYEN VAT LIEU</b> + cột <b>Mã hàng</b> bên trái Tên hàng vào <b>Alacart Food</b> &amp; <b>Alacart Beverage</b>; cập nhật <b>Banquet</b>, <b>Minibar</b>, <b>Spa (kèm Laundry)</b> và <b>Revenue_FO smile</b>.</p>
+          <button class="btn primary" onclick="exportCost()">Xuất Cost Report</button>
+        </div>
+        <div class="card">
+          <h3>4. Bảng đối chiếu &amp; Xuất NVL (File riêng)</h3>
+          <p class="muted">File đối chiếu gồm: Tổng hợp NVL xuất bán (&gt;0), Chi tiết theo món, Phân loại POS &amp; Đối chiếu kiểm tra.</p>
+          <button class="btn success" onclick="exportStock()">Xuất file đối chiếu &amp; NVL</button>
+        </div>
+        <div class="card">
+          <h3>Phân loại món bán (CSV)</h3>
+          <p class="muted">Xuất danh sách phân loại toàn bộ mã POS, Outlet, Recipe và doanh thu khớp Transaction Detail.</p>
+          <button class="btn" onclick="exportClassCSV()">Xuất CSV phân loại</button>
+        </div>
+        <div class="card">
+          <h3>Sao lưu Mapping</h3>
+          <p class="muted">Lưu hoặc khôi phục bộ quy tắc Mapping đã xác nhận giữa các kỳ.</p>
+          <button class="btn" onclick="exportMappingJSON()">Export Mapping JSON</button>
+          <label class="btn">Nhập Mapping JSON<input type="file" accept=".json" hidden onchange="importMappingJSON(this.files[0]);this.value=''"></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="grid split">
+        <div class="card">
+          <h3>Quy tắc bảo toàn công thức &amp; chống xung đột</h3>
+          <p class="muted">1. Không bao giờ ghi đè lên ô có công thức (<code>cell.f</code>), dòng tổng <code>TỔNG CỘNG</code>, <code>TOTAL</code> hoặc các dòng phân bổ <code>FOC</code> ở cuối mỗi sheet.</p>
+          <p class="muted">2. Sheet <b>TONG HOP NGUYEN VAT LIEU</b> trong cả 2 file Food và Beverage dùng công thức Excel <code>=SUMIF(...)</code> liên kết trực tiếp với <b>COST CHI TIET</b>; riêng Beverage tự động sửa phạm vi cộng từ cột <code>I</code> (định lượng 1 ly) sang cột <code>M</code> (định lượng theo SL bán tháng).</p>
+          <p class="muted">3. Chỉ các nguyên vật liệu có <b>số lượng xuất &gt; 0</b> mới được trích xuất sang các sheet <b>Alacart Food</b>, <b>Alacart Beverage</b>, <b>Banquet</b>, <b>Minibar</b>, <b>Spa</b> (bao gồm Laundry) trong <b>Cost Report</b>.</p>
+        </div>
+        <div class="card">
+          <h3>Quản lý dữ liệu trình duyệt</h3>
+          <p class="muted">Mapping được lưu cục bộ trên trình duyệt của bạn.</p>
+          <button class="btn danger" onclick="resetMappings()">Xóa Mapping đã lưu</button>
+          <div id="settingsinfo" class="muted" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const FILES = {
+  transaction: { title: 'Transaction Detail POS', required: true, accept: '.xlsx,.xls' },
+  salesmix: { title: 'Sales Mix', required: true, accept: '.xlsx,.xls' },
+  cost: { title: 'Template Cost Report (Báo cáo chi phí các BP)', required: true, accept: '.xlsx,.xls' },
+  food: { title: 'Template Cost Food (cost ALC Food FB)', required: true, accept: '.xlsx,.xls' },
+  bev: { title: 'Template Cost Beverage (Cost Bev FB)', required: true, accept: '.xlsx,.xls' },
+  menuitems: { title: 'Dữ liệu MenuItems (051126_MenuItems)', required: false, accept: '.xlsx,.xls,.csv' },
+  smile: { title: 'Dữ liệu Mã hàng Smile (mã hàng smile)', required: false, accept: '.xlsx,.xls,.csv' }
+};
+
+const state = {
+  mappingV5: { revenue: {}, cost: {}, history: [] },
+  files: {},
+  tx: [],
+  txMeta: null,
+  itemAgg: [],
+  salesMix: { total: 0, totalQty: 0, discount: 0, netSales: 0, rows: [], majorRows: [], detailRows: [] },
+  cost: { wb: null, sheet: null, rows: [], details: [], header: -1, ix: {} },
+  food: { wb: null, items: [], detail: [], sheet: null, detailSheet: null, summarySheet: null, fileSig: '', codeIndex: new Map(), priceMap: new Map() },
+  bev: { wb: null, items: [], detail: [], sheet: null, detailSheet: null, summarySheet: null, fileSig: '', codeIndex: new Map(), priceMap: new Map() },
+  refMenu: { rows: [], byCode: new Map(), byName: new Map() },
+  refSmile: { rows: [], byCode: new Map(), byName: new Map() },
+  mapping: { food: {}, bev: {}, revenue: {} },
+  processed: false,
+  classification: [],
+  stockDetail: [],
+  stock: [],
+  checks: [],
+  exceptions: [],
+  audit: [],
+  summary: {}
+};
+
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').replace(/[\u00a0]/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
+const normCode = s => String(s ?? '').replace(/[\u00a0]/g, ' ').replace(/\.0+$/, '').trim().toUpperCase();
+const money = n => Number(n || 0).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+const qtyFmt = n => Number(n || 0).toLocaleString('vi-VN', { maximumFractionDigits: 4 });
+const num = v => {
+  if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+  let s = String(v ?? '').trim();
+  if (!s) return 0;
+  s = s.replace(/[^\d,.-]/g, '');
+  if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (s.includes(',') && !s.includes('.')) s = s.replace(',', '.');
+  const parsed = Number(s);
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+function log(m) {
+  const el = document.getElementById('log');
+  if (!el) return;
+  el.textContent += `\n[${new Date().toLocaleTimeString()}] ${m}`;
+  el.scrollTop = el.scrollHeight;
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  const target = document.getElementById('page-' + p);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  document.getElementById('pagetitle').textContent = ({
+    dashboard: 'Tổng quan',
+    imports: 'Nạp dữ liệu & Template',
+    mapping: 'Mapping',
+    process: 'Xử lý & Kiểm tra',
+    outputs: 'Xuất báo cáo',
+    settings: 'Cài đặt'
+  })[p] || p;
+}
+document.querySelectorAll('.nav button').forEach(b => b.onclick = () => showPage(b.dataset.page));
+
+function fileRead(file) {
+  return new Promise((res, rej) => {
+    if (!window.XLSX) return rej(Error('Excel Engine chưa tải, cần kết nối Internet/CDN.'));
+    const fr = new FileReader();
+    fr.onload = e => {
+      try {
+        res(XLSX.read(e.target.result, {
+          type: 'array',
+          cellDates: true,
+          cellFormula: true,
+          cellStyles: true,
+          sheetStubs: true,
+          raw: true
+        }));
+      } catch (err) {
+        rej(err);
+      }
+    };
+    fr.onerror = () => rej(fr.error || Error('Lỗi đọc file'));
+    fr.readAsArrayBuffer(file);
+  });
+}
+
+function rows(wb, sn) {
+  return XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: null, raw: true });
+}
+
+function findHead(data, terms) {
+  for (let i = 0; i < Math.min(data.length, 200); i++) {
+    const h = (data[i] || []).map(norm);
+    if (terms.every(t => h.some(x => x.includes(norm(t))))) return i;
+  }
+  return -1;
+}
+
+function col(head, terms) {
+  return (head || []).findIndex(h => terms.some(t => norm(h).includes(norm(t))));
+}
+
+function fromPosCodeClean(v) {
+  return String(v ?? '').replace(/\.0+$/, '').trim();
+}
+
+function makeCards() {
+  const host = document.getElementById('uploadcards');
+  if (!host) return;
+  host.innerHTML = '';
+  Object.entries(FILES).forEach(([key, f]) => {
+    const card = document.createElement('div');
+    card.className = 'card upload' + (state.files[key] ? ' loaded' : '');
+    const badgeReq = f.required ? 'Bắt buộc' : 'Tùy chọn · Tham chiếu tự động';
+    card.innerHTML = `<div class="uploadname">${esc(f.title)}</div>
+      <div class="muted">${esc(badgeReq)}</div>
+      <div class="filemeta">${state.files[key] ? esc(state.files[key].name) + ' · ' + state.files[key].rows + ' dòng' : 'Chưa nạp'}</div>
+      <label class="btn small">${state.files[key] ? 'Thay / Nạp lại tệp' : 'Chọn tệp'}<input type="file" accept="${esc(f.accept)}" hidden></label>`;
+    card.querySelector('input').onchange = e => {
+      if (e.target.files[0]) {
+        const picked = e.target.files[0];
+        e.target.value = '';
+        loadFile(key, picked);
+      }
+    };
+    host.appendChild(card);
+  });
+}
+
+function parseMenuItemsSheet(wb) {
+  const sh = wb.SheetNames[0];
+  const data = rows(wb, sh);
+  const h = findHead(data, ['Menu Item Number', 'Menu Item Name']);
+  const headRow = h >= 0 ? data[h] : [];
+  const ix = {
+    code: h >= 0 ? col(headRow, ['Menu Item Number', 'Item Number', 'Menu Code', 'Code']) : 0,
+    name: h >= 0 ? col(headRow, ['Menu Item Name', 'Item Name', 'Menu Name', 'Name']) : 1,
+    majorNo: h >= 0 ? col(headRow, ['Major Group Number', 'Major No']) : 2,
+    majorName: h >= 0 ? col(headRow, ['Major Group Name', 'Major Group']) : 3,
+    familyNo: h >= 0 ? col(headRow, ['Family Group Number', 'Family No']) : 4,
+    familyName: h >= 0 ? col(headRow, ['Family Group Name', 'Family Group']) : 5,
+    price: h >= 0 ? col(headRow, ['Prices', 'Price']) : 6,
+    outlet: h >= 0 ? col(headRow, ['Outlet Name', 'Outlet']) : 7
+  };
+  const startIdx = h >= 0 ? h + 1 : 1;
+  const list = [];
+  const byCode = new Map();
+  const byName = new Map();
+
+  for (let i = startIdx; i < data.length; i++) {
+    const r = data[i];
+    if (!r) continue;
+    const code = String(r[ix.code] ?? '').trim();
+    const name = String(r[ix.name] ?? '').trim();
+    if (!code && !name) continue;
+    const majorName = ix.majorName >= 0 ? String(r[ix.majorName] ?? '').trim() : '';
+    const familyName = ix.familyName >= 0 ? String(r[ix.familyName] ?? '').trim() : '';
+    const outlet = ix.outlet >= 0 ? String(r[ix.outlet] ?? '').trim() : '';
+    const price = ix.price >= 0 ? num(r[ix.price]) : 0;
+
+    const entry = { code, name, majorName, familyName, outlet, price };
+    list.push(entry);
+
+    const kCode = normCode(code);
+    if (kCode) {
+      if (!byCode.has(kCode)) byCode.set(kCode, []);
+      byCode.get(kCode).push(entry);
+    }
+    const kName = norm(name);
+    if (kName) {
+      if (!byName.has(kName)) byName.set(kName, []);
+      byName.get(kName).push(entry);
+    }
+  }
+  state.refMenu = { rows: list, byCode, byName };
+  return { sheet: sh, menuRows: list.length, uniqueCodes: byCode.size };
+}
+
+function parseSmileItemsSheet(wb) {
+  const sh = wb.SheetNames[0];
+  const data = rows(wb, sh);
+  let h = findHead(data, ['CODE', 'ITEM NAME']);
+  if (h < 0) h = findHead(data, ['MÃ', 'TÊN HÀNG']);
+  const headRow = h >= 0 ? data[h] : [];
+  const ix = {
+    code: h >= 0 ? col(headRow, ['CODE', 'MÃ']) : 0,
+    name: h >= 0 ? col(headRow, ['ITEM NAME', 'TÊN HÀNG']) : 1,
+    unit: h >= 0 ? col(headRow, ['UNIT', 'ĐVT']) : 2,
+    itemClass: h >= 0 ? col(headRow, ['ITEM CLASS', 'LỚP HÀNG']) : 3,
+    className: h >= 0 ? col(headRow, ['CLASS NAME', 'TÊN LỚP HÀNG']) : 4,
+    itemGroup: h >= 0 ? col(headRow, ['ITEM GROUP', 'NHÓM HÀNG']) : 5,
+    groupName: h >= 0 ? col(headRow, ['GROUP NAME', 'TÊN NHÓM HÀNG']) : 6
+  };
+  const startIdx = h >= 0 ? h + 1 : 2;
+  const list = [];
+  const byCode = new Map();
+  const byName = new Map();
+
+  for (let i = startIdx; i < data.length; i++) {
+    const r = data[i];
+    if (!r) continue;
+    const code = String(r[ix.code] ?? '').trim();
+    const name = String(r[ix.name] ?? '').trim();
+    if (!code && !name) continue;
+    const unit = ix.unit >= 0 ? String(r[ix.unit] ?? '').trim() : '';
+    const itemClass = ix.itemClass >= 0 ? String(r[ix.itemClass] ?? '').trim() : '';
+    const className = ix.className >= 0 ? String(r[ix.className] ?? '').trim() : '';
+    const groupName = ix.groupName >= 0 ? String(r[ix.groupName] ?? '').trim() : '';
+
+    const entry = { code, name, unit, itemClass, className, groupName };
+    list.push(entry);
+
+    const kCode = normCode(code);
+    if (kCode && !byCode.has(kCode)) byCode.set(kCode, entry);
+
+    const kName = norm(name);
+    if (kName && !byName.has(kName)) byName.set(kName, entry);
+  }
+  state.refSmile = { rows: list, byCode, byName };
+  return { sheet: sh, smileRows: list.length, uniqueCodes: byCode.size };
+}
+
+function buildTemplatePriceMap(wb, kind) {
+  const priceMap = new Map();
+  const targetSheetName = kind === 'food'
+    ? wb.SheetNames.find(s => norm(s).includes('MARKET'))
+    : wb.SheetNames.find(s => norm(s) === 'CODE');
+  if (!targetSheetName) return priceMap;
+
+  const data = rows(wb, targetSheetName);
+  const h = findHead(data, kind === 'food' ? ['Mã Hàng'] : ['No.', 'Item']);
+  const head = h >= 0 ? data[h] : [];
+  const codeCol = h >= 0 ? col(head, ['Mã Hàng', 'No.', 'Code']) : 0;
+  const nameCol = h >= 0 ? col(head, ['Rau', 'Tên', 'Item']) : 1;
+  const unitCol = h >= 0 ? col(head, ['Đơn vị', 'ĐVT']) : -1;
+  const priceCol = h >= 0 ? col(head, ['Giá', 'Đơn giá']) : (kind === 'food' ? 3 : 2);
+
+  for (let i = (h >= 0 ? h + 1 : 1); i < data.length; i++) {
+    const r = data[i];
+    if (!r) continue;
+    const code = normCode(r[codeCol]);
+    const name = String(r[nameCol] ?? '').trim();
+    const unit = unitCol >= 0 ? String(r[unitCol] ?? '').trim() : '';
+    const price = num(r[priceCol]);
+    if (code) priceMap.set(code, { price, unit, name });
+    if (name) priceMap.set('NAME:' + norm(name), { price, unit, name });
+  }
+  return priceMap;
+}
+
+function extractItemNumberIndexFromDetail(detailRows, kind) {
+  const codeMap = new Map();
+  const nameMap = new Map();
+  if (!detailRows?.length) return { byRecipeCode: codeMap, byRecipeName: nameMap };
+
+  let h = findHead(detailRows, kind === 'food' ? ['Mã sheet'] : ['Mã công thức']);
+  if (h < 0) h = findHead(detailRows, ['Mã công thức', 'Mã sheet', 'Dish ID', 'Recipe ID']);
+  if (h < 0) return { byRecipeCode: codeMap, byRecipeName: nameMap };
+
+  const head = detailRows[h] || [];
+  const recipeCol = col(head, ['Mã sheet', 'Mã công thức', 'Dish ID', 'Recipe ID']);
+  const itemNumCol = col(head, ['Item Number', 'POS Code', 'Mã POS']);
+  const dishNameCol = col(head, ['Món ăn', 'Tên món', 'Tên thức uống', 'Món']);
+
+  for (let i = h + 1; i < detailRows.length; i++) {
+    const r = detailRows[i];
+    if (!r) continue;
+    const colA = String(r[0] ?? '').trim();
+    const recColVal = recipeCol >= 0 ? String(r[recipeCol] ?? '').trim() : '';
+    const dishName = dishNameCol >= 0 ? String(r[dishNameCol] ?? '').trim() : '';
+    let posCode = itemNumCol >= 0 ? fromPosCodeClean(r[itemNumCol] ?? '') : '';
+
+    if (!posCode && /^\d{4,}$/.test(fromPosCodeClean(recColVal))) {
+      posCode = fromPosCodeClean(recColVal);
+    }
+
+    const keysToBind = [colA, recColVal].filter(Boolean);
+    keysToBind.forEach(recKey => {
+      const kRec = normCode(recKey);
+      if (!codeMap.has(kRec)) codeMap.set(kRec, { posCode, dishName, recCode: recKey });
+      else if (!codeMap.get(kRec).posCode && posCode) codeMap.get(kRec).posCode = posCode;
+    });
+
+    if (dishName && posCode) {
+      const kName = norm(dishName);
+      if (!nameMap.has(kName)) nameMap.set(kName, { posCode, dishName, recCode: colA || recColVal });
+    }
+  }
+  return { byRecipeCode: codeMap, byRecipeName: nameMap };
+}
+
+function syncItemNumberMappings(kind = null) {
+  const targets = kind ? [kind] : ['food', 'bev'];
+  let updatedCount = 0;
+  let clearedInvalid = 0;
+
+  targets.forEach(k => {
+    const targetGroup = k === 'food' ? 'Food' : 'Beverage';
+    const items = state[k]?.items || [];
+    const byRecipeCode = new Map(items.map(r => [normCode(r.code), r]));
+    const byItemNum = new Map();
+
+    items.forEach(r => {
+      const kp = normCode(r.posCode);
+      if (kp) {
+        if (!byItemNum.has(kp)) byItemNum.set(kp, []);
+        byItemNum.get(kp).push(r);
+      }
+    });
+
+    const txByCode = new Map();
+    state.tx.forEach(t => {
+      const kc = normCode(t.code);
+      if (kc && !txByCode.has(kc)) txByCode.set(kc, t);
+    });
+
+    Object.keys(state.mappingV5.cost || {}).forEach(ck => {
+      const cm = state.mappingV5.cost[ck];
+      if (!cm) return;
+      const [posCodeRaw] = ck.split('¦');
+      const kPos = normCode(posCodeRaw);
+      const txItem = txByCode.get(kPos);
+      const menuRef = lookupMenuReference(posCodeRaw, txItem?.name || '');
+      const itemNumMatches = kPos ? (byItemNum.get(kPos) || []) : [];
+
+      if (txItem && itemNumMatches.length === 1) {
+        const targetRec = itemNumMatches[0];
+        const prevRecipe = cm.recipe || '';
+        const prevKind = cm.kind || '';
+        if (prevKind !== targetGroup || normCode(prevRecipe) !== normCode(targetRec.code)) {
+          cm.kind = targetGroup;
+          cm.recipe = targetRec.code;
+          cm.matchMethod = 'Template Item Number ↔ Transaction Detail';
+          cm.confidence = 100;
+          cm.status = 'Confirmed';
+          cm.confirmedAt = new Date().toISOString();
+          cm.reason = `Khớp chuẩn Item Number [${targetRec.posCode}] trên Template ${targetGroup} ↔ POS [${txItem.code}] → ${targetRec.code} | ${targetRec.name}.`;
+          updatedCount++;
+        }
+      } else if (cm.kind === targetGroup && cm.recipe && !byRecipeCode.has(normCode(cm.recipe))) {
+        cm.recipe = '';
+        cm.status = 'Review';
+        cm.reason = 'Mã Recipe cũ không còn trong Template sau khi cập nhật; vui lòng rà soát lại Item Number.';
+        clearedInvalid++;
+      }
+
+      if (menuRef && !cm.menuCode) cm.menuCode = menuRef.menuCode;
+      state.mappingV5.cost[ck] = cm;
+    });
+  });
+
+  if (updatedCount > 0 || clearedInvalid > 0) {
+    syncV52Legacy();
+    saveMappings(false);
+    saveV5Mappings();
+    log(`Đồng bộ Item Number từ Template & Transaction Detail: cập nhật ${updatedCount} dòng, rà soát ${clearedInvalid} mã cũ.`);
+  }
+  return { updatedCount, clearedInvalid };
+}
+
+function autoSyncRecipeMappingsOnChange(kind = null, forceRematch = false) {
+  const targets = kind ? [kind] : ['food', 'bev'];
+  let updatedCount = 0, clearedInvalid = 0;
+
+  targets.forEach(k => {
+    const targetGroup = k === 'food' ? 'Food' : 'Beverage';
+    const items = state[k]?.items || [];
+    const byRecipeCode = new Map(items.map(r => [normCode(r.code), r]));
+    const byPosCode = new Map();
+    items.forEach(r => {
+      const kp = normCode(r.posCode);
+      if (kp) {
+        if (!byPosCode.has(kp)) byPosCode.set(kp, []);
+        byPosCode.get(kp).push(r);
+      }
+    });
+    const byNameNorm = new Map();
+    items.forEach(r => {
+      const kn = norm(r.name);
+      if (kn) {
+        if (!byNameNorm.has(kn)) byNameNorm.set(kn, []);
+        byNameNorm.get(kn).push(r);
+      }
+    });
+
+    Object.keys(state.mappingV5.cost || {}).forEach(ck => {
+      const cm = state.mappingV5.cost[ck];
+      if (!cm || cm.kind !== targetGroup) return;
+      const [posCodeRaw, outletNorm] = ck.split('¦');
+      const kPos = normCode(posCodeRaw);
+      const txSample = state.tx.find(t => normCode(t.code) === kPos && (!outletNorm || norm(t.rc) === outletNorm));
+      const posName = txSample?.name || '';
+      const menuRef = lookupMenuReference(posCodeRaw, posName);
+
+      const currentRec = cm.recipe ? byRecipeCode.get(normCode(cm.recipe)) : null;
+      const posMatches = kPos ? (byPosCode.get(kPos) || []) : [];
+      const menuCodeMatches = menuRef?.menuCode ? (byPosCode.get(normCode(menuRef.menuCode)) || []) : [];
+      const combinedCodeMatches = posMatches.length === 1 ? posMatches : (menuCodeMatches.length === 1 ? menuCodeMatches : []);
+
+      const nameCandidates = [posName, menuRef?.menuName].filter(Boolean);
+      let nameMatchedRecipe = null;
+      for (const nm of nameCandidates) {
+        const hit = byNameNorm.get(norm(nm));
+        if (hit && hit.length === 1) {
+          nameMatchedRecipe = hit[0];
+          break;
+        }
+      }
+
+      if (combinedCodeMatches.length === 1) {
+        const targetRec = combinedCodeMatches[0];
+        if (!currentRec || normCode(currentRec.code) !== normCode(targetRec.code)) {
+          cm.recipe = targetRec.code;
+          cm.matchMethod = 'Item Number / Menu Code Sync';
+          cm.confidence = 100;
+          cm.status = 'Confirmed';
+          cm.confirmedAt = new Date().toISOString();
+          cm.reason = `Tự động đồng bộ Recipe [${targetRec.code} - ${targetRec.name}] theo Item Number [${targetRec.posCode}].`;
+          updatedCount++;
+        }
+      } else if (nameMatchedRecipe && (!currentRec || forceRematch)) {
+        cm.recipe = nameMatchedRecipe.code;
+        cm.matchMethod = 'Name Sync (POS/Menu/Template)';
+        cm.confidence = 95;
+        cm.status = 'Confirmed';
+        cm.confirmedAt = new Date().toISOString();
+        cm.reason = `Tự động cập nhật Recipe [${nameMatchedRecipe.code} - ${nameMatchedRecipe.name}] theo tên món.`;
+        updatedCount++;
+      } else if (cm.recipe && !currentRec) {
+        cm.recipe = '';
+        cm.status = 'Review';
+        cm.reason = 'Mã Recipe cũ không còn trong Template mới; đã tự động rà soát lại.';
+        clearedInvalid++;
+      }
+      state.mappingV5.cost[ck] = cm;
+    });
+  });
+
+  if (updatedCount > 0 || clearedInvalid > 0) {
+    syncV52Legacy();
+    saveMappings(false);
+    saveV5Mappings();
+    log(`Tự động cập nhật Recipe mapping: cập nhật ${updatedCount} dòng, rà soát ${clearedInvalid} mã cũ.`);
+  }
+  return { updatedCount, clearedInvalid };
+}
+
+async function loadFile(k, file) {
+  try {
+    log('Đang đọc ' + file.name);
+    const wb = await fileRead(file);
+    let parsed = {}, count = 0;
+
+    if (k === 'transaction') {
+      const sh = wb.SheetNames.find(x => norm(x) === 'REPORT') || wb.SheetNames[0];
+      const data = rows(wb, sh);
+      const h = findHead(data, ['Revenue Center', 'Item Name', 'Item Number']);
+      if (h < 0) throw Error('Không tìm thấy header POS (Revenue Center, Item Name, Item Number).');
+      const head = data[h];
+      const ix = {
+        rc: col(head, ['Revenue Center']),
+        orderType: col(head, ['Order Type']),
+        check: col(head, ['Check Number']),
+        businessDate: col(head, ['Business Date']),
+        name: col(head, ['Item Name']),
+        code: col(head, ['Item Number']),
+        lineCount: col(head, ['Line Count']),
+        reportQty: col(head, ['Report Line Count']),
+        rev: col(head, ['Report Line Total']),
+        lineRev: col(head, ['Line Total']),
+        lineTotal1: col(head, ['Line Total 1']),
+        tax: col(head, ['Tax Amount', 'Tax']),
+        void: col(head, ['Voids']),
+        managerVoid: col(head, ['Manager Voids']),
+        returns: col(head, ['Returns']),
+        dayPart: col(head, ['Day Part']),
+        errorCorrect: col(head, ['Error Correct'])
+      };
+      if (ix.code < 0 || ix.name < 0 || ix.rev < 0) {
+        throw Error('Transaction Detail thiếu cột bắt buộc (Item Number, Item Name, Report Line Total).');
+      }
+      state.tx = data.slice(h + 1)
+        .filter(r => r && r.some(v => v !== null && v !== '') && norm(r[0]) !== 'SUMMARY TOTAL')
+        .map(r => {
+          const lc = ix.lineCount >= 0 ? num(r[ix.lineCount]) : num(r[ix.reportQty]);
+          const rq = ix.reportQty >= 0 ? num(r[ix.reportQty]) : lc;
+          const qtyMatch = ix.lineCount < 0 || ix.reportQty < 0 || Math.abs(lc - rq) < 0.0001;
+          return {
+            rc: ix.rc >= 0 ? String(r[ix.rc] ?? '').trim() : '',
+            orderType: ix.orderType >= 0 ? String(r[ix.orderType] ?? '').trim() : '',
+            check: ix.check >= 0 ? String(r[ix.check] ?? '').trim() : '',
+            businessDate: ix.businessDate >= 0 ? (r[ix.businessDate] ?? '') : '',
+            name: String(r[ix.name] ?? '').trim(),
+            code: String(r[ix.code] ?? '').trim(),
+            lineCount: lc,
+            reportQty: rq,
+            qtyMatch,
+            qty: qtyMatch ? rq : 0,
+            rev: num(r[ix.rev]),
+            lineRev: ix.lineRev >= 0 ? num(r[ix.lineRev]) : 0,
+            lineTotal1: ix.lineTotal1 >= 0 ? num(r[ix.lineTotal1]) : 0,
+            tax: ix.tax >= 0 && r[ix.tax] != null && String(r[ix.tax]).trim() !== '' ? num(r[ix.tax]) : null,
+            void: ix.void >= 0 ? String(r[ix.void] ?? '') : '',
+            managerVoid: ix.managerVoid >= 0 ? String(r[ix.managerVoid] ?? '') : '',
+            returns: ix.returns >= 0 ? String(r[ix.returns] ?? '') : '',
+            dayPart: ix.dayPart >= 0 ? String(r[ix.dayPart] ?? '') : '',
+            errorCorrect: ix.errorCorrect >= 0 ? String(r[ix.errorCorrect] ?? '') : '',
+            raw: r
+          };
+        })
+        .filter(t => t.code || t.name);
+      count = state.tx.length;
+      parsed = { sheet: sh, headerRow: h + 1, rows: count };
+      state.txMeta = { ix, header: head, summary: data.find(r => norm(r?.[0]) === 'SUMMARY TOTAL') || null };
+    } else if (k === 'salesmix') {
+      const sh = wb.SheetNames[0], data = rows(wb, sh);
+      const start = data.findIndex(r => norm(r?.[0]) === 'MAJOR GROUP');
+      const major = [];
+      if (start >= 0) {
+        for (let i = start + 1; i < data.length; i++) {
+          const label = String(data[i]?.[0] ?? '').trim(), value = num(data[i]?.[1]);
+          if (!label || norm(label) === 'MAJOR GROUP') break;
+          major.push({ label, value });
+        }
+      }
+      const th = findHead(data, ['Name', 'Gross Sales Total', 'Quantity Sold']);
+      const totalRow = th >= 0 ? data.slice(th + 1).find(r => norm(r?.[0]) === 'TOTAL') : null;
+      const h = th >= 0 ? data[th] : [];
+      const si = {
+        name: col(h, ['Name']),
+        gross: col(h, ['Gross Sales Total']),
+        discount: col(h, ['Item Discount Total']),
+        net: col(h, ['Sales Less Item Discounts']),
+        qty: col(h, ['Quantity Sold'])
+      };
+      const detailRows = th >= 0 ? data.slice(th + 1).filter(r => r && r[si.name] && norm(r[si.name]) !== 'TOTAL').map(r => ({
+        name: String(r[si.name]).trim(),
+        gross: si.gross >= 0 ? num(r[si.gross]) : 0,
+        discount: si.discount >= 0 ? num(r[si.discount]) : 0,
+        net: si.net >= 0 ? num(r[si.net]) : 0,
+        qty: si.qty >= 0 ? num(r[si.qty]) : 0
+      })) : [];
+      state.salesMix = {
+        majorRows: major,
+        total: totalRow && si.gross >= 0 ? num(totalRow[si.gross]) : 0,
+        totalQty: totalRow && si.qty >= 0 ? num(totalRow[si.qty]) : 0,
+        discount: totalRow && si.discount >= 0 ? num(totalRow[si.discount]) : 0,
+        netSales: totalRow && si.net >= 0 ? num(totalRow[si.net]) : 0,
+        detailRows,
+        rows: data.filter(r => r?.[0]).map(r => ({ label: String(r[0]), value: num(r[1]) }))
+      };
+      count = detailRows.length;
+      parsed = { sheet: sh, menuRows: count, grossSalesTotal: state.salesMix.total, totalQty: state.salesMix.totalQty };
+    } else if (k === 'cost') {
+      let candidate = null;
+      const preferredSheets = wb.SheetNames.filter(sn => norm(sn).includes('REVENUE_FO') || norm(sn).includes('REVENUE'));
+      const searchOrder = [...preferredSheets, ...wb.SheetNames.filter(sn => !preferredSheets.includes(sn))];
+      for (const sn of searchOrder) {
+        if (candidate) break;
+        const d = rows(wb, sn);
+        for (let hi = 0; hi < Math.min(d.length, 100); hi++) {
+          const head = d[hi] || [], n = head.map(norm);
+          const hasCode = n.some(x => x === 'CODE' || x.includes('CODE') || x.includes('MA'));
+          const hasRevenue = n.some(x => x.includes('REVENUE') || x.includes('DOANH THU'));
+          const hasDesc = n.some(x => x.includes('DESCRIPTION') || x.includes('DIEN GIAI') || x.includes('DESCRIPT'));
+          if (hasCode && hasRevenue && hasDesc) {
+            candidate = { sheet: sn, data: d, header: hi, head };
+            break;
+          }
+        }
+      }
+      if (!candidate) {
+        state.cost = { wb, sheet: null, rows: [], details: [], header: -1, ix: { code: -1, desc: -1, account: -1, rev: -1, svc: -1, tax: -1, total: -1 } };
+        count = 0;
+        parsed = { status: 'Không nhận diện được sheet có cột Code / Description / Revenue', sheets: wb.SheetNames };
+      } else {
+        const { sheet: sh, data, header: h, head } = candidate;
+        const ix = {
+          code: col(head, ['Code', 'Mã']),
+          desc: col(head, ['Description', 'Diễn giải']),
+          account: col(head, ['Account', 'TK']),
+          rev: col(head, ['Revenue', 'Doanh thu']),
+          svc: col(head, ['SVC']),
+          tax: col(head, ['Tax', 'VAT']),
+          total: col(head, ['Total Amount', 'Tổng'])
+        };
+        const details = [];
+        data.forEach((r, i) => {
+          if (i <= h || !r) return;
+          const desc = String(r[ix.desc] ?? '').trim();
+          const account = ix.account >= 0 ? String(r[ix.account] ?? '').trim() : '';
+          if (account && desc && ix.rev >= 0) {
+            details.push({
+              row: i + 1,
+              code: ix.code >= 0 ? (r[ix.code] ?? '') : '',
+              desc,
+              account,
+              rev: num(r[ix.rev]),
+              svc: ix.svc >= 0 ? num(r[ix.svc]) : 0,
+              tax: ix.tax >= 0 ? num(r[ix.tax]) : 0,
+              total: ix.total >= 0 ? num(r[ix.total]) : 0
+            });
+          }
+        });
+        state.cost = { wb, sheet: sh, rows: data, header: h, ix, details };
+        count = details.length;
+        parsed = { sheet: sh, detailRevenueRows: count, targetSheets: wb.SheetNames.filter(s => ['Alacart Food', 'Alacart Beverage', 'Banquet', 'Minibar', 'Spa'].includes(s)) };
+      }
+    } else if (k === 'food' || k === 'bev') {
+      const sh = wb.SheetNames.find(x => norm(x).includes('DASHBOARD')) || wb.SheetNames[0];
+      const data = rows(wb, sh);
+      const h = findHead(data, k === 'food' ? ['Mã sheet', 'Tên món', 'Số lượng bán'] : ['Mã công thức', 'Tên thức uống', 'Số lượng bán']);
+      if (h < 0) throw Error('Không tìm thấy header Dashboard trong template ' + k);
+      const head = data[h] || [];
+      const codeCol = col(head, ['Mã sheet', 'Mã công thức', 'Dish ID', 'Recipe ID']);
+      const nameCol = col(head, ['Tên món', 'Tên thức uống', 'Dish', 'Beverage', 'Tên']);
+      const dashPosCol = col(head, ['Item Number', 'POS Code', 'Mã POS']);
+      const qtyCol = col(head, ['Số lượng bán']);
+      const costCol = col(head, ['Cost / phần', 'Cost tính theo NVL / phần']);
+      if ([codeCol, nameCol, qtyCol].some(x => x < 0)) throw Error('Thiếu cột mã/tên/số lượng bán trong Dashboard ' + k);
+
+      const dsh = wb.SheetNames.find(x => norm(x).includes('COST CHI TIET') || norm(x).includes('CHI TIET'));
+      const sumSh = wb.SheetNames.find(x => norm(x).includes('TONG HOP NGUYEN VAT LIEU'));
+      const detailRows = dsh ? rows(wb, dsh) : [];
+      const detailPosIndex = extractItemNumberIndexFromDetail(detailRows, k);
+      const priceMap = buildTemplatePriceMap(wb, k);
+
+      const freshItems = data.slice(h + 1)
+        .map((r, i) => {
+          const recCode = String(r?.[codeCol] ?? '').trim();
+          const recName = String(r?.[nameCol] ?? '').trim();
+          if (!recCode || norm(recName) === 'TONG CONG') return null;
+          const fromDash = dashPosCol >= 0 ? String(r?.[dashPosCol] ?? '').trim() : '';
+          const hitByCode = detailPosIndex.byRecipeCode?.get(normCode(recCode));
+          const hitByName = detailPosIndex.byRecipeName?.get(norm(recName));
+          const fromDetail = hitByCode?.posCode || hitByName?.posCode || '';
+          const menuFallback = (!fromDash && !fromDetail) ? (state.refMenu?.byName?.get(norm(recName))?.[0]?.code || '') : '';
+          const resolvedPosCode = fromPosCodeClean(fromDash || fromDetail || menuFallback);
+          return {
+            code: recCode,
+            name: recName,
+            posCode: resolvedPosCode,
+            qty: num(r?.[qtyCol]),
+            outputQty: 0,
+            costPer: costCol >= 0 ? num(r?.[costCol]) : 0,
+            row: h + 1 + i,
+            qtyCol
+          };
+        })
+        .filter(Boolean);
+
+      const codeIndex = new Map();
+      freshItems.forEach(item => {
+        if (item.posCode) {
+          const kp = normCode(item.posCode);
+          if (!codeIndex.has(kp)) codeIndex.set(kp, []);
+          codeIndex.get(kp).push(item);
+        }
+      });
+
+      state[k] = {
+        wb,
+        sheet: sh,
+        items: freshItems,
+        detailSheet: dsh || null,
+        summarySheet: sumSh || 'TONG HOP NGUYEN VAT LIEU',
+        detail: detailRows,
+        codeIndex,
+        priceMap,
+        fileSig: `${file.name}|${file.size}|${file.lastModified}`
+      };
+      count = freshItems.length;
+      parsed = {
+        dashboard: sh,
+        recipeCount: count,
+        itemNumbersSynced: codeIndex.size,
+        detailSheet: dsh || 'Không có',
+        summarySheet: sumSh || 'Sẽ tạo mới'
+      };
+    } else if (k === 'menuitems') {
+      const info = parseMenuItemsSheet(wb);
+      count = info.menuRows;
+      parsed = info;
+    } else if (k === 'smile') {
+      const info = parseSmileItemsSheet(wb);
+      count = info.smileRows;
+      parsed = info;
+    }
+
+    state.files[k] = { name: file.name, rows: count, wb, parsed, size: file.size, lastModified: file.lastModified };
+    initMappings();
+    migrateLegacyMappingsV52();
+    if (k === 'food' || k === 'bev' || k === 'menuitems' || k === 'transaction') {
+      syncItemNumberMappings(k === 'food' || k === 'bev' ? k : null);
+      autoSyncRecipeMappingsOnChange(k === 'food' || k === 'bev' ? k : null, true);
+    }
+    if (state.tx.length) runUnifiedAutoMapping(false, false);
+    if (state.processed) runProcess();
+    makeCards();
+    renderImports();
+    renderMapping();
+    dashboard();
+    log(`Đã nạp ${file.name} (${count} dòng/mục).`);
+  } catch (e) {
+    alert('Lỗi đọc tệp: ' + e.message);
+    log('ERROR: ' + e.message);
+  }
+}
+
+function renderImports() {
+  const host = document.getElementById('importinfo');
+  if (!host) return;
+  const arr = Object.entries(state.files);
+  host.innerHTML = arr.length
+    ? '<table><thead><tr><th>Loại tệp</th><th>Tên tệp</th><th>Số lượng</th><th>Chi tiết nhận diện</th></tr></thead><tbody>' +
+      arr.map(([k, f]) => `<tr><td>${esc(FILES[k].title)}</td><td>${esc(f.name)}</td><td>${money(f.rows)}</td><td>${esc(JSON.stringify(f.parsed))}</td></tr>`).join('') +
+      '</tbody></table>'
+    : '<div class="empty">Chưa nạp tệp nào.</div>';
+}
+
+function itemList() {
+  const map = new Map();
+  state.tx.forEach(t => {
+    const key = t.code || t.name;
+    const a = map.get(key) || { code: t.code, name: t.name, qty: 0, revenue: 0, tax: 0, lines: 0, qtyMismatch: 0, rcs: new Set(), orderTypes: new Set() };
+    a.qty += t.qty;
+    a.revenue += t.rev;
+    if (!t.qtyMatch) a.qtyMismatch++;
+    if (t.tax != null) a.tax += t.tax;
+    a.lines++;
+    a.rcs.add(t.rc);
+    if (t.orderType) a.orderTypes.add(t.orderType);
+    map.set(key, a);
+  });
+  return [...map.values()].map(x => ({ ...x, rc: [...x.rcs].join(', '), orderTypes: [...x.orderTypes].join(', ') }));
+}
+
+function lookupMenuReference(code, name) {
+  const kCode = normCode(code);
+  const kName = norm(name);
+  const byCode = kCode ? (state.refMenu.byCode.get(kCode) || []) : [];
+  const byName = kName ? (state.refMenu.byName.get(kName) || []) : [];
+  const matched = byCode.length ? byCode : byName;
+  if (!matched.length) return null;
+  const first = matched[0];
+  const majorNorm = norm(first.majorName);
+  const familyNorm = norm(first.familyName);
+  let suggestedKind = '';
+  if (majorNorm.includes('NON-ALCOHOLIC') || majorNorm.includes('ALCOHOLIC') || majorNorm.includes('BEVERAGE') || familyNorm.includes('COFFEE') || familyNorm.includes('TEA') || familyNorm.includes('WINE') || familyNorm.includes('BEER') || familyNorm.includes('COCKTAIL')) {
+    suggestedKind = 'Beverage';
+  } else if (majorNorm === 'FOOD' || familyNorm.includes('FOOD') || familyNorm.includes('PIZZA') || familyNorm.includes('DESSERT') || familyNorm.includes('APPETIZER')) {
+    suggestedKind = 'Food';
+  } else if (majorNorm.includes('LAUNDRY')) {
+    suggestedKind = 'Laundry';
+  } else if (majorNorm.includes('SPA') || majorNorm.includes('TREATMENT') || majorNorm.includes('MASSAGE')) {
+    suggestedKind = 'Spa';
+  } else if (majorNorm.includes('MEETING') || majorNorm.includes('RENTAL')) {
+    suggestedKind = 'Banquet';
+  }
+  return {
+    menuCode: first.code,
+    menuName: first.name,
+    majorName: first.majorName,
+    familyName: first.familyName,
+    outlet: first.outlet,
+    price: first.price,
+    matchedBy: byCode.length ? 'Menu Item Number' : 'Menu Item Name',
+    suggestedKind
+  };
+}
+
+function crossCheckPosMenuTemplate(posCode, posName, kindHint = '') {
+  const kPos = normCode(posCode);
+  const kName = norm(posName);
+  const menuByCode = kPos ? (state.refMenu.byCode.get(kPos) || []) : [];
+  const menuByName = kName ? (state.refMenu.byName.get(kName) || []) : [];
+  const menuItem = menuByCode[0] || menuByName[0] || null;
+
+  const findInPool = (pool) => {
+    const byC = kPos ? pool.filter(r => normCode(r.posCode) === kPos || normCode(r.code) === kPos) : [];
+    if (byC.length) return { items: byC, by: 'Code' };
+    if (menuItem?.code) {
+      const byM = pool.filter(r => normCode(r.posCode) === normCode(menuItem.code) || normCode(r.code) === normCode(menuItem.code));
+      if (byM.length) return { items: byM, by: 'Menu Code' };
+    }
+    const byN = kName ? pool.filter(r => norm(r.name) === kName || (menuItem?.name && norm(r.name) === norm(menuItem.name))) : [];
+    if (byN.length) return { items: byN, by: 'Name' };
+    return { items: [], by: '' };
+  };
+
+  const foodHit = findInPool(state.food.items || []);
+  const bevHit = findInPool(state.bev.items || []);
+
+  let selectedPoolKind = '';
+  let hit = { items: [], by: '' };
+  if (kindHint === 'Food' && foodHit.items.length) {
+    selectedPoolKind = 'Food';
+    hit = foodHit;
+  } else if (kindHint === 'Beverage' && bevHit.items.length) {
+    selectedPoolKind = 'Beverage';
+    hit = bevHit;
+  } else if (foodHit.items.length && !bevHit.items.length) {
+    selectedPoolKind = 'Food';
+    hit = foodHit;
+  } else if (bevHit.items.length && !foodHit.items.length) {
+    selectedPoolKind = 'Beverage';
+    hit = bevHit;
+  } else if (foodHit.items.length) {
+    selectedPoolKind = 'Food';
+    hit = foodHit;
+  } else if (bevHit.items.length) {
+    selectedPoolKind = 'Beverage';
+    hit = bevHit;
+  }
+
+  const recipe = hit.items[0] || null;
+  const codeAligned = (!menuItem || !kPos || normCode(menuItem.code) === kPos) &&
+    (!recipe || !recipe.posCode || !kPos || normCode(recipe.posCode) === kPos);
+
+  const notes = [];
+  if (posCode) notes.push(`POS Code [${posCode}]`);
+  if (menuItem) notes.push(`Menu [${menuItem.code} - ${menuItem.name}]`);
+  if (recipe) notes.push(`Template ${selectedPoolKind} [${recipe.code} | Item# ${recipe.posCode || '—'} | ${recipe.name}]`);
+
+  return {
+    menuItem,
+    recipe,
+    selectedPoolKind,
+    matchedBy: hit.by,
+    codeAligned,
+    explanation: notes.join(' · ')
+  };
+}
+
+function lookupSmileReference(nvlCode, nvlName) {
+  const kCode = normCode(nvlCode);
+  const kName = norm(nvlName);
+  if (kCode && state.refSmile.byCode.has(kCode)) {
+    return { ...state.refSmile.byCode.get(kCode), matchedBy: 'Code' };
+  }
+  if (kName && state.refSmile.byName.has(kName)) {
+    return { ...state.refSmile.byName.get(kName), matchedBy: 'Name' };
+  }
+  return null;
+}
+
+function detectCostGroup(outlet, name, orderType, code = '') {
+  const menuRef = lookupMenuReference(code, name);
+  if (menuRef && menuRef.suggestedKind && ['Laundry', 'Spa', 'Banquet'].includes(menuRef.suggestedKind)) {
+    return menuRef.suggestedKind;
+  }
+  const ot = norm(orderType || '');
+  if (/\bENT\b|ENTERTAINMENT/.test(ot)) return 'ENT';
+  if (/\bFOC\b|FREE OF CHARGE/.test(ot)) return 'FOC';
+  if (/\bCOMP\b|COMPLIMENT/.test(ot)) return 'Complimentary';
+  const o = norm(String(outlet || '')), q = norm(String(outlet || '') + ' ' + String(name || '') + ' ' + ot);
+  if (/\bLAUNDRY\b/.test(o)) return 'Laundry';
+  if (/\bMINIBAR\b|MINI BAR/.test(o)) return 'Minibar';
+  if (/\bSPA\b/.test(o)) return 'Spa';
+  if (/\bROOM\b|ROOM SERVICE/.test(o)) return 'Room';
+  if (/HOTEL CAR|TRANSPORT|LIMOUSINE/.test(o)) return 'Hotel Car';
+  if (/BANQUET|EVENT|MEETING|WEDDING|TEA BREAK|TEABREAK|FUNCTION|PACKAGE|SET MENU/.test(q)) return 'Banquet';
+  if (/ROOM RENTAL|HALF DAY ROOM|CORKAGE|AROMA THERAPY|INFRARED|FOOT REFLEX|SAUNA|STEAM|WASHING|IRONING/.test(q)) return 'Service';
+  if (/\bFOC\b|FREE OF CHARGE|FREE ITEM/.test(q)) return 'FOC';
+  if (/COMPLIMENTARY|\bCOMP\b/.test(q)) return 'Complimentary';
+  if (/\bENT\b|ENTERTAINMENT/.test(q)) return 'ENT';
+  if (menuRef && menuRef.suggestedKind) return menuRef.suggestedKind;
+  return '';
+}
+
+function simText(a, b) {
+  a = norm(a).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  b = norm(b).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!a || !b) return 0;
+  if (a === b) return 100;
+  const A = a.split(' ').filter(Boolean), B = b.split(' ').filter(Boolean);
+  const setA = new Set(A), setB = new Set(B);
+  const inter = [...setA].filter(x => setB.has(x)).length;
+  const j = setA.size && setB.size ? inter / (setA.size + setB.size - inter) : 0;
+  const max = Math.max(a.length, b.length);
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let k = 1; k <= b.length; k++) {
+      cur[k] = Math.min(cur[k - 1] + 1, prev[k] + 1, prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  const lev = max ? 100 * (1 - prev[b.length] / max) : 100;
+  const contain = (a.includes(b) || b.includes(a)) ? (Math.min(a.length, b.length) / max) * 100 : 0;
+  return Math.round(Math.max(lev, j * 100, contain) * 10) / 10;
+}
+
+function bestRecipeMatch(posName, recipes, posCode = '') {
+  const menuRef = lookupMenuReference(posCode, posName);
+  const candidateNames = [posName];
+  if (menuRef && menuRef.menuName && norm(menuRef.menuName) !== norm(posName)) {
+    candidateNames.push(menuRef.menuName);
+  }
+  const scored = recipes
+    .map(r => {
+      const scores = [];
+      candidateNames.forEach(nm => {
+        scores.push(simText(nm, r.name));
+        scores.push(simText(nm, r.code));
+      });
+      if (posCode && (normCode(posCode) === normCode(r.posCode) || normCode(posCode) === normCode(r.code))) scores.push(100);
+      if (menuRef?.menuCode && (normCode(menuRef.menuCode) === normCode(r.posCode) || normCode(menuRef.menuCode) === normCode(r.code))) scores.push(100);
+      return { recipe: r, score: Math.max(...scores) };
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+  if (!scored.length) return null;
+  return {
+    ...scored[0].recipe,
+    _score: scored[0].score,
+    _margin: scored.length > 1 ? scored[0].score - scored[1].score : 100,
+    _ambiguous: scored.length > 1 && scored[0].score - scored[1].score < 8
+  };
+}
+
+function classifyFoodBev(it) {
+  const cross = crossCheckPosMenuTemplate(it.code, it.name);
+  if (cross.selectedPoolKind === 'Food' || cross.selectedPoolKind === 'Beverage') {
+    return cross.selectedPoolKind;
+  }
+  const menuRef = lookupMenuReference(it.code, it.name);
+  if (menuRef && (menuRef.suggestedKind === 'Food' || menuRef.suggestedKind === 'Beverage')) {
+    return menuRef.suggestedKind;
+  }
+  const s = norm(String(it.rc || '') + ' ' + String(it.name || '') + ' ' + String(menuRef?.majorName || '') + ' ' + String(menuRef?.familyName || '')).toLowerCase();
+  if (/\b(beverage|drink|bar|coffee|cocktail|juice|tea|soft drink|wine|beer)\b/.test(s)) return 'Beverage';
+  if (/\b(food|restaurant|kitchen|dining|breakfast|lunch|dinner|pizza|burger|rice|noodle|salad|soup|dessert|cake)\b/.test(s)) return 'Food';
+  const f = bestRecipeMatch(it.name, state.food.items, it.code), b = bestRecipeMatch(it.name, state.bev.items, it.code);
+  if (f && f._score >= 80 && (!b || f._score >= b._score + 8)) return 'Food';
+  if (b && b._score >= 80 && (!f || b._score >= f._score + 8)) return 'Beverage';
+  return 'Unclassified';
+}
+
+function revenueOptions() {
+  return (state.cost.details || []).map(d => ({ value: String(d.row), label: `Dòng ${d.row}: ${d.desc} · TK ${d.account}` }));
+}
+
+function bestRevenueRow(it, category) {
+  const opts = revenueOptions();
+  const menuRef = lookupMenuReference(it.code, it.name);
+  const name = it.name || '', outlet = it.rc || menuRef?.outlet || '';
+  const major = (state.salesMix.majorRows || []).map(m => m.label);
+  const group = category || detectCostGroup(outlet, name, it.orderTypes, it.code);
+  const scored = opts.map(o => {
+    const d = state.cost.details.find(x => String(x.row) === String(o.value));
+    const desc = d?.desc || '';
+    let score = Math.max(simText(name, desc), simText(outlet, desc), simText(name + ' ' + outlet, desc));
+    if (menuRef?.menuName) score = Math.max(score, simText(menuRef.menuName, desc));
+    const terms = {
+      Food: ['food', 'restaurant', 'dining'],
+      Beverage: ['beverage', 'drink', 'bar'],
+      Banquet: ['banquet', 'meeting', 'rental'],
+      FOC: ['foc', 'complimentary'],
+      ENT: ['ent', 'entertainment'],
+      Complimentary: ['complimentary', 'comp'],
+      Laundry: ['laundry'],
+      Spa: ['spa', 'treatment'],
+      Room: ['room'],
+      Minibar: ['minibar'],
+      HotelCar: ['hotel car', 'transportation']
+    }[group] || [];
+    if (terms.some(t => norm(desc).includes(norm(t)))) score = Math.max(score, 82);
+    major.forEach(label => {
+      if (simText(label, group) >= 70 && norm(desc).includes(norm(label))) score = Math.max(score, 86);
+    });
+    return { row: o.value, desc, score, source: 'Transaction Detail + Sales Mix + MenuItems' };
+  }).sort((a, b) => b.score - a.score);
+  if (!scored.length) return null;
+  return { ...scored[0], margin: scored[0].score - (scored[1]?.score || 0) };
+}
+
+function initMappings() {
+  itemList().forEach(it => {
+    const key = it.code;
+    if (!key) return;
+    if (!state.mapping.food[key]) state.mapping.food[key] = { recipe: '', status: 'Unmapped', name: it.name };
+    if (!state.mapping.bev[key]) state.mapping.bev[key] = { recipe: '', status: 'Unmapped', name: it.name };
+    if (!state.mapping.revenue[key]) state.mapping.revenue[key] = { row: '', type: detectCostGroup(it.rc, it.name, it.orderTypes, it.code) || 'Other', status: 'Unmapped', name: it.name, outlet: it.rc || '' };
+  });
+}
+
+function revenueV5Key(t) { return [t.rc, t.dayPart, t.code].map(x => norm(x)).join('¦'); }
+function costV5Key(code, outlet) { return [normCode(code), norm(outlet)].join('¦'); }
+
+function costV5Records() {
+  const m = new Map();
+  state.tx.forEach(t => {
+    const k = costV5Key(t.code, t.rc);
+    const a = m.get(k) || { code: t.code, name: t.name, rc: t.rc, qty: 0, revenue: 0, orderTypes: new Set() };
+    a.qty += t.qty;
+    a.revenue += t.rev;
+    if (t.orderType) a.orderTypes.add(t.orderType);
+    m.set(k, a);
+  });
+  return [...m.values()].map(x => ({ ...x, orderTypes: [...x.orderTypes].join(', ') }));
+}
+
+function revenueV5Records() {
+  const m = new Map();
+  state.tx.forEach(t => {
+    const k = revenueV5Key(t);
+    const a = m.get(k) || { key: k, code: t.code, name: t.name, rc: t.rc, dayPart: t.dayPart, qty: 0, gross: 0, lines: 0 };
+    a.qty += t.qty;
+    a.gross += t.rev;
+    a.lines++;
+    m.set(k, a);
+  });
+  return [...m.values()];
+}
+
+function unifiedMappingRows() {
+  return revenueV5Records().map(x => {
+    const ck = costV5Key(x.code, x.rc);
+    const menuRef = lookupMenuReference(x.code, x.name);
+    const cross = crossCheckPosMenuTemplate(x.code, x.name, state.mappingV5.cost[ck]?.kind || '');
+    return { ...x, costKey: ck, menuRef, cross, cost: state.mappingV5.cost[ck] || {}, revenueMap: state.mappingV5.revenue[x.key] || {} };
+  });
+}
+
+function findRecipeInPools(kind, recipeCode) {
+  if (!recipeCode) return null;
+  const kc = normCode(recipeCode);
+  if (kind === 'Food') return (state.food?.items || []).find(z => normCode(z.code) === kc) || null;
+  if (kind === 'Beverage') return (state.bev?.items || []).find(z => normCode(z.code) === kc) || null;
+  if (kind === 'Banquet') {
+    return (state.food?.items || []).find(z => normCode(z.code) === kc)
+      || (state.bev?.items || []).find(z => normCode(z.code) === kc)
+      || null;
+  }
+  return null;
+}
+
+function unifiedRecipeOptions(kind, selected) {
+  const arr = kind === 'Food'
+    ? (state.food?.items || []).map(r => ({ ...r, _pool: 'Food' }))
+    : kind === 'Beverage'
+      ? (state.bev?.items || []).map(r => ({ ...r, _pool: 'Bev' }))
+      : kind === 'Banquet'
+        ? [
+            ...(state.food?.items || []).map(r => ({ ...r, _pool: 'Food' })),
+            ...(state.bev?.items || []).map(r => ({ ...r, _pool: 'Bev' }))
+          ]
+        : [];
+
+  return '<option value="">— Chưa chọn Recipe —</option>' +
+    arr.map(r => {
+      const itemNum = String(r.posCode ?? '').trim();
+      const prefix = kind === 'Banquet' ? `[${r._pool}] ` : '';
+      const label = `${prefix}${itemNum ? itemNum + ' | ' : ''}${r.code} - ${r.name}`;
+      const isSel = normCode(r.code) === normCode(selected || '');
+      return `<option value="${esc(r.code)}" ${isSel ? 'selected' : ''}>${esc(label)}</option>`;
+    }).join('');
+}
+
+function v52RecipeExists(kind, recipe) {
+  return !!findRecipeInPools(kind, recipe);
+}
+
+function v52FindRow(row) {
+  return (state.cost.details || []).some(d => String(d.row) === String(row));
+}
+
+function syncV52Legacy() {
+  Object.entries(state.mappingV5.cost || {}).forEach(([key, m]) => {
+    const code = String(key || '').split('¦')[0];
+    if (!code) return;
+    const recObj = ['Food', 'Beverage', 'Banquet'].includes(m.kind) && m.recipe
+      ? findRecipeInPools(m.kind, m.recipe)
+      : null;
+    const target = m.kind === 'Food'
+      ? 'food'
+      : m.kind === 'Beverage'
+        ? 'bev'
+        : (m.kind === 'Banquet' && recObj
+            ? ((state.food?.items || []).some(z => normCode(z.code) === normCode(recObj.code)) ? 'food' : 'bev')
+            : null);
+
+    if (target && m.recipe) {
+      state.mapping[target][code] = {
+        ...(state.mapping[target][code] || {}),
+        recipe: m.recipe,
+        status: m.status === 'Confirmed' ? 'Confirmed' : 'Suggested'
+      };
+    } else {
+      delete state.mapping.food[code];
+      delete state.mapping.bev[code];
+    }
+
+    const r = state.mapping.revenue[code] || {};
+    r.type = m.kind || 'Unclassified';
+    r.recipeKind = target === 'food' ? 'Food' : target === 'bev' ? 'Beverage' : '';
+    state.mapping.revenue[code] = r;
+  });
+}
+
+function migrateLegacyMappingsV52() {
+  costV5Records().forEach(it => {
+    const key = costV5Key(it.code, it.rc);
+    if (!state.mappingV5.cost[key]) {
+      const legacyFood = state.mapping.food[it.code], legacyBev = state.mapping.bev[it.code], legacy = legacyFood || legacyBev;
+      if (legacy && legacy.recipe) {
+        state.mappingV5.cost[key] = {
+          kind: legacyFood ? 'Food' : 'Beverage',
+          recipe: legacy.recipe,
+          status: legacy.status === 'Confirmed' ? 'Confirmed' : 'Review',
+          reason: 'Khôi phục từ dữ liệu lưu trước.'
+        };
+      }
+    }
+  });
+  revenueV5Records().forEach(it => {
+    if (!state.mappingV5.revenue[it.key]) {
+      const old = state.mapping.revenue[it.code];
+      if (old?.row) state.mappingV5.revenue[it.key] = { row: String(old.row), status: 'Review', reason: 'Khôi phục Revenue Mapping cũ.' };
+    }
+  });
+}
+
+function v52ValidateCost(cm) {
+  const kind = String(cm.kind || '').trim();
+  if (!kind || ['Unclassified', 'Review'].includes(kind)) return { ok: false, message: 'Chọn Cost Group phù hợp với bản chất giao dịch.' };
+  if (['Food', 'Beverage'].includes(kind)) {
+    if (!cm.recipe) return { ok: false, message: 'Chọn Recipe tương ứng trước khi xác nhận.' };
+    if (!v52RecipeExists(kind, cm.recipe)) return { ok: false, message: 'Recipe không tồn tại trong Template đã nạp.' };
+    return { ok: true };
+  }
+  return { ok: true };
+}
+
+function v52ValidateRevenue(rm) {
+  if (!(state.cost.details || []).length) return { ok: true, skipped: true };
+  if (!rm.row) return { ok: false, message: 'Chọn Revenue Destination trước khi xác nhận.' };
+  if (!v52FindRow(rm.row)) return { ok: false, message: 'Revenue Destination không tồn tại trong Cost Report đã nạp.' };
+  return { ok: true };
+}
+
+function v52CommitMapping(ck, rk) {
+  const cm = state.mappingV5.cost[ck] || {};
+  const rm = state.mappingV5.revenue[rk] || {};
+  const cv = v52ValidateCost(cm);
+  if (!cv.ok) return cv;
+  const rv = v52ValidateRevenue(rm);
+  if (!rv.ok) return rv;
+
+  const now = new Date().toISOString();
+  cm.status = cm.method === 'No Recipe Required' ? 'No Recipe Required' : 'Confirmed';
+  cm.confirmedAt = now;
+  cm.reason = 'Người dùng xác nhận Mapping.';
+  if (rm.row) {
+    rm.status = 'Confirmed';
+    rm.confirmedAt = now;
+    rm.reason = 'Người dùng xác nhận Revenue Destination.';
+  }
+
+  state.mappingV5.cost[ck] = cm;
+  state.mappingV5.revenue[rk] = rm;
+
+  const code = String(ck).split('¦')[0];
+  const legacy = state.mapping.revenue[code] || {};
+  legacy.type = cm.kind;
+  legacy.recipeKind = ['Food', 'Beverage'].includes(cm.kind) ? cm.kind : '';
+  legacy.categoryConfirmed = true;
+  state.mapping.revenue[code] = legacy;
+
+  if (['Food', 'Beverage', 'Banquet'].includes(cm.kind) && cm.recipe) {
+    const isFood = (state.food?.items || []).some(z => normCode(z.code) === normCode(cm.recipe));
+    const bucket = isFood ? 'food' : 'bev';
+    state.mapping[bucket][code] = {
+      ...(state.mapping[bucket][code] || {}),
+      recipe: cm.recipe,
+      status: 'Confirmed'
+    };
+  } else {
+    delete state.mapping.food[code];
+    delete state.mapping.bev[code];
+  }
+  return { ok: true };
+}
+
+function decodeUnifiedMappingPair(raw) {
+  try {
+    const pair = JSON.parse(raw);
+    if (!Array.isArray(pair) || pair.length !== 2 || pair.some(v => typeof v !== 'string' || !v.trim())) return null;
+    return pair;
+  } catch (_) {
+    return null;
+  }
+}
+
+function renderMapping() {
+  const host = document.getElementById('mappingtable');
+  if (!host) return;
+  if (!state.tx.length) {
+    host.innerHTML = '<div class="empty">Nạp Transaction Detail trước để bắt đầu Mapping.</div>';
+    return;
+  }
+
+  const all = unifiedMappingRows();
+  const fillSelect = (id, values) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const old = el.value;
+    const first = el.options[0]?.outerHTML || '';
+    el.innerHTML = first + [...new Set(values.filter(Boolean))].sort().map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    el.value = [...el.options].some(o => o.value === old) ? old : '';
+  };
+  fillSelect('map-rc-filter', all.map(x => x.rc));
+  fillSelect('map-daypart-filter', all.map(x => x.dayPart));
+
+  const val = id => document.getElementById(id)?.value || '';
+  const filter = norm(val('mapfilter')), kf = val('map-kind-filter'), rcf = val('map-rc-filter'), dpf = val('map-daypart-filter');
+  const csf = val('map-coststatus-filter'), rsf = val('map-revstatus-filter'), special = val('map-special-filter');
+
+  const status = x => {
+    const c = x.cost.status || 'Review', r = x.revenueMap.status || 'Unmapped';
+    return c === 'Confirmed' && (!state.cost.details.length || r === 'Confirmed') ? 'Confirmed' : c === 'No Recipe Required' ? 'No Recipe Required' : c === 'Unmapped' ? 'Unmapped' : 'Review';
+  };
+
+  const filtered = all.filter(x => {
+    const hay = norm([x.code, x.name, x.rc, x.dayPart, x.menuRef?.menuCode, x.menuRef?.menuName, x.menuRef?.majorName, x.menuRef?.familyName, x.cross?.recipe?.code, x.cross?.recipe?.posCode, x.cost.kind, x.cost.recipe, x.cost.reason, x.revenueMap.reason].join(' '));
+    const st = status(x), conf = Number(x.cost.confidence || x.revenueMap.confidence || 0);
+    return (!filter || hay.includes(filter)) &&
+      (!kf || x.cost.kind === kf) &&
+      (!rcf || x.rc === rcf) &&
+      (!dpf || x.dayPart === dpf) &&
+      (!csf || x.cost.status === csf) &&
+      (!rsf || x.revenueMap.status === rsf) &&
+      (!special || (special === 'review' ? st === 'Review' : special === 'unmapped' ? st === 'Unmapped' : conf < 80));
+  });
+
+  const done = all.filter(x => ['Confirmed', 'No Recipe Required'].includes(status(x))).length;
+  [
+    ['total', all.length],
+    ['auto', all.filter(x => String(x.cost.reason || '').startsWith('Khớp') || String(x.cost.reason || '').startsWith('Tự động')).length],
+    ['review', all.length - done],
+    ['done', done]
+  ].forEach(([k, v]) => {
+    const el = document.getElementById('map-kpi-' + k);
+    if (el) el.textContent = v;
+  });
+
+  const kinds = ['Food', 'Beverage', 'Minibar', 'Banquet', 'FOC', 'ENT', 'Complimentary', 'Room', 'Laundry', 'Spa', 'Hotel Car', 'Service', 'Other', 'Unclassified'];
+  const revOpts = '<option value="">— Chưa chọn —</option>' + (state.cost.details || []).map(d => `<option value="${esc(d.row)}">${esc(d.row + ' | ' + (d.code || '') + ' | ' + (d.desc || ''))}</option>`).join('');
+
+  let html = '<table class="mapping-simple"><thead><tr>' +
+    '<th><input type="checkbox" id="map-select-all" title="Chọn tất cả"></th>' +
+    '<th>POS Code / Tên món</th>' +
+    '<th>Outlet / Day Part</th>' +
+    '<th>Qty</th>' +
+    '<th>Gross Revenue</th>' +
+    '<th>Cost Group</th>' +
+    '<th>Recipe / Cost Method</th>' +
+    '<th>Revenue Destination</th>' +
+    '<th>Trạng thái</th>' +
+    '<th>Diễn giải đối chiếu Code · Menu · Recipe</th>' +
+    '<th>Thao tác</th>' +
+    '</tr></thead><tbody>';
+
+  filtered.forEach(x => {
+    const cm = x.cost, rm = x.revenueMap, kind = cm.kind || 'Unclassified', recipeMode = ['Food', 'Beverage', 'Banquet'].includes(kind);
+    const recipe = recipeMode
+      ? `<select data-um-recipe="${esc(x.costKey)}">${unifiedRecipeOptions(kind, cm.recipe)}</select>`
+      : `<select data-um-method="${esc(x.costKey)}"><option value="">—</option>${['No Recipe Required', 'Actual Issue Cost', 'Manual Cost'].map(v => `<option ${cm.method === v ? 'selected' : ''}>${v}</option>`).join('')}</select>${cm.method === 'Manual Cost' ? `<small class="warn-hint">${esc(cm.costSource || 'Chưa có nguồn giá')}</small>` : ''}`;
+    const rev = String(rm.row || '');
+    const selectedRecObj = recipeMode ? findRecipeInPools(kind, cm.recipe || '') : null;
+    const itemNumBadge = selectedRecObj ? `[Item# ${selectedRecObj.posCode || '—'} · ${selectedRecObj.code} | ${selectedRecObj.name}]` : '';
+    const menuHint = x.menuRef ? `Menu #${x.menuRef.menuCode}: ${x.menuRef.menuName || ''} (${x.menuRef.majorName || ''} / ${x.menuRef.familyName || ''})` : '';
+    const crossHint = x.cross?.explanation || '';
+    const diagText = [itemNumBadge, cm.reason, crossHint, rm.reason].filter(Boolean).join(' · ') || 'Chưa có diễn giải mapping';
+    html += `<tr>
+      <td><input type="checkbox" data-um-select="${esc(JSON.stringify([x.costKey, x.key]))}"></td>
+      <td><b>${esc(x.code)}</b><small class="sub">${esc(x.name)}</small>${menuHint ? `<small class="field-hint">${esc(menuHint)}</small>` : ''}</td>
+      <td>${esc(x.rc)}<small class="sub">${esc(x.dayPart || '—')}</small></td>
+      <td>${money(x.qty)}</td>
+      <td>${money(x.gross)}</td>
+      <td><select data-um-kind="${esc(x.costKey)}">${kinds.map(k => `<option ${k === kind ? 'selected' : ''}>${k}</option>`).join('')}</select></td>
+      <td>${recipe}</td>
+      <td><select data-um-revenue="${esc(x.key)}">${revOpts.replace(`value="${esc(rev)}"`, `value="${esc(rev)}" selected`)}</select></td>
+      <td><span class="badge ${['Confirmed', 'No Recipe Required'].includes(cm.status) ? 'ok' : 'warn'}">${esc(cm.status || 'Review')}</span><small class="sub">Rev: ${esc(rm.status || 'Unmapped')}</small></td>
+      <td><small class="${x.cross && !x.cross.codeAligned ? 'warn-hint' : 'field-hint'}">${esc(diagText)}</small></td>
+      <td class="action-cell"><button class="btn small primary" data-um-confirm="${esc(JSON.stringify([x.costKey, x.key]))}">Xác nhận</button><button class="btn small" data-um-undo="${esc(JSON.stringify([x.costKey, x.key]))}">Hủy mapping</button></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  host.innerHTML = filtered.length ? html : '<div class="empty">Không có dòng phù hợp bộ lọc.</div>';
+
+  const selectAll = host.querySelector('#map-select-all');
+  if (selectAll) selectAll.onchange = () => host.querySelectorAll('[data-um-select]').forEach(c => c.checked = selectAll.checked);
+
+  host.querySelectorAll('[data-um-kind]').forEach(el => el.onchange = () => {
+    const m = state.mappingV5.cost[el.dataset.umKind] || {};
+    m.kind = el.value;
+    m.recipe = '';
+    m.method = '';
+    m.costSource = '';
+    m.status = 'Review';
+    m.reason = 'Người dùng thay đổi Cost Group; cần xác nhận lại.';
+    state.mappingV5.cost[el.dataset.umKind] = m;
+    autoSyncRecipeMappingsOnChange(el.value === 'Food' ? 'food' : el.value === 'Beverage' ? 'bev' : null, true);
+    syncV52Legacy();
+    saveMappings(false);
+    saveV5Mappings();
+    renderMapping();
+  });
+
+  host.querySelectorAll('[data-um-recipe]').forEach(el => el.onchange = () => {
+    const m = state.mappingV5.cost[el.dataset.umRecipe] || {};
+    m.recipe = el.value;
+    m.status = 'Review';
+    m.reason = 'Recipe được chọn/thay đổi; cần xác nhận.';
+    state.mappingV5.cost[el.dataset.umRecipe] = m;
+    saveV5Mappings();
+    renderMapping();
+  });
+
+  host.querySelectorAll('[data-um-method]').forEach(el => el.onchange = () => {
+    const m = state.mappingV5.cost[el.dataset.umMethod] || {};
+    m.method = el.value;
+    if (el.value === 'Manual Cost') {
+      const source = prompt('Nhập nguồn/căn cứ của Manual Cost:', m.costSource || '');
+      if (!source || !source.trim()) {
+        m.method = '';
+        m.costSource = '';
+        alert('Chưa ghi nhận nguồn/căn cứ.');
+      } else {
+        m.costSource = source.trim();
+      }
+    } else {
+      delete m.costSource;
+    }
+    m.status = 'Review';
+    m.reason = 'Cost Method được chọn/thay đổi; cần xác nhận.';
+    state.mappingV5.cost[el.dataset.umMethod] = m;
+    saveV5Mappings();
+    renderMapping();
+  });
+
+  host.querySelectorAll('[data-um-revenue]').forEach(el => el.onchange = () => {
+    const m = state.mappingV5.revenue[el.dataset.umRevenue] || {};
+    m.row = el.value;
+    m.status = el.value ? 'Review' : 'Unmapped';
+    m.reason = 'Revenue Destination được chọn/thay đổi; cần xác nhận.';
+    state.mappingV5.revenue[el.dataset.umRevenue] = m;
+    saveV5Mappings();
+    renderMapping();
+  });
+
+  host.querySelectorAll('[data-um-confirm]').forEach(b => b.onclick = () => {
+    const pair = decodeUnifiedMappingPair(b.dataset.umConfirm);
+    if (!pair) { alert('Không đọc được khóa Cost/Revenue của dòng này.'); return; }
+    const [ck, rk] = pair;
+    const result = v52CommitMapping(ck, rk);
+    if (!result.ok) { alert(result.message); return; }
+    syncV52Legacy();
+    saveMappings(false);
+    saveV5Mappings();
+    renderMapping();
+    alert('Đã xác nhận Mapping.');
+  });
+
+  host.querySelectorAll('[data-um-undo]').forEach(b => b.onclick = () => {
+    const pair = decodeUnifiedMappingPair(b.dataset.umUndo);
+    if (!pair) { alert('Không đọc được khóa để hủy Mapping.'); return; }
+    const [ck, rk] = pair, cm = state.mappingV5.cost[ck] || {}, code = ck.split('¦')[0];
+    if (!confirm('Hủy Mapping của POS ' + code + '?')) return;
+    state.mappingV5.cost[ck] = { kind: cm.kind || 'Unclassified', recipe: '', method: '', costSource: '', status: 'Review', reason: 'Người dùng hủy Mapping.' };
+    state.mappingV5.revenue[rk] = { row: '', status: 'Unmapped', reason: 'Người dùng hủy Revenue Mapping.' };
+    syncV52Legacy();
+    saveMappings(false);
+    saveV5Mappings();
+    renderMapping();
+  });
+}
+
+function confirmSelectedMappings() {
+  const host = document.getElementById('mappingtable');
+  if (!host) return;
+  const selected = [...host.querySelectorAll('[data-um-select]:checked')];
+  if (!selected.length) { alert('Chọn ít nhất một dòng cần xác nhận.'); return; }
+  let ok = 0, failed = [];
+  selected.forEach((checkbox, index) => {
+    const pair = decodeUnifiedMappingPair(checkbox.dataset.umSelect);
+    if (!pair) { failed.push(`Dòng ${index + 1}: khóa không hợp lệ.`); return; }
+    const [ck, rk] = pair;
+    const result = v52CommitMapping(ck, rk);
+    if (result.ok) ok++;
+    else failed.push(`${ck}: ${result.message}`);
+  });
+  syncV52Legacy();
+  saveMappings(false);
+  saveV5Mappings();
+  renderMapping();
+  alert(`Đã xác nhận ${ok} dòng.${failed.length ? '\nChưa xác nhận ' + failed.length + ' dòng:\n' + failed.slice(0, 10).join('\n') : ''}`);
+}
+
+function runUnifiedAutoMapping(showLog = true, forceSync = true) {
+  if (!state.tx.length) { if (showLog) alert('Nạp Transaction Detail trước.'); return; }
+  if (forceSync) autoSyncRecipeMappingsOnChange(null, true);
+  let costAuto = 0, costReview = 0, revReview = 0;
+
+  unifiedMappingRows().forEach(x => {
+    const cm = state.mappingV5.cost[x.costKey] || {}, rm = state.mappingV5.revenue[x.key] || {};
+    const menuRef = x.menuRef || lookupMenuReference(x.code, x.name);
+    const cross = x.cross || crossCheckPosMenuTemplate(x.code, x.name, cm.kind || '');
+
+    if (!cm.kind || cm.kind === 'Unclassified') {
+      const inferred = detectCostGroup(x.rc, x.name, '', x.code) || classifyFoodBev(x);
+      if (inferred && inferred !== 'Other' && inferred !== 'Unclassified') {
+        cm.kind = inferred;
+        cm.status = 'Review';
+        cm.reason = menuRef
+          ? `Gợi ý Cost Group (${inferred}) từ MenuItems #${menuRef.menuCode} (${menuRef.majorName || menuRef.familyName}).`
+          : `Nhận diện Cost Group (${inferred}) theo Outlet/tên món.`;
+        costReview++;
+      }
+    }
+
+    if (['Food', 'Beverage'].includes(cm.kind)) {
+      const pool = cm.kind === 'Food' ? state.food.items : state.bev.items;
+      const namesToMatch = [x.name];
+      if (menuRef?.menuName && norm(menuRef.menuName) !== norm(x.name)) {
+        namesToMatch.push(menuRef.menuName);
+      }
+
+      const codeMatch = pool.filter(r =>
+        (normCode(r.posCode) && normCode(r.posCode) === normCode(x.code)) ||
+        (menuRef?.menuCode && (normCode(r.posCode) === normCode(menuRef.menuCode) || normCode(r.code) === normCode(menuRef.menuCode)))
+      );
+      const recipeMatch = pool.filter(r => normCode(r.code) === normCode(x.code));
+      const exact = pool.filter(r => namesToMatch.some(nm => norm(r.name) === norm(nm)));
+      const candidate = codeMatch.length === 1 ? codeMatch[0] : recipeMatch.length === 1 ? recipeMatch[0] : exact.length === 1 ? exact[0] : null;
+
+      if (candidate && (!cm.recipe || forceSync)) {
+        cm.recipe = candidate.code;
+        cm.matchMethod = codeMatch.length === 1 ? 'Item Number / Menu Code' : recipeMatch.length === 1 ? 'Exact Recipe Code' : 'Exact Name (Menu/POS)';
+        cm.confidence = 100;
+        cm.status = 'Confirmed';
+        cm.reason = `Khớp ${candidate.code} - ${candidate.name} qua đối chiếu POS [${x.code}] ↔ Menu [${menuRef?.menuCode || '—'}] ↔ Template [Item# ${candidate.posCode || '—'}].`;
+        cm.confirmedAt = new Date().toISOString();
+        costAuto++;
+      } else if (!cm.recipe) {
+        const fuzzy = bestRecipeMatch(x.name, pool, x.code);
+        if (fuzzy && fuzzy._score >= 80) {
+          cm.recipe = fuzzy.code;
+          cm.confidence = fuzzy._score;
+          cm.reason = menuRef
+            ? `Gợi ý ${fuzzy.name} (${fuzzy._score}%) đối chiếu Menu #${menuRef.menuCode} (${menuRef.menuName}); cần xác nhận.`
+            : `Gợi ý gần đúng ${fuzzy.name} (${fuzzy._score}%); cần xác nhận.`;
+        } else {
+          cm.reason = cross.explanation || (menuRef
+            ? `Đã đối chiếu Menu #${menuRef.menuCode} (${menuRef.menuName}), chưa khớp Recipe; cần chọn thủ công.`
+            : 'Chưa khớp chính xác Recipe; cần chọn thủ công.');
+        }
+        cm.status = 'Review';
+        costReview++;
+      } else if (cm.status === 'Confirmed') {
+        cm.reason = cm.reason || `Đã xác nhận Recipe [${cm.recipe}] · ${cross.explanation}`;
+      }
+    }
+
+    if (!rm.row && state.cost.details.length) {
+      const sug = bestRevenueRow(x, cm.kind);
+      if (sug && sug.score >= 70) {
+        rm.row = String(sug.row);
+        rm.confidence = sug.score;
+        rm.suggestion = { score: sug.score, margin: sug.margin, description: sug.desc, reason: sug.source };
+        rm.status = 'Review';
+        rm.reason = `Gợi ý Revenue ${sug.desc} (${sug.score}%); cần xác nhận.`;
+        revReview++;
+      } else {
+        rm.status = 'Unmapped';
+        rm.reason = 'Chưa tìm thấy Revenue Destination phù hợp.';
+        revReview++;
+      }
+    }
+
+    state.mappingV5.cost[x.costKey] = cm;
+    state.mappingV5.revenue[x.key] = rm;
+  });
+
+  syncV52Legacy();
+  saveMappings(false);
+  saveV5Mappings();
+  renderMapping();
+  if (showLog) log(`Auto Mapping & Đồng bộ: Cost exact ${costAuto}, Cost Review ${costReview}, Revenue suggestions ${revReview}.`);
+}
+
+function saveUnifiedMappings() {
+  saveMappings(false);
+  saveV5Mappings();
+  renderMapping();
+  alert('Đã lưu toàn bộ Mapping và lịch sử thay đổi.');
+}
+
+function safeStorageSet(key, valueStr) {
+  try {
+    localStorage.setItem(key, valueStr);
+    return true;
+  } catch (err) {
+    if (key === 'hotelCostSalesMappingV5' && Array.isArray(state.mappingV5.history) && state.mappingV5.history.length > 0) {
+      while (state.mappingV5.history.length > 0) {
+        state.mappingV5.history.shift();
+        try {
+          localStorage.setItem(key, JSON.stringify(state.mappingV5));
+          return true;
+        } catch (_) {}
+      }
+    }
+    return false;
+  }
+}
+
+function saveV5Mappings() {
+  let before = { revenue: {}, cost: {}, history: [] };
+  try {
+    before = JSON.parse(localStorage.getItem('hotelCostSalesMappingV5') || '{"revenue":{},"cost":{},"history":[]}');
+  } catch (_) {}
+  const changes = [];
+  ['revenue', 'cost'].forEach(bucket => {
+    const oldMap = before[bucket] || {}, newMap = state.mappingV5[bucket] || {};
+    new Set([...Object.keys(oldMap), ...Object.keys(newMap)]).forEach(key => {
+      const oldVal = oldMap[key] ?? null, newVal = newMap[key] ?? null;
+      if (JSON.stringify(oldVal) !== JSON.stringify(newVal)) changes.push({ mappingType: bucket, key, oldValue: oldVal, newValue: newVal });
+    });
+  });
+  if (changes.length) {
+    if (!Array.isArray(state.mappingV5.history)) state.mappingV5.history = [];
+    state.mappingV5.history.push({
+      at: new Date().toISOString(),
+      user: 'Local user',
+      reason: `Cập nhật ${changes.length} dòng Mapping (${changes.slice(0, 3).map(c => c.key).join(', ')}${changes.length > 3 ? '...' : ''})`,
+      changeCount: changes.length
+    });
+    if (state.mappingV5.history.length > 25) state.mappingV5.history = state.mappingV5.history.slice(-25);
+  }
+  safeStorageSet('hotelCostSalesMappingV5', JSON.stringify(state.mappingV5));
+  renderV5History();
+}
+
+function loadV5Mappings() {
+  try {
+    const x = JSON.parse(localStorage.getItem('hotelCostSalesMappingV5') || '{}');
+    const hist = Array.isArray(x.history)
+      ? x.history.slice(-25).map(item => ({
+          at: item.at || '',
+          user: item.user || 'Local user',
+          reason: item.reason || '',
+          changeCount: item.changeCount ?? (Array.isArray(item.changes) ? item.changes.length : 0)
+        }))
+      : [];
+    state.mappingV5 = { ...state.mappingV5, revenue: x.revenue || {}, cost: x.cost || {}, history: hist };
+  } catch (e) {
+    log('Không đọc được Mapping V5 đã lưu: ' + e.message);
+  }
+}
+
+function renderV5History() {
+  const host = document.getElementById('mappinghistoryv5');
+  if (!host) return;
+  const h = state.mappingV5.history || [];
+  host.innerHTML = h.length
+    ? '<table><thead><tr><th>Thời gian</th><th>Người thao tác</th><th>Lý do</th><th>Số dòng đổi</th></tr></thead><tbody>' +
+      h.slice().reverse().slice(0, 25).map(x => `<tr><td>${esc(x.at || '')}</td><td>${esc(x.user || '')}</td><td>${esc(x.reason || '')}</td><td>${esc(String(x.changeCount ?? 0))}</td></tr>`).join('') +
+      '</tbody></table>'
+    : '<div class="empty">Chưa có lịch sử thay đổi được lưu.</div>';
+}
+
+function getCostMappingV5(code, outlet) {
+  return state.mappingV5.cost[costV5Key(code, outlet)] || {};
+}
+
+function saveMappings(show = true) {
+  safeStorageSet('hotelCostSalesMappingV4', JSON.stringify(state.mapping));
+  if (show) alert('Đã lưu Mapping vào trình duyệt.');
+}
+function loadMappings() {
+  try {
+    const x = JSON.parse(localStorage.getItem('hotelCostSalesMappingV4') || '{}');
+    Object.keys(state.mapping).forEach(k => state.mapping[k] = { ...state.mapping[k], ...(x[k] || {}) });
+  } catch {}
+}
+function resetMappings() {
+  if (!confirm('Xóa toàn bộ Mapping đã lưu trên trình duyệt?')) return;
+  state.mapping = { food: {}, bev: {}, revenue: {} };
+  state.mappingV5 = { revenue: {}, cost: {}, history: [] };
+  localStorage.removeItem('hotelCostSalesMappingV4');
+  localStorage.removeItem('hotelCostSalesMappingV5');
+  initMappings();
+  renderMapping();
+  renderV5History();
+  dashboard();
+}
+
+function runProcess() {
+  if (!state.tx.length && !state.food.detail.length && !state.bev.detail.length) {
+    alert('Nạp Transaction Detail hoặc Template Cost Food / Beverage trước.');
+    return;
+  }
+  syncItemNumberMappings(null);
+  autoSyncRecipeMappingsOnChange(null, false);
+
+  const signed = document.getElementById('signed')?.checked ?? true;
+  const exVoid = document.getElementById('excludeVoid')?.checked ?? false;
+  const itemMap = new Map();
+  let totalQty = 0;
+  let totalRevenue = 0;
+  const negative = [];
+
+  state.tx.forEach(t => {
+    if (exVoid && norm(t.void).includes('VOID')) return;
+    const q = signed ? t.qty : Math.abs(t.qty);
+    const rev = signed ? t.rev : Math.abs(t.rev);
+    if (q < 0 || rev < 0) negative.push(t);
+    totalQty += q;
+    totalRevenue += rev;
+
+    const key = (t.code || t.name) + '|' + t.rc + '|' + (t.orderType || 'SALE');
+    const a = itemMap.get(key) || {
+      code: t.code, name: t.name, qty: 0, revenue: 0, tax: 0, lines: 0,
+      rcs: new Set(), orderType: t.orderType || 'SALE'
+    };
+    a.qty += q;
+    a.revenue += rev;
+    if (t.tax != null) a.tax += t.tax;
+    a.lines++;
+    a.rcs.add(t.rc);
+    itemMap.set(key, a);
+  });
+
+  state.itemAgg = [...itemMap.values()].map(x => ({
+    ...x,
+    rc: [...x.rcs].join(', ')
+  }));
+
+  state.classification = state.itemAgg.map(it => {
+    const cmv5 = getCostMappingV5(it.code, it.rc);
+    const r = state.mapping.revenue[it.code] || {};
+    const category = cmv5.kind || r.type || classifyFoodBev(it);
+    const recipeKind = ['Food', 'Beverage', 'Banquet'].includes(category) ? category : '';
+
+    let matchedRecipe = cmv5.recipe || '';
+    if (!matchedRecipe && ['Food', 'Beverage', 'Banquet'].includes(recipeKind)) {
+      const cross = crossCheckPosMenuTemplate(it.code, it.name, recipeKind);
+      if (cross.recipe) matchedRecipe = cross.recipe.code;
+    }
+
+    const food = ['Food', 'Banquet'].includes(recipeKind)
+      && matchedRecipe
+      && (state.food?.items || []).some(z => normCode(z.code) === normCode(matchedRecipe));
+
+    const bev = ['Beverage', 'Banquet'].includes(recipeKind)
+      && matchedRecipe
+      && (state.bev?.items || []).some(z => normCode(z.code) === normCode(matchedRecipe));
+
+    const recipe = (food || bev) ? matchedRecipe : '';
+    const mappedOutlet = r.outlet || it.rc;
+    const type = (cmv5.kind && cmv5.kind !== 'Unclassified')
+      ? cmv5.kind
+      : (detectCostGroup(mappedOutlet, it.name, it.orderType, it.code) || (food ? 'Food' : bev ? 'Beverage' : 'Other'));
+
+    const recipeObj = food
+      ? (state.food?.items || []).find(z => normCode(z.code) === normCode(recipe))
+      : bev
+        ? (state.bev?.items || []).find(z => normCode(z.code) === normCode(recipe))
+        : null;
+
+    const recipeName = recipeObj?.name || '';
+    const v5Status = cmv5.status || 'Review';
+    const mapStatus = (food || bev)
+      ? (v5Status === 'Confirmed' ? 'Confirmed' : 'Mapped')
+      : v5Status === 'No Recipe Required'
+        ? 'No Recipe Required'
+        : v5Status;
+
+    const costPer = num(recipeObj?.costPer || 0);
+    const recipeCost = recipe ? costPer * it.qty : 0;
+    const cross = crossCheckPosMenuTemplate(it.code, it.name, type);
+
+    return {
+      ...it,
+      rc: mappedOutlet,
+      type,
+      recipe,
+      recipeName,
+      mapStatus,
+      costPer,
+      recipeCost,
+      explanation: cmv5.reason || cross.explanation || ''
+    };
+  });
+
+  state.exceptions = state.classification.filter(x =>
+    !['Confirmed', 'Mapped', 'No Recipe Required'].includes(x.mapStatus)
+    || (['Food', 'Beverage'].includes(x.type) && !x.recipe)
+  );
+  state.summary = {
+    qty: totalQty,
+    revenue: totalRevenue,
+    items: state.itemAgg.length,
+    lines: state.tx.length,
+    negative: negative.length
+  };
+
+  ['food', 'bev'].forEach(kind => {
+    const agg = new Map();
+    state.classification.forEach(x => {
+      if (!x.recipe) return;
+      const inPool = (state[kind]?.items || []).some(z => normCode(z.code) === normCode(x.recipe));
+      if (!inPool) return;
+      const kr = normCode(x.recipe);
+      agg.set(kr, (agg.get(kr) || 0) + x.qty);
+    });
+    (state[kind]?.items || []).forEach(x => {
+      const fromTx = agg.get(normCode(x.code));
+      x.outputQty = fromTx !== undefined ? fromTx : num(x.qty || 0);
+    });
+  });
+
+  calcStock();
+
+  const detailTotal = state.tx.reduce((s, t) => s + (signed ? t.rev : Math.abs(t.rev)), 0);
+  const qtyTotal = state.tx.reduce((s, t) => s + (signed ? t.qty : Math.abs(t.qty)), 0);
+  const classRev = state.classification.reduce((s, x) => s + x.revenue, 0);
+  const classQty = state.classification.reduce((s, x) => s + x.qty, 0);
+  const summaryRow = state.txMeta?.summary;
+  const sourceReportRev = num(summaryRow?.[16]);
+  const sourceReportQty = num(summaryRow?.[15]);
+
+  state.checks = [
+    { name: 'Tổng doanh thu POS lines ↔ phân loại', source: detailTotal, output: classRev, variance: classRev - detailTotal, ok: Math.abs(classRev - detailTotal) < 0.01 },
+    { name: 'Tổng số lượng POS lines ↔ phân loại', source: qtyTotal, output: classQty, variance: qtyTotal - classQty, ok: Math.abs(qtyTotal - classQty) < 0.0001 },
+    { name: 'Transaction Detail ↔ Summary Report Line Total', source: sourceReportRev, output: detailTotal, variance: detailTotal - sourceReportRev, ok: Math.abs(detailTotal - sourceReportRev) < 0.01 },
+    { name: 'Transaction Detail ↔ Summary Report Line Count', source: sourceReportQty, output: qtyTotal, variance: qtyTotal - sourceReportQty, ok: Math.abs(qtyTotal - sourceReportQty) < 0.0001 },
+    { name: 'Line Count ↔ Report Line Count từng dòng', source: state.tx.length, output: state.tx.filter(t => t.qtyMatch).length, variance: state.tx.filter(t => !t.qtyMatch).length, ok: state.tx.every(t => t.qtyMatch), warning: true },
+    { name: 'Transaction Detail ↔ Sales Mix Gross Sales Total', source: state.salesMix.total, output: detailTotal, variance: detailTotal - state.salesMix.total, ok: Math.abs(detailTotal - state.salesMix.total) < 0.01 },
+    { name: 'Transaction Detail ↔ Sales Mix Quantity Sold', source: state.salesMix.totalQty, output: qtyTotal, variance: qtyTotal - state.salesMix.totalQty, ok: Math.abs(qtyTotal - state.salesMix.totalQty) < 0.0001 }
+  ];
+
+  state.processed = true;
+  runAuditCenter(false);
+  renderProcess();
+  renderMapping();
+  dashboard();
+  log(`Đã xử lý: ${state.tx.length} dòng POS; NVL chi tiết: ${state.stockDetail.length} dòng (${state.stock.filter(x => x.required > 0).length} mã NVL xuất > 0).`);
+}
+
+function calcStock() {
+  const detail = [];
+  const agg = new Map();
+
+  ['food', 'bev'].forEach(kind => {
+    const d = state[kind]?.detail;
+    if (!d?.length) return;
+
+    let h = findHead(d, ['Nguyên liệu']);
+    if (h < 0) h = findHead(d, ['Tên hàng', 'Định lượng']);
+    if (h < 0) h = findHead(d, ['Mã hàng', 'Định lượng']);
+    if (h < 0) h = findHead(d, ['Nguyên liệu', 'Định lượng']);
+    if (h < 0) return;
+
+    const head = d[h];
+    const ix = {
+      recipe: col(head, ['Mã sheet', 'Mã công thức', 'Dish ID', 'Recipe ID', 'Mã món']),
+      code: col(head, ['Mã NVL', 'Mã Smile', 'Mã hàng', 'Code']),
+      name: col(head, ['Nguyên liệu', 'Tên hàng', 'Tên NVL']),
+      unit: col(head, ['ĐVT', 'Unit']),
+      per: col(head, ['Định lượng công thức', 'Định lượng', 'SL định lượng', 'Định lượng/phần']),
+      price: col(head, ['Đơn giá', 'Giá']),
+      factor: col(head, ['Hệ số cost']),
+      type: col(head, ['Loại dòng'])
+    };
+    if (ix.name < 0 || ix.per < 0) return;
+
+    const defaultGroup = kind === 'food' ? 'Food' : 'Beverage';
+    const priceMap = state[kind]?.priceMap || new Map();
+    let lastRecipe = '';
+
+    d.slice(h + 1).forEach(r => {
+      if (!r) return;
+      const cellRecipe = String(r[0] ?? (ix.recipe >= 0 ? r[ix.recipe] : '') ?? '').trim();
+      if (cellRecipe) lastRecipe = cellRecipe;
+      const recipe = cellRecipe || lastRecipe;
+
+      const rawName = String(r[ix.name] ?? '').trim();
+      if (!rawName) return;
+      const nName = norm(rawName);
+      if (!nName || nName.startsWith('TONG CONG') || nName.startsWith('SUBTOTAL') || nName === 'TOTAL') return;
+
+      const typ = ix.type >= 0 ? String(r[ix.type] ?? 'INGREDIENT').toUpperCase() : 'INGREDIENT';
+      if (typ.includes('OVERHEAD')) return;
+
+      const per = num(r[ix.per]);
+      if (!per) return;
+
+      const rawItem = ix.code >= 0 ? String(r[ix.code] ?? '').trim() : '';
+      const rawUnit = ix.unit >= 0 ? String(r[ix.unit] ?? '').trim() : '';
+      const factor = (kind === 'bev' && ix.factor >= 0 && num(r[ix.factor]) > 0) ? num(r[ix.factor]) : 1;
+
+      const smileRef = lookupSmileReference(rawItem, rawName);
+      const item = rawItem || smileRef?.code || '';
+      const name = rawName || smileRef?.name || '';
+      const pEntry = (item && priceMap.get(normCode(item))) || priceMap.get('NAME:' + norm(name));
+
+      let unitPrice = ix.price >= 0 ? num(r[ix.price]) : 0;
+      if (!unitPrice && pEntry?.price) unitPrice = pEntry.price;
+
+      let unit = smileRef?.unit || pEntry?.unit || rawUnit || '';
+      if (kind === 'bev' && !smileRef?.unit && !pEntry?.unit) {
+        unit = Number(rawUnit) === 1000 ? 'gr/ml' : (rawUnit || 'cái');
+      }
+
+      const recipeClass = recipe
+        ? state.classification.filter(x => normCode(x.recipe) === normCode(recipe) && x.qty !== 0)
+        : [];
+      const dashItem = recipe
+        ? (state[kind]?.items || []).find(x => normCode(x.code) === normCode(recipe))
+        : null;
+      const dashSold = num(dashItem?.outputQty ?? dashItem?.qty ?? 0);
+
+      let groups = [];
+      if (recipeClass.length) {
+        groups = recipeClass.map(x => ({
+          sold: x.qty,
+          group: x.type || defaultGroup,
+          outlet: x.rc || '',
+          pos: x.code || '',
+          posName: x.name || '',
+          orderType: x.orderType || 'SALE'
+        }));
+      } else if (dashSold !== 0) {
+        groups = [{
+          sold: dashSold,
+          group: defaultGroup,
+          outlet: '',
+          pos: dashItem?.posCode || recipe || '',
+          posName: dashItem?.name || recipe || '',
+          orderType: 'SALE'
+        }];
+      }
+
+      groups.forEach(g => {
+        if (g.sold === 0) return;
+        const required = per * g.sold;
+        const lineAmount = required * unitPrice * factor;
+        const recipeName = dashItem?.name || recipe || '';
+
+        const obj = {
+          kind,
+          recipe,
+          recipeName,
+          sold: g.sold,
+          item,
+          name,
+          unit,
+          unitPrice,
+          factor,
+          per,
+          required,
+          amount: lineAmount,
+          type: typ,
+          costGroup: g.group,
+          outlet: g.outlet,
+          pos: g.pos,
+          posName: g.posName,
+          orderType: g.orderType || 'SALE',
+          smileMatched: !!smileRef,
+          smileClass: smileRef?.className || ''
+        };
+        detail.push(obj);
+
+        const key = [normCode(item), norm(name), norm(unit), kind].join('|');
+        const a = agg.get(key) || {
+          kind,
+          item,
+          name,
+          unit,
+          unitPrice,
+          required: 0,
+          amount: 0,
+          costGroup: g.group,
+          outlet: g.outlet,
+          recipeInfo: [],
+          smileMatched: !!smileRef,
+          smileClass: smileRef?.className || ''
+        };
+        a.required += required;
+        a.amount += lineAmount;
+        if (!a.unitPrice && unitPrice) a.unitPrice = unitPrice;
+        if (g.group && !a.costGroup.includes(g.group)) a.costGroup = a.costGroup ? `${a.costGroup}, ${g.group}` : g.group;
+        if (g.outlet && !a.outlet.includes(g.outlet)) a.outlet = a.outlet ? `${a.outlet}, ${g.outlet}` : g.outlet;
+        a.recipeInfo.push({ recipe, recipeName, sold: g.sold, per, required });
+        agg.set(key, a);
+      });
+    });
+  });
+
+  state.stockDetail = detail;
+  state.stock = [...agg.values()];
+}
+
+function runAuditCenter(showAlert = true) {
+  if (!state.processed && !state.tx.length && !state.stock.length) {
+    if (showAlert) alert('Nạp dữ liệu và chạy xử lý trước.');
+    return;
+  }
+  const rows = [];
+  const add = (category, severity, name, detail, count = 0) => rows.push({ category, severity, name, detail, count });
+
+  const reqKeys = Object.keys(FILES).filter(k => FILES[k].required);
+  const loadedReq = reqKeys.filter(k => state.files[k]).length;
+  add('Import', loadedReq === reqKeys.length ? 'PASS' : 'WARN', 'Đủ 5 tệp bắt buộc', `${loadedReq}/${reqKeys.length} file bắt buộc đã nạp`, reqKeys.length - loadedReq);
+
+  const revenueUnmapped = revenueV5Records().filter(x => {
+    const m = state.mappingV5.revenue[x.key];
+    return !m?.row || m.status !== 'Confirmed';
+  });
+  add('Revenue Mapping', revenueUnmapped.length ? 'WARN' : 'PASS', 'Mapping doanh thu Cost Report', revenueUnmapped.length ? `${revenueUnmapped.length} dòng chưa xác nhận Mapping doanh thu` : 'Tất cả dòng doanh thu đã xác nhận', revenueUnmapped.length);
+
+  const recipeMissing = state.classification.filter(x => ['Food', 'Beverage'].includes(x.type) && !x.recipe);
+  add('Recipe Mapping', recipeMissing.length ? 'WARN' : 'PASS', 'Food / Beverage thiếu Recipe', recipeMissing.length ? `${recipeMissing.length} dòng Food/Beverage chưa có Recipe` : 'Đầy đủ Recipe cho Food/Beverage', recipeMissing.length);
+
+  const failedChecks = state.checks.filter(x => !x.ok && !x.warning);
+  add('Reconciliation', failedChecks.length ? 'FAIL' : 'PASS', 'Đối chiếu tổng bắt buộc', failedChecks.length ? `${failedChecks.length} chỉ tiêu đối chiếu đang lệch` : 'Các đối chiếu tổng bắt buộc khớp', failedChecks.length);
+
+  state.audit = rows;
+  renderAuditCenter();
+  if (showAlert) {
+    const fail = rows.filter(x => x.severity === 'FAIL').length;
+    const warn = rows.filter(x => x.severity === 'WARN').length;
+    alert(`Audit hoàn tất: ${fail} lỗi nghiêm trọng, ${warn} cảnh báo.`);
+  }
+}
+
+function renderAuditCenter() {
+  const rows = state.audit || [];
+  const fail = rows.filter(x => x.severity === 'FAIL').length;
+  const warn = rows.filter(x => x.severity === 'WARN').length;
+  const pass = rows.filter(x => x.severity === 'PASS').length;
+  const sum = document.getElementById('auditSummary');
+  if (sum) sum.innerHTML = `<b>Audit status:</b> ${fail} FAIL · ${warn} WARN · ${pass} PASS.`;
+  const tb = document.getElementById('auditTable');
+  if (tb) {
+    tb.innerHTML = rows.length
+      ? '<table><thead><tr><th>Nhóm</th><th>Mức</th><th>Kiểm tra</th><th>Kết quả / Chi tiết</th><th>Số phát sinh</th></tr></thead><tbody>' +
+        rows.map(x => `<tr><td>${esc(x.category)}</td><td><span class="badge ${x.severity === 'PASS' ? 'ok' : x.severity === 'FAIL' ? 'err' : 'warn'}">${esc(x.severity)}</span></td><td>${esc(x.name)}</td><td>${esc(x.detail)}</td><td>${money(x.count)}</td></tr>`).join('') +
+        '</tbody></table>'
+      : '<div class="empty">Chưa có dữ liệu Audit.</div>';
+  }
+}
+
+function renderProcess() {
+  renderAuditCenter();
+  const posStockCount = state.stock.filter(x => Number(x.required || 0) > 0).length;
+  document.getElementById('processstatus').innerHTML = `Đã xử lý: ${state.tx.length} dòng POS · ${state.itemAgg.length} mã · Revenue ${money(state.summary.revenue)} · SL ${money(state.summary.qty)} · NVL xuất (>0): ${posStockCount} mã`;
+  document.getElementById('classification').innerHTML = '<table><thead><tr><th>Mã POS</th><th>Tên món</th><th>Outlet</th><th>Phân loại</th><th>Mã Recipe</th><th>Tên Recipe</th><th>Mapping</th><th>Diễn giải</th><th>SL</th><th>Revenue</th></tr></thead><tbody>' +
+    state.classification.map(x => `<tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${esc(x.rc)}</td><td>${esc(x.type)}</td><td>${esc(x.recipe)}</td><td>${esc(x.recipeName)}</td><td>${esc(x.mapStatus)}</td><td>${esc(x.explanation || '')}</td><td>${money(x.qty)}</td><td>${money(x.revenue)}</td></tr>`).join('') +
+    '</tbody></table>';
+  document.getElementById('checksout').innerHTML = '<table><thead><tr><th>Chỉ tiêu</th><th>Nguồn</th><th>Đối chiếu</th><th>Chênh lệch</th><th>Kết quả</th></tr></thead><tbody>' +
+    state.checks.map(x => `<tr><td>${esc(x.name)}</td><td>${money(x.source)}</td><td>${money(x.output)}</td><td>${money(x.variance)}</td><td><span class="badge ${x.warning ? 'warn' : x.ok ? 'ok' : 'err'}">${x.warning ? (x.ok ? 'Khớp' : 'Cần xem scope') : x.ok ? 'KHỚP' : 'CHÊNH LỆCH'}</span></td></tr>`).join('') +
+    '</tbody></table>';
+  document.getElementById('exceptions').innerHTML = state.exceptions.length
+    ? '<table><thead><tr><th>Mã POS</th><th>Tên</th><th>Loại</th><th>SL</th><th>Revenue</th><th>Lý do</th></tr></thead><tbody>' +
+      state.exceptions.map(x => `<tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${esc(x.type)}</td><td>${money(x.qty)}</td><td>${money(x.revenue)}</td><td>${esc(x.mapStatus)}</td></tr>`).join('') +
+      '</tbody></table>'
+    : '<div class="empty">Không có ngoại lệ.</div>';
+}
+
+function dashboard() {
+  const required = Object.keys(FILES).filter(k => FILES[k].required), n = required.filter(k => state.files[k]).length;
+  document.getElementById('kpi-pos').textContent = state.tx.length ? money(state.summary.revenue || state.tx.reduce((s, t) => s + t.rev, 0)) : '—';
+  document.getElementById('kpi-mix').textContent = state.files.salesmix ? money(state.salesMix.total) : '—';
+  document.getElementById('kpi-qty').textContent = state.tx.length ? money(state.summary.qty || state.tx.reduce((s, t) => s + t.qty, 0)) : '—';
+  document.getElementById('kpi-items').textContent = state.tx.length ? String(itemList().length) : '—';
+  document.getElementById('checks').innerHTML = Object.keys(FILES).map(k => `<div class="check"><span class="badge ${state.files[k] ? 'ok' : 'warn'}">${state.files[k] ? '✓' : '○'}</span>${esc(FILES[k].title)}</div>`).join('');
+  document.getElementById('progressbar').style.width = (n / required.length) * 100 + '%';
+  document.getElementById('progresslabel').textContent = `Đã nạp ${n}/${required.length} tệp bắt buộc · Tham chiếu: MenuItems (${state.refMenu.rows.length}) · Smile (${state.refSmile.rows.length}).`;
+  document.getElementById('summary').innerHTML = state.processed
+    ? `<b>Revenue POS:</b> ${money(state.summary.revenue)}<br><b>Qty thuần:</b> ${money(state.summary.qty)}<br><b>Mã POS:</b> ${state.summary.items}<br><b>NVL Food xuất (&gt;0):</b> ${state.stock.filter(x => x.kind === 'food' && x.required > 0).length} mã<br><b>NVL Beverage xuất (&gt;0):</b> ${state.stock.filter(x => x.kind === 'bev' && x.required > 0).length} mã`
+    : '<div class="empty">Nạp đủ file, Mapping và chạy xử lý.</div>';
+  document.getElementById('settingsinfo').textContent = `POS lines ${state.tx.length} · Recipe Food ${state.food.items.length} · Beverage ${state.bev.items.length} · Cost Report rows ${state.cost.details.length}`;
+}
+
+function setCellBlankIfNotFormula(ws, addr) {
+  const cell = ws[addr];
+  if (cell && cell.f) return false;
+  const nextCell = cell ? { ...cell } : {};
+  delete nextCell.v;
+  delete nextCell.w;
+  nextCell.t = 'z';
+  ws[addr] = nextCell;
+  return true;
+}
+
+function setCellNumberIfNotFormula(ws, addr, value) {
+  const cell = ws[addr];
+  if (cell && cell.f) return false;
+  const nextCell = cell ? { ...cell } : {};
+  nextCell.t = 'n';
+  nextCell.v = Number(value);
+  delete nextCell.w;
+  ws[addr] = nextCell;
+  return true;
+}
+
+// Đọc toàn bộ NVL từ TONG HOP NGUYEN VAT LIEU của file Food/Bev (không lọc mất dòng bởi điều kiện > 0)
+function extractMaterialSummaryRows(wb, kind) {
+  const sheetName = wb?.SheetNames?.find(s => norm(s).includes('TONG HOP NGUYEN VAT LIEU')) || state[kind]?.summarySheet;
+  const fromSheet = [];
+  if (sheetName && wb?.Sheets?.[sheetName]) {
+    const data = rows(wb, sheetName);
+    const h = findHead(data, ['NVL']);
+    const head = h >= 0 ? data[h] : [];
+    const codeCol = h >= 0 ? col(head, ['MA SMILE', 'MA NVL', 'MA HANG', 'CODE']) : 1;
+    const nameCol = h >= 0 ? col(head, ['TEN NVL', 'TEN HANG', 'NGUYEN LIEU']) : 2;
+    const qtyCol = h >= 0 ? col(head, ['SL XUAT', 'TONG SO LUONG XUAT', 'SO LUONG', 'SL']) : 3;
+    const startR = h >= 0 ? h + 1 : 1;
+
+    for (let i = startR; i < data.length; i++) {
+      const r = data[i];
+      if (!r) continue;
+      const itemCode = String(r[codeCol >= 0 ? codeCol : 1] ?? '').trim();
+      const name = String(r[nameCol >= 0 ? nameCol : 2] ?? '').trim();
+      const rawQty = qtyCol >= 0 ? r[qtyCol] : r[3];
+      const qty = num(rawQty);
+      if ((!itemCode && !name) || norm(name).includes('TONG CONG')) continue;
+      const smileRef = lookupSmileReference(itemCode, name);
+      const pEntry = (itemCode && state[kind]?.priceMap?.get(normCode(itemCode))) || state[kind]?.priceMap?.get('NAME:' + norm(name));
+      const unit = smileRef?.unit || pEntry?.unit || (kind === 'food' ? 'Kg' : 'gr/ml');
+      const unitPrice = pEntry?.price || 0;
+      fromSheet.push({
+        itemCode: itemCode || smileRef?.code || '',
+        name: name || smileRef?.name || '',
+        qty,
+        unit,
+        amount: qty * unitPrice,
+        costGroup: kind === 'food' ? 'Alacart Food' : 'Alacart Beverage'
+      });
+    }
+  }
+
+  const fromState = (state.stock || [])
+    .filter(x => x.kind === kind)
+    .map(x => ({
+      itemCode: x.item || '',
+      name: x.name || '',
+      qty: Number(x.required || 0),
+      unit: x.unit || '',
+      amount: Number(x.amount || 0),
+      costGroup: x.costGroup || (kind === 'food' ? 'Alacart Food' : 'Alacart Beverage')
+    }));
+
+  const merged = new Map();
+  [...fromSheet, ...fromState].forEach(row => {
+    const k = [normCode(row.itemCode), norm(row.name), norm(row.unit)].join('¦');
+    if (!merged.has(k)) {
+      merged.set(k, { ...row });
+    } else {
+      const cur = merged.get(k);
+      if (Math.abs(row.qty) > Math.abs(cur.qty) && row.qty !== 0) cur.qty = row.qty;
+      if (Math.abs(row.amount) > Math.abs(cur.amount) && row.amount !== 0) cur.amount = row.amount;
+      if (!cur.itemCode && row.itemCode) cur.itemCode = row.itemCode;
+      if (!cur.unit && row.unit) cur.unit = row.unit;
+    }
+  });
+
+  return [...merged.values()].filter(r => r.itemCode || r.name);
+}
+
+function syncMaterialSummarySheetFormula(wb, kind) {
+  const sheetName = state[kind]?.summarySheet || 'TONG HOP NGUYEN VAT LIEU';
+  let ws = wb.Sheets[sheetName];
+  const detailSheetName = state[kind]?.detailSheet || 'COST CHI TIET';
+  const detailWs = wb.Sheets[detailSheetName];
+  const detailRange = detailWs ? XLSX.utils.decode_range(detailWs['!ref'] || 'A1:Q3000') : { e: { r: 2104 } };
+  const lastDetailRow = Math.max(detailRange.e.r + 1, kind === 'food' ? 2104 : 5000);
+
+  if (!ws) {
+    const header = kind === 'food'
+      ? [['STT', 'Mã smile', 'Tên NVL', 'SL XUẤT']]
+      : [['STT', 'Mã NVL', 'Tên nguyên vật liệu', 'Tổng số lượng xuất']];
+    const items = (state.stock || []).filter(x => x.kind === kind && x.item);
+    items.forEach((x, idx) => {
+      const rNum = idx + 2;
+      const codeVal = /^\d+$/.test(String(x.item)) ? Number(x.item) : String(x.item);
+      const formula = kind === 'food'
+        ? `SUMIF('${detailSheetName}'!$E$6:$E$${lastDetailRow},'${sheetName}'!B${rNum},'${detailSheetName}'!$L$6:$L$${lastDetailRow})`
+        : `SUMIF('${detailSheetName}'!$F$5:$F$${lastDetailRow},'${sheetName}'!B${rNum},'${detailSheetName}'!$M$5:$M$${lastDetailRow})`;
+      header.push([idx + 1, codeVal, x.name, { t: 'n', f: formula }]);
+    });
+    ws = XLSX.utils.aoa_to_sheet(header);
+    XLSX.utils.book_append_sheet(wb, ws, sheetName);
+    return { sheetName, formulaRows: items.length };
+  }
+
+  const ref = XLSX.utils.decode_range(ws['!ref'] || 'A1:D250');
+  let formulaRows = 0;
+  let sttCounter = 1;
+
+  for (let r = 1; r <= ref.e.r; r++) {
+    const rExcel = r + 1;
+    const codeCell = ws[XLSX.utils.encode_cell({ r, c: 1 })];
+    const codeVal = codeCell?.v;
+    if (codeVal === null || codeVal === undefined || codeVal === '' || Number(codeVal) === 0) continue;
+
+    const sttAddr = XLSX.utils.encode_cell({ r, c: 0 });
+    if (!ws[sttAddr]?.f && (ws[sttAddr]?.v === null || ws[sttAddr]?.v === undefined || ws[sttAddr]?.v === '')) {
+      ws[sttAddr] = { t: 'n', v: sttCounter, ...(ws[sttAddr]?.s ? { s: ws[sttAddr].s } : {}) };
+    }
+    sttCounter++;
+
+    const qtyAddr = XLSX.utils.encode_cell({ r, c: 3 });
+    const oldStyle = ws[qtyAddr]?.s;
+    const formulaStr = kind === 'food'
+      ? `SUMIF('${detailSheetName}'!$E$6:$E$${lastDetailRow},'${sheetName}'!B${rExcel},'${detailSheetName}'!$L$6:$L$${lastDetailRow})`
+      : `SUMIF('${detailSheetName}'!$F$5:$F$${lastDetailRow},'${sheetName}'!B${rExcel},'${detailSheetName}'!$M$5:$M$${lastDetailRow})`;
+
+    ws[qtyAddr] = { t: 'n', f: formulaStr, ...(oldStyle ? { s: oldStyle } : {}) };
+    formulaRows++;
+  }
+
+  const existingCodes = new Set();
+  for (let r = 1; r <= ref.e.r; r++) {
+    const v = ws[XLSX.utils.encode_cell({ r, c: 1 })]?.v;
+    if (v !== null && v !== undefined && v !== '') existingCodes.add(normCode(v));
+  }
+
+  let appendRow = ref.e.r + 1;
+  (state.stock || [])
+    .filter(x => x.kind === kind && Number(x.required || 0) > 0 && x.item && !existingCodes.has(normCode(x.item)))
+    .forEach(x => {
+      const rExcel = appendRow + 1;
+      const codeVal = /^\d+$/.test(String(x.item)) ? Number(x.item) : String(x.item);
+      const formulaStr = kind === 'food'
+        ? `SUMIF('${detailSheetName}'!$E$6:$E$${lastDetailRow},'${sheetName}'!B${rExcel},'${detailSheetName}'!$L$6:$L$${lastDetailRow})`
+        : `SUMIF('${detailSheetName}'!$F$5:$F$${lastDetailRow},'${sheetName}'!B${rExcel},'${detailSheetName}'!$M$5:$M$${lastDetailRow})`;
+
+      ws[XLSX.utils.encode_cell({ r: appendRow, c: 0 })] = { t: 'n', v: sttCounter++ };
+      ws[XLSX.utils.encode_cell({ r: appendRow, c: 1 })] = { t: typeof codeVal === 'number' ? 'n' : 's', v: codeVal };
+      ws[XLSX.utils.encode_cell({ r: appendRow, c: 2 })] = { t: 's', v: x.name };
+      ws[XLSX.utils.encode_cell({ r: appendRow, c: 3 })] = { t: 'n', f: formulaStr };
+      existingCodes.add(normCode(x.item));
+      appendRow++;
+      formulaRows++;
+    });
+
+  if (appendRow - 1 > ref.e.r) {
+    ref.e.r = appendRow - 1;
+    ws['!ref'] = XLSX.utils.encode_range(ref);
+  }
+
+  return { sheetName, formulaRows };
+}
+
+function exportTemplate(kind) {
+  if (!state.processed) { alert('Chạy xử lý trước khi xuất báo cáo.'); return; }
+  const srcWb = state[kind].wb;
+  if (!srcWb) { alert(`Vui lòng nạp Template Cost ${kind === 'food' ? 'Food' : 'Beverage'} trước.`); return; }
+
+  const wb = XLSX.read(XLSX.write(srcWb, { type: 'array', bookType: 'xlsx', cellFormula: true, cellStyles: true }), {
+    type: 'array',
+    cellFormula: true,
+    cellStyles: true,
+    cellDates: true,
+    sheetStubs: true,
+    raw: true
+  });
+
+  const sh = state[kind].sheet;
+  const ws = wb.Sheets[sh];
+  const items = state[kind].items;
+  let updated = 0, cleared = 0;
+
+  items.forEach(it => {
+    const addr = XLSX.utils.encode_cell({ r: it.row, c: it.qtyCol });
+    const qtyVal = Number(it.outputQty || 0);
+    if (qtyVal !== 0) {
+      if (setCellNumberIfNotFormula(ws, addr, qtyVal)) updated++;
+    } else {
+      if (setCellBlankIfNotFormula(ws, addr)) cleared++;
+    }
+  });
+
+  const sumRes = syncMaterialSummarySheetFormula(wb, kind);
+
+  wb.Workbook = wb.Workbook || {};
+  wb.Workbook.CalcPr = { fullCalcOnLoad: true, forceFullCalc: true };
+
+  const outName = kind === 'food' ? 'cost_ALC_Food_FB_Cap_Nhat.xlsx' : 'Cost_Bev_FB_Cap_Nhat.xlsx';
+  XLSX.writeFile(wb, outName, { bookType: 'xlsx', cellFormula: true, cellStyles: true });
+  log(`Đã xuất ${outName}: điền ${updated} dòng SL bán trên DASHBOARD, chuẩn hóa ${sumRes.formulaRows} công thức SUMIF tại "${sumRes.sheetName}".`);
+  alert(`Đã xuất ${outName} thành công!\n- Điền SL bán tháng: ${updated} món (${cleared} món trống)\n- Sheet "${sumRes.sheetName}": ${sumRes.formulaRows} dòng công thức SUMIF tự động tính NVL xuất từ COST CHI TIET.`);
+}
+
+function mappedRevenue() {
+  const agg = new Map();
+  state.tx.forEach(t => {
+    const m = state.mappingV5.revenue[revenueV5Key(t)];
+    if (!m || m.status !== 'Confirmed' || !m.row) return;
+    const a = agg.get(String(m.row)) || { revenue: 0, codes: [] };
+    a.revenue += num(t.rev);
+    a.codes.push(t.code);
+    agg.set(String(m.row), a);
+  });
+  return agg;
+}
+
+// Điền dữ liệu NVL xuất bán (>0) từ TONG HOP NGUYEN VAT LIEU vào 2 sheet Alacart Food & Alacart Beverage
+// Thêm cột "Mã hàng" (cột B, index 1) ngay bên trái "Tên hàng" (cột C, index 2)
+function syncAlacartSheetFromStock(wb, sheetName, kind) {
+  const ws = wb.Sheets[sheetName];
+  if (!ws) return { updatedRows: 0, totalQty: 0, totalAmount: 0, skipped: true };
+
+  const kindWb = state[kind]?.wb || null;
+  const rowsOut = extractMaterialSummaryRows(kindWb, kind);
+
+  const refRange = XLSX.utils.decode_range(ws['!ref'] || 'A1:L100');
+  let headerRow = 2;
+  for (let r = 0; r <= Math.min(10, refRange.e.r); r++) {
+    const c0 = norm(ws[XLSX.utils.encode_cell({ r, c: 0 })]?.v);
+    const c1 = norm(ws[XLSX.utils.encode_cell({ r, c: 1 })]?.v);
+    const c2 = norm(ws[XLSX.utils.encode_cell({ r, c: 2 })]?.v);
+    if (c0 === 'STT' && (c1.includes('TEN HANG') || c2.includes('TEN HANG') || c1.includes('MA HANG'))) {
+      headerRow = r;
+      break;
+    }
+  }
+  const startRow = headerRow + 1;
+
+  // Chuẩn hóa dòng header của sheet Alacart để có cột "Mã hàng" (Cột B, col=1) ngay bên trái "Tên hàng" (Cột C, col=2)
+  // Cột 0: STT | Cột 1: Mã hàng | Cột 2: Tên hàng | Cột 3: SL | Cột 4: ĐVT | Cột 5: Số tiền | Cột 6: C.từ | Cột 7: TK kho | Cột 8: TK CP | Cột 9: CP
+  const stdHeaders = ['STT', 'Mã hàng', 'Tên hàng', 'SL', 'ĐVT', 'Số tiền', 'C.từ', 'TK kho', 'TK CP', 'CP'];
+  stdHeaders.forEach((hText, cIdx) => {
+    const addr = XLSX.utils.encode_cell({ r: headerRow, c: cIdx });
+    if (ws[addr] && ws[addr].f) return;
+    const st = ws[addr]?.s || ws[XLSX.utils.encode_cell({ r: headerRow, c: Math.min(cIdx, 7) })]?.s;
+    ws[addr] = { t: 's', v: hText, ...(st ? { s: st } : {}) };
+  });
+
+  // Xác định ranh giới vùng footer (TỔNG CỘNG, TOTAL, FOC...) để không bao giờ đè lên ô công thức/tổng kết
+  let summaryStartRow = refRange.e.r + 1;
+  for (let r = startRow; r <= refRange.e.r; r++) {
+    const aVal = norm(ws[XLSX.utils.encode_cell({ r, c: 0 })]?.v);
+    const dVal = norm(ws[XLSX.utils.encode_cell({ r, c: 3 })]?.v);
+    const eVal = norm(ws[XLSX.utils.encode_cell({ r, c: 4 })]?.v);
+    const gVal = norm(ws[XLSX.utils.encode_cell({ r, c: 6 })]?.v);
+    if (
+      aVal.includes('TONG CONG') ||
+      dVal === 'TOTAL' ||
+      gVal === 'TOTAL' ||
+      gVal.startsWith('FOC ') ||
+      eVal.startsWith('FOC ') ||
+      eVal === 'AFT TEA'
+    ) {
+      summaryStartRow = r;
+      break;
+    }
+  }
+
+  const requiredRowsCount = rowsOut.length;
+  const currentAvailable = Math.max(0, summaryStartRow - startRow);
+  let writeEndRow = summaryStartRow;
+
+  if (requiredRowsCount > currentAvailable) {
+    const extraRows = requiredRowsCount - currentAvailable;
+    for (let r = refRange.e.r; r >= summaryStartRow; r--) {
+      for (let c = 0; c <= Math.max(refRange.e.c, 11); c++) {
+        const oldAddr = XLSX.utils.encode_cell({ r, c });
+        const newAddr = XLSX.utils.encode_cell({ r: r + extraRows, c });
+        if (ws[oldAddr]) {
+          ws[newAddr] = JSON.parse(JSON.stringify(ws[oldAddr]));
+          if (ws[newAddr].f) {
+            ws[newAddr].f = ws[newAddr].f.replace(/(\$?[A-Z]+\$?)(\d+)/g, (m, colPart, rowNumStr) => {
+              const rn = parseInt(rowNumStr, 10);
+              return rn >= startRow + 1 ? `${colPart}${rn + extraRows}` : m;
+            });
+          }
+          delete ws[oldAddr];
+        }
+      }
+    }
+    summaryStartRow += extraRows;
+    writeEndRow = summaryStartRow;
+    refRange.e.r += extraRows;
+    refRange.e.c = Math.max(refRange.e.c, 9);
+    ws['!ref'] = XLSX.utils.encode_range(refRange);
+  }
+
+  const getStyle = cIdx => ws[XLSX.utils.encode_cell({ r: startRow, c: cIdx })]?.s;
+  const setSafeVal = (rIdx, cIdx, val, t) => {
+    const addr = XLSX.utils.encode_cell({ r: rIdx, c: cIdx });
+    if (ws[addr] && ws[addr].f) return;
+    const st = ws[addr]?.s || getStyle(cIdx);
+    ws[addr] = (val === '' || val === null || val === undefined)
+      ? { t: 'z', ...(st ? { s: st } : {}) }
+      : { t, v: val, ...(st ? { s: st } : {}) };
+  };
+
+  for (let r = startRow; r < writeEndRow; r++) {
+    for (let c = 0; c <= 11; c++) {
+      const addr = XLSX.utils.encode_cell({ r, c });
+      if (ws[addr] && ws[addr].f) continue;
+      ws[addr] = { t: 'z', ...(ws[addr]?.s ? { s: ws[addr].s } : {}) };
+    }
+  }
+
+  let totalQty = 0;
+  let totalAmount = 0;
+  const chungTuLabel = kind === 'food' ? 'Xuất NVL Alacart Food' : 'Xuất NVL Alacart Beverage';
+  const cpLabel = kind === 'food' ? 'Alacart Food' : 'Alacart Beverage';
+
+  rowsOut.forEach((item, idx) => {
+    const rIdx = startRow + idx;
+    setSafeVal(rIdx, 0, idx + 1, 'n');                                         // STT
+    setSafeVal(rIdx, 1, item.itemCode || '', 's');                              // Mã hàng (bên trái Tên hàng)
+    setSafeVal(rIdx, 2, item.name || '', 's');                                  // Tên hàng
+    setSafeVal(rIdx, 3, Number(item.qty.toFixed(4)), 'n');                      // SL
+    setSafeVal(rIdx, 4, item.unit || '', 's');                                  // ĐVT
+    setSafeVal(rIdx, 5, Math.round(item.amount || 0), 'n');                     // Số tiền
+    setSafeVal(rIdx, 6, chungTuLabel, 's');                                     // C.từ
+    setSafeVal(rIdx, 9, item.costGroup || cpLabel, 's');                        // CP
+    totalQty += item.qty;
+    totalAmount += (item.amount || 0);
+  });
+
+  ws['!cols'] = ws['!cols'] || [];
+  [
+    { wch: 6 }, { wch: 15 }, { wch: 36 }, { wch: 13 }, { wch: 10 },
+    { wch: 16 }, { wch: 24 }, { wch: 12 }, { wch: 12 }, { wch: 24 }
+  ].forEach((colCfg, i) => {
+    ws['!cols'][i] = Object.assign({}, ws['!cols'][i] || {}, colCfg);
+  });
+
+  return { updatedRows: rowsOut.length, totalQty, totalAmount };
+}
+
+function syncPackageSheetFromTransaction(wb, sheetName, allowedGroups) {
+  const ws = wb.Sheets[sheetName];
+  if (!ws) return { updatedRows: 0, totalQty: 0, totalAmount: 0, skipped: true };
+
+  const targetSet = new Set(allowedGroups.map(g => norm(g)));
+  const aggMap = new Map();
+
+  const matchedRecipes = new Set();
+  (state.stockDetail || []).forEach(d => {
+    if (Number(d.required || 0) <= 0) return;
+    const grp = norm(d.costGroup || '');
+    const out = norm(d.outlet || '');
+    if (targetSet.has(grp) || [...targetSet].some(t => out.includes(t))) {
+      matchedRecipes.add(normCode(d.recipe));
+      const key = ['NVL', normCode(d.item || ''), norm(d.name || ''), norm(d.unit || '')].join('¦');
+      const cur = aggMap.get(key) || {
+        itemCode: d.item || '',
+        name: d.name || '',
+        qty: 0,
+        unit: d.unit || '',
+        amount: 0,
+        subGroup: d.costGroup || sheetName
+      };
+      cur.qty += Number(d.required || 0);
+      cur.amount += Number(d.amount || 0);
+      aggMap.set(key, cur);
+    }
+  });
+
+  (state.classification || []).forEach(x => {
+    if (x.recipe && matchedRecipes.has(normCode(x.recipe))) return;
+    const grp = norm(x.type || '');
+    const rcNorm = norm(x.rc || '');
+    const nameNorm = norm(x.name || '');
+    const matchByGroup = targetSet.has(grp);
+    const matchByOutletOrName = [...targetSet].some(t => rcNorm.includes(t) || nameNorm.includes(t));
+    if (!matchByGroup && !matchByOutletOrName) return;
+    if (Number(x.qty || 0) <= 1e-9) return;
+
+    const key = ['POS', normCode(x.code || ''), norm(x.name || '')].join('¦');
+    const cur = aggMap.get(key) || {
+      itemCode: x.code || '',
+      name: x.name || '',
+      qty: 0,
+      unit: 'Phần',
+      amount: 0,
+      subGroup: x.type || sheetName
+    };
+    cur.qty += Number(x.qty || 0);
+    cur.amount += Number(x.recipeCost || 0);
+    aggMap.set(key, cur);
+  });
+
+  const rowsOut = [...aggMap.values()].filter(r => r.qty > 1e-9);
+  const refRange = XLSX.utils.decode_range(ws['!ref'] || 'A1:L100');
+  let startRow = 3;
+  for (let r = 0; r <= Math.min(10, refRange.e.r); r++) {
+    const c0 = norm(ws[XLSX.utils.encode_cell({ r, c: 0 })]?.v);
+    const c1 = norm(ws[XLSX.utils.encode_cell({ r, c: 1 })]?.v);
+    if (c0 === 'STT' && c1.includes('TEN HANG')) {
+      startRow = r + 1;
+      break;
+    }
+  }
+
+  let totalRow = refRange.e.r + 1;
+  for (let r = startRow; r <= refRange.e.r; r++) {
+    const aVal = norm(ws[XLSX.utils.encode_cell({ r, c: 0 })]?.v);
+    if (aVal.includes('TONG CONG')) {
+      totalRow = r;
+      break;
+    }
+  }
+
+  const maxCapacity = Math.max(0, totalRow - startRow);
+  const rowsToWrite = rowsOut.slice(0, maxCapacity);
+
+  for (let r = startRow; r < totalRow; r++) {
+    for (let c = 0; c <= 11; c++) {
+      const addr = XLSX.utils.encode_cell({ r, c });
+      if (ws[addr] && ws[addr].f) continue;
+      ws[addr] = { t: 'z', ...(ws[addr]?.s ? { s: ws[addr].s } : {}) };
+    }
+  }
+
+  let totalQty = 0;
+  let totalAmount = 0;
+  rowsToWrite.forEach((item, idx) => {
+    const rIdx = startRow + idx;
+    const setCell = (c, v, t) => {
+      const addr = XLSX.utils.encode_cell({ r: rIdx, c });
+      if (ws[addr] && ws[addr].f) return;
+      const st = ws[addr]?.s || XLSX.utils.encode_cell({ r: startRow, c })?.s;
+      ws[addr] = { t, v, ...(st ? { s: st } : {}) };
+    };
+    setCell(0, idx + 1, 'n');
+    setCell(1, item.name, 's');
+    setCell(3, Number(item.qty.toFixed(4)), 'n');
+    setCell(4, item.unit || 'Phần', 's');
+    setCell(5, Math.round(item.amount), 'n');
+    setCell(6, item.itemCode || '', 's');
+    setCell(11, item.subGroup || sheetName, 's');
+    totalQty += item.qty;
+    totalAmount += item.amount;
+  });
+
+  if (totalRow <= refRange.e.r) {
+    setCellNumberIfNotFormula(ws, XLSX.utils.encode_cell({ r: totalRow, c: 5 }), Math.round(totalAmount));
+  }
+
+  return { updatedRows: rowsToWrite.length, totalQty, totalAmount };
+}
+
+function exportCost() {
+  if (!state.processed || !state.cost.wb) {
+    alert('Nạp Template Cost Report (Báo cáo chi phí các BP) và chạy xử lý trước.');
+    return;
+  }
+  if (!state.cost.sheet || state.cost.ix.rev < 0) {
+    alert('Không xác định được sheet hoặc cột Revenue đích trong Cost Report. Dừng xuất để bảo toàn file.');
+    return;
+  }
+
+  const agg = mappedRevenue();
+  const unmapped = revenueV5Records().filter(x => {
+    const m = state.mappingV5.revenue[x.key];
+    return !m || m.status !== 'Confirmed' || !m.row;
+  });
+  if (unmapped.length) {
+    if (!confirm(`Còn ${unmapped.length} dòng doanh thu chưa xác nhận Mapping Revenue Destination. Dòng chưa liên kết sẽ được để trống (nếu không phải công thức). Bạn có muốn tiếp tục xuất không?`)) return;
+  }
+
+  const wbOut = XLSX.read(XLSX.write(state.cost.wb, { type: 'array', bookType: 'xlsx', cellFormula: true, cellStyles: true }), {
+    type: 'array',
+    cellFormula: true,
+    cellStyles: true,
+    cellDates: true,
+    sheetStubs: true,
+    raw: true
+  });
+
+  const ws = wbOut.Sheets[state.cost.sheet];
+  const ix = state.cost.ix;
+  let updated = 0;
+  let cleared = 0;
+
+  (state.cost.details || []).forEach(d => {
+    const rowStr = String(d.row);
+    const addr = XLSX.utils.encode_cell({ r: d.row - 1, c: ix.rev });
+    if (agg.has(rowStr)) {
+      const v = agg.get(rowStr);
+      if (setCellNumberIfNotFormula(ws, addr, Number(v.revenue || 0))) updated++;
+    } else {
+      if (setCellBlankIfNotFormula(ws, addr)) cleared++;
+    }
+  });
+
+  if (!state.food?.wb || !state.bev?.wb) {
+    alert('Vui lòng nạp đủ Template Cost Food (Phần 1) và Template Cost Beverage (Phần 2) để đồng bộ dữ liệu TONG HOP NGUYEN VAT LIEU sang Cost Report!');
+    return;
+  }
+  syncBrowserMaterialSummary('food');
+  syncBrowserMaterialSummary('bev');
+
+  const foodSync = syncAlacartSheetFromStock(wbOut, 'Alacart Food', 'food');
+  const bevSync = syncAlacartSheetFromStock(wbOut, 'Alacart Beverage', 'bev');
+  const bqtSync = syncPackageSheetFromTransaction(wbOut, 'Banquet', ['BANQUET']);
+  const mbSync = syncPackageSheetFromTransaction(wbOut, 'Minibar', ['MINIBAR']);
+  const spaSync = syncPackageSheetFromTransaction(wbOut, 'Spa', ['SPA', 'LAUNDRY']);
+
+  wbOut.Workbook = wbOut.Workbook || {};
+  wbOut.Workbook.CalcPr = { fullCalcOnLoad: true, forceFullCalc: true };
+
+  XLSX.writeFile(wbOut, 'Cost_Report_Bao_Cao_Chi_Phi_BP_Cap_Nhat.xlsx', {
+    bookType: 'xlsx',
+    cellFormula: true,
+    cellStyles: true
+  });
+
+  log(`Đã xuất Cost Report V6.5: Revenue (${updated} dòng), Alacart Food (${foodSync.updatedRows || 0} dòng), Alacart Beverage (${bevSync.updatedRows || 0} dòng), Banquet (${bqtSync.updatedRows || 0} dòng), Minibar (${mbSync.updatedRows || 0} dòng), Spa kèm Laundry (${spaSync.updatedRows || 0} dòng).`);
+  alert(
+    `Đã xuất Cost Report V6.5 thành công!\n` +
+    `- Revenue_FO smile cập nhật: ${updated} dòng (để trống ${cleared} dòng không liên kết)\n` +
+    `- Alacart Food (TONG HOP NGUYEN VAT LIEU + Cột Mã hàng): ${foodSync.updatedRows || 0} dòng\n` +
+    `- Alacart Beverage (TONG HOP NGUYEN VAT LIEU + Cột Mã hàng): ${bevSync.updatedRows || 0} dòng\n` +
+    `- Banquet: ${bqtSync.updatedRows || 0} dòng\n` +
+    `- Minibar: ${mbSync.updatedRows || 0} dòng\n` +
+    `- Spa (kèm Laundry): ${spaSync.updatedRows || 0} dòng\n` +
+    `- Total Cost & Công thức gốc: giữ nguyên 100%.`
+  );
+}
+
+function exportStock() {
+  if (!state.processed) { alert('Chạy xử lý trước.'); return; }
+  const wb = XLSX.utils.book_new();
+
+  const detail = state.stockDetail.filter(x => Number(x.required || 0) > 0).map(x => ({
+    'Nhóm Template': x.kind === 'food' ? 'Food Recipe' : 'Beverage Recipe',
+    'Nhóm Cost': x.costGroup,
+    'Outlet': x.outlet,
+    'Mã POS': x.pos,
+    'Tên POS': x.posName,
+    'Mã Recipe': x.recipe,
+    'Tên Recipe': x.recipeName,
+    'Số lượng bán tháng': x.sold,
+    'Mã NVL': x.item,
+    'Tên NVL': x.name,
+    'ĐVT': x.unit,
+    'Nhóm Smile': x.smileClass || '',
+    'Định lượng/món': x.per,
+    'Số lượng xuất cần': Number(x.required.toFixed(4)),
+    'Đơn giá': x.unitPrice || 0,
+    'Thành tiền ước tính': Math.round(x.amount || 0)
+  }));
+
+  const summaryByItem = new Map();
+  state.stock.filter(x => Number(x.required || 0) > 0).forEach(x => {
+    const key = [normCode(x.item || ''), norm(x.name || ''), norm(x.unit || '')].join('|');
+    const a = summaryByItem.get(key) || {
+      item: x.item, name: x.name, unit: x.unit, unitPrice: x.unitPrice || 0,
+      required: 0, amount: 0, smileClass: x.smileClass || '', kinds: new Set(), groups: new Set(), outlets: new Set(), recipes: new Set()
+    };
+    a.required += x.required;
+    a.amount += x.amount || 0;
+    if (!a.unitPrice && x.unitPrice) a.unitPrice = x.unitPrice;
+    if (!a.smileClass && x.smileClass) a.smileClass = x.smileClass;
+    a.kinds.add(x.kind === 'food' ? 'Food Recipe' : 'Beverage Recipe');
+    if (x.costGroup) a.groups.add(x.costGroup);
+    if (x.outlet) a.outlets.add(x.outlet);
+    x.recipeInfo.forEach(r => {
+      const label = r.recipeName || r.recipe;
+      if (label) a.recipes.add(`${label} (${qtyFmt(r.required)})`);
+    });
+    summaryByItem.set(key, a);
+  });
+
+  const summary = [...summaryByItem.values()].map((x, idx) => ({
+    'STT': idx + 1,
+    'Mã NVL': x.item || '',
+    'Tên NVL': x.name,
+    'ĐVT': x.unit,
+    'TỔNG SỐ LƯỢNG XUẤT': Number(x.required.toFixed(4)),
+    'Đơn giá tham chiếu': x.unitPrice || 0,
+    'Thành tiền ước tính': Math.round(x.amount),
+    'Nhóm Smile': x.smileClass,
+    'Nhóm Template': [...x.kinds].join(', '),
+    'Các nhóm Cost': [...x.groups].join(', '),
+    'Outlet liên quan': [...x.outlets].join(', '),
+    'Số Recipe sử dụng': x.recipes.size,
+    'Chi tiết món sử dụng': [...x.recipes].join('; ')
+  }));
+
+  const classify = state.classification.map(x => ({
+    'Mã POS': x.code, 'Tên món POS': x.name, 'Outlet': x.rc, 'Nhóm Cost': x.type,
+    'Mã Recipe': x.recipe, 'Tên Recipe': x.recipeName, 'Trạng thái': x.mapStatus,
+    'Diễn giải': x.explanation || '', 'SL thuần': x.qty, 'Doanh thu': x.revenue, 'Cost/phần': x.costPer, 'Recipe Cost ước tính': x.recipeCost
+  }));
+
+  const checks = state.checks.map(x => ({
+    'Chỉ tiêu': x.name, 'Nguồn': x.source, 'Đối chiếu': x.output, 'Chênh lệch': x.variance,
+    'Trạng thái': x.warning ? (x.ok ? 'Khớp' : 'Cần xem scope') : (x.ok ? 'Khớp' : 'Chênh lệch')
+  }));
+
+  [
+    ['Tong hop NVL xuat ban', summary],
+    ['Chi tiet theo mon', detail],
+    ['Phan loai POS', classify],
+    ['Doi chieu kiem tra', checks]
+  ].forEach(([name, arr]) => {
+    const ws = XLSX.utils.json_to_sheet(arr.length ? arr : [{ 'Thông báo': 'Không có dữ liệu khớp dẫn chứng' }]);
+    ws['!cols'] = Object.keys(arr[0] || {}).map(k => ({ wch: Math.max(14, Math.min(45, k.length + 6)) }));
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  });
+
+  XLSX.writeFile(wb, 'Doi_Chieu_Va_Tong_Hop_NVL.xlsx');
+  log('Đã xuất file đối chiếu & tổng hợp NVL.');
+}
+
+function downloadMappingTemplate() {
+  const wb = XLSX.utils.book_new();
+  const rowsData = [
+    ['Mã POS', 'Tên POS', 'Outlet', 'Phân loại', 'Template', 'Mã Recipe', 'Tên Recipe'],
+    ...itemList().map(it => [it.code, it.name, it.rc, '', '', '', ''])
+  ];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rowsData), 'Mapping POS');
+  XLSX.writeFile(wb, 'Mapping_POS_Recipe_Template.xlsx');
+}
+
+function importMappingTable(file) {
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const wb = XLSX.read(fr.result, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const dataRows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+      let count = 0;
+      dataRows.forEach(row => {
+        const get = (...names) => {
+          const k = Object.keys(row).find(h => names.some(n => norm(h) === norm(n)));
+          return k ? String(row[k] ?? '').trim() : '';
+        };
+        const code = get('Mã POS', 'POS Code', 'Item Number');
+        const outlet = get('Outlet', 'Revenue Center');
+        const type = get('Phân loại', 'Category');
+        const recipe = get('Mã Recipe', 'Recipe Code');
+        if (!code) return;
+
+        costV5Records().filter(x => normCode(x.code) === normCode(code) && (!outlet || norm(x.rc) === norm(outlet))).forEach(it => {
+          const ck = costV5Key(it.code, it.rc);
+          const kind = type || (state.bev.items.some(r => normCode(r.code) === normCode(recipe)) ? 'Beverage' : 'Food');
+          state.mappingV5.cost[ck] = {
+            kind,
+            recipe: recipe || '',
+            status: recipe ? 'Confirmed' : 'Review',
+            reason: 'Imported from Excel Mapping'
+          };
+          if (recipe) count++;
+        });
+      });
+      syncV52Legacy();
+      saveMappings(false);
+      saveV5Mappings();
+      renderMapping();
+      alert(`Đã nhập Mapping thành công (${count} dòng Recipe).`);
+    } catch (e) {
+      alert('Lỗi đọc file Mapping: ' + e.message);
+    }
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+function exportAuditCenter() {
+  if (!state.audit?.length) runAuditCenter(false);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.audit.map(x => ({ 'Nhóm': x.category, 'Mức': x.severity, 'Kiểm tra': x.name, 'Chi tiết': x.detail, 'Số phát sinh': x.count }))), 'Auto Audit');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.exceptions.map(x => ({ 'Mã POS': x.code, 'Tên món': x.name, 'Outlet': x.rc, 'Nhóm': x.type, 'SL': x.qty, 'Revenue': x.revenue, 'Mapping': x.mapStatus }))), 'Exception POS');
+  XLSX.writeFile(wb, 'Auto_Audit_Exception_Center.xlsx');
+}
+
+function exportAuditCSV() {
+  if (!state.audit?.length) runAuditCenter(false);
+  const csv = 'Nhóm,Mức,Kiểm tra,Chi tiết,Số phát sinh\n' +
+    state.audit.map(x => [x.category, x.severity, x.name, x.detail, x.count].map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+  download(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }), 'Auto_Audit_Exception_Center.csv');
+}
+
+function exportClassCSV() {
+  const arr = state.classification.map(x => [x.code, x.name, x.rc, x.orderType || 'SALE', x.type, x.recipe, x.recipeName, x.mapStatus, x.explanation || '', x.qty, x.revenue]);
+  const csv = [['Mã POS', 'Tên món', 'Outlet', 'Order Type POS', 'Phân loại', 'Mã Recipe', 'Tên Recipe', 'Trạng thái', 'Diễn giải', 'SL', 'Doanh thu'], ...arr]
+    .map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  download(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }), 'Phan_Loai_Mon_Ban.csv');
+}
+
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+}
+
+function exportMappingJSON() {
+  download(new Blob([JSON.stringify({ legacy: state.mapping, v5: state.mappingV5 }, null, 2)], { type: 'application/json' }), 'Mapping_Hotel_CostSales_V6.5.json');
+}
+
+function importMappingJSON(file) {
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const parsed = JSON.parse(fr.result);
+      state.mapping = parsed.legacy || parsed;
+      if (parsed.v5) state.mappingV5 = parsed.v5;
+      syncV52Legacy();
+      saveMappings(false);
+      saveV5Mappings();
+      renderMapping();
+      renderV5History();
+      alert('Đã khôi phục Mapping JSON.');
+    } catch (e) {
+      alert('JSON lỗi: ' + e.message);
+    }
+  };
+  fr.readAsText(file);
+}
+
+loadMappings();
+loadV5Mappings();
+migrateLegacyMappingsV52();
+makeCards();
+renderImports();
+renderMapping();
+renderV5History();
+dashboard();
+document.getElementById('libstatus').textContent = window.XLSX ? 'Excel Engine sẵn sàng' : 'Excel Engine không tải được';
+document.getElementById('libstatus').className = 'badge ' + (window.XLSX ? 'ok' : 'err');
+</script>
+
+<script>
+(function patchHotelCostWorkflowV7() {
+  const RECIPE_GROUPS = new Set(['Food', 'Beverage']);
+
+  function normalizeGroupName(g) {
+    const raw = String(g || '').trim();
+    if (norm(raw) === 'INT') return 'ENT';
+    return raw;
+  }
+
+  // 1. Vá đọc Transaction Detail: không ép qty về 0 khi chỉ lệch làm tròn nhỏ
+  const _origLoadFile = loadFile;
+  loadFile = async function(k, file) {
+    await _origLoadFile(k, file);
+    if (k === 'transaction' && Array.isArray(state.tx)) {
+      state.tx = state.tx.map(t => {
+        const rq = num(t.reportQty ?? t.qty);
+        const lc = num(t.lineCount ?? rq);
+        const diff = Math.abs(lc - rq);
+        const usableQty = diff <= 0.05 ? rq : (rq !== 0 ? rq : lc);
+        return {
+          ...t,
+          qty: usableQty,
+          qtyMatch: diff <= 0.0001
+        };
+      });
+      if (state.processed) runProcess();
+      renderMapping();
+      dashboard();
+    }
+  };
+
+  // 2. Vá quy tắc Cost Group: chỉ Food & Beverage mới dùng Recipe; Banquet / ENT / INT / gói không chọn Recipe
+  v52ValidateCost = function(cm) {
+    const kind = normalizeGroupName(cm?.kind || '');
+    if (!kind || ['Unclassified', 'Review'].includes(kind)) {
+      return { ok: false, message: 'Vui lòng chọn Cost Group hợp lệ.' };
+    }
+    if (RECIPE_GROUPS.has(kind)) {
+      if (!cm.recipe) return { ok: false, message: `Nhóm ${kind} bắt buộc chọn Recipe.` };
+      if (!v52RecipeExists(kind, cm.recipe)) return { ok: false, message: 'Recipe không tồn tại trong Template đã nạp.' };
+      return { ok: true };
+    }
+    cm.recipe = '';
+    if (!cm.method) cm.method = 'No Recipe Required';
+    return { ok: true };
+  };
+
+  v52CommitMapping = function(ck, rk) {
+    const cm = state.mappingV5.cost[ck] || {};
+    const rm = state.mappingV5.revenue[rk] || {};
+    cm.kind = normalizeGroupName(cm.kind || 'Other');
+
+    const cv = v52ValidateCost(cm);
+    if (!cv.ok) return cv;
+    const rv = v52ValidateRevenue(rm);
+    if (!rv.ok) return rv;
+
+    const now = new Date().toISOString();
+    if (!RECIPE_GROUPS.has(cm.kind)) {
+      cm.recipe = '';
+      cm.method = cm.method || 'No Recipe Required';
+      cm.status = 'No Recipe Required';
+    } else {
+      cm.status = 'Confirmed';
+    }
+    cm.confirmedAt = now;
+    cm.reason = RECIPE_GROUPS.has(cm.kind)
+      ? `Đã xác nhận ${cm.kind} -> Recipe [${cm.recipe}].`
+      : `Đã xác nhận nhóm ${cm.kind} (gói/dịch vụ - không dùng recipe món).`;
+
+    if (rm.row) {
+      rm.status = 'Confirmed';
+      rm.confirmedAt = now;
+      rm.reason = 'Đã xác nhận Revenue Destination.';
+    }
+
+    state.mappingV5.cost[ck] = cm;
+    state.mappingV5.revenue[rk] = rm;
+
+    const code = String(ck).split('¦')[0];
+    const legacy = state.mapping.revenue[code] || {};
+    legacy.type = cm.kind;
+    legacy.recipeKind = RECIPE_GROUPS.has(cm.kind) ? cm.kind : '';
+    legacy.categoryConfirmed = true;
+    state.mapping.revenue[code] = legacy;
+
+    delete state.mapping.food[code];
+    delete state.mapping.bev[code];
+    if (RECIPE_GROUPS.has(cm.kind) && cm.recipe) {
+      const bucket = cm.kind === 'Food' ? 'food' : 'bev';
+      state.mapping[bucket][code] = {
+        ...(state.mapping[bucket][code] || {}),
+        recipe: cm.recipe,
+        status: 'Confirmed'
+      };
+    }
+    return { ok: true };
+  };
+
+  // 3. Vá đồng bộ mapping: tôn trọng lựa chọn đã xác nhận của người dùng, không tự xóa recipe hợp lệ
+  autoSyncRecipeMappingsOnChange = function(kind = null, forceRematch = false) {
+    const targets = kind ? [kind] : ['food', 'bev'];
+    let updatedCount = 0;
+
+    targets.forEach(k => {
+      const targetGroup = k === 'food' ? 'Food' : 'Beverage';
+      const items = state[k]?.items || [];
+      if (!items.length) return;
+
+      const byRecipeCode = new Map(items.map(r => [normCode(r.code), r]));
+      const byPosCode = new Map();
+      items.forEach(r => {
+        const kp = normCode(r.posCode);
+        if (kp) {
+          if (!byPosCode.has(kp)) byPosCode.set(kp, []);
+          byPosCode.get(kp).push(r);
+        }
+      });
+
+      Object.keys(state.mappingV5.cost || {}).forEach(ck => {
+        const cm = state.mappingV5.cost[ck];
+        if (!cm) return;
+        cm.kind = normalizeGroupName(cm.kind);
+        if (cm.kind !== targetGroup) return;
+
+        if (cm.status === 'Confirmed' && cm.recipe && byRecipeCode.has(normCode(cm.recipe)) && !forceRematch) {
+          return;
+        }
+
+        const [posCodeRaw] = ck.split('¦');
+        const kPos = normCode(posCodeRaw);
+        const posMatches = kPos ? (byPosCode.get(kPos) || []) : [];
+        if (posMatches.length === 1 && (!cm.recipe || forceRematch)) {
+          const targetRec = posMatches[0];
+          cm.recipe = targetRec.code;
+          cm.confidence = 100;
+          cm.status = 'Confirmed';
+          cm.confirmedAt = new Date().toISOString();
+          cm.reason = `Khớp Item Number [${targetRec.posCode}] -> ${targetRec.code} (${targetRec.name}).`;
+          updatedCount++;
+        }
+      });
+    });
+
+    if (updatedCount > 0) {
+      syncV52Legacy();
+      saveMappings(false);
+      saveV5Mappings();
+    }
+    return { updatedCount, clearedInvalid: 0 };
+  };
+
+  // 4. Vá giao diện Mapping: chỉ Food & Beverage hiển thị dropdown chọn Recipe; Banquet/ENT/INT không chọn Recipe
+  const _origRenderMapping = renderMapping;
+  renderMapping = function() {
+    _origRenderMapping();
+    const host = document.getElementById('mappingtable');
+    if (!host) return;
+    host.querySelectorAll('select[data-um-kind]').forEach(sel => {
+      if (![...sel.options].some(o => o.value === 'INT')) {
+        const opt = document.createElement('option');
+        opt.value = 'INT';
+        opt.textContent = 'INT';
+        sel.appendChild(opt);
+      }
+      const ck = sel.dataset.umKind;
+      const cm = state.mappingV5.cost[ck] || {};
+      const kind = normalizeGroupName(cm.kind || sel.value);
+      const tr = sel.closest('tr');
+      if (!tr) return;
+      const recipeCell = tr.children[6];
+      if (!recipeCell) return;
+
+      if (RECIPE_GROUPS.has(kind)) {
+        const opts = unifiedRecipeOptions(kind, cm.recipe || '');
+        recipeCell.innerHTML = `<select data-um-recipe="${esc(ck)}">${opts}</select>`;
+        const rSel = recipeCell.querySelector('[data-um-recipe]');
+        if (rSel) {
+          rSel.onchange = () => {
+            const cur = state.mappingV5.cost[ck] || {};
+            cur.recipe = rSel.value;
+            cur.status = 'Review';
+            cur.reason = 'Đã chọn Recipe; bấm Xác nhận để lưu.';
+            state.mappingV5.cost[ck] = cur;
+            saveV5Mappings();
+          };
+        }
+      } else {
+        recipeCell.innerHTML = `<span class="badge">Không chọn Recipe (${esc(kind || 'Gói')})</span><small class="sub">Gói / dịch vụ / không có định lượng món</small>`;
+      }
+    });
+  };
+
+  // 5. Đồng bộ trực tiếp dữ liệu trình duyệt từ Phần 1 (Cost Food) & Phần 2 (Cost Beverage):
+  // Sau khi mapping & tính SL bán, nạp SL bán vào DASHBOARD (cột C/D), chuẩn hóa SUMIF và cập nhật thẳng vào TONG HOP NGUYEN VAT LIEU trong bộ nhớ trình duyệt
+  window.syncBrowserMaterialSummary = function syncBrowserMaterialSummary(kind) {
+    const srcWb = state[kind]?.wb;
+    if (!srcWb) return [];
+
+    // Bước A: Nạp số lượng bán sau mapping vào DASHBOARD (cột C với Food, cột D với Bev) ngay trên workbook trong trình duyệt
+    const dashSheet = state[kind].sheet;
+    const dashWs = srcWb.Sheets[dashSheet];
+    if (dashWs) {
+      (state[kind].items || []).forEach(it => {
+        const addr = XLSX.utils.encode_cell({ r: it.row, c: it.qtyCol });
+        const qtyVal = Number(it.outputQty || 0);
+        if (qtyVal !== 0) {
+          setCellNumberIfNotFormula(dashWs, addr, qtyVal);
+        } else {
+          setCellBlankIfNotFormula(dashWs, addr);
+        }
+      });
+    }
+
+    // Bước B: Chuẩn hóa công thức SUMIF trong TONG HOP NGUYEN VAT LIEU từ COST CHI TIET
+    syncMaterialSummarySheetFormula(srcWb, kind);
+
+    // Bước C: Tính tổng NVL xuất theo từng Mã hàng / Tên NVL từ dữ liệu đã mapping trong trình duyệt để đồng bộ giá trị vào TONG HOP NGUYEN VAT LIEU
+    const stockByCode = new Map();
+    const stockByName = new Map();
+    (state.stock || []).filter(x => x.kind === kind).forEach(x => {
+      const kCode = normCode(x.item || '');
+      const kName = norm(x.name || '');
+      if (kCode) {
+        const cur = stockByCode.get(kCode) || { qty: 0, amount: 0, unit: x.unit || '', name: x.name || '', itemCode: x.item || '' };
+        cur.qty += Number(x.required || 0);
+        cur.amount += Number(x.amount || 0);
+        if (!cur.unit && x.unit) cur.unit = x.unit;
+        stockByCode.set(kCode, cur);
+      }
+      if (kName) {
+        const curN = stockByName.get(kName) || { qty: 0, amount: 0, unit: x.unit || '', name: x.name || '', itemCode: x.item || '' };
+        curN.qty += Number(x.required || 0);
+        curN.amount += Number(x.amount || 0);
+        if (!curN.unit && x.unit) curN.unit = x.unit;
+        stockByName.set(kName, curN);
+      }
+    });
+
+    const sheetName = srcWb.SheetNames.find(s => norm(s).includes('TONG HOP NGUYEN VAT LIEU')) || state[kind].summarySheet;
+    const ws = sheetName ? srcWb.Sheets[sheetName] : null;
+    const syncedList = [];
+    const seenKeys = new Set();
+
+    if (ws) {
+      const ref = XLSX.utils.decode_range(ws['!ref'] || 'A1:D250');
+      for (let r = 1; r <= ref.e.r; r++) {
+        const rawCode = ws[XLSX.utils.encode_cell({ r, c: 1 })]?.v;
+        const rawName = ws[XLSX.utils.encode_cell({ r, c: 2 })]?.v;
+        const itemCode = String(rawCode ?? '').trim();
+        const name = String(rawName ?? '').trim();
+        if ((!itemCode && !name) || norm(name).includes('TONG CONG')) continue;
+
+        const hit = (itemCode && stockByCode.get(normCode(itemCode))) || (name && stockByName.get(norm(name))) || null;
+        const qtyAddr = XLSX.utils.encode_cell({ r, c: 3 });
+        const existingVal = num(ws[qtyAddr]?.v);
+        const hitQty = hit ? Number(hit.qty || 0) : 0;
+        const finalQty = Math.abs(hitQty) > 0 ? Number(hitQty.toFixed(4)) : Number(existingVal.toFixed(4));
+
+        // Cập nhật giá trị cached (.v) cho ô công thức SUMIF trong TONG HOP NGUYEN VAT LIEU để dữ liệu trình duyệt sẵn sàng ngay lập tức
+        if (ws[qtyAddr]) {
+          ws[qtyAddr].t = 'n';
+          ws[qtyAddr].v = finalQty;
+        } else {
+          ws[qtyAddr] = { t: 'n', v: finalQty };
+        }
+
+        const smileRef = lookupSmileReference(itemCode, name);
+        const pEntry = (itemCode && state[kind]?.priceMap?.get(normCode(itemCode))) || state[kind]?.priceMap?.get('NAME:' + norm(name));
+        const unit = hit?.unit || smileRef?.unit || pEntry?.unit || (kind === 'food' ? 'Kg' : 'gr/ml');
+        const amount = hit ? hit.amount : (finalQty * (pEntry?.price || 0));
+
+        const rowObj = {
+          itemCode: itemCode || hit?.itemCode || smileRef?.code || '',
+          name: name || hit?.name || smileRef?.name || '',
+          qty: finalQty,
+          unit,
+          amount,
+          costGroup: kind === 'food' ? 'Alacart Food' : 'Alacart Beverage'
+        };
+        syncedList.push(rowObj);
+        seenKeys.add([normCode(rowObj.itemCode), norm(rowObj.name)].join('¦'));
+      }
+    }
+
+    // Bổ sung các mã NVL phát sinh từ mapping chưa có sẵn dòng trên TONG HOP NGUYEN VAT LIEU
+    (state.stock || []).filter(x => x.kind === kind).forEach(x => {
+      const itemCode = String(x.item || '').trim();
+      const name = String(x.name || '').trim();
+      const k = [normCode(itemCode), norm(name)].join('¦');
+      if (!seenKeys.has(k) && (itemCode || name)) {
+        seenKeys.add(k);
+        syncedList.push({
+          itemCode,
+          name,
+          qty: Number(Number(x.required || 0).toFixed(4)),
+          unit: String(x.unit || '').trim() || (kind === 'food' ? 'Kg' : 'gr/ml'),
+          amount: Number(x.amount || 0),
+          costGroup: kind === 'food' ? 'Alacart Food' : 'Alacart Beverage'
+        });
+      }
+    });
+
+    state[kind].materialSummary = syncedList;
+    state[kind].materialSynced = true;
+    return syncedList;
+  }
+
+  // Hook vào runProcess() và exportTemplate() để dữ liệu trình duyệt ở Phần 1 & Phần 2 luôn được nạp vào TONG HOP NGUYEN VAT LIEU trước khi sang Phần 3
+  const _origRunProcessV7 = runProcess;
+  runProcess = function() {
+    _origRunProcessV7();
+    if (state.processed) {
+      if (state.food?.wb) syncBrowserMaterialSummary('food');
+      if (state.bev?.wb) syncBrowserMaterialSummary('bev');
+    }
+  };
+
+  const _origExportTemplateV7 = exportTemplate;
+  exportTemplate = function(kind) {
+    if (state.processed && state[kind]?.wb) {
+      syncBrowserMaterialSummary(kind);
+    }
+    _origExportTemplateV7(kind);
+  };
+
+  // Trích xuất NVL cho Phần 3 (Cost Report): đợi & lấy trực tiếp từ dữ liệu TONG HOP NGUYEN VAT LIEU đã nạp trong trình duyệt của Phần 1 & Phần 2
+  extractMaterialSummaryRows = function(wb, kind) {
+    if (!state.processed) {
+      runProcess();
+    }
+    const targetWb = wb || state[kind]?.wb;
+    if (!targetWb) return [];
+
+    // Đảm bảo dữ liệu sau mapping của Phần 1 / Phần 2 đã được nạp vào TONG HOP NGUYEN VAT LIEU trong trình duyệt
+    if (!state[kind]?.materialSynced || !Array.isArray(state[kind]?.materialSummary)) {
+      syncBrowserMaterialSummary(kind);
+    }
+
+    return (state[kind]?.materialSummary || []).filter(r => r.name || r.itemCode);
+  };
+
+  // 6. Vá đồng bộ sheet Alacart Food & Alacart Beverage trên Cost Report:
+  // Thêm cột "Mã hàng" (cột B) ngay bên trái "Tên hàng" (cột C), cập nhật khớp Mã hàng, Tên hàng, SL xuất NVL
+  syncAlacartSheetFromStock = function(wb, sheetName, kind) {
+    const ws = wb.Sheets[sheetName];
+    if (!ws) return { updatedRows: 0, totalQty: 0, totalAmount: 0, skipped: true };
+
+    const rowsOut = extractMaterialSummaryRows(state[kind]?.wb || null, kind);
+    const refRange = XLSX.utils.decode_range(ws['!ref'] || 'A1:K100');
+
+    let headerRow = 2;
+    for (let r = 0; r <= Math.min(12, refRange.e.r); r++) {
+      const vals = [];
+      for (let c = 0; c <= 8; c++) vals.push(norm(ws[XLSX.utils.encode_cell({ r, c })]?.v));
+      if (vals.includes('STT') && (vals.some(v => v.includes('TEN HANG')) || vals.some(v => v.includes('NGUYEN LIEU')))) {
+        headerRow = r;
+        break;
+      }
+    }
+    const startRow = headerRow + 1;
+
+    // Header chuẩn: Cột A = STT (0), Cột B = Mã hàng (1), Cột C = Tên hàng (2), Cột D = SL xuất (3), Cột E = ĐVT (4), Cột F = Thành tiền (5)
+    const headers = ['STT', 'Mã hàng', 'Tên hàng', 'SL xuất', 'ĐVT', 'Thành tiền', 'Diễn giải', 'Nhóm CP'];
+    headers.forEach((hText, cIdx) => {
+      const addr = XLSX.utils.encode_cell({ r: headerRow, c: cIdx });
+      if (ws[addr]?.f) return;
+      const st = ws[addr]?.s;
+      ws[addr] = { t: 's', v: hText, ...(st ? { s: st } : {}) };
+    });
+
+    let footerRow = refRange.e.r + 1;
+    for (let r = startRow; r <= refRange.e.r; r++) {
+      const aVal = norm(ws[XLSX.utils.encode_cell({ r, c: 0 })]?.v);
+      const bVal = norm(ws[XLSX.utils.encode_cell({ r, c: 1 })]?.v);
+      const cVal = norm(ws[XLSX.utils.encode_cell({ r, c: 2 })]?.v);
+      if (aVal.includes('TONG CONG') || bVal.includes('TONG CONG') || cVal.includes('TONG CONG') || aVal === 'TOTAL') {
+        footerRow = r;
+        break;
+      }
+    }
+
+    const avail = Math.max(0, footerRow - startRow);
+    if (rowsOut.length > avail) {
+      const shift = rowsOut.length - avail;
+      for (let r = refRange.e.r; r >= footerRow; r--) {
+        for (let c = 0; c <= Math.max(refRange.e.c, 10); c++) {
+          const oldAddr = XLSX.utils.encode_cell({ r, c });
+          const newAddr = XLSX.utils.encode_cell({ r: r + shift, c });
+          if (ws[oldAddr]) {
+            ws[newAddr] = JSON.parse(JSON.stringify(ws[oldAddr]));
+            if (ws[newAddr].f) {
+              ws[newAddr].f = ws[newAddr].f.replace(/(\$?[A-Z]+\$?)(\d+)/g, (m, p1, p2) => {
+                const n = parseInt(p2, 10);
+                return n >= startRow + 1 ? `${p1}${n + shift}` : m;
+              });
+            }
+            delete ws[oldAddr];
+          }
+        }
+      }
+      footerRow += shift;
+      refRange.e.r += shift;
+      refRange.e.c = Math.max(refRange.e.c, 8);
+      ws['!ref'] = XLSX.utils.encode_range(refRange);
+    }
+
+    for (let r = startRow; r < footerRow; r++) {
+      for (let c = 0; c <= 9; c++) {
+        const addr = XLSX.utils.encode_cell({ r, c });
+        if (ws[addr]?.f) continue;
+        ws[addr] = { t: 'z', ...(ws[addr]?.s ? { s: ws[addr].s } : {}) };
+      }
+    }
+
+    let totalQty = 0;
+    let totalAmount = 0;
+    const grpLabel = kind === 'food' ? 'Alacart Food' : 'Alacart Beverage';
+
+    rowsOut.forEach((item, idx) => {
+      const rIdx = startRow + idx;
+      const put = (cIdx, val, t) => {
+        const addr = XLSX.utils.encode_cell({ r: rIdx, c: cIdx });
+        if (ws[addr]?.f) return;
+        const st = ws[addr]?.s;
+        ws[addr] = (val === '' || val === null || val === undefined)
+          ? { t: 'z', ...(st ? { s: st } : {}) }
+          : { t, v: val, ...(st ? { s: st } : {}) };
+      };
+      const existingUnit = ws[XLSX.utils.encode_cell({ r: rIdx, c: 4 })]?.v;
+      const resolvedUnit = (existingUnit !== undefined && existingUnit !== null && String(existingUnit).trim() !== '')
+        ? String(existingUnit).trim()
+        : (item.unit || '');
+      put(0, idx + 1, 'n');
+      put(1, item.itemCode || '', 's');
+      put(2, item.name || '', 's');
+      put(3, Number(Number(item.qty || 0).toFixed(4)), 'n');
+      put(4, resolvedUnit, 's');
+      put(5, Math.round(item.amount || 0), 'n');
+      put(6, `Tổng hợp NVL ${grpLabel}`, 's');
+      put(7, grpLabel, 's');
+      totalQty += Number(item.qty || 0);
+      totalAmount += Number(item.amount || 0);
+    });
+
+    ws['!cols'] = ws['!cols'] || [];
+    [{ wch: 7 }, { wch: 16 }, { wch: 38 }, { wch: 14 }, { wch: 10 }, { wch: 16 }, { wch: 24 }, { wch: 18 }].forEach((cfg, i) => {
+      ws['!cols'][i] = Object.assign({}, ws['!cols'][i] || {}, cfg);
+    });
+
+    return { updatedRows: rowsOut.length, totalQty, totalAmount };
+  };
+
+  // 7. Hàm xuất tuần tự 3 file theo Bước 3 & Bước 4: (1) Template Food -> (2) Template Bev -> (3) Cost Report
+  window.exportAllReportsInOrder = function() {
+    if (!state.processed) {
+      runProcess();
+      if (!state.processed) return;
+    }
+    if (!state.food?.wb || !state.bev?.wb || !state.cost?.wb) {
+      alert('Vui lòng nạp đủ 3 file mẫu: Template Cost Food, Template Cost Beverage và Template Cost Report trước khi xuất chuỗi 3 báo cáo.');
+      return;
+    }
+    exportTemplate('food');
+    setTimeout(() => {
+      exportTemplate('bev');
+      setTimeout(() => {
+        exportCost();
+      }, 450);
+    }, 450);
+  };
+
+  // Gắn thêm nút xuất chuỗi 3 file vào trang Xuất báo cáo & thanh công cụ trên cùng
+  const outputsGrid = document.querySelector('#page-outputs .uploadgrid');
+  if (outputsGrid) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.borderColor = '#2e6dd8';
+    card.style.background = '#f4f8ff';
+    card.innerHTML = `
+      <h3>Xuất tuần tự trọn bộ 3 báo cáo (Bước 3 &amp; 4)</h3>
+      <p class="muted">Tự động chạy xử lý và xuất lần lượt: <b>1. Cost Food</b> &rarr; <b>2. Cost Beverage</b> &rarr; <b>3. Cost Report</b> (đồng bộ doanh thu + NVL Alacart kèm cột Mã hàng).</p>
+      <button class="btn success" onclick="exportAllReportsInOrder()">Xuất lần lượt 3 file báo cáo</button>
+    `;
+    outputsGrid.prepend(card);
+  }
+
+  renderMapping();
+  log('Đã kích hoạt bản vá tích hợp quy trình 4 bước & đồng bộ NVL/Mapping V7.0.5.');
+})();
+</script>
+
+</body>
+</html>
