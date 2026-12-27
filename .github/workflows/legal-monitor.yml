@@ -1,0 +1,62 @@
+name: Daily legal monitor
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 07:00 Asia/Ho_Chi_Minh
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "feature/**"
+    paths:
+      - "legal-monitor/**"
+      - "scripts/legal-monitor.mjs"
+      - "scripts/legal-monitor.test.mjs"
+      - "tools.json"
+      - ".github/workflows/legal-monitor.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finhub-legal-monitor-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test monitor and coverage
+        run: node --test scripts/legal-monitor.test.mjs
+      - name: Check configured official sources and discovery queries
+        run: node scripts/legal-monitor.mjs
+      - name: Save monitoring result and 90-run history
+        if: success()
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            node scripts/legal-monitor.mjs
+            git add legal-monitor/state.json legal-monitor/latest.json legal-monitor/history.json
+            if git diff --cached --quiet; then
+              echo "No monitoring data changes to commit."
+              exit 0
+            fi
+            git commit -m "chore: refresh daily legal monitoring status"
+            if git push; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying from latest branch head."
+            sleep 2
+          done
+          echo "Could not save legal monitoring data after 3 attempts."
+          exit 1

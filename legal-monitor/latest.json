@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "runAt": "2026-12-27T12:49:46.922Z",
+  "timezone": "UTC (07:00 Asia/Ho_Chi_Minh theo lịch GitHub Actions)",
+  "status": "ok",
+  "baseline": false,
+  "monitorMode": "public-web-discovery",
+  "confidence": "limited",
+  "summary": "Không phát hiện khác biệt trong các nguồn và truy vấn công khai đã kiểm tra. Đây không phải xác nhận đầy đủ về tình trạng hiệu lực hoặc tính tuân thủ.",
+  "coverage": {
+    "sourcesConfigured": 3,
+    "queriesConfigured": 11,
+    "successfulChecks": 12,
+    "failedChecks": 0,
+    "officialApiConnected": false,
+    "officialApiNote": "Chưa có thông tin cấp quyền/đầu mối NDXP hoặc API credentials để kết nối trực tiếp CSDLQGPL. Bing RSS chỉ là lớp phát hiện công khai dự phòng."
+  },
+  "counts": {
+    "monitoredSources": 3,
+    "successfulChecks": 12,
+    "failedChecks": 0,
+    "alerts": 0,
+    "newSearchResults": 0
+  },
+  "alerts": [],
+  "sources": [
+    {
+      "id": "tt-89-2026",
+      "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
+      "status": "content_unchanged",
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "hash": "0d6bc5ec3b49298217693379a30a7c016cddb26d2605133f315090772f19d727"
+    },
+    {
+      "id": "nd-398-2026",
+      "label": "Bộ Tài chính – thông tin Nghị định 398/2026/NĐ-CP",
+      "toolIds": [
+        "tax-return-summary"
+      ],
+      "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
+      "status": "discovery_only",
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
+    },
+    {
+      "id": "vat-policy-2027",
+      "label": "Bộ Tài chính – thông tin chính sách giảm 2% GTGT",
+      "toolIds": [
+        "opera-vat-control"
+      ],
+      "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
+      "status": "discovery_only",
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
+    }
+  ],
+  "searchResults": [],
+  "errors": []
+}

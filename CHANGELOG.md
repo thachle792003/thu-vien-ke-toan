@@ -1,5 +1,24 @@
 # Lịch sử phiên bản FinHub
 
+## [1.4.1] — 2026-12-27
+- Mở rộng danh mục rà soát pháp lý đủ 13 công cụ; phân biệt căn cứ đã nhận diện, có khả năng chịu tác động và chưa rà soát đầy đủ.
+- Bổ sung inventory căn cứ/nhóm chủ đề pháp lý theo từng công cụ; không mặc định công cụ chưa rà soát là không có căn cứ pháp lý.
+- Nâng cấp trạng thái giám sát: ghi rõ phạm vi kiểm tra, số lượt thành công/thất bại và giới hạn do chưa kết nối API CSDLQGPL.
+- Phân biệt thay đổi nội dung trang nguồn với thay đổi pháp luật; kết quả tìm kiếm chỉ là tín hiệu cần xác minh.
+- Bổ sung cảnh báo khi truy vấn phát hiện bị lỗi và lưu lịch sử 90 lần chạy gần nhất.
+- Mở rộng kiểm thử parser, domain chính thức, inventory 13 công cụ và giao diện cảnh báo.
+
+
+## [1.4.0] — 2026-12-27
+- Thu gọn thống kê đầu trang thành một dòng tổng số công cụ; bỏ hai thẻ thống kê còn lại.
+- Bỏ khu vực “Dùng gần đây” và “Bộ lối tắt theo ca việc” khỏi giao diện.
+- Thêm góc “Rà soát pháp lý” dạng thu gọn, liệt kê công cụ thuế/VAT đã khai báo căn cứ pháp lý.
+- GitHub Actions tự chạy lúc 07:00 hằng ngày (giờ Việt Nam), kiểm tra thay đổi nội dung tại các trang nguồn chính thức đã khai báo và tìm kết quả mới từ nguồn pháp luật chính thức theo nhóm văn bản/lĩnh vực.
+- Tự cập nhật trạng thái, thời điểm kiểm tra, cảnh báo thay đổi, kết quả mới và lỗi truy cập nguồn vào `legal-monitor/latest.json` để website hiển thị.
+- Lưu dấu vết so sánh giữa các lần chạy trong `legal-monitor/state.json`; có thể chạy lại thủ công bằng workflow_dispatch.
+- Cảnh báo là tín hiệu sàng lọc, không phải kết luận pháp lý hoặc bảo đảm phát hiện toàn bộ văn bản mới; người dùng vẫn cần xác minh văn bản gốc, hiệu lực và tác động đến công thức/mẫu/mapping.
+- Giữ nguyên 13 công cụ, thao tác mở/tải/hướng dẫn trong chi tiết và Dark Mode.
+
 ## [1.3.0] — 2026-12-27
 - Thêm mục “Dùng gần đây”, lưu tối đa 5 công cụ mở gần nhất trên thiết bị.
 - Thêm phím tắt `/` và `Ctrl + K` để chuyển nhanh đến ô tìm kiếm.

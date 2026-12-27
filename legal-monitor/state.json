@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "tt-89-2026": {
+      "hash": "0d6bc5ec3b49298217693379a30a7c016cddb26d2605133f315090772f19d727",
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
+      "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC"
+    },
+    "nd-398-2026": {
+      "hash": "7980e2c798a2375c7f7586ab2499587f06ce16530205eb929719daa249d808f3",
+      "checkedAt": "2026-12-27T12:38:07.602Z",
+      "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
+      "label": "Bộ Tài chính – thông tin Nghị định 398/2026/NĐ-CP"
+    },
+    "vat-policy-2027": {
+      "hash": "7980e2c798a2375c7f7586ab2499587f06ce16530205eb929719daa249d808f3",
+      "checkedAt": "2026-12-27T12:38:07.602Z",
+      "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
+      "label": "Bộ Tài chính – thông tin chính sách giảm 2% GTGT"
+    }
+  },
+  "queries": {
+    "q-tt89": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-nd398": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-nq43": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-tncn": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-vat": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-tt78-nd123": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-tt99": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-payroll": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-hotel-vat": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-accounting": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    },
+    "q-file-privacy": {
+      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "seenUrls": []
+    }
+  },
+  "lastRunAt": "2026-12-27T12:49:46.922Z",
+  "lastStatus": "ok"
+}
