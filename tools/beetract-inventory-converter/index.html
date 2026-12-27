@@ -98,6 +98,10 @@
             <i data-lucide="sparkles" class="w-4 h-4 text-sky-600"></i>
             Thử với dữ liệu mẫu Beetract
           </button>
+          <button id="btnDownloadSample" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-medium transition">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            Tải mẫu Excel để điền
+          </button>
         </div>
       </div>
 
@@ -416,6 +420,7 @@
       fileInput: document.getElementById('fileInput'),
       btnBrowse: document.getElementById('btnBrowse'),
       btnLoadDemo: document.getElementById('btnLoadDemo'),
+      btnDownloadSample: document.getElementById('btnDownloadSample'),
       fileInfoBar: document.getElementById('fileInfoBar'),
       infoFileName: document.getElementById('infoFileName'),
       infoRowCount: document.getElementById('infoRowCount'),
@@ -2216,6 +2221,54 @@
       await processAllImages();
     }
 
+    async function downloadBeetractTemplate() {
+      const wb = new ExcelJS.Workbook();
+      wb.creator = 'FinHub · Beetract Inventory Converter';
+      wb.subject = 'Mẫu cấu trúc dữ liệu kiểm kê xuất từ Beetract';
+      const ws = wb.addWorksheet('Sheet1');
+      const headers = [
+        'STT', 'Hình Ảnh', 'Asset Id', 'Mã Vạch', 'Tên', 'Mã Tình Trạng',
+        'Tên Tình Trạng', 'Số Lượng', 'Loại Tài Sản', 'Mã Vị Trí', 'Tên Vị Trí',
+        'Mã Danh Mục', 'Danh Mục', 'Mã Phòng Ban', 'Tên Phòng Ban',
+        'Mã Nhà Cung Cấp', 'Tên Nhà Cung Cấp', 'Đã In Nhãn'
+      ];
+      ws.addRow(headers);
+      const header = ws.getRow(1);
+      header.height = 28;
+      header.eachCell(cell => {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF2ACAEA' } };
+        cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF000000' } };
+        cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+      });
+      ws.columns = headers.map((h, i) => ({ header: h, key: 'c' + i, width: i === 4 || i === 10 || i === 14 ? 30 : 18 }));
+      ws.views = [{ state: 'frozen', ySplit: 1 }];
+      ws.autoFilter = { from: 'A1', to: 'R1' };
+      const guide = wb.addWorksheet('HUONG_DAN');
+      [
+        ['HƯỚNG DẪN SỬ DỤNG MẪU BEETRACT'],
+        ['Mục đích', 'Mẫu minh họa 18 cột dữ liệu mà công cụ nhận diện trong file Excel.'],
+        ['Dữ liệu chính thức', 'Ưu tiên tải file xuất trực tiếp từ Beetract; mẫu này chỉ hỗ trợ chuẩn bị và kiểm thử cấu trúc.'],
+        ['Không thay đổi', 'Không đổi tên sheet Sheet1, không đổi tên 18 cột tiêu đề.'],
+        ['Mã định danh', 'Giữ Asset Id, Mã Vạch, Mã Vị Trí, Mã Danh Mục, Mã Phòng Ban và Mã Nhà Cung Cấp ở dạng Text nếu có số 0 đầu.'],
+        ['Số lượng', 'Nhập Số Lượng dưới dạng số.'],
+        ['Hình ảnh', 'Cột Hình Ảnh có thể để trống hoặc điền URL ảnh hợp lệ.']
+      ].forEach(row => guide.addRow(row));
+      guide.columns = [{ width: 24 }, { width: 100 }];
+      guide.getRow(1).font = { bold: true, size: 14 };
+      guide.views = [{ state: 'frozen', ySplit: 1 }];
+      const buffer = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Mau_nhap_du_lieu_Beetract.xlsx';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('Đã tạo mẫu Excel Beetract. Với kiểm kê chính thức, hãy ưu tiên file xuất trực tiếp từ Beetract.', 'success');
+    }
+
     function resetApp() {
       state.fileName = '';
       state.rawBuffer = null;
@@ -2247,6 +2300,13 @@
     el.btnLoadDemo.addEventListener('click', (e) => {
       e.stopPropagation();
       loadDemoWorkbook();
+    });
+    el.btnDownloadSample.addEventListener('click', (e) => {
+      e.stopPropagation();
+      downloadBeetractTemplate().catch(err => {
+        console.error(err);
+        showToast('Không thể tạo mẫu Excel: ' + err.message, 'error');
+      });
     });
     el.dropZone.addEventListener('click', () => el.fileInput.click());
     el.fileInput.addEventListener('change', async (e) => {

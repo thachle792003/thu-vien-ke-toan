@@ -1,9 +1,9 @@
 {
   "name": "FinHub",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "releaseDate": "2026-12-27",
   "baselineVersion": "1.0.0",
   "baselineCommit": "99ae633d6386a5688b78d06ee02bda9d2e29c6fd",
-  "releaseType": "minor",
-  "notes": "Tối ưu trải nghiệm người mới: chọn công việc, tên công cụ tiếng Việt, mô tả trực tiếp và hướng dẫn lựa chọn."
+  "releaseType": "patch",
+  "notes": "Bổ sung tải file mẫu tham khảo và mẫu nhập liệu cho các công cụ có cấu trúc đầu vào đặc thù; rà soát cú pháp JavaScript của 13 công cụ."
 }
