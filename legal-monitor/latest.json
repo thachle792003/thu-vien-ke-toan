@@ -1,13 +1,23 @@
 {
-  "schemaVersion": 1,
-  "runAt": "2026-12-27T12:39:21.374Z",
-  "timezone": "UTC (07:00 giờ Việt Nam theo lịch chạy)",
+  "schemaVersion": 2,
+  "runAt": "2026-12-27T12:46:51.977Z",
+  "timezone": "UTC (07:00 Asia/Ho_Chi_Minh theo lịch GitHub Actions)",
   "status": "ok",
   "baseline": false,
-  "summary": "Không phát hiện khác biệt trên các nguồn và kết quả tìm kiếm đã theo dõi trong lần chạy này. Đây không phải kết luận pháp lý rằng mọi công cụ đều tuân thủ.",
+  "monitorMode": "public-web-discovery",
+  "confidence": "limited",
+  "summary": "Không phát hiện khác biệt trong các nguồn và truy vấn công khai đã kiểm tra. Đây không phải xác nhận đầy đủ về tình trạng hiệu lực hoặc tính tuân thủ.",
+  "coverage": {
+    "sourcesConfigured": 3,
+    "queriesConfigured": 10,
+    "successfulChecks": 11,
+    "failedChecks": 0,
+    "officialApiConnected": false,
+    "officialApiNote": "Chưa có thông tin cấp quyền/đầu mối NDXP hoặc API credentials để kết nối trực tiếp CSDLQGPL. Bing RSS chỉ là lớp phát hiện công khai dự phòng."
+  },
   "counts": {
     "monitoredSources": 3,
-    "successfulChecks": 6,
+    "successfulChecks": 11,
     "failedChecks": 0,
     "alerts": 0,
     "newSearchResults": 0
@@ -22,8 +32,8 @@
         "tax-return-summary"
       ],
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
-      "status": "unchanged",
-      "checkedAt": "2026-12-27T12:39:21.374Z",
+      "status": "content_unchanged",
+      "checkedAt": "2026-12-27T12:46:51.977Z",
       "hash": "0d6bc5ec3b49298217693379a30a7c016cddb26d2605133f315090772f19d727"
     },
     {
@@ -33,9 +43,9 @@
         "tax-return-summary"
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
-      "status": "search_only",
-      "checkedAt": "2026-12-27T12:39:21.374Z",
-      "note": "Trang thông tin hiện được theo dõi qua truy vấn tìm kiếm chính thức; không so sánh hash trang vì phản hồi web có thể chỉ là shell ứng dụng động."
+      "status": "discovery_only",
+      "checkedAt": "2026-12-27T12:46:51.977Z",
+      "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     },
     {
       "id": "vat-policy-2027",
@@ -44,9 +54,9 @@
         "opera-vat-control"
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
-      "status": "search_only",
-      "checkedAt": "2026-12-27T12:39:21.374Z",
-      "note": "Trang thông tin hiện được theo dõi qua truy vấn tìm kiếm chính thức; không so sánh hash trang vì phản hồi web có thể chỉ là shell ứng dụng động."
+      "status": "discovery_only",
+      "checkedAt": "2026-12-27T12:46:51.977Z",
+      "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     }
   ],
   "searchResults": [],
