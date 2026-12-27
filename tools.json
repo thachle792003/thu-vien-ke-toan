@@ -1,10 +1,12 @@
 [
   {
-    "name": "Index",
-    "group": "Chung",
+    "name": "SMART QUERY",
+    "group": "Công cụ dữ liệu",
     "version": "",
     "ext": ".html",
     "filename": "index.html",
-    "path": "./tools/smart-query/index.html"
+    "path": "./tools/smart-query/index.html",
+    "desc": "SMART QUERY — CÔNG NGHỆ LƯỜI NHÁT",
+    "icon": "SQ"
   }
 ]
