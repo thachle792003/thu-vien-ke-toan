@@ -59,6 +59,14 @@ html.dark .login-screen{background:radial-gradient(circle at 12% 10%,#172554 0,t
 .legal-check{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:5px;padding:5px 7px;font-size:9px}
 .legal-check.done{border-color:color-mix(in srgb,var(--green) 45%,var(--line));color:var(--green)}
 @media(max-width:680px){.library-toolbar{align-items:flex-start}.legal-review{max-width:75%}.legal-review>summary{align-items:flex-start;flex-direction:column;gap:2px}}
+
+.legal-monitor-last-run{font-size:10px;line-height:1.5;padding:7px 8px;border-radius:5px;background:var(--panel2);margin-bottom:8px;color:var(--muted)}
+.legal-monitor-last-run.ok{color:var(--green)}.legal-monitor-last-run.warning{color:#9a6700}.legal-monitor-last-run.danger{color:var(--red)}
+.legal-review-status.ok{color:var(--green)}.legal-review-status.warning{color:#9a6700}.legal-review-status.danger{color:var(--red)}.legal-review-status.muted{color:var(--muted)}
+.legal-monitor-alert{font-size:10px;line-height:1.45;border-left:3px solid #9a6700;background:var(--panel2);padding:7px 8px;margin-top:6px}
+.legal-monitor-alert.danger{border-left-color:var(--red)}.legal-monitor-alert a,.legal-monitor-result a{color:var(--blue);text-decoration:none}
+.legal-monitor-alert a{display:inline-block;margin-top:3px}.legal-monitor-result{font-size:10px;margin-top:6px;display:grid;gap:2px}.legal-monitor-result small{color:var(--muted)}
+.legal-monitor-foot{margin-top:9px!important}
 </style>
 </head>
 <body>
@@ -91,8 +99,10 @@ html.dark .login-screen{background:radial-gradient(circle at 12% 10%,#172554 0,t
         <details id="legalReviewPanel" class="legal-review">
           <summary><span class="legal-review-title">Rà soát pháp lý</span><span id="legalReviewCount" class="legal-review-count">Đang tải...</span></summary>
           <div class="legal-review-body">
-            <p class="legal-review-note">Checklist nhắc rà soát hằng ngày. Mở nguồn chính thức, kiểm tra hiệu lực văn bản, sau đó đối chiếu biểu mẫu, mapping, công thức và logic trong công cụ. Trạng thái chỉ được ghi nhận khi bạn xác nhận; FinHub không tự động kết luận công cụ đã tuân thủ pháp luật.</p>
+            <p class="legal-review-note">FinHub tự chạy kiểm tra mỗi ngày lúc 07:00 (giờ Việt Nam), theo dõi thay đổi tại các trang nguồn đã khai báo và tìm kết quả mới trên các nguồn pháp luật chính thức. Cảnh báo là tín hiệu cần kiểm tra văn bản gốc và đối chiếu lại công cụ; không tự kết luận công cụ tuân thủ. Nếu nguồn lỗi, hệ thống sẽ báo không kiểm tra được thay vì báo an toàn.</p>
+            <div id="legalMonitorLastRun" class="legal-monitor-last-run">Đang tải kết quả kiểm tra tự động...</div>
             <div id="legalReviewList" class="legal-review-list"><p class="muted">Đang tải danh sách...</p></div>
+            <p class="legal-review-note legal-monitor-foot">Lưu ý: theo dõi trang nguồn và kết quả tìm kiếm không bảo đảm phát hiện mọi văn bản mới. Cần xác minh trên Cơ sở dữ liệu quốc gia về pháp luật và Công báo trước khi cập nhật nghiệp vụ.</p>
           </div>
         </details>
       </div>
@@ -108,7 +118,7 @@ html.dark .login-screen{background:radial-gradient(circle at 12% 10%,#172554 0,t
 <script>
 /* FinHub UI – GitHub Pages, không yêu cầu tài khoản đăng nhập. */
 const FAV_KEY='finhub_favorites_v1', THEME_KEY='finhub_dark_v1', PROFILE_KEY='finhub_profile_v1', RECENT_KEY='finhub_recent_v1', WORKSETS_KEY='finhub_worksets_v1', BACKUP_KEY='finhub_last_backup_v1', BACKUP_DISMISS_KEY='finhub_backup_dismiss_v1', LEGAL_REVIEW_KEY='finhub_legal_review_daily_v1';
-let tools=[], guides=[], favorites=read(FAV_KEY,[]), profile=read(PROFILE_KEY,{name:'Pin',image:''}), recentTools=read(RECENT_KEY,[]), workSets=read(WORKSETS_KEY,[]), editingWorkSetId=null, activeView='all', activeGroup='Tất cả', activeTaskFilter=null, toastTimer;const CATEGORY_ORDER=['Doanh Thu','Chi Phí','Đối Chiếu','Báo Cáo','Khác'];const expandedCategories=new Set();
+let tools=[], guides=[], legalMonitorData=null, favorites=read(FAV_KEY,[]), profile=read(PROFILE_KEY,{name:'Pin',image:''}), recentTools=read(RECENT_KEY,[]), workSets=read(WORKSETS_KEY,[]), editingWorkSetId=null, activeView='all', activeGroup='Tất cả', activeTaskFilter=null, toastTimer;const CATEGORY_ORDER=['Doanh Thu','Chi Phí','Đối Chiếu','Báo Cáo','Khác'];const expandedCategories=new Set();
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function notify(s){const t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2200)}
@@ -118,32 +128,45 @@ function openToolLink(id){if(!tools.some(t=>toolKey(t)===id))return;recordRecent
 function renderRecentTools(){const box=document.getElementById('recentList');if(!box)return;const list=recentTools.map(id=>tools.find(t=>toolKey(t)===id)).filter(Boolean);box.innerHTML=list.length?list.map(t=>'<button type="button" class="recent-item" data-recent="'+escapeAttr(toolKey(t))+'">'+escapeHtml(t.displayName||t.name)+'</button>').join(''):'<p class="recent-empty">Chưa có lịch sử mở công cụ.</p>';box.querySelectorAll('[data-recent]').forEach(b=>b.onclick=()=>openToolLink(b.dataset.recent))}
 function updateBackupReminder(){const box=document.getElementById('backupReminder');if(!box)return;const last=Number(read(BACKUP_KEY,0)),dismissed=Number(read(BACKUP_DISMISS_KEY,0)),now=Date.now();const shouldShow=favorites.length>=5&&now-last>30*86400000&&now>dismissed;box.classList.toggle('hidden',!shouldShow)}
 document.getElementById('backupNowBtn').onclick=()=>document.getElementById('exportSettingsBtn').click();document.getElementById('dismissBackupBtn').onclick=()=>{write(BACKUP_DISMISS_KEY,Date.now()+7*86400000);updateBackupReminder()};
-async function loadTools(){const grid=document.getElementById('toolGrid');try{const r=await fetch('./tools.json?ts='+Date.now());if(!r.ok)throw Error('tools.json không truy cập được');const data=await r.json();if(!Array.isArray(data))throw Error('Sai định dạng tools.json');tools=data;renderLegalReview();updateBackupReminder();const migrated=favorites.map(k=>{const matches=tools.filter(t=>t.filename===k);return matches.length===1?(matches[0].id||matches[0].path||k):k});if(JSON.stringify(migrated)!==JSON.stringify(favorites)){favorites=migrated;write(FAV_KEY,favorites)}render()}catch(e){tools=[];grid.innerHTML='<div class="empty"><strong>Chưa tải được danh sách công cụ</strong><p>Kiểm tra file tools.json và đường dẫn triển khai GitHub Pages.</p></div>';updateStats()}}
+async function loadTools(){const grid=document.getElementById('toolGrid');try{const r=await fetch('./tools.json?ts='+Date.now());if(!r.ok)throw Error('tools.json không truy cập được');const data=await r.json();if(!Array.isArray(data))throw Error('Sai định dạng tools.json');tools=data;loadLegalMonitor();updateBackupReminder();const migrated=favorites.map(k=>{const matches=tools.filter(t=>t.filename===k);return matches.length===1?(matches[0].id||matches[0].path||k):k});if(JSON.stringify(migrated)!==JSON.stringify(favorites)){favorites=migrated;write(FAV_KEY,favorites)}render()}catch(e){tools=[];grid.innerHTML='<div class="empty"><strong>Chưa tải được danh sách công cụ</strong><p>Kiểm tra file tools.json và đường dẫn triển khai GitHub Pages.</p></div>';updateStats()}}
 function loadGuides(){fetch('./guides.json?ts='+Date.now()).then(r=>{if(!r.ok)throw Error('guides.json không truy cập được');return r.json()}).then(data=>{guides=Array.isArray(data.guides)?data.guides:[];render()}).catch(()=>{guides=[];render()})}
 function updateStats(){document.getElementById('totalCount').textContent=tools.length||'—'}
 
-function localDateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+async function loadLegalMonitor(){
+ try{const r=await fetch('./legal-monitor/latest.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);legalMonitorData=await r.json()}
+ catch(e){legalMonitorData={status:'error',runAt:null,summary:'Không tải được dữ liệu giám sát pháp lý: '+e.message,alerts:[],sources:[],searchResults:[],errors:[{message:e.message}]}}
+ renderLegalReview();
+}
+function formatLegalDate(value){
+ if(!value)return 'Chưa có dữ liệu';
+ const d=new Date(value);return Number.isNaN(d.getTime())?value:d.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
+}
 function renderLegalReview(){
- const box=document.getElementById('legalReviewList'),count=document.getElementById('legalReviewCount');
- if(!box||!count)return;
+ const box=document.getElementById('legalReviewList'),count=document.getElementById('legalReviewCount'),last=document.getElementById('legalMonitorLastRun');
+ if(!box||!count||!last)return;
  const items=tools.filter(t=>t.legalReviewRequired===true&&Array.isArray(t.policySources)&&t.policySources.length);
- const today=localDateKey(),state=read(LEGAL_REVIEW_KEY,{});
- if(!items.length){count.textContent='Chưa khai báo căn cứ';box.innerHTML='<p class="muted">Chưa có công cụ nào được khai báo căn cứ pháp lý để theo dõi.</p>';return}
- const pending=items.filter(t=>{const s=state[t.id]||{};return s.sourceDate!==today||s.logicDate!==today}).length;
- count.textContent=pending?pending+' công cụ cần rà soát hôm nay':items.length+' công cụ đã xác nhận hôm nay';
+ const data=legalMonitorData;
+ if(!data){count.textContent='Chưa có dữ liệu';last.textContent='Chưa tải được trạng thái giám sát.';box.innerHTML='<p class="muted">Không có dữ liệu giám sát.</p>';return}
+ const statusText={ok:'Không phát hiện thay đổi trên nguồn đang theo dõi',warning:'Có cảnh báo cần kiểm tra',partial:'Kiểm tra chưa đầy đủ – có nguồn lỗi',error:'Không thể hoàn tất kiểm tra',pending:'Chưa có lần kiểm tra tự động đầu tiên'};
+ const statusClass={ok:'ok',warning:'warning',partial:'danger',error:'danger',pending:'muted'};
+ const status=data.status||'pending';
+ last.className='legal-monitor-last-run '+(statusClass[status]||'muted');
+ last.textContent=(statusText[status]||'Trạng thái chưa xác định')+' · Lần chạy: '+formatLegalDate(data.runAt)+' · '+(data.summary||'');
+ const alerts=Array.isArray(data.alerts)?data.alerts:[];
+ count.textContent=alerts.length?alerts.length+' cảnh báo cần xem':status==='ok'?'Đã kiểm tra hôm nay':statusText[status]||'Chưa có dữ liệu';
+ if(!items.length){box.innerHTML='<p class="muted">Chưa khai báo công cụ theo dõi pháp lý.</p>';return}
  box.innerHTML=items.map(t=>{
-  const s=state[t.id]||{},sourceDone=s.sourceDate===today,logicDone=s.logicDate===today;
-  const links=t.policySources.map(x=>'<a href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.label||'Nguồn pháp luật')+' ↗</a>').join('<span class="legal-sep"> · </span>');
-  return '<article class="legal-review-item"><div class="legal-review-item-head"><strong>'+escapeHtml(t.displayName||t.name)+'</strong><span class="legal-review-status '+(sourceDone&&logicDone?'done':'')+'">'+(sourceDone&&logicDone?'Đã rà soát hôm nay':'Cần rà soát')+'</span></div><div class="legal-review-sources">'+links+'</div><div class="legal-review-meta">Ngày tra cứu nguồn tham chiếu: '+escapeHtml(t.policySourcesCheckedAt||'Chưa ghi nhận')+'</div><div class="legal-review-checks"><button type="button" class="legal-check '+(sourceDone?'done':'')+'" data-legal-check="'+escapeAttr(t.id)+'" data-legal-kind="source" aria-pressed="'+sourceDone+'">'+(sourceDone?'✓ Đã kiểm tra văn bản hôm nay':'1. Xác nhận đã kiểm tra văn bản')+'</button><button type="button" class="legal-check '+(logicDone?'done':'')+'" data-legal-check="'+escapeAttr(t.id)+'" data-legal-kind="logic" aria-pressed="'+logicDone+'">'+(logicDone?'✓ Đã đối chiếu công cụ hôm nay':'2. Xác nhận đã đối chiếu công cụ')+'</button></div></article>';
+  const related=alerts.filter(a=>(a.toolIds||[]).includes(t.id));
+  const unavailable=related.some(a=>a.type==='source_unavailable');
+  const level=unavailable?'danger':related.length?'warning':status==='ok'?'ok':status==='warning'?'warning':'muted';
+  const label=unavailable?'Nguồn không truy cập được':related.length?'Có thay đổi / kết quả mới':status==='ok'?'Chưa phát hiện thay đổi':status==='pending'?'Chờ lần chạy đầu tiên':'Chưa kiểm tra đầy đủ';
+  const links=(t.policySources||[]).map(x=>'<a href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.label||'Nguồn chính sách')+' ↗</a>').join('<span class="legal-sep"> · </span>');
+  const alertHtml=related.map(a=>'<div class="legal-monitor-alert '+(a.severity==='danger'?'danger':'warning')+'"><strong>'+escapeHtml(a.title||'Cảnh báo')+'</strong><div>'+escapeHtml(a.detail||'Cần kiểm tra văn bản gốc.')+'</div>'+(a.url?'<a href="'+escapeAttr(a.url)+'" target="_blank" rel="noopener noreferrer">Mở kết quả nguồn ↗</a>':'')+'</div>').join('');
+  const fresh=(data.searchResults||[]).filter(x=>(x.toolIds||[]).includes(t.id)&&x.isNew).slice(0,3);
+  const freshHtml=fresh.map(x=>'<div class="legal-monitor-result"><a href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.title)+' ↗</a><small>'+escapeHtml(x.pubDate||'Kết quả mới')+'</small></div>').join('');
+  return '<article class="legal-review-item"><div class="legal-review-item-head"><strong>'+escapeHtml(t.displayName||t.name)+'</strong><span class="legal-review-status '+level+'">'+label+'</span></div><div class="legal-review-sources">'+links+'</div><div class="legal-review-meta">Nguồn tham chiếu khai báo: '+escapeHtml(t.policySourcesCheckedAt||'Chưa ghi nhận')+'</div>'+alertHtml+freshHtml+'</article>';
  }).join('');
 }
-document.getElementById('legalReviewList').addEventListener('click',e=>{
- const b=e.target.closest('[data-legal-check]');if(!b)return;
- const id=b.dataset.legalCheck,kind=b.dataset.legalKind,today=localDateKey(),state=read(LEGAL_REVIEW_KEY,{});
- state[id]=state[id]||{};
- state[id][kind==='source'?'sourceDate':'logicDate']=today;
- write(LEGAL_REVIEW_KEY,state);renderLegalReview();
-});
 
 function renderFilters(){const box=document.getElementById('groupFilters');if(activeView!=='guide'){box.classList.add('hidden');box.innerHTML='';return}box.classList.remove('hidden');const groups=['Tất cả',...new Set(tools.map(t=>t.group||'Chung'))];box.innerHTML=groups.map(g=>'<button class="chip '+(g===activeGroup?'active':'')+'" data-group="'+escapeAttr(g)+'">'+escapeHtml(g)+'</button>').join('');box.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;render()})}
 function renderToolGroups(list,q){const grid=document.getElementById('toolGrid');grid.className='tool-grid';if(!list.length){grid.innerHTML='<div class="empty"><strong>Không tìm thấy công cụ phù hợp</strong><p>Thử thay đổi từ khóa hoặc nhóm nghiệp vụ.</p></div>';return}const groups=CATEGORY_ORDER.map(category=>({category,items:list.filter(t=>(t.category||'Khác')===category)})).filter(g=>g.items.length);document.getElementById('resultCount').textContent=list.length+' công cụ · '+groups.length+' nhóm';grid.innerHTML=groups.map(({category,items})=>{const expanded=expandedCategories.has(category)||!!q;return '<section class="category-group"><button class="category-toggle" data-category="'+escapeAttr(category)+'" aria-expanded="'+expanded+'" type="button"><span class="category-name">'+escapeHtml(category)+'</span><span class="category-count">'+items.length+' công cụ</span><span class="category-chevron">›</span></button><div class="category-items '+(expanded?'':'hidden')+'">'+items.map(t=>{const id=toolKey(t),fav=favorites.includes(id),version=(t.version||'').trim(),versionBadge=version?'<span class="tool-version">'+escapeHtml(version)+'</span>':'',newBadge=t.releaseBadge?'<span class="new-badge">'+escapeHtml(t.releaseBadge)+'</span>':'';return '<article class="tool-entry"><div class="tool-row"><div class="tool-identity"><div class="tool-icon">'+(t.image?'<svg viewBox="0 0 64 64"><use href="'+escapeAttr(t.image)+'"></use></svg>':escapeHtml(t.icon||'T'))+'</div><div class="tool-labels"><button class="tool-name-toggle" type="button" data-tool-toggle="'+escapeAttr(id)+'" aria-expanded="false">'+escapeHtml(t.displayName||t.name)+newBadge+'</button><span class="tool-original-name">'+escapeHtml(t.name)+'</span><span class="tool-short-desc">'+escapeHtml(t.desc||'')+'</span></div>'+versionBadge+'</div><button class="icon-btn fav-toggle" data-id="'+escapeAttr(id)+'" type="button">'+(fav?'★':'☆')+'</button></div><div class="tool-detail hidden" data-tool-detail="'+escapeAttr(id)+'"><p>'+escapeHtml(t.desc||'')+'</p><div class="tool-detail-meta">Nhóm chi tiết: '+escapeHtml(t.group||'Chưa phân loại')+(version?' · Phiên bản: '+escapeHtml(version):'')+'</div><div class="tool-detail-meta">Cập nhật nghiệp vụ: '+escapeHtml(t.lastReviewedAt||'Chưa xác minh')+' · Căn cứ pháp lý: '+escapeHtml(t.legalBasisStatus||'Chưa rà soát độc lập')+'</div>'+(t.policySourcesCheckedAt?'<div class="legal-source">Nguồn chính sách liên quan tra cứu: '+escapeHtml(t.policySourcesCheckedAt)+'</div>'+(t.policySources||[]).map(x=>'<div class="legal-source">· <a href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.label||'Nguồn chính thức')+' ↗</a></div>').join(''):'')+(t.policyReviewStatus?'<div class="legal-source">'+escapeHtml(t.policyReviewStatus)+'</div>':'')+(t.policyNote?'<div class="legal-source">'+escapeHtml(t.policyNote)+'</div>':'')+'<div class="tool-actions"><a class="open-link" data-open-tool="'+escapeAttr(id)+'" href="./session.html?id='+encodeURIComponent(id)+'">Mở công cụ →</a><a class="download-link" href="'+escapeAttr(t.path)+'" download>Tải HTML ↓</a><button class="guide-open" data-guide-action="'+escapeAttr(id)+'" type="button">Hướng dẫn</button></div></div></article>'}).join('')+'</div></section>'}).join('');grid.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{const c=b.dataset.category;expandedCategories.has(c)?expandedCategories.delete(c):expandedCategories.add(c);render()});grid.querySelectorAll('[data-tool-toggle]').forEach(b=>b.onclick=()=>{const d=grid.querySelector('[data-tool-detail="'+CSS.escape(b.dataset.toolToggle)+'"]');if(!d)return;const open=d.classList.contains('hidden');d.classList.toggle('hidden',!open);b.setAttribute('aria-expanded',String(open))});grid.querySelectorAll('[data-guide-action]').forEach(b=>b.onclick=()=>openGuide(b.dataset.guideAction));grid.querySelectorAll('.fav-toggle').forEach(b=>b.onclick=()=>{const id=b.dataset.id;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];write(FAV_KEY,favorites);render();updateBackupReminder()});grid.querySelectorAll('[data-open-tool]').forEach(a=>a.addEventListener('click',()=>{recordRecentTool(a.dataset.openTool);trackEvent('open_tool',{tool_id:a.dataset.openTool})}))}
