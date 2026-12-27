@@ -29,7 +29,9 @@
       ],
       "label": "Bộ Tài chính – thông tin Nghị định 398/2026/NĐ-CP",
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
-      "kind": "official-policy"
+      "kind": "official-policy",
+      "snapshot": false,
+      "monitorNote": "Trang thông tin hiện được theo dõi qua truy vấn tìm kiếm chính thức; không so sánh hash trang vì phản hồi web có thể chỉ là shell ứng dụng động."
     },
     {
       "id": "vat-policy-2027",
@@ -38,7 +40,9 @@
       ],
       "label": "Bộ Tài chính – thông tin chính sách giảm 2% GTGT",
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
-      "kind": "official-policy"
+      "kind": "official-policy",
+      "snapshot": false,
+      "monitorNote": "Trang thông tin hiện được theo dõi qua truy vấn tìm kiếm chính thức; không so sánh hash trang vì phản hồi web có thể chỉ là shell ứng dụng động."
     }
   ],
   "queries": [
