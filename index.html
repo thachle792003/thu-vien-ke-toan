@@ -103,6 +103,7 @@ function setTheme(dark){document.documentElement.classList.toggle('dark',dark);w
 document.getElementById('themeBtn').onclick=()=>setTheme(!document.documentElement.classList.contains('dark'));
 document.getElementById('logoutBtn').onclick=logout;
 setTheme(read(THEME_KEY,false));
+showApp();
 </script>
 </body>
 </html>
