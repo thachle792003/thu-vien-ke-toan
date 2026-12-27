@@ -1,9 +1,9 @@
 {
   "name": "FinHub",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "releaseDate": "2026-12-27",
   "baselineVersion": "1.0.0",
   "baselineCommit": "99ae633d6386a5688b78d06ee02bda9d2e29c6fd",
   "releaseType": "minor",
-  "notes": "Loại bỏ khu vực gợi ý công việc không cần thiết; chuẩn hóa 15 công cụ vào 5 nhóm nghiệp vụ; đồng bộ kiểm thử và quy trình CI."
+  "notes": "Bổ sung trang Cài đặt và quy trình nạp file/thư mục lên GitHub qua Git Data API; mặc định tạo nhánh import và hỗ trợ Pull Request; token không nằm trong mã nguồn."
 }
