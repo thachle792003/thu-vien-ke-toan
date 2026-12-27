@@ -1,9 +1,9 @@
 {
   "name": "FinHub",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "releaseDate": "2026-12-27",
   "baselineVersion": "1.0.0",
   "baselineCommit": "99ae633d6386a5688b78d06ee02bda9d2e29c6fd",
   "releaseType": "minor",
-  "notes": "Gom nhóm công cụ, metadata, sao lưu thiết lập, PWA cơ bản và cấu hình tích hợp tùy chọn."
+  "notes": "Tối ưu trải nghiệm người mới: chọn công việc, tên công cụ tiếng Việt, mô tả trực tiếp và hướng dẫn lựa chọn."
 }
