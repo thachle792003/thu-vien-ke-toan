@@ -50,7 +50,7 @@ Mở `tools.json`, thêm một object vào mảng JSON. Thay dấu ngoặc vuôn
 |---|---|
 | `id` | Mã duy nhất, không dấu; không trùng với công cụ khác |
 | `name` | Tên hiển thị trên thẻ FinHub |
-| `group` | Nhóm nghiệp vụ dùng để lọc |
+| `group` | Nhóm chi tiết dùng trong hướng dẫn |\n| `category` | Một trong 5 nhóm: Doanh Thu, Chi Phí, Đối Chiếu, Báo Cáo, Khác |\n| `lastReviewedAt` | Ngày rà soát nghiệp vụ; null nếu chưa kiểm chứng |\n| `legalBasisStatus` | Tình trạng xác minh căn cứ pháp lý |
 | `version` | Phiên bản |
 | `ext` | Loại file, thường là `.html` |
 | `filename` | Tên file chính, thường là `index.html` |
