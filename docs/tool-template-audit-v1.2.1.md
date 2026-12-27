@@ -39,6 +39,10 @@ Scope: 13 tools currently listed in `tools.json`.
 3. HOTEL COST & SALES: links to Cost Report, Cost Food, Cost Beverage, Sales Mix, and MenuItems reference files.
 4. BEETRACT INVENTORY CONVERTER: creates and downloads an Excel input template with 18 expected headers and a guide sheet.
 5. CI validator: additionally parses inline JavaScript for every catalogued tool and checks that relative `../../resources/` links resolve.
+6. FinHub tool rows: version labels are aligned to the right; added vertical breathing room and separators.
+7. Guide filters: normalized SMART QUERY and ONE FOR ALL to the same `Đối chiếu dữ liệu` group so only one filter appears.
+8. Initial tool count: displays a neutral loading dash instead of `0` until the tool catalog is loaded; blank version metadata is hidden rather than replaced with `Chưa khai báo`.
+9. Footer release label synchronized to FinHub v1.2.1.
 
 ## Important data-handling note
 
