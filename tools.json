@@ -9,7 +9,10 @@
     "desc": "Làm sạch, ghép, đối chiếu và tổng hợp dữ liệu bảng ngay trên trình duyệt.",
     "icon": "SQ",
     "id": "smart-query",
-    "image": "./assets/tool-covers.svg#smart-query"
+    "image": "./assets/tool-covers.svg#smart-query",
+    "category": "Đối Chiếu",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "AI FILE PREPROCESSOR",
@@ -21,7 +24,10 @@
     "desc": "Trích xuất và chuyển đổi nội dung tệp sang Markdown để xử lý tiếp.",
     "icon": "MD",
     "id": "ai-file-preprocessor",
-    "image": "./assets/tool-covers.svg#ai-file-preprocessor"
+    "image": "./assets/tool-covers.svg#ai-file-preprocessor",
+    "category": "Khác",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "ONE FOR ALL",
@@ -33,7 +39,10 @@
     "desc": "Đối chiếu dữ liệu Excel và hỗ trợ tạo tờ khai 01 theo quy trình tích hợp.",
     "icon": "OFA",
     "id": "one-for-all-v2",
-    "image": "./assets/tool-covers.svg#one-for-all-v2"
+    "image": "./assets/tool-covers.svg#one-for-all-v2",
+    "category": "Đối Chiếu",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "SMART AUDIT",
@@ -45,7 +54,10 @@
     "desc": "Bộ công cụ hỗ trợ kiểm toán, xử lý dữ liệu kế toán và mẫu làm việc.",
     "icon": "SA",
     "id": "smart-audit",
-    "image": "./assets/tool-covers.svg#smart-audit"
+    "image": "./assets/tool-covers.svg#smart-audit",
+    "category": "Đối Chiếu",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "PIN FINANCIAL INTELLIGENCE",
@@ -57,7 +69,10 @@
     "desc": "Phân tích báo cáo tài chính, đối chiếu liên báo cáo và nhận diện tín hiệu rủi ro kiểm toán.",
     "icon": "FI",
     "id": "pin-financial-intelligence",
-    "image": "./assets/tool-covers.svg#pin-financial-intelligence"
+    "image": "./assets/tool-covers.svg#pin-financial-intelligence",
+    "category": "Báo Cáo",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "LẬP TỜ KHAI THUẾ TNCN",
@@ -69,7 +84,10 @@
     "desc": "Hỗ trợ lập tờ khai thuế TNCN quý và quyết toán năm theo mẫu trong công cụ.",
     "icon": "TNCN",
     "id": "tncn-tax-return",
-    "image": "./assets/tool-covers.svg#tncn-tax-return"
+    "image": "./assets/tool-covers.svg#tncn-tax-return",
+    "category": "Báo Cáo",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "TỔNG HỢP TỜ KHAI GTGT & TNCN",
@@ -81,7 +99,10 @@
     "desc": "Tổng hợp số liệu từ các tờ khai thuế đã nộp.",
     "icon": "TAX",
     "id": "tax-return-summary",
-    "image": "./assets/tool-covers.svg#tax-return-summary"
+    "image": "./assets/tool-covers.svg#tax-return-summary",
+    "category": "Báo Cáo",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "OPERA VAT CONTROL",
@@ -93,7 +114,10 @@
     "desc": "Đối chiếu doanh thu và dữ liệu hóa đơn VAT từ OPERA.",
     "icon": "OV",
     "id": "opera-vat-control",
-    "image": "./assets/tool-covers.svg#opera-vat-control"
+    "image": "./assets/tool-covers.svg#opera-vat-control",
+    "category": "Doanh Thu",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "POS 3-WAY RECONCILIATION",
@@ -105,7 +129,10 @@
     "desc": "Gộp và đối chiếu ba báo cáo POS theo Check Number.",
     "icon": "POS",
     "id": "pos-3way-reconciliation",
-    "image": "./assets/tool-covers.svg#pos-3way-reconciliation"
+    "image": "./assets/tool-covers.svg#pos-3way-reconciliation",
+    "category": "Đối Chiếu",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "FO CASH FLOW FORECAST",
@@ -117,7 +144,10 @@
     "desc": "Dự báo và theo dõi dòng tiền dựa trên dữ liệu Front Office.",
     "icon": "CF",
     "id": "fo-cash-flow-forecast",
-    "image": "./assets/tool-covers.svg#fo-cash-flow-forecast"
+    "image": "./assets/tool-covers.svg#fo-cash-flow-forecast",
+    "category": "Báo Cáo",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "HOTEL COST & SALES AUTOMATION",
@@ -129,7 +159,10 @@
     "desc": "Tự động hóa tổng hợp và phân tích dữ liệu cost và sales khách sạn.",
     "icon": "HC",
     "id": "hotel-cost-sales",
-    "image": "./assets/tool-covers.svg#hotel-cost-sales"
+    "image": "./assets/tool-covers.svg#hotel-cost-sales",
+    "category": "Chi Phí",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "name": "BEETRACT INVENTORY CONVERTER",
@@ -141,7 +174,10 @@
     "desc": "Chuyển đổi dữ liệu kiểm kê Beetract và hỗ trợ hiển thị hình ảnh từ bảng dữ liệu.",
     "icon": "BT",
     "id": "beetract-inventory-converter",
-    "image": "./assets/tool-covers.svg#beetract-inventory-converter"
+    "image": "./assets/tool-covers.svg#beetract-inventory-converter",
+    "category": "Khác",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   },
   {
     "id": "payroll-slip",
@@ -153,6 +189,9 @@
     "desc": "Tạo phiếu lương từ bảng lương Excel, ghép mẫu Word/PDF, xem trước và xuất hàng loạt.",
     "filename": "index.html",
     "path": "./tools/payroll-slip/index.html",
-    "image": "./assets/tool-covers.svg#payroll-slip"
+    "image": "./assets/tool-covers.svg#payroll-slip",
+    "category": "Chi Phí",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Chưa rà soát độc lập"
   }
 ]
