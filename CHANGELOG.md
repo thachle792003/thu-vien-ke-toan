@@ -1,5 +1,14 @@
 # Lịch sử phiên bản FinHub
 
+## [1.4.1] — 2026-12-27
+- Mở rộng danh mục rà soát pháp lý đủ 13 công cụ; phân biệt căn cứ đã nhận diện, có khả năng chịu tác động và chưa rà soát đầy đủ.
+- Bổ sung inventory căn cứ/nhóm chủ đề pháp lý theo từng công cụ; không mặc định công cụ chưa rà soát là không có căn cứ pháp lý.
+- Nâng cấp trạng thái giám sát: ghi rõ phạm vi kiểm tra, số lượt thành công/thất bại và giới hạn do chưa kết nối API CSDLQGPL.
+- Phân biệt thay đổi nội dung trang nguồn với thay đổi pháp luật; kết quả tìm kiếm chỉ là tín hiệu cần xác minh.
+- Bổ sung cảnh báo khi truy vấn phát hiện bị lỗi và lưu lịch sử 90 lần chạy gần nhất.
+- Mở rộng kiểm thử parser, domain chính thức, inventory 13 công cụ và giao diện cảnh báo.
+
+
 ## [1.4.0] — 2026-12-27
 - Thu gọn thống kê đầu trang thành một dòng tổng số công cụ; bỏ hai thẻ thống kê còn lại.
 - Bỏ khu vực “Dùng gần đây” và “Bộ lối tắt theo ca việc” khỏi giao diện.
