@@ -1,15 +1,17 @@
 {
   "schemaVersion": 1,
-  "description": "Danh mục nguồn và truy vấn giám sát pháp lý cho các công cụ FinHub. Truy vấn phát hiện chỉ tạo tín hiệu cần rà soát, không thay thế việc xác minh văn bản gốc và hiệu lực.",
+  "description": "Danh mục nguồn và truy vấn giám sát pháp lý. Bing RSS chỉ dùng phát hiện tín hiệu công khai; không thay thế dữ liệu cấu trúc CSDL quốc gia về pháp luật hoặc xác minh văn bản gốc.",
   "officialDomains": [
     "vbpl.vn",
     "vanban.chinhphu.vn",
     "congbao.chinhphu.vn",
     "mof.gov.vn",
+    "portal.mof.gov.vn",
     "gdt.gov.vn",
     "quochoi.vn",
     "chinhphu.vn",
-    "baochinhphu.vn"
+    "baochinhphu.vn",
+    "phapluat.gov.vn"
   ],
   "sources": [
     {
@@ -88,6 +90,53 @@
       ],
       "label": "Văn bản mới về thuế giá trị gia tăng và giảm thuế",
       "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:mof.gov.vn văn bản mới thuế giá trị gia tăng giảm 2% 2027"
+    },
+    {
+      "id": "q-tt78-nd123",
+      "toolIds": [
+        "smart-query"
+      ],
+      "label": "Hóa đơn điện tử – TT78/2021 và NĐ123/2020",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn \"78/2021/TT-BTC\" OR \"123/2020/NĐ-CP\""
+    },
+    {
+      "id": "q-tt99",
+      "toolIds": [
+        "smart-audit",
+        "pin-financial-intelligence"
+      ],
+      "label": "Chế độ kế toán doanh nghiệp – TT99/2025 và văn bản liên quan",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn \"99/2025/TT-BTC\" OR \"200/2014/TT-BTC\""
+    },
+    {
+      "id": "q-payroll",
+      "toolIds": [
+        "payroll-slip"
+      ],
+      "label": "Thuế TNCN và bảo hiểm bắt buộc áp dụng tiền lương",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:mof.gov.vn OR site:baohiemxahoi.gov.vn văn bản mới thuế thu nhập cá nhân tiền lương bảo hiểm xã hội 2026 2027"
+    },
+    {
+      "id": "q-hotel-vat",
+      "toolIds": [
+        "hotel-cost-sales",
+        "fo-cash-flow-forecast",
+        "pos-3way-reconciliation",
+        "one-for-all-v2"
+      ],
+      "label": "Thuế GTGT và hóa đơn trong các công cụ vận hành khách sạn",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:mof.gov.vn thuế giá trị gia tăng hóa đơn điện tử quy định 2026 2027"
+    },
+    {
+      "id": "q-accounting",
+      "toolIds": [
+        "one-for-all-v2",
+        "beetract-inventory-converter",
+        "hotel-cost-sales",
+        "fo-cash-flow-forecast"
+      ],
+      "label": "Kế toán, tài sản, hàng tồn kho và chi phí",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn thông tư chế độ kế toán tài sản cố định công cụ dụng cụ hàng tồn kho 2026 2027"
     }
   ]
 }
