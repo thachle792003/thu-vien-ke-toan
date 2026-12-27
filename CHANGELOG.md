@@ -7,6 +7,8 @@
 - Mở rộng kiểm tra tự động: phân tích cú pháp JavaScript nhúng, xác minh đường dẫn mẫu và chạy headless Chromium smoke test cho 13 công cụ.
 - CI xác nhận 13/13 trang khởi chạy, POS Self-Test và tải mẫu Excel Beetract thành công; chưa thay thế kiểm thử nhập/xử lý/xuất với dữ liệu nghiệp vụ.
 - Các công cụ nhận dữ liệu xuất từ phần mềm hoặc XML/PDF linh hoạt được ghi rõ là không dùng mẫu Excel trống thay thế báo cáo gốc.
+- Căn phải nhãn phiên bản, tăng khoảng cách và đường phân cách giữa các dòng công cụ; gộp hai nhóm lọc hướng dẫn trùng nghĩa.
+- Ẩn nhãn phiên bản khi chưa khai báo, thay số 0 tải ban đầu bằng dấu chờ và đồng bộ phiên bản hiển thị trên website lên v1.2.1.
 
 
 ## [1.2.0] — 2026-12-27
