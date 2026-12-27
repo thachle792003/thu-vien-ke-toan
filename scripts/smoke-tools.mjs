@@ -43,6 +43,8 @@ try {
     await home.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "15", { timeout: 15000 });
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
+    if (await home.locator(".task-finder, [data-task], #activeTaskHint").count()) throw new Error("Removed task finder section is still present");
+    if (await home.locator("[data-category]").count() !== 5) throw new Error("Expected exactly five business categories");
     if (await home.locator("#recentList, #workSetList, #recentSection, #createWorkSetBtn, #favCount, #groupCount, .stats").count()) throw new Error("Removed bulky panels/stat cards are still present");
     if (!(await home.locator(".library-count").innerText()).includes("15")) throw new Error("Compact tool count is missing");
     if (!(await home.locator("#legalReviewPanel").count())) throw new Error("Missing legal review panel");
