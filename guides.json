@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "Hướng dẫn được biên soạn từ mã nguồn thực tế của từng công cụ trong FinHub. Mỗi guide.id phải trùng với id trong tools.json.",
+  "version": 2,
+  "description": "Hướng dẫn thao tác theo từng công cụ FinHub. Mỗi guide.id phải trùng với id trong tools.json. Nội dung được biên soạn từ giao diện và mã nguồn công cụ đã kiểm tra.",
   "guides": [
     {
       "id": "smart-query",
@@ -131,6 +131,408 @@
           ],
           "notes": [
             "SMART QUERY là công cụ xử lý dữ liệu. Người sử dụng vẫn chịu trách nhiệm xác nhận tính đầy đủ, chính xác và phù hợp nghiệp vụ của kết quả."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smart-audit",
+      "overview": "Bộ công cụ đa phân hệ hỗ trợ xử lý dữ liệu kế toán, đối chiếu, thuế, ngân hàng, kho, tài sản, công nợ và khóa sổ; có dashboard, ngoại lệ và báo cáo.",
+      "sections": [
+        {
+          "title": "1. Khởi tạo hồ sơ và nạp dữ liệu",
+          "intro": "Bắt đầu tại Tổng quan & dữ liệu, sau đó chọn phân hệ theo nghiệp vụ cần xử lý.",
+          "steps": [
+            "Khai báo doanh nghiệp, kỳ kế toán và thông tin cần thiết trong Thiết lập.",
+            "Nạp các tệp nguồn phù hợp với phân hệ: Excel, CSV hoặc tài liệu được công cụ hỗ trợ; kiểm tra Sheet, tiêu đề và phạm vi dữ liệu.",
+            "Nếu sử dụng liên kết thư mục PC, cấp quyền truy cập thư mục theo lời nhắc của trình duyệt và quét lại khi có tệp mới.",
+            "Kiểm tra trạng thái nhận diện dữ liệu, các cảnh báo và phần xem trước trước khi chạy phân tích."
+          ]
+        },
+        {
+          "title": "2. Chọn phân hệ và thực hiện đối chiếu",
+          "steps": [
+            "Dùng menu bên trái để mở đúng phân hệ: Đối chiếu nhiều file, Đối chiếu Excel, Cost F&B, P&L khách sạn, Kho & kiểm kê, Tài sản & CCDC, Công nợ, Ngân hàng, Hóa đơn & thuế, Bút toán & khóa sổ hoặc Báo cáo quản trị.",
+            "Thiết lập khóa ghép, cột đối chiếu, dung sai và các tùy chọn theo dữ liệu nguồn.",
+            "Chạy xử lý, kiểm tra các nhóm đã khớp, chưa khớp, ngoại lệ và dòng cần review.",
+            "Với giao dịch ghép thủ công, xác nhận đúng hai dòng đối ứng trước khi liên kết."
+          ]
+        },
+        {
+          "title": "3. Kiểm tra và xuất kết quả",
+          "steps": [
+            "Mở trung tâm đối chiếu hoặc ngoại lệ để rà soát từng vấn đề; không coi trạng thái tự động là kết luận cuối cùng.",
+            "Kiểm tra tổng số dòng, số tiền, kỳ dữ liệu và các dòng chưa khớp với báo cáo gốc.",
+            "Dùng chức năng xuất hoặc in nhanh của phân hệ để lưu kết quả cần thiết ra máy tính."
+          ],
+          "notes": [
+            "Không ghi đè dữ liệu nguồn. Với bút toán kết chuyển đề xuất hoặc nội dung có ảnh hưởng sổ kế toán, cần người phụ trách kiểm tra và phê duyệt trước khi ghi nhận.",
+            "Dữ liệu làm việc trong trình duyệt được dọn khi rời phiên FinHub; hãy xuất báo cáo cần giữ trước khi thoát."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tncn-tax-return",
+      "overview": "Lập tờ khai thuế TNCN quý và quyết toán năm từ bảng lương, danh sách mã số thuế và dữ liệu người phụ thuộc; hỗ trợ ghép cột và xuất các biểu mẫu Excel.",
+      "sections": [
+        {
+          "title": "1. Chọn loại tờ khai và chuẩn bị dữ liệu",
+          "steps": [
+            "Tại Trang chủ, chọn Lập Tờ khai thuế TNCN Quý hoặc Lập Tờ khai thuế TNCN Năm.",
+            "Chuẩn bị bảng lương theo tháng, danh sách mã số thuế cá nhân và tệp người phụ thuộc nếu có.",
+            "Nạp các tệp Excel theo đúng mục dữ liệu đầu vào; kiểm tra năm, kỳ kê khai và các Sheet được nhận diện."
+          ]
+        },
+        {
+          "title": "2. Ghép dữ liệu và kiểm tra chỉ tiêu",
+          "steps": [
+            "Vào mục Ghép cột Bảng lương – Tờ khai 05/KK.",
+            "Đối chiếu các cột bảng lương với chỉ tiêu tờ khai; kiểm tra các cột chưa ghép hoặc ghép chưa đúng.",
+            "Rà soát dữ liệu theo mã số thuế, số người lao động, thu nhập chịu thuế, số thuế đã khấu trừ và các chỉ tiêu liên quan.",
+            "Với tờ khai năm, kiểm tra dữ liệu 4 quý và danh sách quyết toán theo mã số thuế."
+          ]
+        },
+        {
+          "title": "3. Xuất biểu mẫu",
+          "steps": [
+            "Kiểm tra Tờ khai 05/KK-TNCN và bảng kê 01/BKNT-KTNT trên màn hình.",
+            "Xuất file Excel tờ khai 05/KK-TNCN và bảng kê theo nút xuất tương ứng.",
+            "Kiểm tra lại tổng số liệu và định dạng trước khi nhập phần mềm kê khai hoặc nộp hồ sơ."
+          ],
+          "notes": [
+            "Không dùng số liệu tự động nếu chưa đối chiếu bảng lương, MST và hồ sơ người phụ thuộc.",
+            "Phiên FinHub sẽ tự dọn dữ liệu trình duyệt khi rời công cụ. Hãy tải các tệp kết quả cần giữ về máy tính."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opera-vat-control",
+      "overview": "Đối chiếu dữ liệu doanh thu OPERA với hóa đơn VAT và xuất workbook kiểm soát theo mẫu. Công cụ yêu cầu bốn tệp đầu vào.",
+      "sections": [
+        {
+          "title": "1. Chuẩn bị bốn tệp",
+          "steps": [
+            "Workbook mẫu OPERA VAT CONTROL (.xlsx).",
+            "FolioTax (.xlsx) xuất từ OPERA.",
+            "Journal (.xlsx) chứa dữ liệu giao dịch POS/FB/SPA theo cấu trúc công cụ yêu cầu.",
+            "Bảng kê hóa đơn (.xlsx hoặc .xls) của kỳ cần đối chiếu."
+          ]
+        },
+        {
+          "title": "2. Nạp và kiểm tra dữ liệu",
+          "steps": [
+            "Chọn đúng từng tệp tại bốn ô đầu vào, tránh nạp nhầm vị trí.",
+            "Bấm Kiểm tra dữ liệu và đọc Nhật ký xử lý.",
+            "Kiểm tra các trường hợp thiếu dữ liệu, Folio/Check không khớp, hóa đơn trùng hoặc chênh lệch trước khi xuất."
+          ]
+        },
+        {
+          "title": "3. Xuất workbook",
+          "steps": [
+            "Chỉ bấm Xuất workbook FINAL sau khi các cảnh báo đã được rà soát.",
+            "Mở workbook kết quả, kiểm tra các sheet, tổng doanh thu, VAT và chênh lệch với nguồn.",
+            "Lưu kết quả ra thư mục kỳ kế toán riêng."
+          ],
+          "notes": [
+            "Công cụ không thay thế việc xác minh hóa đơn gốc và dữ liệu OPERA. Giữ nguyên bốn tệp nguồn để đối chiếu khi cần.",
+            "Dữ liệu tải lên được xử lý trong phiên; tệp kết quả đã tải xuống vẫn nằm trong thư mục Downloads."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pos-3way-reconciliation",
+      "overview": "Gộp và đối chiếu ba báo cáo POS theo Check Number, hỗ trợ bổ sung Check No chỉ xuất hiện ở một số nguồn và tạo sheet đối chiếu.",
+      "sections": [
+        {
+          "title": "1. Nạp ba báo cáo POS",
+          "steps": [
+            "Chuẩn bị ba tệp Excel: Transaction detail by Menu Item, Transaction detail by Payment type và Closed Checks by Tender Type.",
+            "Nạp đúng tệp vào File 1, File 2 và File 3; kiểm tra tên báo cáo và kỳ dữ liệu.",
+            "Bật tùy chọn bổ sung Check No chỉ có ở File 2/File 3 nếu cần bảo toàn các Check No không xuất hiện trong File 1.",
+            "Bật tùy chọn tạo sheet Check_Reconciliation nếu cần bảng tổng hợp đối chiếu."
+          ]
+        },
+        {
+          "title": "2. Chạy đối chiếu",
+          "steps": [
+            "Bấm 1. Xử lý & Đối chiếu Dữ liệu.",
+            "Kiểm tra phần xem trước dữ liệu hợp nhất và kết quả theo Check No.",
+            "Dùng ô lọc Check Number để truy tìm các giao dịch cụ thể; kiểm tra Check No thiếu hoặc số tiền lệch."
+          ]
+        },
+        {
+          "title": "3. Xuất Excel",
+          "steps": [
+            "Sau khi rà soát, bấm 2. Xuất File Excel Chuẩn Template (.xlsx).",
+            "Mở file kết quả và đối chiếu tổng tiền theo từng báo cáo nguồn, đặc biệt các Check No chỉ xuất hiện ở một file."
+          ],
+          "notes": [
+            "Không tự loại bỏ giao dịch chỉ vì thiếu ở một nguồn; xác định nguyên nhân từ báo cáo gốc trước khi kết luận.",
+            "Tệp Excel xuất ra được giữ trên máy tính; dữ liệu trong phiên trình duyệt được dọn khi rời công cụ."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pin-financial-intelligence",
+      "overview": "Phân tích báo cáo tài chính theo doanh nghiệp và kỳ kế toán; hỗ trợ chuẩn hóa dữ liệu, mapping tài khoản, phân tích thanh khoản, đòn bẩy, lợi nhuận, dòng tiền, liên kết báo cáo và rủi ro kiểm toán.",
+      "sections": [
+        {
+          "title": "1. Tạo hồ sơ doanh nghiệp và kỳ",
+          "steps": [
+            "Mở mục 1. Doanh nghiệp & Kỳ.",
+            "Tạo hoặc chọn doanh nghiệp, sau đó tạo kỳ báo cáo với ngày bắt đầu, ngày kết thúc và số ngày phù hợp.",
+            "Chọn ngành nghề để hệ thống sử dụng các chỉ tiêu và góc nhìn phân tích phù hợp."
+          ]
+        },
+        {
+          "title": "2. Nạp dữ liệu và mapping",
+          "steps": [
+            "Mở mục 2. Nhập dữ liệu & Mapping.",
+            "Nạp các tệp nguồn được hỗ trợ như XLSX, XLSM, CSV, TSV, JSON hoặc PDF.",
+            "Kiểm tra bản xem trước, nhận diện bảng và các trường dữ liệu; xử lý các mục trong Mapping & Hàng đợi Review.",
+            "Rà soát mapping tài khoản, mã chỉ tiêu và số dư; không chấp nhận mapping chưa rõ nguồn hoặc chưa đúng bản chất."
+          ]
+        },
+        {
+          "title": "3. Phân tích và truy vết",
+          "steps": [
+            "Mở Tổng quan BCTC & Biến động để xem quy mô và thay đổi giữa các kỳ.",
+            "Kiểm tra truy xuất tài khoản Nợ/Có giữa BCTC và CĐPS.",
+            "Lần lượt xem thanh khoản, đòn bẩy, lợi nhuận, hiệu quả & vốn lưu động, dòng tiền và chất lượng lợi nhuận.",
+            "Mở Phân tích liên báo cáo, rủi ro kiểm toán & thủ tục để xem các tín hiệu bất thường, cơ sở dẫn liệu và thủ tục đề xuất.",
+            "Dùng tìm kiếm toàn cục để tra nhanh chỉ tiêu, tài khoản hoặc mã phân tích."
+          ]
+        },
+        {
+          "title": "4. Xuất báo cáo",
+          "steps": [
+            "Kiểm tra dữ liệu đầu vào đã sử dụng, vị trí nguồn, các mục thiếu dữ liệu và ngoại lệ.",
+            "Mở Báo cáo & Xuất Excel/PDF và xuất báo cáo sau khi mapping đã được kiểm tra.",
+            "Lưu file xuất ra máy tính kèm dữ liệu nguồn và bằng chứng đối chiếu."
+          ],
+          "notes": [
+            "Kết quả cảnh báo là tín hiệu cần kiểm tra, không phải kết luận kiểm toán hoặc xác nhận tuân thủ.",
+            "Mapping tùy chỉnh và kho tri thức trong trình duyệt sẽ được dọn khi rời phiên; nếu cần giữ lại, hãy xuất báo cáo/bản sao lưu riêng trước khi thoát."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fo-cash-flow-forecast",
+      "overview": "Dự báo dòng tiền khách sạn theo dữ liệu Front Office/Smile FO, theo dõi thu chi theo ngày, tuần, tháng, năm và so sánh kịch bản dự báo với thực tế.",
+      "sections": [
+        {
+          "title": "1. Mở công cụ và nạp dữ liệu",
+          "steps": [
+            "Mở khóa công cụ bằng mật khẩu được cấp cho công cụ; không chia sẻ mật khẩu trong nội dung trao đổi hoặc tệp nguồn.",
+            "Vào Import Smile FO và chọn tệp xuất từ hệ thống FO theo hướng dẫn trên màn hình.",
+            "Kiểm tra ngày, số tiền thu, các khoản chi và cách nhận diện OTA/Travel Agent."
+          ]
+        },
+        {
+          "title": "2. Thiết lập tháng và quy tắc",
+          "steps": [
+            "Tạo tháng dự báo mới, chọn tháng, tiền đầu kỳ và số tháng liên tiếp cần tạo.",
+            "Kiểm tra Tiêu chuẩn thu/chi và các quy tắc phân loại; điều chỉnh theo dữ liệu thực tế của khách sạn.",
+            "Kiểm tra các khoản thu/chi lớn, ngưỡng số dư an toàn và lịch ngày lễ nếu áp dụng."
+          ]
+        },
+        {
+          "title": "3. Phân tích và xuất",
+          "steps": [
+            "Mở Dashboard để xem tổng quan, cơ cấu thu/chi, diễn biến tiền và tổng hợp theo tuần.",
+            "Dùng Dự báo dòng tiền và So sánh kịch bản để đánh giá biến động số dư.",
+            "Khi có dữ liệu thực tế, nhập hoặc cập nhật số liệu để xem báo cáo dự báo so với thực tế.",
+            "Xuất Excel hoặc dùng Lưu file dự án ngay để tải tệp dự án về máy tính nếu cần tiếp tục ở phiên khác."
+          ],
+          "notes": [
+            "Phiên FinHub sẽ dọn dữ liệu trình duyệt khi rời công cụ, nên không dựa vào dữ liệu đã lưu trong trình duyệt để mở lại lần sau. Muốn tiếp tục, hãy tải file dự án về máy và nạp lại ở phiên mới.",
+            "Kiểm tra quy tắc phân loại và số dư đầu kỳ trước khi dùng dự báo cho quyết định vận hành."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-file-preprocessor",
+      "overview": "Đọc nhiều loại tài liệu và chuyển nội dung thành Markdown để phục vụ tra cứu, phân tích hoặc đưa vào quy trình AI.",
+      "sections": [
+        {
+          "title": "1. Chọn tài liệu",
+          "steps": [
+            "Bấm Chọn tài liệu hoặc kéo thả nhiều tệp vào vùng nhận.",
+            "Các định dạng được khai báo gồm TXT, MD, CSV, JSON, XML, HTML/HTM, LOG, PDF, DOCX, XLSX/XLSM, PPTX và một số định dạng ảnh.",
+            "Kiểm tra danh sách tệp đã chọn và loại bỏ tệp không cần xử lý bằng Xóa danh sách."
+          ]
+        },
+        {
+          "title": "2. Chuyển đổi",
+          "steps": [
+            "Chọn có ghi nguồn và cảnh báo vào Markdown hay không.",
+            "Bấm Chuyển sang Markdown và đợi công cụ xử lý xong.",
+            "Đọc phần xem trước, kiểm tra thứ tự trang/bảng, nội dung trích xuất và các cảnh báo đối với tài liệu scan hoặc ảnh mờ."
+          ]
+        },
+        {
+          "title": "3. Lưu kết quả",
+          "steps": [
+            "Bấm Tải .md để lưu Markdown về máy tính hoặc Sao chép để chuyển sang ứng dụng khác.",
+            "Đặt tên file theo tài liệu nguồn và kỳ xử lý để dễ truy xuất."
+          ],
+          "notes": [
+            "Kết quả trích xuất có thể thiếu cấu trúc hoặc sai ký tự với PDF scan/ảnh chất lượng thấp; cần kiểm tra lại nội dung quan trọng.",
+            "Công cụ không tự lưu tệp nguồn hoặc Markdown vào FinHub. Tệp tải xuống vẫn nằm trong máy tính."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beetract-inventory-converter",
+      "overview": "Chuyển đổi file Excel kiểm kê Beetract, thay đường link ảnh bằng ảnh nhúng và tạo workbook kiểm kê theo nhóm/phòng ban.",
+      "sections": [
+        {
+          "title": "1. Nạp file Beetract",
+          "steps": [
+            "Chọn file Excel (.xlsx) xuất từ Beetract.",
+            "Kiểm tra xem trước dữ liệu, danh sách Sheet và cột chứa đường link hình ảnh.",
+            "Chọn Sheet cần xử lý và xác nhận đúng cột liên kết ảnh."
+          ]
+        },
+        {
+          "title": "2. Chọn chế độ xuất",
+          "steps": [
+            "Chế độ 1: xuất file có hình ảnh cụ thể, giữ cấu trúc Sheet và dữ liệu gốc, thay link bằng ảnh theo tùy chọn.",
+            "Chế độ 2: xuất file kiểm kê theo từng nhóm, phân tách Sheet theo phòng ban/vị trí/danh mục.",
+            "Thiết lập tiêu đề phiếu, cột đi kiểm kê, khung ký tên, chiều cao dòng, độ rộng cột và tùy chọn cố định ảnh theo ô.",
+            "Chọn cách hiển thị ảnh và chất lượng ảnh nhúng; có thể lưu link gốc trong ghi chú nếu cần truy vết."
+          ]
+        },
+        {
+          "title": "3. Xem trước và xuất",
+          "steps": [
+            "Bấm Tự động tải ảnh & Xem trước để kiểm tra hình ảnh có tải đúng và khớp với từng tài sản.",
+            "Kiểm tra các Sheet, dòng, cột, ảnh và bố cục in trước khi xuất.",
+            "Bấm Xuất file Excel có hình ảnh (.xlsx), sau đó mở file kết quả kiểm tra lại."
+          ],
+          "notes": [
+            "Giữ nguyên file Beetract gốc; công cụ tạo file mới để tránh thay đổi nguồn.",
+            "Ảnh từ liên kết ngoài có thể không tải được nếu đường dẫn không còn truy cập hoặc cần quyền xác thực."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-for-all-v2",
+      "overview": "Công cụ đối chiếu Excel đa mục đích, hỗ trợ ghép nhiều file, đối chiếu sao kê ngân hàng/hóa đơn và một số tác vụ lập tờ khai theo các luồng tích hợp.",
+      "sections": [
+        {
+          "title": "1. Chọn loại công việc",
+          "steps": [
+            "Tại màn hình đầu, chọn nghiệp vụ cần làm: đối chiếu hai bộ dữ liệu, sao kê ngân hàng, hóa đơn hoặc luồng tờ khai được hiển thị.",
+            "Đọc phần mô tả và chọn mẫu phù hợp; nếu không có mẫu đúng, chọn Không dùng mẫu để tự thiết lập."
+          ]
+        },
+        {
+          "title": "2. Nạp và thiết lập dữ liệu",
+          "steps": [
+            "Nạp một hoặc nhiều tệp Excel/CSV vào từng bên đối chiếu.",
+            "Kiểm tra Sheet, dòng tiêu đề và tên bảng; chọn cách ghép theo tên cột hoặc theo vị trí cột.",
+            "Thiết lập cột khóa để ghép dòng và cột cần so sánh; kiểm tra định dạng ngày, số và các tùy chọn làm sạch.",
+            "Nếu một khóa có nhiều dòng, chọn cách xử lý phù hợp và kiểm tra cảnh báo trùng khóa."
+          ]
+        },
+        {
+          "title": "3. Rà soát kết quả",
+          "steps": [
+            "Kiểm tra các nhóm đã khớp, ghép cần xem lại và giao dịch chưa khớp.",
+            "Dùng bộ lọc và chức năng liên kết thủ công khi đã xác định đúng cặp giao dịch.",
+            "Với đối chiếu hóa đơn hoặc sao kê, kiểm tra số tiền, ngày, mã tham chiếu và ghi chú giải trình."
+          ]
+        },
+        {
+          "title": "4. Xuất dữ liệu",
+          "steps": [
+            "Xuất dữ liệu gộp hoặc kết quả đối chiếu theo nút tương ứng.",
+            "Nếu sử dụng luồng tờ khai, kiểm tra lại kỳ, chỉ tiêu và tổng số liệu trước khi xuất file.",
+            "Mở file kết quả và đối chiếu với báo cáo nguồn."
+          ],
+          "notes": [
+            "Không bật điền giá trị ô gộp xuống nếu cột đó chứa số tiền hoặc dữ liệu không nên kế thừa.",
+            "Mẫu và thiết lập lưu trong trình duyệt sẽ được dọn khi rời phiên. Hãy xuất file kết quả cần giữ về máy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tax-return-summary",
+      "overview": "Tổng hợp dữ liệu tờ khai thuế GTGT và TNCN đã nộp từ nhiều tệp XML; theo dõi tình trạng nộp, lọc theo năm và xuất bảng tổng hợp Excel.",
+      "sections": [
+        {
+          "title": "1. Nhập tờ khai XML",
+          "steps": [
+            "Bấm Chọn file XML và chọn một hoặc nhiều tệp tờ khai GTGT/TNCN.",
+            "Kiểm tra kết quả lần nhập vừa rồi và tình trạng nhận diện từng tệp.",
+            "Khi phát hiện tệp trùng, chọn Bỏ qua các file trùng để không nhập lặp; chỉ chọn ghi đè khi đã xác định cần thay dữ liệu cũ."
+          ]
+        },
+        {
+          "title": "2. Kiểm tra dữ liệu tổng hợp",
+          "steps": [
+            "Mở Bước 2 – Xem báo cáo tổng hợp.",
+            "Lọc theo năm, kiểm tra tình trạng nộp và dữ liệu từng tờ khai.",
+            "Rà soát các dòng bị ẩn, chỉ tiêu cần sửa tên hoặc cần đối chiếu; kiểm tra lại XML gốc nếu số liệu bất thường."
+          ]
+        },
+        {
+          "title": "3. Xuất kết quả",
+          "steps": [
+            "Chọn các tờ khai cần tải XML hoặc xuất bảng tổng hợp.",
+            "Bấm Xuất Excel và kiểm tra số tờ khai, kỳ kê khai, chỉ tiêu và tổng số liệu.",
+            "Lưu file Excel kết quả theo năm và loại thuế."
+          ],
+          "notes": [
+            "Nút Lưu dữ liệu trong công cụ lưu trạng thái trong trình duyệt; FinHub sẽ tự dọn trạng thái đó khi rời phiên. Hãy xuất Excel hoặc lưu XML về máy để giữ hồ sơ.",
+            "Không xóa toàn bộ dữ liệu hoặc ghi đè khi chưa có bản xuất dự phòng."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hotel-cost-sales",
+      "overview": "Tự động hóa tổng hợp Cost và Sales khách sạn; hỗ trợ nạp template, mapping POS/recipe, quy tắc xử lý, kiểm tra ngoại lệ và xuất các báo cáo cost.",
+      "sections": [
+        {
+          "title": "1. Nạp dữ liệu và template",
+          "steps": [
+            "Mở Nạp dữ liệu & Template, nạp các file nguồn theo loại dữ liệu được yêu cầu và template báo cáo.",
+            "Kiểm tra tên file, Sheet, cấu trúc cột và tiến độ nhận diện.",
+            "Nếu có bảng phân loại món hoặc mapping riêng, nạp dữ liệu mapping theo đúng định dạng công cụ."
+          ]
+        },
+        {
+          "title": "2. Mapping và quy tắc",
+          "steps": [
+            "Mở Mapping để tìm mã POS, tên món, Menu code, Recipe code hoặc Smile code.",
+            "Xử lý các dòng chưa mapping; xác nhận mapping theo bằng chứng từ menu/recipe và dữ liệu vận hành.",
+            "Kiểm tra Quy tắc xử lý, lựa chọn giữ số âm/VOID/RETURN trong net và tùy chọn loại dòng có mô tả VOID.",
+            "Chỉ xác nhận mapping sau khi kiểm tra dòng đã chọn và kết quả dự kiến."
+          ]
+        },
+        {
+          "title": "3. Xử lý, Audit và xuất báo cáo",
+          "steps": [
+            "Mở Xử lý & Kiểm tra, bấm Chạy xử lý và kiểm tra Tóm tắt xử lý cùng Nhật ký hệ thống.",
+            "Chạy Auto Audit & Exception Center để xem các sai lệch hoặc ngoại lệ cần xử lý.",
+            "Xuất riêng Cost Food, Cost Beverage, Cost Report và file đối chiếu/NVL theo nhu cầu.",
+            "Nếu cần giữ mapping, dùng Backup Mapping JSON để tải bản sao lưu; phiên trình duyệt sẽ được dọn khi rời công cụ."
+          ],
+          "notes": [
+            "Không tự loại VOID/RETURN nếu chưa xác định chính sách net revenue/cost áp dụng cho báo cáo.",
+            "Mapping ảnh hưởng trực tiếp đến phân loại cost; cần người phụ trách kiểm tra trước khi dùng báo cáo chính thức.",
+            "Tệp mapping JSON tải về máy có thể được nạp lại ở phiên sau; FinHub không giữ mapping trong trình duyệt giữa các phiên."
           ]
         }
       ]
