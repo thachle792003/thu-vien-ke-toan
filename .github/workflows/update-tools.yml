@@ -1,0 +1,65 @@
+name: Auto Update Tools List
+
+on:
+  push:
+    paths:
+      - "tools/**"
+      - ".github/workflows/update-tools.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan tools folder and build tools.json
+        run: |
+          python3 - << 'EOF'
+          import os, json, re
+
+          tools_dir = "tools"
+          items = []
+          if os.path.isdir(tools_dir):
+              for root, _, files in os.walk(tools_dir):
+                  for fname in sorted(files):
+                      if fname.lower() in ("readme.md", "readme.txt", ".gitkeep"):
+                          continue
+                      rel_path = os.path.join(root, fname).replace("\\", "/")
+                      stem, ext = os.path.splitext(fname)
+                      parts = stem.split("_")
+                      group = parts[0].upper() if len(parts) >= 2 else "Chung"
+                      version = ""
+                      for p in parts:
+                          if re.match(r"^v\d", p, re.I):
+                              version = p
+                      clean_name = " ".join(
+                          p.replace("-", " ") for p in parts if p != version
+                      ).strip()
+                      if len(parts) >= 2:
+                          clean_name = " ".join(
+                              p.replace("-", " ") for p in parts[1:] if p != version
+                          ).strip() or clean_name
+                      items.append({
+                          "name": clean_name.title(),
+                          "group": group,
+                          "version": version,
+                          "ext": ext.lower() or "file",
+                          "filename": fname,
+                          "path": "./" + rel_path
+                      })
+
+          with open("tools.json", "w", encoding="utf-8") as f:
+              json.dump(items, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit and push updated tools.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools.json
+          git diff --cached --quiet || (git commit -m "Auto update tools.json" && git push)
