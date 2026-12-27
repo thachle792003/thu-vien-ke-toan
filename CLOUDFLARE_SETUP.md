@@ -28,11 +28,14 @@ Workflow `.github/workflows/deploy-cloudflare.yml` chỉ deploy khi có commit v
 
 ## Chuyển đổi an toàn
 - Giữ GitHub Pages hiện tại trong giai đoạn thử nghiệm.
+- Trước khi hợp nhất thay đổi làm bỏ màn hình mật khẩu giả, phải tắt GitHub Pages cũ hoặc bảo đảm nó không còn là đường truy cập công khai. Nếu chưa làm bước này, giữ nguyên `main`.
 - Chỉ sau khi Access đã bật và kiểm thử chặn truy cập trực tiếp thành công mới chuyển đường dẫn sử dụng sang Worker.
-- Sau đó mới cân nhắc tắt GitHub Pages và chuyển repository sang Private. Hai thao tác này cần người quản trị thực hiện vì có thể ảnh hưởng đường dẫn hiện tại và quyền truy cập repository.
+- Sau khi Worker chạy ổn định, chuyển repository sang Private để bảo vệ mã nguồn. Thao tác đổi quyền riêng tư và tắt GitHub Pages cần người quản trị xác nhận vì có thể ảnh hưởng đường dẫn hiện tại.
 
-## Giới hạn chi phí
+## Giới hạn chi phí và mức độ phù hợp
 Cấu hình này không yêu cầu gói trả phí hoặc tên miền riêng. Chỉ dùng gói Free và không bật Workers Paid. Nếu tài khoản hiển thị yêu cầu nâng cấp, phương thức thanh toán hoặc xác nhận chi phí, dừng lại và không tiếp tục.
+
+Cloudflare mô tả `workers.dev` phù hợp cho dự án cá nhân/thử nghiệm, không phải lựa chọn khuyến nghị cho hệ thống nghiệp vụ trọng yếu. Vì vậy, phương án miễn phí này phù hợp để chạy thử nội bộ; không xem đây là nơi lưu trữ hoặc xử lý duy nhất cho dữ liệu kế toán nhạy cảm. Cần hoàn tất kiểm toán hành vi mạng của 12 công cụ trước khi dùng dữ liệu thật.
 
 ## Kiểm tra sau triển khai
 - Trang chủ và 12 công cụ mở đúng.
