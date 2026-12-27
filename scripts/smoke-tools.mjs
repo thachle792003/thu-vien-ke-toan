@@ -58,6 +58,21 @@ try {
     if (!(await home.locator("[data-guide-modal-open]").count())) throw new Error("Guide modal has no Open Tool link");
     await home.locator("[data-guide-modal-close]").click();
 
+    // Prevent navigation in this smoke test while exercising the real click handlers.
+    await home.evaluate(() => document.addEventListener("click", e => {
+      if (e.target.closest("[data-open-tool], [data-guide-modal-open], [data-guide-open-tool]")) e.preventDefault();
+    }, true));
+    const firstToolToggle = home.locator("[data-tool-toggle]").first();
+    const firstToolId = await firstToolToggle.getAttribute("data-tool-toggle");
+    await firstToolToggle.click();
+    await home.locator('[data-open-tool="' + firstToolId + '"]').click();
+    let recentIds = await home.evaluate(() => JSON.parse(localStorage.getItem("finhub_recent_v1") || "[]"));
+    if (!recentIds.includes(firstToolId) || !(await home.locator("#recentList .recent-item").count())) throw new Error("Opening a tool did not populate recent tools");
+    await home.locator("[data-help]").first().click();
+    await home.locator("[data-guide-modal-open]").click();
+    recentIds = await home.evaluate(() => JSON.parse(localStorage.getItem("finhub_recent_v1") || "[]"));
+    if (recentIds[0] !== firstToolId) throw new Error("Opening a tool from its guide did not update recent tools");
+
     const categoryButtons = home.locator("[data-category]");
     const categoryCount = await categoryButtons.count();
     for (let i = 0; i < categoryCount; i++) {
