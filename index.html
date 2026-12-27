@@ -93,7 +93,7 @@ html.dark .login-screen{background:radial-gradient(circle at 12% 10%,#172554 0,t
       
       <section class="task-finder" aria-labelledby="taskFinderTitle"><div class="task-finder-head"><div><h2 id="taskFinderTitle">Bạn muốn làm gì hôm nay?</h2><p>Chọn công việc để FinHub lọc các công cụ phù hợp. Bạn không cần nhớ tên công cụ.</p></div><button id="showAllTools" class="task-clear" type="button">Xem tất cả công cụ</button></div><div class="task-grid"><button class="task-card" type="button" data-task="reconcile"><span class="task-icon">⇄</span><span><strong>Đối chiếu dữ liệu</strong><small>Excel, hóa đơn, POS, OPERA và kiểm soát kế toán</small></span><span class="task-arrow">→</span></button><button class="task-card" type="button" data-task="tax"><span class="task-icon">▤</span><span><strong>Xử lý thuế</strong><small>Lập tờ khai và tổng hợp dữ liệu thuế</small></span><span class="task-arrow">→</span></button><button class="task-card" type="button" data-task="analysis"><span class="task-icon">▥</span><span><strong>Phân tích báo cáo</strong><small>Báo cáo tài chính, dòng tiền, Cost và Sales</small></span><span class="task-arrow">→</span></button><button class="task-card" type="button" data-task="operations"><span class="task-icon">▦</span><span><strong>Quản lý chi phí & vận hành</strong><small>Tiền lương, kho, kiểm kê và vận hành khách sạn</small></span><span class="task-arrow">→</span></button></div><div id="activeTaskHint" class="active-task-hint hidden" aria-live="polite"></div></section>
       <div id="backupReminder" class="backup-reminder hidden" role="status"><p>Bạn đã ghim nhiều công cụ. Hãy xuất thiết lập để tránh mất danh sách ghim khi xóa dữ liệu trình duyệt.</p><div style="display:flex;gap:6px"><button id="backupNowBtn" type="button">Xuất thiết lập</button><button id="dismissBackupBtn" type="button" aria-label="Ẩn nhắc sao lưu">Để sau</button></div></div>
-      <details class="whats-new" id="whatsNew"><summary>Có gì mới · <span class="release-version">FinHub v1.4.0</span></summary><ul><li>Thu gọn khu vực đầu trang: chỉ giữ tổng số công cụ.</li><li>Bỏ các khu vực Dùng gần đây và Bộ lối tắt theo ca việc.</li><li>Tự động giám sát hằng ngày các trang nguồn đã khai báo và tìm kết quả mới từ nguồn pháp luật chính thức; hiển thị cảnh báo khi phát hiện thay đổi hoặc khi nguồn không truy cập được.</li><li>Giữ thao tác Mở công cụ, Tải HTML, Hướng dẫn trong chi tiết từng công cụ và giữ Dark Mode.</li></ul></details>
+      <details class="whats-new" id="whatsNew"><summary>Có gì mới · <span class="release-version">FinHub v1.4.1</span></summary><ul><li>Thu gọn khu vực đầu trang: chỉ giữ tổng số công cụ.</li><li>Bỏ các khu vực Dùng gần đây và Bộ lối tắt theo ca việc.</li><li>Mở rộng danh mục rà soát đủ 13 công cụ; phân biệt căn cứ đã nhận diện, có khả năng chịu tác động và chưa rà soát. Giám sát công khai vẫn có giới hạn, chưa kết nối API pháp luật trực tiếp.</li><li>Giữ thao tác Mở công cụ, Tải HTML, Hướng dẫn trong chi tiết từng công cụ và giữ Dark Mode.</li></ul></details>
       <div class="library-toolbar">
         <div class="library-count"><strong id="totalCount" aria-live="polite">—</strong><span>công cụ</span></div>
         <details id="legalReviewPanel" class="legal-review">
@@ -107,7 +107,7 @@ html.dark .login-screen{background:radial-gradient(circle at 12% 10%,#172554 0,t
         </details>
       </div>
       <div class="section-head"><h2 id="listTitle">Danh sách công cụ</h2><span id="resultCount" class="muted" style="font-size:12px"></span></div>
-      <div id="groupFilters" class="filters"></div><section id="toolGrid" class="tool-grid"><div class="empty"><strong>Đang tải thư viện...</strong></div></section><footer class="site-footer"><div>FinHub <strong>v1.4.0</strong> · Cập nhật: 27/12/2026</div><div class="footer-actions"><button id="feedbackBtn" class="footer-btn" type="button">Góp ý / Báo lỗi</button><button id="exportSettingsBtn" class="footer-btn" type="button">Xuất thiết lập</button><button id="importSettingsBtn" class="footer-btn" type="button">Nhập thiết lập</button><input id="importSettingsFile" type="file" accept="application/json,.json" hidden></div></footer>
+      <div id="groupFilters" class="filters"></div><section id="toolGrid" class="tool-grid"><div class="empty"><strong>Đang tải thư viện...</strong></div></section><footer class="site-footer"><div>FinHub <strong>v1.4.1</strong> · Cập nhật: 27/12/2026</div><div class="footer-actions"><button id="feedbackBtn" class="footer-btn" type="button">Góp ý / Báo lỗi</button><button id="exportSettingsBtn" class="footer-btn" type="button">Xuất thiết lập</button><button id="importSettingsBtn" class="footer-btn" type="button">Nhập thiết lập</button><input id="importSettingsFile" type="file" accept="application/json,.json" hidden></div></footer>
     </div>
   </main>
 </div>
@@ -144,27 +144,32 @@ function formatLegalDate(value){
 function renderLegalReview(){
  const box=document.getElementById('legalReviewList'),count=document.getElementById('legalReviewCount'),last=document.getElementById('legalMonitorLastRun');
  if(!box||!count||!last)return;
- const items=tools.filter(t=>t.legalReviewRequired===true&&Array.isArray(t.policySources)&&t.policySources.length);
+ const items=tools.filter(t=>t.legalReviewRequired===true);
  const data=legalMonitorData;
  if(!data){count.textContent='Chưa có dữ liệu';last.textContent='Chưa tải được trạng thái giám sát.';box.innerHTML='<p class="muted">Không có dữ liệu giám sát.</p>';return}
- const statusText={ok:'Không phát hiện thay đổi trên nguồn đang theo dõi',warning:'Có cảnh báo cần kiểm tra',partial:'Kiểm tra chưa đầy đủ – có nguồn lỗi',error:'Không thể hoàn tất kiểm tra',pending:'Chưa có lần kiểm tra tự động đầu tiên'};
+ const statusText={ok:'Không phát hiện tín hiệu mới trong phạm vi đã kiểm tra',warning:'Có tín hiệu cần xác minh',partial:'Kiểm tra chưa đầy đủ – có nguồn lỗi',error:'Không thể hoàn tất kiểm tra',pending:'Chưa có dữ liệu nền'};
  const statusClass={ok:'ok',warning:'warning',partial:'danger',error:'danger',pending:'muted'};
- const status=data.status||'pending';
+ const status=data.status||'pending',coverage=data.coverage||{};
  last.className='legal-monitor-last-run '+(statusClass[status]||'muted');
- last.textContent=(statusText[status]||'Trạng thái chưa xác định')+' · Lần chạy: '+formatLegalDate(data.runAt)+' · '+(data.summary||'');
+ last.textContent=(statusText[status]||'Trạng thái chưa xác định')+' · Lần chạy: '+formatLegalDate(data.runAt)+' · '+(data.summary||'')+' · '+(coverage.successfulChecks??0)+'/'+((coverage.sourcesConfigured||0)+(coverage.queriesConfigured||0))+' lượt kiểm tra thành công.';
  const alerts=Array.isArray(data.alerts)?data.alerts:[];
- count.textContent=alerts.length?alerts.length+' cảnh báo cần xem':status==='ok'?'Đã kiểm tra hôm nay':statusText[status]||'Chưa có dữ liệu';
- if(!items.length){box.innerHTML='<p class="muted">Chưa khai báo công cụ theo dõi pháp lý.</p>';return}
+ count.textContent=alerts.length?alerts.length+' cảnh báo cần xem':status==='ok'?'Đã chạy · phạm vi giới hạn':statusText[status]||'Chưa có dữ liệu';
+ if(!items.length){box.innerHTML='<p class="muted">Chưa có danh mục công cụ.</p>';return}
+ const officialLinks='<a href="https://vbpl.vn/" target="_blank" rel="noopener noreferrer">CSDL quốc gia về pháp luật ↗</a> · <a href="https://phapluat.gov.vn/" target="_blank" rel="noopener noreferrer">Cổng Pháp luật quốc gia ↗</a>';
  box.innerHTML=items.map(t=>{
   const related=alerts.filter(a=>(a.toolIds||[]).includes(t.id));
-  const unavailable=related.some(a=>a.type==='source_unavailable');
-  const level=unavailable?'danger':related.length?'warning':status==='ok'?'ok':status==='warning'?'warning':'muted';
-  const label=unavailable?'Nguồn không truy cập được':related.length?'Có thay đổi / kết quả mới':status==='ok'?'Chưa phát hiện thay đổi':status==='pending'?'Chờ lần chạy đầu tiên':'Chưa kiểm tra đầy đủ';
-  const links=(t.policySources||[]).map(x=>'<a href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.label||'Nguồn chính sách')+' ↗</a>').join('<span class="legal-sep"> · </span>');
-  const alertHtml=related.map(a=>'<div class="legal-monitor-alert '+(a.severity==='danger'?'danger':'warning')+'"><strong>'+escapeHtml(a.title||'Cảnh báo')+'</strong><div>'+escapeHtml(a.detail||'Cần kiểm tra văn bản gốc.')+'</div>'+(a.url?'<a href="'+escapeAttr(a.url)+'" target="_blank" rel="noopener noreferrer">Mở kết quả nguồn ↗</a>':'')+'</div>').join('');
+  const level=t.legalCoverageLevel||'unreviewed';
+  const baseLabel=level==='confirmed'?'Đã nhận diện căn cứ':level==='potential'?'Có khả năng chịu tác động':'Chưa rà soát đầy đủ';
+  const monitorProblem=related.some(a=>a.severity==='danger')||['partial','error','pending'].includes(status);
+  const label=related.length?'Có tín hiệu cần kiểm tra':monitorProblem?'Nguồn/giám sát chưa đầy đủ':baseLabel;
+  const cls=related.some(a=>a.severity==='danger')||monitorProblem?'danger':related.length?'warning':level==='confirmed'?'muted':'warning';
+  const refs=Array.isArray(t.legalReferences)?t.legalReferences:[];
+  const links=refs.length?refs.map(x=>'<span>'+escapeHtml(x)+'</span>').join(' · '):officialLinks;
+  const topics=Array.isArray(t.legalTopics)?t.legalTopics.join(' · '):'Chưa xác định phạm vi';
+  const alertHtml=related.map(a=>'<div class="legal-monitor-alert '+(a.severity==='danger'?'danger':'warning')+'"><strong>'+escapeHtml(a.title||'Cảnh báo')+'</strong><div>'+escapeHtml(a.detail||'Cần kiểm tra văn bản gốc.')+'</div>'+(a.url?'<a href="'+escapeAttr(a.url)+'" target="_blank" rel="noopener noreferrer">Mở nguồn ↗</a>':'')+'</div>').join('');
   const fresh=(data.searchResults||[]).filter(x=>(x.toolIds||[]).includes(t.id)&&x.isNew).slice(0,3);
-  const freshHtml=fresh.map(x=>'<div class="legal-monitor-result"><a href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.title)+' ↗</a><small>'+escapeHtml(x.pubDate||'Kết quả mới')+'</small></div>').join('');
-  return '<article class="legal-review-item"><div class="legal-review-item-head"><strong>'+escapeHtml(t.displayName||t.name)+'</strong><span class="legal-review-status '+level+'">'+label+'</span></div><div class="legal-review-sources">'+links+'</div><div class="legal-review-meta">Nguồn tham chiếu khai báo: '+escapeHtml(t.policySourcesCheckedAt||'Chưa ghi nhận')+'</div>'+alertHtml+freshHtml+'</article>';
+  const freshHtml=fresh.map(x=>'<div class="legal-monitor-result"><a href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(x.title)+' ↗</a><small>'+escapeHtml(x.pubDate||'Kết quả phát hiện mới')+'</small></div>').join('');
+  return '<article class="legal-review-item"><div class="legal-review-item-head"><strong>'+escapeHtml(t.displayName||t.name)+'</strong><span class="legal-review-status '+cls+'">'+label+'</span></div><div class="legal-review-sources">'+links+'</div><div class="legal-review-meta">Phạm vi: '+escapeHtml(topics)+' · '+escapeHtml(t.legalReviewStatus||'Chưa xác định')+'</div>'+alertHtml+freshHtml+'</article>';
  }).join('');
 }
 
