@@ -2,6 +2,7 @@ name: Auto Update Tools List
 
 on:
   push:
+    branches: ["**"]
     paths:
       - "tools/**"
       - ".github/workflows/update-tools.yml"
