@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "runAt": "2026-12-27T12:39:21.374Z",
+  "timezone": "UTC (07:00 giờ Việt Nam theo lịch chạy)",
+  "status": "ok",
+  "baseline": false,
+  "summary": "Không phát hiện khác biệt trên các nguồn và kết quả tìm kiếm đã theo dõi trong lần chạy này. Đây không phải kết luận pháp lý rằng mọi công cụ đều tuân thủ.",
+  "counts": {
+    "monitoredSources": 3,
+    "successfulChecks": 6,
+    "failedChecks": 0,
+    "alerts": 0,
+    "newSearchResults": 0
+  },
+  "alerts": [],
+  "sources": [
+    {
+      "id": "tt-89-2026",
+      "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
+      "status": "unchanged",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
+      "hash": "0d6bc5ec3b49298217693379a30a7c016cddb26d2605133f315090772f19d727"
+    },
+    {
+      "id": "nd-398-2026",
+      "label": "Bộ Tài chính – thông tin Nghị định 398/2026/NĐ-CP",
+      "toolIds": [
+        "tax-return-summary"
+      ],
+      "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
+      "status": "search_only",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
+      "note": "Trang thông tin hiện được theo dõi qua truy vấn tìm kiếm chính thức; không so sánh hash trang vì phản hồi web có thể chỉ là shell ứng dụng động."
+    },
+    {
+      "id": "vat-policy-2027",
+      "label": "Bộ Tài chính – thông tin chính sách giảm 2% GTGT",
+      "toolIds": [
+        "opera-vat-control"
+      ],
+      "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
+      "status": "search_only",
+      "checkedAt": "2026-12-27T12:39:21.374Z",
+      "note": "Trang thông tin hiện được theo dõi qua truy vấn tìm kiếm chính thức; không so sánh hash trang vì phản hồi web có thể chỉ là shell ứng dụng động."
+    }
+  ],
+  "searchResults": [],
+  "errors": []
+}

@@ -103,7 +103,9 @@
         "url": "https://portal.mof.gov.vn/hoidapcstc/home/cthoidap/160075"
       }
     ],
-    "policyNote": "Lưu ý: cần rà soát hướng dẫn có hiệu lực cho từng kỳ tính thuế trước khi sử dụng kết quả chính thức."
+    "policyNote": "Lưu ý: cần rà soát hướng dẫn có hiệu lực cho từng kỳ tính thuế trước khi sử dụng kết quả chính thức.",
+    "legalReviewRequired": true,
+    "legalReviewFrequency": "daily"
   },
   {
     "name": "TỔNG HỢP TỜ KHAI GTGT & TNCN",
@@ -132,7 +134,9 @@
         "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
       }
     ],
-    "policyNote": "Ngày tra cứu nguồn không thay thế việc xác minh biểu mẫu, mã chỉ tiêu và kỳ áp dụng."
+    "policyNote": "Ngày tra cứu nguồn không thay thế việc xác minh biểu mẫu, mã chỉ tiêu và kỳ áp dụng.",
+    "legalReviewRequired": true,
+    "legalReviewFrequency": "daily"
   },
   {
     "name": "OPERA VAT CONTROL",
@@ -157,7 +161,9 @@
         "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent"
       }
     ],
-    "policyNote": "Khi đối chiếu hóa đơn qua năm 2027, kiểm tra nhóm hàng hóa/dịch vụ và thời điểm áp dụng; không mặc định mọi giao dịch đều chuyển từ 8% lên 10%."
+    "policyNote": "Khi đối chiếu hóa đơn qua năm 2027, kiểm tra nhóm hàng hóa/dịch vụ và thời điểm áp dụng; không mặc định mọi giao dịch đều chuyển từ 8% lên 10%.",
+    "legalReviewRequired": true,
+    "legalReviewFrequency": "daily"
   },
   {
     "name": "POS 3-WAY RECONCILIATION",
