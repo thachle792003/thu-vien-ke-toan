@@ -42,10 +42,21 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add legal-monitor/state.json legal-monitor/latest.json legal-monitor/history.json
-          if git diff --cached --quiet; then
-            echo "No monitoring data changes to commit."
-            exit 0
-          fi
-          git commit -m "chore: refresh daily legal monitoring status"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            node scripts/legal-monitor.mjs
+            git add legal-monitor/state.json legal-monitor/latest.json legal-monitor/history.json
+            if git diff --cached --quiet; then
+              echo "No monitoring data changes to commit."
+              exit 0
+            fi
+            git commit -m "chore: refresh daily legal monitoring status"
+            if git push; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying from latest branch head."
+            sleep 2
+          done
+          echo "Could not save legal monitoring data after 3 attempts."
+          exit 1
