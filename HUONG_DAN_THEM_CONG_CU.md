@@ -1,0 +1,75 @@
+# Hướng dẫn thêm công cụ vào FinHub
+
+FinHub lấy danh sách thẻ công cụ từ file `tools.json`. Mỗi công cụ nên nằm trong một thư mục riêng bên trong `tools/`.
+
+## 1. Cấu trúc thư mục
+
+```text
+thu-vien-ke-toan/
+├── index.html
+├── tools.json
+└── tools/
+    ├── smart-query/
+    │   └── index.html
+    ├── ten-cong-cu-moi/
+    │   └── index.html
+    └── ...
+```
+
+## 2. Thêm file HTML
+
+1. Tạo thư mục mới trong `tools/`, dùng tên ngắn, không dấu, viết thường và nối bằng dấu gạch ngang.
+2. Đưa file HTML của công cụ vào thư mục đó.
+3. Đặt tên file chính là `index.html`.
+4. Giữ nguyên các file CSS, JavaScript, hình ảnh hoặc thư viện đi kèm trong cùng thư mục hoặc thư mục con tương ứng. Không xóa hay đổi tên các tài nguyên mà HTML đang tham chiếu.
+
+Ví dụ: `tools/doi-chieu-ota/index.html`.
+
+## 3. Khai báo trong tools.json
+
+Mở `tools.json`, thêm một object vào mảng JSON. Thay dấu ngoặc vuông cuối cùng và nhớ đặt dấu phẩy giữa các object:
+
+```json
+{
+  "id": "doi-chieu-ota",
+  "name": "ĐỐI CHIẾU OTA",
+  "group": "Doanh thu",
+  "version": "v1.0",
+  "ext": ".html",
+  "filename": "index.html",
+  "path": "./tools/doi-chieu-ota/index.html",
+  "desc": "Mô tả ngắn về công cụ",
+  "icon": "OTA"
+}
+```
+
+## 4. Ý nghĩa các trường
+
+| Trường | Ý nghĩa |
+|---|---|
+| `id` | Mã duy nhất, không dấu; không trùng với công cụ khác |
+| `name` | Tên hiển thị trên thẻ FinHub |
+| `group` | Nhóm nghiệp vụ dùng để lọc |
+| `version` | Phiên bản |
+| `ext` | Loại file, thường là `.html` |
+| `filename` | Tên file chính, thường là `index.html` |
+| `path` | Đường dẫn tương đối từ thư mục gốc website |
+| `desc` | Mô tả trên thẻ |
+| `icon` | Chữ/ký hiệu ngắn hiển thị trên biểu tượng |
+
+**Lưu ý:** `id` phải duy nhất. Có thể dùng `index.html` cho tất cả thư mục công cụ vì FinHub nhận diện mỗi công cụ bằng `id` và đường dẫn riêng.
+
+## 5. Kiểm tra sau khi thêm
+
+1. Kiểm tra JSON hợp lệ, đặc biệt là dấu phẩy và dấu ngoặc kép.
+2. Commit thư mục công cụ và thay đổi `tools.json` lên nhánh `main`.
+3. Mở FinHub và nhấn `Ctrl + F5`.
+4. Kiểm tra tên, nhóm, mô tả và nút **Mở công cụ**.
+5. Mở thử công cụ để kiểm tra các chức năng và tài nguyên đi kèm.
+
+## 6. Giới hạn cần biết
+
+- GitHub Pages là nơi lưu trữ website tĩnh; thêm file vào GitHub không tự động tạo mục trong FinHub nếu chưa khai báo trong `tools.json`.
+- HTML có thể chạy trực tiếp trên trình duyệt nếu không phụ thuộc backend hoặc môi trường cục bộ đặc biệt.
+- Không tải dữ liệu kế toán, khách hàng, nhà cung cấp hoặc thông tin nội bộ nhạy cảm lên repository công khai.
+- Không thay đổi đường dẫn hoặc tên các file phụ thuộc khi chưa kiểm tra tham chiếu trong HTML.
