@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "sources": {
     "tt-89-2026": {
-      "hash": "0d6bc5ec3b49298217693379a30a7c016cddb26d2605133f315090772f19d727",
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "hash": "5e549329a40513d94b24f02936dd243e24d5ed899453c0bfcd32da8135dc6d57",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
       "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC"
     },
@@ -22,50 +22,50 @@
   },
   "queries": {
     "q-tt89": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-nd398": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-nq43": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-tncn": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-vat": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-tt78-nd123": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-tt99": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-payroll": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-hotel-vat": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-accounting": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     },
     "q-file-privacy": {
-      "checkedAt": "2026-12-27T12:49:46.922Z",
+      "checkedAt": "2026-12-27T12:54:11.316Z",
       "seenUrls": []
     }
   },
-  "lastRunAt": "2026-12-27T12:49:46.922Z",
-  "lastStatus": "ok"
+  "lastRunAt": "2026-12-27T12:54:11.316Z",
+  "lastStatus": "warning"
 }
