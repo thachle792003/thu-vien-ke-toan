@@ -1,4 +1,5 @@
 name: Validate FinHub
+# Revalidate current Access-first UI and Worker implementation
 
 on:
   push:
