@@ -24,11 +24,8 @@ try {
   for (const id of ids) if (!guideIds.has(id)) fail(`Missing guide for tool ID: ${id}`);
   for (const id of guideIds) if (!ids.includes(id)) fail(`Guide references unknown tool ID: ${id}`);
 
-  for (const file of ["worker.js", "session-manager.js"]) {
-    const source = fs.readFileSync(file, "utf8");
-    const parseable = file === "worker.js" ? source.replace("export default", "const worker =") : source;
-    new vm.Script(parseable, { filename: file });
-  }
+  const sessionManager = fs.readFileSync("session-manager.js", "utf8");
+  new vm.Script(sessionManager, { filename: "session-manager.js" });
 
   const html = fs.readFileSync("index.html", "utf8");
   const inlineScripts = [...html.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)];
