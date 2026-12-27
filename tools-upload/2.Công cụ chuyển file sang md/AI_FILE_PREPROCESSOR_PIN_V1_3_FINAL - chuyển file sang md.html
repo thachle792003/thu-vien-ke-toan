@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI FILE PREPROCESSOR — PIN</title>
+<style>
+:root{font-family:Segoe UI,Arial,sans-serif;color:#202733;background:#f3f5f8}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1100px;margin:32px auto;padding:0 18px}
+header{background:#17283f;color:#fff;padding:24px;border-radius:14px}
+h1{font-size:23px;margin:0 0 8px}header p{margin:0;color:#d5dfeb}
+.panel{background:#fff;border:1px solid #dce2ea;border-radius:12px;padding:18px;margin-top:16px}
+.drop{border:2px dashed #9aaabd;border-radius:10px;padding:28px;text-align:center;background:#fafcff}
+button,.btn{border:0;border-radius:8px;padding:10px 15px;background:#245a91;color:#fff;cursor:pointer;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#687587;font-size:13px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#files{width:100%;margin-top:12px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+td,th{padding:9px;border-bottom:1px solid #e6eaf0;text-align:left;vertical-align:top}
+th{background:#f5f7fa}.status{font-weight:600}.ok{color:#18794e}.warn{color:#a45b00}.bad{color:#b42318}
+textarea{width:100%;min-height:260px;border:1px solid #ccd5e0;border-radius:8px;padding:12px;font:13px/1.5 Consolas,monospace}
+.note{background:#fff8e8;border-left:4px solid #d69b28;padding:12px;border-radius:6px;font-size:13px}
+progress{width:100%;height:12px;margin-top:12px}footer{font-size:12px;color:#718096;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>AI FILE PREPROCESSOR — PIN</h1><p>Công cụ chuyển tài liệu thành Markdown để AI đọc và phân tích.</p></header>
+<section class="panel">
+ <div class="drop" id="drop"><b>Kéo thả tài liệu vào đây</b><div class="muted">Hoặc chọn nhiều file từ máy tính</div>
+ <div class="row" style="justify-content:center"><label class="btn" for="picker">Chọn tài liệu</label><input id="picker" type="file" multiple hidden accept=".txt,.md,.csv,.json,.xml,.html,.htm,.log,.pdf,.docx,.xlsx,.xlsm,.pptx,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff"></div></div>
+ <div class="muted" style="margin-top:10px">Hỗ trợ: TXT, MD, CSV, JSON, XML, HTML, PDF, DOCX, XLSX/XLSM, PPTX và OCR ảnh (PNG/JPG/WEBP/BMP/TIFF).</div>
+ <div class="note" style="margin-top:14px"><b>Quyền riêng tư:</b> Tệp được xử lý trong trình duyệt. Thư viện xử lý được tải từ CDN khi cần, nhưng nội dung tài liệu không được tự động tải lên máy chủ AI. OCR chạy trên trình duyệt. Không đóng tab trong khi xử lý.</div>
+ <div class="row"><button id="run">Chuyển sang Markdown</button><button id="clear" style="background:#667085">Xóa danh sách</button><label><input type="checkbox" id="includeMeta" checked> Ghi nguồn và cảnh báo vào Markdown</label></div>
+ <progress id="progress" value="0" max="100" hidden></progress><div id="message" class="muted" aria-live="polite"></div>
+ <table><thead><tr><th>Tên file</th><th>Dung lượng</th><th>Định dạng</th><th>Trạng thái</th></tr></thead><tbody id="fileRows"><tr><td colspan="4" class="muted">Chưa chọn tài liệu.</td></tr></tbody></table>
+</section>
+<section class="panel">
+ <div class="row" style="justify-content:space-between"><b>Nội dung Markdown xem trước</b><div class="row"><button id="download" disabled>Tải .md</button><button id="copy" disabled style="background:#475467">Sao chép</button></div></div>
+ <textarea id="output" placeholder="Nội dung trích xuất sẽ xuất hiện tại đây..." spellcheck="false"></textarea>
+</section>
+<footer>PIN HTML FINAL V1.3 · Không thay đổi file nguồn · Luôn đối chiếu dữ liệu quan trọng với tài liệu gốc.</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let selected=[], resultText="", libs={};
+const fmt=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ext=f=>f.name.split(".").pop().toLowerCase();
+function addFiles(list){for(const f of list)if(!selected.some(x=>x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified))selected.push(f);renderRows()}
+function renderRows(status={}){$("#fileRows").innerHTML=selected.length?selected.map((f,i)=>`<tr><td>${esc(f.name)}</td><td>${fmt(f.size)}</td><td>${ext(f).toUpperCase()}</td><td class="status ${status[i]?.cls||""}">${status[i]?.text||"Chờ xử lý"}</td></tr>`).join(""):'<tr><td colspan="4" class="muted">Chưa chọn tài liệu.</td></tr>'}
+$("#picker").addEventListener("change",e=>addFiles(e.target.files));
+$("#drop").addEventListener("dragover",e=>{e.preventDefault();e.currentTarget.style.background="#eef5ff"});
+$("#drop").addEventListener("dragleave",e=>e.currentTarget.style.background="#fafcff");
+$("#drop").addEventListener("drop",e=>{e.preventDefault();e.currentTarget.style.background="#fafcff";addFiles(e.dataTransfer.files)});
+$("#clear").onclick=()=>{selected=[];resultText="";$("#output").value="";$("#picker").value="";$("#download").disabled=$("#copy").disabled=true;renderRows()};
+async function loadScript(url){if(libs[url])return libs[url];libs[url]=new Promise((resolve,reject)=>{let s=document.createElement("script");s.src=url;s.onload=resolve;s.onerror=()=>reject(Error("Không tải được thư viện: "+url));document.head.append(s)});return libs[url]}
+async function getPDF(){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";return pdfjsLib}
+async function getZip(){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js");return JSZip}
+async function getMammoth(){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js");return mammoth}
+async function getXLSX(){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");return XLSX}
+async function getTesseract(){await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");return Tesseract}
+const clean=s=>String(s||"").replace(/\r/g,"").replace(/[ \t]+\n/g,"\n").replace(/\n{4,}/g,"\n\n\n").trim();
+function colName(n){let s="";for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s}
+function excelValue(cell){
+ if(!cell)return "";
+ let value=cell.w!==undefined&&cell.w!==""?cell.w:(cell.v instanceof Date?cell.v.toLocaleDateString("vi-VN"):cell.v);
+ if((value===undefined||value===null||value==="")&&cell.f)value="(không có giá trị lưu sẵn)";
+ if(value===undefined||value===null||value==="")return "";
+ return String(value).replace(/\|/g,"\\|").replace(/\r?\n/g,"<br>")+(cell.f?` (công thức: =${cell.f})`:"");
+}
+async function inspectExcelPackage(file){
+ const Z=await getZip(),zip=await Z.loadAsync(await file.arrayBuffer()),names=Object.keys(zip.files);
+ const drawingNames=names.filter(n=>/^xl\/drawings\/drawing\d+\.xml$/.test(n));
+ let images=0;
+ for(const n of drawingNames){const xml=await zip.file(n).async("text");images+=(xml.match(/<(?:[A-Za-z0-9_]+:)?pic(?:\s|>)/g)||[]).length;}
+ const count=re=>names.filter(n=>re.test(n)).length;
+ let validations=0;
+ for(const n of names.filter(x=>/^xl\/worksheets\/sheet\d+\.xml$/.test(x))){const xml=await zip.file(n).async("text");validations+=(xml.match(/<(?:[A-Za-z0-9_]+:)?dataValidation(?:\s|>)/g)||[]).length;}
+ return {images,drawings:drawingNames.length,charts:count(/^xl\/charts\/chart\d+\.xml$/),comments:count(/^xl\/comments\d*\.xml$/),validations,pivots:count(/^xl\/pivotTables\/pivotTable\d+\.xml$/),externalLinks:count(/^xl\/externalLinks\/externalLink\d+\.xml$/),mediaFiles:count(/^xl\/media\/[^/]+$/),hasVba:names.includes("xl/vbaProject.bin")};
+}
+function extractExcel(wb,X,warnings,assets={}){
+ const parts=[];let totalRows=0,totalCells=0,totalFormulas=0,totalMerges=0,hiddenCount=0,veryHiddenCount=0;
+ for(const name of wb.SheetNames){
+  const ws=wb.Sheets[name],meta=(wb.Workbook?.Sheets||[]).find(x=>x.name===name),state=Number(meta?.Hidden||0),visibility=state===2?"RẤT ẨN":state===1?"ẨN":"HIỂN THỊ";
+  if(state===1)hiddenCount++;if(state===2)veryHiddenCount++;
+  const range=ws?.["!ref"],rowMap=new Map();
+  Object.keys(ws||{}).forEach(ref=>{
+   if(!/^[A-Z]{1,3}[1-9]\d*$/.test(ref))return;
+   const cell=ws[ref],value=excelValue(cell);if(!value)return;
+   const pos=X.utils.decode_cell(ref);if(!rowMap.has(pos.r))rowMap.set(pos.r,[]);
+   rowMap.get(pos.r).push({c:pos.c,ref,value});
+  });
+  const rows=[...rowMap.entries()].sort((a,b)=>a[0]-b[0]).map(([r,cells])=>({r:r+1,cells:cells.sort((a,b)=>a.c-b.c)}));
+  const cellCount=rows.reduce((n,r)=>n+r.cells.length,0),formulaCount=rows.reduce((n,r)=>n+r.cells.filter(x=>ws[x.ref]?.f).length,0),merges=ws?.["!merges"]||[];
+  totalRows+=rows.length;totalCells+=cellCount;totalFormulas+=formulaCount;totalMerges+=merges.length;
+  parts.push(`### Sheet: ${name} — ${visibility}`,`- Vùng sử dụng Excel khai báo: ${range||"Không có"}`,`- Dòng có dữ liệu: ${rows.length}`,`- Ô có dữ liệu/công thức: ${cellCount}`,`- Ô công thức: ${formulaCount}`,`- Vùng ô gộp: ${merges.length}`);
+  if(merges.length)parts.push(`- Địa chỉ vùng gộp: ${merges.map(m=>X.utils.encode_range(m)).join(", ")}`);
+  if(!rows.length){parts.push("_Sheet không có ô chứa dữ liệu._");continue;}
+  const headerWords=/(no\.?|stt|time|thời gian|date|ngày|code|mã|product|sản phẩm|item|hàng hóa|unit|đơn vị|quantity|số lượng|qty|purpose|mục đích|department|bộ phận|description|diễn giải|amount|thành tiền|price|đơn giá)/i;
+  const isHeader=row=>row.cells.length>=3&&row.cells.filter(x=>headerWords.test(x.value.replace(/\s*\(công thức:.*$/,""))).length>=2;
+  let i=0;
+  while(i<rows.length){
+   const row=rows[i],next=rows[i+1];
+   if(isHeader(row)&&next){
+    let j=i+1;while(j<rows.length&&rows[j].r-rows[j-1].r<=2&&!isHeader(rows[j]))j++;
+    const group=rows.slice(i+1,j);
+    if(group.length){
+     const cols=[...new Set([...row.cells.map(x=>x.c),...group.flatMap(x=>x.cells.map(y=>y.c))])].sort((a,b)=>a-b),h=new Map(row.cells.map(x=>[x.c,x]));
+     const heads=cols.map(c=>h.has(c)?`${h.get(c).value} [${h.get(c).ref}]`:`Cột ${colName(c)} (không có tiêu đề)`);
+     const lines=[`#### Bảng dữ liệu — tiêu đề tại dòng ${row.r}`,`| Dòng nguồn | ${heads.join(" | ")} |`,`| --- | ${cols.map(()=>"---").join(" | ")} |`];
+     for(const dr of group){const m=new Map(dr.cells.map(x=>[x.c,x]));lines.push(`| ${dr.r} | ${cols.map(c=>m.has(c)?`${m.get(c).value} [${m.get(c).ref}]`:"").join(" | ")} |`);}
+     parts.push(lines.join("\n"));i=j;continue;
+    }
+   }
+   parts.push(`- Dòng ${row.r}: ${row.cells.map(x=>`${colName(x.c)}=${x.value} [${x.ref}]`).join("; ")}`);i++;
+  }
+  const nums=rows.map(r=>r.r),gaps=[];for(let k=1;k<nums.length;k++)if(nums[k]>nums[k-1]+1)gaps.push(nums[k-1]+2===nums[k]?String(nums[k]-1):`${nums[k-1]+1}-${nums[k]-1}`);
+  if(gaps.length)parts.push(`- Dòng trống được lược khỏi nội dung, giữ số dòng nguồn: ${gaps.join(", ")}`);
+ }
+ parts.unshift(`## Báo cáo kiểm soát trích xuất Excel\n- Tổng số sheet: ${wb.SheetNames.length}\n- Sheet ẩn: ${hiddenCount}\n- Sheet rất ẩn: ${veryHiddenCount}\n- Tổng dòng có dữ liệu: ${totalRows}\n- Tổng ô có dữ liệu/công thức: ${totalCells}\n- Tổng ô công thức: ${totalFormulas}\n- Tổng vùng ô gộp: ${totalMerges}`);
+ if(hiddenCount||veryHiddenCount)warnings.push(`Đã trích xuất ${hiddenCount} sheet ẩn và ${veryHiddenCount} sheet rất ẩn.`);
+ if(totalFormulas)warnings.push(`Có ${totalFormulas} ô công thức; công thức được ghi kèm giá trị lưu/hiển thị trong workbook. Cần đối chiếu kết quả tính trong Excel.`);
+ if(totalMerges)warnings.push(`Có ${totalMerges} vùng ô gộp; đã ghi địa chỉ vùng gộp.`);
+ if(assets.images)warnings.push(`Phát hiện ${assets.images} hình ảnh trong ${assets.drawings} drawing và ${assets.mediaFiles} tệp media. Phiên bản này ghi nhận số lượng nhưng chưa OCR nội dung hình ảnh nhúng trong Excel.`);
+ if(assets.charts)warnings.push(`Phát hiện ${assets.charts} biểu đồ; dữ liệu biểu đồ chưa được trích xuất.`);
+ if(assets.comments)warnings.push(`Phát hiện ${assets.comments} tệp chú thích; nội dung chú thích chưa được trích xuất.`);
+ if(assets.validations)warnings.push(`Phát hiện ${assets.validations} quy tắc xác thực dữ liệu; danh sách/điều kiện chưa được trích xuất.`);
+ if(assets.pivots)warnings.push(`Phát hiện ${assets.pivots} PivotTable; cần kiểm tra trực tiếp trong Excel.`);
+ if(assets.externalLinks)warnings.push(`Phát hiện ${assets.externalLinks} liên kết ngoài trong workbook.`);
+ if(assets.hasVba)warnings.push("Workbook có VBA; công cụ chỉ đọc dữ liệu, không thực thi macro.");
+ warnings.push(`Đã quét ${wb.SheetNames.length} sheet theo danh sách workbook, gồm sheet ẩn/rất ẩn nếu có. Dòng trống không có dữ liệu được lược khỏi nội dung; số dòng và địa chỉ ô nguồn được giữ để truy xuất.`);
+ return parts.join("\n\n");
+}
+async function readFile(f){
+ const e=ext(f), warnings=[];let body="";
+ if(["txt","md","csv","json","xml","html","htm","log"].includes(e)){body=clean(await f.text());if(["html","htm"].includes(e)){let d=new DOMParser().parseFromString(body,"text/html");d.querySelectorAll("script,style,noscript").forEach(x=>x.remove());body=clean(d.body.innerText||d.body.textContent)}}
+ else if(e==="pdf"){let pdfjs=await getPDF(),pdf=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise;let parts=[];for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),c=await page.getTextContent();let t=c.items.map(x=>x.str).join(" ");parts.push(`### Trang ${p}\n${clean(t)}`)}body=parts.join("\n\n");if(!body.replace(/# Trang \d+/g,"").trim())warnings.push("Không tìm thấy lớp văn bản; PDF có thể là bản scan. OCR PDF chưa được bật trong phiên bản này.");}
+ else if(e==="docx"){let m=await getMammoth(),r=await m.extractRawText({arrayBuffer:await f.arrayBuffer()});body=clean(r.value);if(r.messages?.length)warnings.push(...r.messages.map(x=>x.message))}
+ else if(["xlsx","xlsm"].includes(e)){let X=await getXLSX(),wb=X.read(await f.arrayBuffer(),{type:"array",cellFormula:true,cellText:true,cellDates:true,cellNF:true,bookVBA:true});let assets=await inspectExcelPackage(f);body=extractExcel(wb,X,warnings,assets);if(e==="xlsm")warnings.push("Định dạng XLSM: mã VBA/macro không được trích xuất hoặc thực thi.")}
+ else if(e==="pptx"){let Z=await getZip(),z=await Z.loadAsync(f),names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>Number(a.match(/slide(\d+)/)[1])-Number(b.match(/slide(\d+)/)[1]));let parts=[];for(let n of names){let xml=new DOMParser().parseFromString(await z.file(n).async("text"),"application/xml");parts.push("### "+n.split("/").pop()+"\n"+clean([...xml.getElementsByTagName("a:t")].map(x=>x.textContent).join(" ")))}body=parts.join("\n\n");warnings.push("Đã lấy văn bản trong slide; biểu đồ, SmartArt và bố cục chưa được tái tạo đầy đủ.")}
+ else if(["png","jpg","jpeg","webp","bmp","tif","tiff"].includes(e)){let T=await getTesseract();let r=await T.recognize(f,"vie+eng",{logger:m=>$("#message").textContent=`OCR ${f.name}: ${m.status||""} ${m.progress?Math.round(m.progress*100)+"%":""}`});body=clean(r.data.text);warnings.push("Nội dung ảnh được nhận dạng bằng OCR; cần kiểm tra lại các ký tự và con số.")}
+ else throw Error("Định dạng chưa được hỗ trợ.");
+ if(!body)warnings.push("Không trích xuất được nội dung văn bản.");
+ return {body,warnings};
+}
+$("#run").onclick=async()=>{
+ if(!selected.length){$("#message").textContent="Hãy chọn ít nhất một file.";return}
+ $("#run").disabled=true;$("#progress").hidden=false;$("#progress").value=0;
+ let sections=["# AI CONTEXT PACK — PIN",`Ngày xử lý: ${new Date().toLocaleString("vi-VN")}`,`Số file: ${selected.length}`],statuses={};
+ for(let i=0;i<selected.length;i++){let f=selected[i];$("#message").textContent=`Đang xử lý ${i+1}/${selected.length}: ${f.name}`;try{let r=await readFile(f);statuses[i]={text:r.warnings.length?"Hoàn tất — có cảnh báo":"Hoàn tất",cls:r.warnings.length?"warn":"ok"};sections.push(`\n---\n\n# TÀI LIỆU ${i+1}: ${f.name}\n\n- Định dạng: ${ext(f).toUpperCase()}\n- Kích thước: ${fmt(f.size)}\n${$("#includeMeta").checked&&r.warnings.length?"- Cảnh báo:\n"+r.warnings.map(x=>"  - "+x).join("\n"):""}\n\n## Nội dung trích xuất\n\n${r.body||"_Không có nội dung văn bản trích xuất được._"}`)}catch(err){statuses[i]={text:"Lỗi: "+err.message,cls:"bad"};sections.push(`\n---\n\n# TÀI LIỆU ${i+1}: ${f.name}\n\n- Trạng thái: LỖI TRÍCH XUẤT\n- Chi tiết: ${err.message}`)}renderRows(statuses);$("#progress").value=Math.round((i+1)/selected.length*100)}
+ resultText=sections.join("\n");$("#output").value=resultText;$("#download").disabled=$("#copy").disabled=false;$("#message").textContent="Đã xử lý xong. Hãy kiểm tra cảnh báo và đối chiếu tài liệu gốc.";$("#run").disabled=false;
+};
+$("#download").onclick=()=>{let blob=new Blob([resultText],{type:"text/markdown;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="PIN_AI_CONTEXT_PACK.md";a.click();URL.revokeObjectURL(a.href)};
+$("#copy").onclick=async()=>{await navigator.clipboard.writeText($("#output").value);$("#message").textContent="Đã sao chép Markdown."};
+</script>
+</body></html>
