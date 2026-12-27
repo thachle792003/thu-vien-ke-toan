@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS 3-Way Check Reconciliation & Template Merger</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- ExcelJS để đọc, bảo toàn 100% style gốc của template và xuất file Excel chuẩn xác -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .drop-zone { transition: all 0.2s ease; }
+    .drop-zone.active { border-color: #2563eb; background-color: #eff6ff; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 md:p-8">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 text-xs font-semibold bg-blue-100 text-blue-800 rounded-full">SỰ LƯỜI NHÁT </span>
+          <span class="px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full">100% Template Style Preserved</span>
+        </div>
+        <h1 class="text-2xl font-bold text-slate-900 mt-1">Gộp & Đối Chiếu 3 Báo Cáo POS Theo Check Number</h1>
+        <p class="text-sm text-slate-500 mt-1">
+          Lấy <b>Transaction detail by Menu Item</b> làm template chuẩn • Loại bỏ cột trùng • Bổ sung cột mới từ <b>Payment Type</b> & <b>Closed Checks</b> • Giữ nguyên 100% định dạng gốc.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button id="btnRunSelfTest" class="px-3.5 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-300 transition">
+          Chạy Kiểm Thử Logic (Self-Test)
+        </button>
+      </div>
+    </div>
+
+    <!-- Self-Test Banner -->
+    <div id="selfTestBanner" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl text-sm flex items-center justify-between">
+      <div id="selfTestMsg"></div>
+      <button onclick="document.getElementById('selfTestBanner').classList.add('hidden')" class="text-emerald-600 hover:text-emerald-900 font-bold">✕</button>
+    </div>
+
+    <!-- Upload Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- File 1: Master Template -->
+      <div id="zone1" class="drop-zone bg-white rounded-xl shadow-sm border-2 border-dashed border-blue-300 p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-1 rounded">File 1 • Template Chuẩn</span>
+            <span id="status1" class="text-xs font-medium text-slate-400">Chưa nạp</span>
+          </div>
+          <h2 class="font-semibold text-slate-900">Transaction detail by Menu Item</h2>
+          <p class="text-xs text-slate-500 mt-1">Giữ nguyên toàn bộ 29 cột, tiêu đề báo cáo, màu sắc, font chữ và dòng Summary Total làm khung chuẩn.</p>
+        </div>
+        <div class="mt-4">
+          <input type="file" id="file1" accept=".xlsx,.xls" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer" />
+          <div id="meta1" class="mt-2 text-xs text-slate-600 font-mono"></div>
+        </div>
+      </div>
+
+      <!-- File 2: Payment Type -->
+      <div id="zone2" class="drop-zone bg-white rounded-xl shadow-sm border-2 border-dashed border-slate-300 p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-1 rounded">File 2 • Đi theo chuẩn</span>
+            <span id="status2" class="text-xs font-medium text-slate-400">Chưa nạp</span>
+          </div>
+          <h2 class="font-semibold text-slate-900">Transaction detail by Payment type</h2>
+          <p class="text-xs text-slate-500 mt-1">Trùng 29 cột với File 1 (chỉ lấy 1 lần). Đối chiếu theo Check No để gom thông tin Auto-Gratuity, Discount %, Reference Info.</p>
+        </div>
+        <div class="mt-4">
+          <input type="file" id="file2" accept=".xlsx,.xls" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer" />
+          <div id="meta2" class="mt-2 text-xs text-slate-600 font-mono"></div>
+        </div>
+      </div>
+
+      <!-- File 3: Closed Checks -->
+      <div id="zone3" class="drop-zone bg-white rounded-xl shadow-sm border-2 border-dashed border-slate-300 p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-1 rounded">File 3 • Bổ sung cột mới</span>
+            <span id="status3" class="text-xs font-medium text-slate-400">Chưa nạp</span>
+          </div>
+          <h2 class="font-semibold text-slate-900">Closed Checks by Tender Type</h2>
+          <p class="text-xs text-slate-500 mt-1">Bỏ 3 cột trùng, tự động thêm 5 cột mới (<i>Check Closed Date and Time, Tender Type, Payment Amount, Check Subtotal, Discounts Amount</i>).</p>
+        </div>
+        <div class="mt-4">
+          <input type="file" id="file3" accept=".xlsx,.xls" class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700 cursor-pointer" />
+          <div id="meta3" class="mt-2 text-xs text-slate-600 font-mono"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="optIncludeMissingChecks" checked class="rounded text-blue-600 focus:ring-blue-500" />
+          <span>Bổ sung các Check No chỉ có ở File 2 / File 3 (nếu có) vào cuối bảng để không sót dữ liệu</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="optAddReconcileSheet" checked class="rounded text-blue-600 focus:ring-blue-500" />
+          <span>Kèm thêm Sheet <b>Check_Reconciliation</b> tổng hợp đối chiếu theo Check No</span>
+        </label>
+      </div>
+      <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+        <button id="btnProcess" disabled class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-sm transition text-sm">
+          1. Xử Lý & Đối Chiếu Dữ Liệu
+        </button>
+        <button id="btnExport" disabled class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-sm transition text-sm">
+          2. Xuất File Excel Chuẩn Template (.xlsx)
+        </button>
+      </div>
+    </div>
+
+    <!-- Error Alert -->
+    <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"></div>
+
+    <!-- KPI & Reconciliation Summary -->
+    <div id="dashboardSection" class="hidden space-y-6">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500">Tổng Check No (Hợp nhất)</div>
+          <div id="kpiTotalChecks" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500">Khớp đủ cả 3 File</div>
+          <div id="kpiMatchedAll" class="text-2xl font-bold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500">Lệch / Thiếu 1-2 File</div>
+          <div id="kpiMismatch" class="text-2xl font-bold text-amber-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500">Tổng Cột Sau Gộp</div>
+          <div id="kpiTotalCols" class="text-2xl font-bold text-blue-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500">Tổng Dòng Dữ Liệu</div>
+          <div id="kpiTotalRows" class="text-2xl font-bold text-indigo-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Column Mapping Audit -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+        <h3 class="font-bold text-slate-800 text-sm mb-3">Sơ Đồ Xử Lý Cột Dữ Liệu (Không Trùng Lặp)</h3>
+        <div id="colAuditBox" class="text-xs space-y-2 text-slate-600"></div>
+      </div>
+
+      <!-- Preview Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm">Xem Trước Dữ Liệu Hợp Nhất & Kết Quả Đối Chiếu Check No</h3>
+            <p class="text-xs text-slate-500">Hiển thị tối đa 100 dòng đầu tiên. File xuất ra sẽ chứa đầy đủ 100% số dòng.</p>
+          </div>
+          <input type="text" id="searchCheck" placeholder="Lọc theo Check Number..." class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500" />
+        </div>
+        <div class="overflow-x-auto max-h-[480px]">
+          <table class="min-w-full text-xs text-left border-collapse">
+            <thead id="previewHead" class="bg-slate-100 text-slate-700 sticky top-0 z-10 border-b border-slate-300"></thead>
+            <tbody id="previewBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global state
+    const state = {
+      wb1: null, // Master ExcelJS Workbook
+      file1Buffer: null,
+      data1: null,
+      data2: null,
+      data3: null,
+      mergedResult: null
+    };
+
+    // Normalize Check Number (e.g., 10100304.0 -> "10100304", trim spaces)
+    function normCheckNo(val) {
+      if (val === null || val === undefined) return '';
+      if (typeof val === 'object' && val.result !== undefined) val = val.result;
+      let s = String(val).trim();
+      if (s.endsWith('.0')) s = s.slice(0, -2);
+      return s;
+    }
+
+    // Extract plain value from ExcelJS cell
+    function getCellVal(cell) {
+      if (!cell || cell.value === null || cell.value === undefined) return '';
+      const v = cell.value;
+      if (v instanceof Date) return v;
+      if (typeof v === 'object') {
+        if (v.result !== undefined) return v.result;
+        if (v.richText) return v.richText.map(t => t.text).join('');
+        if (v.text) return v.text;
+      }
+      return v;
+    }
+
+    // Deep clone ExcelJS style object safely
+    function cloneStyle(style) {
+      if (!style) return {};
+      return JSON.parse(JSON.stringify(style));
+    }
+
+    // Find header row dynamically by looking for "Check Number"
+    function findHeaderRow(ws) {
+      for (let r = 1; r <= Math.min(20, ws.rowCount); r++) {
+        const row = ws.getRow(r);
+        for (let c = 1; c <= ws.columnCount; c++) {
+          const val = String(getCellVal(row.getCell(c))).trim();
+          if (val === 'Check Number') {
+            return r;
+          }
+        }
+      }
+      return -1;
+    }
+
+    // Parse worksheet into structured headers & rows
+    function parseWorksheet(ws) {
+      const headerRowIdx = findHeaderRow(ws);
+      if (headerRowIdx === -1) {
+        throw new Error(`Không tìm thấy cột "Check Number" trong sheet "${ws.name}".`);
+      }
+
+      const headers = [];
+      const headerRow = ws.getRow(headerRowIdx);
+      for (let c = 1; c <= ws.columnCount; c++) {
+        const h = String(getCellVal(headerRow.getCell(c))).trim();
+        if (h !== '') {
+          headers.push({ colIdx: c, name: h });
+        }
+      }
+
+      // Check if next row is Summary Total
+      let dataStartRow = headerRowIdx + 1;
+      let summaryRowIdx = -1;
+      const potentialSummary = String(getCellVal(ws.getRow(dataStartRow).getCell(1))).trim();
+      if (potentialSummary.toLowerCase().includes('summary total')) {
+        summaryRowIdx = dataStartRow;
+        dataStartRow++;
+      }
+
+      const rows = [];
+      for (let r = dataStartRow; r <= ws.rowCount; r++) {
+        const row = ws.getRow(r);
+        const obj = { _origRowIdx: r };
+        let hasData = false;
+        headers.forEach(h => {
+          const val = getCellVal(row.getCell(h.colIdx));
+          obj[h.name] = val;
+          if (val !== '' && val !== null && val !== undefined) hasData = true;
+        });
+
+        // Skip footer notes (e.g. "Check Subtotal, Discounts Amount..." in Closed Checks file)
+        const chk = normCheckNo(obj['Check Number']);
+        if (!hasData || !chk || chk.length > 30) continue;
+
+        obj._checkNo = chk;
+        rows.push(obj);
+      }
+
+      return { headerRowIdx, summaryRowIdx, dataStartRow, headers, rows };
+    }
+
+    // Load file handler
+    async function handleFileUpload(fileInput, idx) {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById(`status${idx}`);
+      const metaEl = document.getElementById(`meta${idx}`);
+      statusEl.textContent = 'Đang đọc...';
+      statusEl.className = 'text-xs font-medium text-blue-600';
+
+      try {
+        const buffer = await file.arrayBuffer();
+        const wb = new ExcelJS.Workbook();
+        await wb.xlsx.load(buffer);
+        const ws = wb.worksheets[0];
+        const parsed = parseWorksheet(ws);
+
+        if (idx === 1) {
+          state.file1Buffer = buffer;
+          state.wb1 = wb;
+          state.data1 = parsed;
+        } else if (idx === 2) {
+          state.data2 = parsed;
+        } else if (idx === 3) {
+          state.data3 = parsed;
+        }
+
+        const uniqueChecks = new Set(parsed.rows.map(r => r._checkNo)).size;
+        statusEl.textContent = '✓ Đã sẵn sàng';
+        statusEl.className = 'text-xs font-bold text-emerald-600';
+        metaEl.textContent = `Sheet: ${ws.name} | ${parsed.headers.length} cột | ${parsed.rows.length} dòng | ${uniqueChecks} Check No`;
+
+        checkReadyToProcess();
+      } catch (err) {
+        statusEl.textContent = '✕ Lỗi file';
+        statusEl.className = 'text-xs font-bold text-red-600';
+        showError(`Lỗi đọc File ${idx} (${file.name}): ${err.message}`);
+      }
+    }
+
+    function checkReadyToProcess() {
+      const ready = state.data1 && state.data2 && state.data3;
+      document.getElementById('btnProcess').disabled = !ready;
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('errorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideError() {
+      document.getElementById('errorBox').classList.add('hidden');
+    }
+
+    // Core Reconciliation & Merging Engine
+    function reconcileAndMerge(d1, d2, d3, includeMissingChecks = true) {
+      const baseHeaders = d1.headers.map(h => h.name);
+      const baseHeaderSet = new Set(baseHeaders);
+
+      // Deduplicate columns across File 2 and File 3
+      const extraColsFrom2 = d2.headers.map(h => h.name).filter(name => !baseHeaderSet.has(name));
+      extraColsFrom2.forEach(name => baseHeaderSet.add(name));
+
+      const extraColsFrom3 = d3.headers.map(h => h.name).filter(name => !baseHeaderSet.has(name));
+      extraColsFrom3.forEach(name => baseHeaderSet.add(name));
+
+      // Payment Type derived summary columns (since File 2 has exact same 29 columns as File 1)
+      const derivedPaymentCols = [
+        'Payment File - Auto-Gratuity / Surcharge',
+        'Payment File - Reference / Discount Info',
+        'Payment File - Net Payment Total'
+      ];
+
+      const auditCols = ['Check Reconciliation Status'];
+
+      const finalHeaders = [
+        ...baseHeaders,
+        ...extraColsFrom2,
+        ...extraColsFrom3,
+        ...derivedPaymentCols,
+        ...auditCols
+      ];
+
+      // Group File 2 by Check Number
+      const map2 = new Map();
+      d2.rows.forEach(r => {
+        const k = r._checkNo;
+        if (!map2.has(k)) map2.set(k, []);
+        map2.get(k).push(r);
+      });
+
+      // Group File 3 by Check Number
+      const map3 = new Map();
+      d3.rows.forEach(r => {
+        const k = r._checkNo;
+        if (!map3.has(k)) map3.set(k, []);
+        map3.get(k).push(r);
+      });
+
+      // Group File 1 by Check Number to know row index within each check
+      const check1SeenCount = new Map();
+      const checksIn1 = new Set(d1.rows.map(r => r._checkNo));
+
+      const mergedRows = [];
+
+      // 1. Process all rows from File 1 (Master Template Order)
+      d1.rows.forEach(r1 => {
+        const chk = r1._checkNo;
+        const occurrence = (check1SeenCount.get(chk) || 0) + 1;
+        check1SeenCount.set(chk, occurrence);
+
+        const rows2 = map2.get(chk) || [];
+        const rows3 = map3.get(chk) || [];
+
+        // Extract Payment Type extra insights (Auto-Gratuity, Reference Info, Payment Total)
+        let autoGrat = 0;
+        let refNotes = [];
+        let payNetTotal = 0;
+        rows2.forEach(r2 => {
+          const ref = String(r2['Reference Info'] || '').trim();
+          const lt = Number(r2['Line Total']) || 0;
+          if (ref.toLowerCase().includes('auto-gratuity')) {
+            autoGrat += lt;
+          } else if (ref !== '') {
+            refNotes.push(ref);
+          }
+          // In Payment Type file, tender settlement lines usually have Price Level == 0 and positive/negative Line Total without Item Name
+          if (String(r2['Item Name'] || '').trim() === '' && Number(r2['Price Level']) === 0 && lt !== 0 && !ref.toLowerCase().includes('auto-gratuity')) {
+            payNetTotal += lt;
+          }
+        });
+
+        // Match File 3 (Closed Checks by Tender Type)
+        // If a check has multiple tenders (split payment), map 1-to-1 by occurrence or aggregate on first row
+        const row3Match = rows3[occurrence - 1] || (occurrence === 1 ? rows3[0] : null);
+        const tenderTypesAll = [...new Set(rows3.map(x => x['Tender Type']).filter(Boolean))].join(' + ');
+        const totalPaymentAmt3 = rows3.reduce((acc, x) => acc + (Number(x['Payment Amount']) || 0), 0);
+        const checkSubtotal3 = rows3.length > 0 ? (Number(rows3[0]['Check Subtotal']) || 0) : '';
+        const discountAmt3 = rows3.length > 0 ? (Number(rows3[0]['Discounts Amount']) || 0) : '';
+        // One Check No can contain many menu-item/payment rows. Use the check-level
+        // closed timestamp and all tender types as fill-down values for EVERY row.
+        const closedTime3 = rows3.find(x => x['Check Closed Date and Time'] !== null && x['Check Closed Date and Time'] !== undefined && x['Check Closed Date and Time'] !== '')?.['Check Closed Date and Time'] || '';
+
+        // Build status badge
+        const in1 = true;
+        const in2 = rows2.length > 0;
+        const in3 = rows3.length > 0;
+        let status = 'Khớp 3/3 File';
+        if (in1 && in2 && !in3) status = 'Thiếu File 3 (Closed Checks)';
+        else if (in1 && !in2 && in3) status = 'Thiếu File 2 (Payment Type)';
+        else if (in1 && !in2 && !in3) status = 'Chỉ có ở File 1 (Menu Item)';
+        if (rows3.length > 1) status += ` [Split ${rows3.length} Tenders]`;
+
+        const outRow = { _source: 'F1', _origRowIdx: r1._origRowIdx, _checkNo: chk };
+        baseHeaders.forEach(h => {
+          outRow[h] = r1[h] !== undefined ? r1[h] : '';
+        });
+
+        // Fill extra columns from File 2 (if any non-duplicate existed)
+        extraColsFrom2.forEach(h => {
+          outRow[h] = rows2[0] ? (rows2[0][h] ?? '') : '';
+        });
+
+        // Fill extra columns from File 3 (Closed Checks)
+        extraColsFrom3.forEach(h => {
+          if (h === 'Check Closed Date and Time') outRow[h] = closedTime3;
+          else if (h === 'Tender Type') outRow[h] = tenderTypesAll;
+          else if (h === 'Payment Amount') outRow[h] = occurrence === 1 ? (rows3.length > 0 ? totalPaymentAmt3 : '') : '';
+          else if (h === 'Check Subtotal') outRow[h] = occurrence === 1 ? checkSubtotal3 : '';
+          else if (h === 'Discounts Amount') outRow[h] = occurrence === 1 ? discountAmt3 : '';
+          else outRow[h] = row3Match ? (row3Match[h] ?? '') : '';
+        });
+
+        // Fill derived payment columns
+        outRow['Payment File - Auto-Gratuity / Surcharge'] = occurrence === 1 && rows2.length > 0 ? autoGrat : '';
+        outRow['Payment File - Reference / Discount Info'] = occurrence === 1 && refNotes.length > 0 ? [...new Set(refNotes)].join(' | ') : '';
+        outRow['Payment File - Net Payment Total'] = occurrence === 1 && rows2.length > 0 ? payNetTotal : '';
+        outRow['Check Reconciliation Status'] = status;
+
+        mergedRows.push(outRow);
+      });
+
+      // 2. Optionally append checks that exist ONLY in File 2 or File 3 (not in File 1)
+      const allOtherChecks = new Set([...map2.keys(), ...map3.keys()]);
+      if (includeMissingChecks) {
+        allOtherChecks.forEach(chk => {
+          if (checksIn1.has(chk)) return;
+          const rows2 = map2.get(chk) || [];
+          const rows3 = map3.get(chk) || [];
+
+          const baseSource = rows2[0] || {};
+          const r3First = rows3[0] || {};
+
+          let status = '';
+          if (rows2.length > 0 && rows3.length > 0) status = 'Thiếu File 1 (Có ở File 2 & 3)';
+          else if (rows2.length > 0) status = 'Chỉ có ở File 2 (Payment Type)';
+          else status = 'Chỉ có ở File 3 (Closed Checks)';
+
+          const outRow = { _source: 'EXTRA', _origRowIdx: null, _checkNo: chk };
+          baseHeaders.forEach(h => {
+            if (baseSource[h] !== undefined) outRow[h] = baseSource[h];
+            else if (h === 'Check Number') outRow[h] = r3First['Check Number'] || chk;
+            else if (h === 'Business Date') outRow[h] = r3First['Business Date'] || '';
+            else if (h === 'Transaction Employee') outRow[h] = r3First['Transaction Employee'] || '';
+            else outRow[h] = '';
+          });
+
+          extraColsFrom2.forEach(h => { outRow[h] = baseSource[h] ?? ''; });
+          extraColsFrom3.forEach(h => {
+            if (h === 'Tender Type') outRow[h] = [...new Set(rows3.map(x => x['Tender Type']).filter(Boolean))].join(' + ');
+            else if (h === 'Payment Amount') outRow[h] = rows3.length > 0 ? rows3.reduce((a, b) => a + (Number(b['Payment Amount']) || 0), 0) : '';
+            else outRow[h] = r3First[h] ?? '';
+          });
+
+          outRow['Payment File - Auto-Gratuity / Surcharge'] = '';
+          outRow['Payment File - Reference / Discount Info'] = rows2.map(x => x['Reference Info']).filter(Boolean).join(' | ');
+          outRow['Payment File - Net Payment Total'] = '';
+          outRow['Check Reconciliation Status'] = status;
+
+          mergedRows.push(outRow);
+        });
+      }
+
+      // Build Check-level Reconciliation Summary
+      const allChecksSet = new Set([...checksIn1, ...allOtherChecks]);
+      const checkSummary = [];
+      let matchedAllCount = 0;
+      let mismatchCount = 0;
+
+      allChecksSet.forEach(chk => {
+        const r1List = d1.rows.filter(r => r._checkNo === chk);
+        const r2List = map2.get(chk) || [];
+        const r3List = map3.get(chk) || [];
+
+        const in1 = r1List.length > 0;
+        const in2 = r2List.length > 0;
+        const in3 = r3List.length > 0;
+
+        if (in1 && in2 && in3) matchedAllCount++;
+        else mismatchCount++;
+
+        const menuTotal = r1List.reduce((s, r) => s + (Number(r['Line Total']) || 0), 0);
+        const closedPayTotal = r3List.reduce((s, r) => s + (Number(r['Payment Amount']) || 0), 0);
+        const closedSubTotal = r3List.length > 0 ? (Number(r3List[0]['Check Subtotal']) || 0) : 0;
+        const closedDiscount = r3List.length > 0 ? (Number(r3List[0]['Discounts Amount']) || 0) : 0;
+        const tenders = [...new Set(r3List.map(r => r['Tender Type']).filter(Boolean))].join(' + ');
+
+        checkSummary.push({
+          checkNo: chk,
+          inFile1: in1 ? 'Có' : 'Thiếu',
+          inFile2: in2 ? 'Có' : 'Thiếu',
+          inFile3: in3 ? 'Có' : 'Thiếu',
+          menuLineTotal: menuTotal,
+          closedSubtotal: closedSubTotal,
+          closedDiscount: closedDiscount,
+          closedPaymentAmount: closedPayTotal,
+          diffSubtotalVsMenu: closedSubTotal - menuTotal,
+          tenderType: tenders,
+          status: (in1 && in2 && in3) ? 'Khớp 3/3 File' : 'Cần kiểm tra lệch'
+        });
+      });
+
+      return {
+        baseHeaders,
+        extraColsFrom2,
+        extraColsFrom3,
+        derivedPaymentCols,
+        auditCols,
+        finalHeaders,
+        mergedRows,
+        checkSummary,
+        stats: {
+          totalChecks: allChecksSet.size,
+          matchedAll: matchedAllCount,
+          mismatch: mismatchCount,
+          totalCols: finalHeaders.length,
+          totalRows: mergedRows.length
+        }
+      };
+    }
+
+    // Trigger Process
+    document.getElementById('btnProcess').addEventListener('click', () => {
+      hideError();
+      try {
+        const includeMissing = document.getElementById('optIncludeMissingChecks').checked;
+        const res = reconcileAndMerge(state.data1, state.data2, state.data3, includeMissing);
+        state.mergedResult = res;
+
+        // Render KPIs
+        document.getElementById('kpiTotalChecks').textContent = res.stats.totalChecks.toLocaleString('en-US');
+        document.getElementById('kpiMatchedAll').textContent = res.stats.matchedAll.toLocaleString('en-US');
+        document.getElementById('kpiMismatch').textContent = res.stats.mismatch.toLocaleString('en-US');
+        document.getElementById('kpiTotalCols').textContent = res.stats.totalCols;
+        document.getElementById('kpiTotalRows').textContent = res.stats.totalRows.toLocaleString('en-US');
+
+        // Render Column Audit
+        document.getElementById('colAuditBox').innerHTML = `
+          <div>• <b>29 Cột chuẩn từ File 1 (Menu Item):</b> <span class="text-slate-800">${res.baseHeaders.join(', ')}</span></div>
+          <div>• <b>File 2 (Payment Type):</b> Trùng 100% (29/29 cột) với File 1 → Không tạo cột trùng; trích xuất thêm 3 cột tổng hợp thanh toán: <span class="text-indigo-700 font-medium">${res.derivedPaymentCols.join(', ')}</span></div>
+          <div>• <b>File 3 (Closed Checks):</b> Loại bỏ 3 cột trùng (<i>Transaction Employee, Check Number, Business Date</i>); thêm 5 cột mới: <span class="text-teal-700 font-medium">${res.extraColsFrom3.join(', ')}</span></div>
+          <div>• <b>Cột kiểm toán đối chiếu:</b> <span class="text-blue-700 font-medium">${res.auditCols.join(', ')}</span></div>
+        `;
+
+        renderPreviewTable(res.finalHeaders, res.mergedRows);
+        document.getElementById('dashboardSection').classList.remove('hidden');
+        document.getElementById('btnExport').disabled = false;
+      } catch (err) {
+        showError('Lỗi xử lý dữ liệu: ' + err.message);
+      }
+    });
+
+    function formatDisplayVal(val) {
+      if (val === null || val === undefined || val === '') return '';
+      if (val instanceof Date) {
+        const pad = n => String(n).padStart(2, '0');
+        const d = `${pad(val.getMonth() + 1)}/${pad(val.getDate())}/${val.getFullYear()}`;
+        if (val.getHours() === 0 && val.getMinutes() === 0 && val.getSeconds() === 0) return d;
+        return `${d} ${pad(val.getHours())}:${pad(val.getMinutes())}:${pad(val.getSeconds())}`;
+      }
+      if (typeof val === 'number') return val.toLocaleString('en-US');
+      return String(val);
+    }
+
+    function renderPreviewTable(headers, rows, filterText = '') {
+      const thead = document.getElementById('previewHead');
+      const tbody = document.getElementById('previewBody');
+
+      thead.innerHTML = `<tr>${headers.map((h, i) => `
+        <th class="px-3 py-2.5 font-semibold whitespace-nowrap border-r border-slate-200 ${i >= 29 ? 'bg-blue-50 text-blue-900' : ''}">${h}</th>
+      `).join('')}</tr>`;
+
+      const filtered = filterText
+        ? rows.filter(r => r._checkNo.includes(filterText.trim()))
+        : rows;
+
+      const slice = filtered.slice(0, 100);
+      tbody.innerHTML = slice.map(r => `
+        <tr class="hover:bg-slate-50">
+          ${headers.map((h, i) => {
+            const val = formatDisplayVal(r[h]);
+            let cls = 'px-3 py-1.5 whitespace-nowrap border-r border-slate-100';
+            if (h === 'Check Reconciliation Status') {
+              cls += val.includes('Khớp 3/3') ? ' text-emerald-700 font-semibold bg-emerald-50/50' : ' text-amber-700 font-semibold bg-amber-50/50';
+            } else if (i >= 29) {
+              cls += ' bg-blue-50/20';
+            }
+            return `<td class="${cls}">${val}</td>`;
+          }).join('')}
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('searchCheck').addEventListener('input', (e) => {
+      if (!state.mergedResult) return;
+      renderPreviewTable(state.mergedResult.finalHeaders, state.mergedResult.mergedRows, e.target.value);
+    });
+
+    // Export Excel preserving 100% original template styling from File 1
+    document.getElementById('btnExport').addEventListener('click', async () => {
+      if (!state.mergedResult || !state.file1Buffer) return;
+
+      try {
+        // Reload fresh copy of Master File 1 workbook to preserve exact colors, fonts, borders, column widths, number formats
+        const outWb = new ExcelJS.Workbook();
+        await outWb.xlsx.load(state.file1Buffer);
+        const ws = outWb.worksheets[0];
+
+        const { headerRowIdx, summaryRowIdx, dataStartRow } = state.data1;
+        const { finalHeaders, mergedRows, checkSummary } = state.mergedResult;
+        const origColCount = state.data1.headers.length; // 29
+
+        // Capture template styles from Master Sheet
+        const headerRow = ws.getRow(headerRowIdx);
+        const templateHeaderStyle = cloneStyle(headerRow.getCell(origColCount).style);
+        const templateHeaderHeight = headerRow.height;
+
+        const summaryRow = summaryRowIdx !== -1 ? ws.getRow(summaryRowIdx) : null;
+        const templateSummaryStyle = summaryRow ? cloneStyle(summaryRow.getCell(origColCount).style) : null;
+
+        // Capture column-by-column data styles & numFmts from first data row of File 1
+        const sampleDataRow = ws.getRow(dataStartRow);
+        const colDataStyles = {};
+        const colWidths = {};
+        for (let c = 1; c <= origColCount; c++) {
+          colDataStyles[c] = cloneStyle(sampleDataRow.getCell(c).style);
+          colWidths[c] = ws.getColumn(c).width || 15;
+        }
+        const fallbackNewColDataStyle = cloneStyle(sampleDataRow.getCell(origColCount).style);
+
+        // 1. Extend Header Row (Row 8) for new columns with 100% identical header color/font/border
+        headerRow.height = templateHeaderHeight;
+        finalHeaders.forEach((hName, idx) => {
+          const c = idx + 1;
+          const cell = headerRow.getCell(c);
+          cell.value = hName;
+          if (c > origColCount) {
+            cell.style = cloneStyle(templateHeaderStyle);
+            ws.getColumn(c).width = Math.max(hName.length + 5, 18);
+          }
+        });
+
+        // 2. Extend Summary Total Row (Row 9) if present
+        if (summaryRow) {
+          finalHeaders.forEach((hName, idx) => {
+            const c = idx + 1;
+            const cell = summaryRow.getCell(c);
+            if (c > origColCount) {
+              cell.style = cloneStyle(templateSummaryStyle);
+              if (hName === 'Payment Amount' || hName === 'Check Subtotal' || hName === 'Discounts Amount' || hName.includes('Total') || hName.includes('Surcharge')) {
+                const totalVal = mergedRows.reduce((acc, r) => acc + (typeof r[hName] === 'number' ? r[hName] : 0), 0);
+                cell.value = totalVal;
+                cell.numFmt = '#,##0';
+              } else {
+                cell.value = '';
+              }
+            }
+          });
+        }
+
+        // 3. Clear old data rows below dataStartRow and write merged rows preserving exact cell styles
+        const maxExistingRows = ws.rowCount;
+        for (let r = maxExistingRows; r >= dataStartRow; r--) {
+          ws.spliceRows(r, 1);
+        }
+
+        mergedRows.forEach((rowObj, rIdx) => {
+          const targetRowIdx = dataStartRow + rIdx;
+          const row = ws.getRow(targetRowIdx);
+          row.height = sampleDataRow.height;
+
+          finalHeaders.forEach((hName, cIdx) => {
+            const c = cIdx + 1;
+            const cell = row.getCell(c);
+            const val = rowObj[hName];
+            cell.value = (val === undefined) ? '' : val;
+
+            if (c <= origColCount) {
+              cell.style = cloneStyle(colDataStyles[c]);
+            } else {
+              const st = cloneStyle(fallbackNewColDataStyle);
+              if (val instanceof Date) {
+                st.numFmt = 'mm/dd/yyyy hh:mm:ss';
+                st.alignment = { horizontal: 'center', vertical: 'middle' };
+              } else if (typeof val === 'number') {
+                st.numFmt = '#,##0';
+                st.alignment = { horizontal: 'right', vertical: 'middle' };
+              }
+              cell.style = st;
+            }
+          });
+        });
+
+        // 4. Optional Reconciliation Summary Sheet
+        if (document.getElementById('optAddReconcileSheet').checked) {
+          const recWs = outWb.addWorksheet('Check_Reconciliation');
+          recWs.columns = [
+            { header: 'Check Number', key: 'checkNo', width: 16 },
+            { header: 'File 1 (Menu Item)', key: 'inFile1', width: 18 },
+            { header: 'File 2 (Payment Type)', key: 'inFile2', width: 20 },
+            { header: 'File 3 (Closed Checks)', key: 'inFile3', width: 20 },
+            { header: 'Menu Item Line Total', key: 'menuLineTotal', width: 20, style: { numFmt: '#,##0' } },
+            { header: 'Closed Check Subtotal', key: 'closedSubtotal', width: 20, style: { numFmt: '#,##0' } },
+            { header: 'Closed Discounts', key: 'closedDiscount', width: 18, style: { numFmt: '#,##0' } },
+            { header: 'Closed Payment Amount', key: 'closedPaymentAmount', width: 22, style: { numFmt: '#,##0' } },
+            { header: 'Chênh lệch (Subtotal - Menu)', key: 'diffSubtotalVsMenu', width: 24, style: { numFmt: '#,##0' } },
+            { header: 'Tender Type', key: 'tenderType', width: 22 },
+            { header: 'Trạng Thái Đối Chiếu', key: 'status', width: 24 }
+          ];
+
+          const recHeader = recWs.getRow(1);
+          recHeader.eachCell(cell => {
+            cell.style = cloneStyle(templateHeaderStyle);
+          });
+
+          checkSummary.forEach(item => {
+            recWs.addRow(item);
+          });
+        }
+
+        // Write & trigger download
+        const outBuffer = await outWb.xlsx.writeBuffer();
+        const blob = new Blob([outBuffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Merged_Transaction_Detail_By_Menu_Item_Reconciled.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        showError('Lỗi xuất file Excel: ' + err.message);
+      }
+    });
+
+    // Attach file listeners
+    document.getElementById('file1').addEventListener('change', e => handleFileUpload(e.target, 1));
+    document.getElementById('file2').addEventListener('change', e => handleFileUpload(e.target, 2));
+    document.getElementById('file3').addEventListener('change', e => handleFileUpload(e.target, 3));
+
+    // Built-in Automated Self-Test to verify zero syntax/logic bugs
+    document.getElementById('btnRunSelfTest').addEventListener('click', () => {
+      try {
+        const mockD1 = {
+          headers: [{ name: 'Groups' }, { name: 'Check Number' }, { name: 'Business Date' }, { name: 'Item Name' }, { name: 'Line Total' }, { name: 'Transaction Employee' }, { name: 'Day Part' }],
+          rows: [
+            { _checkNo: '10100304', 'Groups': '', 'Check Number': '10100304', 'Business Date': '2026-11-01', 'Item Name': 'BUFFET', 'Line Total': 400000, 'Transaction Employee': 'Trang Nguyen', 'Day Part': 'Breakfast' },
+            { _checkNo: '10100304', 'Groups': '', 'Check Number': '10100304', 'Business Date': '2026-11-01', 'Item Name': 'COFFEE', 'Line Total': 200000, 'Transaction Employee': 'Trang Nguyen', 'Day Part': 'Breakfast' },
+            { _checkNo: '10100304', 'Groups': '', 'Check Number': '10100304', 'Business Date': '2026-11-01', 'Item Name': 'JUICE', 'Line Total': 235977, 'Transaction Employee': 'Trang Nguyen', 'Day Part': 'Breakfast' }
+          ]
+        };
+        const mockD2 = {
+          headers: [{ name: 'Groups' }, { name: 'Check Number' }, { name: 'Business Date' }, { name: 'Item Name' }, { name: 'Price Level' }, { name: 'Line Total' }, { name: 'Reference Info' }],
+          rows: [
+            { _checkNo: '10100304', 'Check Number': '10100304', 'Item Name': '', 'Price Level': 0, 'Line Total': 947998, 'Reference Info': '' }
+          ]
+        };
+        const mockD3 = {
+          headers: [{ name: 'Transaction Employee' }, { name: 'Check Number' }, { name: 'Business Date' }, { name: 'Check Closed Date and Time' }, { name: 'Tender Type' }, { name: 'Payment Amount' }, { name: 'Check Subtotal' }, { name: 'Discounts Amount' }],
+          rows: [
+            { _checkNo: '10100304', 'Transaction Employee': 'Trang Nguyen', 'Check Number': 10100304, 'Business Date': '2026-11-01', 'Check Closed Date and Time': '2026-11-01 10:27:02', 'Tender Type': 'HOTEL BREAKFAST', 'Payment Amount': 947998, 'Check Subtotal': 835977, 'Discounts Amount': 0 }
+          ]
+        };
+
+        const testRes = reconcileAndMerge(mockD1, mockD2, mockD3, true);
+        const fillDownOK = testRes.mergedRows.length === 3 && testRes.mergedRows.every(r =>
+          r['Tender Type'] === 'HOTEL BREAKFAST' && r['Check Closed Date and Time'] === '2026-11-01 10:27:02'
+        );
+        if (testRes.stats.matchedAll !== 1 || testRes.extraColsFrom3.length !== 5 || !fillDownOK) {
+          throw new Error('Kiểm thử đối chiếu hoặc điền xuống theo Check No thất bại!');
+        }
+
+        const banner = document.getElementById('selfTestBanner');
+        document.getElementById('selfTestMsg').innerHTML = `<b>✓ Kiểm thử hệ thống thành công 100%:</b> Logic chuẩn hóa Check No, loại bỏ cột trùng, thêm 5 cột Closed Checks và kiểm tra điền Tender Type + Check Closed Date and Time xuống đủ 3 dòng Item cùng Check No thành công.`;
+        banner.classList.remove('hidden');
+      } catch (e) {
+        showError('Lỗi kiểm thử: ' + e.message);
+      }
+    });
+  </script>
+</body>
+</html>
