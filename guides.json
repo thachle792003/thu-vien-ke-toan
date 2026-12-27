@@ -640,6 +640,65 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pin-invoice-automation",
+      "overview": "Cài tiện ích Chrome/Edge để quét email Outlook, nhận diện và quản lý hóa đơn.",
+      "sections": [
+        {
+          "title": "Cài đặt lần đầu",
+          "steps": [
+            "Tải ZIP từ GitHub Releases và giải nén.",
+            "Mở chrome://extensions/ hoặc edge://extensions/, bật Developer mode, chọn Load unpacked.",
+            "Chọn thư mục pin-invoice-automation có manifest.json.",
+            "Sao chép Extension ID, dán vào FinHub và bấm Lưu ID và kết nối.",
+            "FinHub tự kiểm tra và mở Dashboard khi xác minh đúng phiên bản 3.4.0."
+          ],
+          "notes": [
+            "Extension ID có thể đổi khi cài lại hoặc dùng trình duyệt khác.",
+            "FinHub không xóa dữ liệu extension khi kết thúc phiên."
+          ]
+        },
+        {
+          "title": "Bảo mật dữ liệu",
+          "steps": [
+            "Email, hóa đơn, nhà cung cấp và lịch sử có thể lưu trong IndexedDB/Chrome Storage."
+          ],
+          "notes": [
+            "Gemini OCR gửi PDF scan/ảnh đến Google Gemini khi được cấu hình và sử dụng.",
+            "Chỉ dùng với tài khoản Outlook và dữ liệu được đơn vị cho phép."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoadonxml",
+      "overview": "Tiện ích Chrome/Edge tải XML hóa đơn từ Cổng hóa đơn điện tử của cơ quan thuế.",
+      "sections": [
+        {
+          "title": "Cài đặt lần đầu",
+          "steps": [
+            "Tải ZIP từ GitHub Releases và giải nén.",
+            "Mở chrome://extensions/ hoặc edge://extensions/, bật Developer mode, chọn Load unpacked.",
+            "Chọn thư mục HoaDonXML có manifest.json.",
+            "Đăng nhập Cổng thuế, quay lại FinHub; FinHub tự kiểm tra ID và phiên bản 2.0.2 rồi mở công cụ."
+          ],
+          "notes": [
+            "Nếu chưa kết nối, kiểm tra extension đang bật và đúng trình duyệt."
+          ]
+        },
+        {
+          "title": "Tải XML",
+          "steps": [
+            "Đăng nhập Cổng thuế bằng tài khoản được cấp quyền.",
+            "Chọn loại hóa đơn và khoảng thời gian.",
+            "Kiểm tra XML/CSV/ZIP trong Downloads."
+          ],
+          "notes": [
+            "Extension đọc cookie/JWT của phiên đăng nhập để gọi API của chính Cổng thuế. Tệp tải xuống có thể chứa dữ liệu giao dịch và đối tác."
+          ]
+        }
+      ]
     }
   ]
 }

@@ -21,11 +21,11 @@ test("accepts only HTTPS official domains and rejects lookalikes",()=>{
  assert.equal(isOfficialUrl("javascript:alert(1)",domains),false);
 });
 
-test("all 13 catalog tools are represented in legal coverage inventory",()=>{
+test("all 15 catalog tools are represented in legal coverage inventory",()=>{
  const tools=JSON.parse(fs.readFileSync("tools.json","utf8"));
  const coverage=JSON.parse(fs.readFileSync("legal-monitor/coverage.json","utf8"));
- assert.equal(tools.length,13);
- assert.equal(coverage.tools.length,13);
+ assert.equal(tools.length,15);
+ assert.equal(coverage.tools.length,15);
  assert.deepEqual(new Set(coverage.tools.map(x=>x.id)),new Set(tools.map(x=>x.id)));
  assert.ok(coverage.tools.every(x=>x.reviewRequired===true&&["confirmed","potential","unreviewed"].includes(x.level)));
 });
