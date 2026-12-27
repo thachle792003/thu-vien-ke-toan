@@ -164,6 +164,7 @@ try {
 }
 
 for (const r of results) console.log(JSON.stringify(r));
-const pass = results.filter(r => r.result === "PASS").length;
-console.log("BROWSER SMOKE RESULT: " + pass + "/" + catalog.length + " tools passed; homepage feature test " + (results.some(r => r.tool === "finhub-homepage" && r.result === "PASS") ? "PASS" : "FAIL") + ".");
-if (failed || pass !== catalog.length || !results.some(r => r.tool === "finhub-homepage" && r.result === "PASS")) process.exitCode = 1;
+const toolPass = results.filter(r => r.tool !== "finhub-homepage" && r.result === "PASS").length;
+const homepagePass = results.some(r => r.tool === "finhub-homepage" && r.result === "PASS");
+console.log("BROWSER SMOKE RESULT: " + toolPass + "/" + catalog.length + " tools passed; homepage feature test " + (homepagePass ? "PASS" : "FAIL") + ".");
+if (failed || toolPass !== catalog.length || !homepagePass) process.exitCode = 1;
