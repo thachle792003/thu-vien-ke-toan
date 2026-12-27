@@ -3,7 +3,7 @@
 ## [1.3.0] — 2026-12-27
 - Thêm mục “Dùng gần đây”, lưu tối đa 5 công cụ mở gần nhất trên thiết bị.
 - Thêm phím tắt `/` và `Ctrl + K` để chuyển nhanh đến ô tìm kiếm.
-- Liên kết hai chiều Công cụ ↔ Hướng dẫn: nút `?` trên từng dòng công cụ; nút “Mở công cụ” trong thẻ và nội dung hướng dẫn.
+- Tích hợp thao tác `Mở công cụ`, `Tải HTML` và `Hướng dẫn` trong phần mở rộng của từng công cụ; bỏ mục Hướng dẫn riêng trên thanh điều hướng để tiết kiệm không gian.
 - Thêm hộp “Có gì mới” theo phiên bản và badge “Mới” cho công cụ TNCN đang dùng nhãn TT89/2026.
 - Bổ sung ngày tra cứu nguồn chính sách công khai và liên kết nguồn chính thức cho ba công cụ thuế; trạng thái chưa rà soát độc lập vẫn được hiển thị rõ.
 - Nhắc xuất thiết lập khi ghim từ 5 công cụ trở lên; bổ sung sao lưu/khôi phục lịch sử gần đây và các bộ lối tắt.
