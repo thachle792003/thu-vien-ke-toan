@@ -50,7 +50,7 @@ html.dark .login-screen{background:radial-gradient(circle at 12% 10%,#172554 0,t
       <div class="crumb" id="pageTitle">Thư viện công cụ</div>
       <div class="top-actions">
         <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" placeholder="Tìm công cụ..."></div>
-        <div class="avatar-wrap"><button id="avatarBtn" class="avatar" aria-label="Mở menu tài khoản">P</button><div id="avatarMenu" class="menu hidden"><div class="menu-head"><strong>FinHub</strong><div class="muted" style="font-size:12px;margin-top:3px">Tài khoản quản trị</div></div><button id="profileMenuBtn" class="menu-item">◉ <span>Profile</span></button><button id="themeBtn" class="menu-item"><span id="themeGlyph">☾</span><span id="themeLabel">Chuyển sang giao diện tối</span></button><button id="logoutBtn" class="menu-item danger">↪ <span>Đăng xuất</span></button></div></div>
+        <div class="avatar-wrap"><button id="avatarBtn" class="avatar" aria-label="Mở menu tài khoản">P</button><div id="avatarMenu" class="menu hidden"><div class="menu-head"><strong>FinHub</strong><div class="muted" style="font-size:12px;margin-top:3px">Tài khoản quản trị</div></div><button id="profileMenuBtn" class="menu-item">◉ <span>Profile</span></button><button id="themeBtn" class="menu-item"><span id="themeGlyph">☾</span><span id="themeLabel">Chuyển sang giao diện tối</span></button></div></div>
       </div>
     </header>
     <div class="content">
@@ -70,13 +70,13 @@ html.dark .login-screen{background:radial-gradient(circle at 12% 10%,#172554 0,t
 <div id="guideOverlay" class="guide-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle"><section class="guide-modal"><header class="guide-modal-head"><strong id="guideModalTitle">Hướng dẫn sử dụng</strong><button id="closeGuide" class="guide-modal-close" type="button">Đóng ✕</button></header><div id="guideModalBody" class="guide-modal-body"></div></section></div>
 <div id="toast" class="toast hidden"></div>
 <script>
-/* FinHub UI – Cloudflare Access is the sole authentication layer. */
+/* FinHub UI – GitHub Pages, không yêu cầu tài khoản đăng nhập. */
 const FAV_KEY='finhub_favorites_v1', THEME_KEY='finhub_dark_v1', PROFILE_KEY='finhub_profile_v1';
 let tools=[], guides=[], favorites=read(FAV_KEY,[]), profile=read(PROFILE_KEY,{name:'Pin',image:''}), activeView='all', activeGroup='Tất cả', toastTimer;
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function notify(s){const t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2200)}
-function showApp(){applyProfile();loadTools();loadGuides()} function logout(){window.location.assign('/cdn-cgi/access/logout?returnTo='+encodeURIComponent(window.location.origin+'/'))} function toolKey(t){return t.id||t.path||t.filename||t.name}
+function showApp(){applyProfile();loadTools();loadGuides()} function toolKey(t){return t.id||t.path||t.filename||t.name}
 async function loadTools(){const grid=document.getElementById('toolGrid');try{const r=await fetch('./tools.json?ts='+Date.now());if(!r.ok)throw Error('tools.json không truy cập được');const data=await r.json();if(!Array.isArray(data))throw Error('Sai định dạng tools.json');tools=data;const migrated=favorites.map(k=>{const matches=tools.filter(t=>t.filename===k);return matches.length===1?(matches[0].id||matches[0].path||k):k});if(JSON.stringify(migrated)!==JSON.stringify(favorites)){favorites=migrated;write(FAV_KEY,favorites)}render()}catch(e){tools=[];grid.innerHTML='<div class="empty"><strong>Chưa tải được danh sách công cụ</strong><p>Kiểm tra file tools.json và đường dẫn triển khai GitHub Pages.</p></div>';updateStats()}}
 function loadGuides(){fetch('./guides.json?ts='+Date.now()).then(r=>{if(!r.ok)throw Error('guides.json không truy cập được');return r.json()}).then(data=>{guides=Array.isArray(data.guides)?data.guides:[];render()}).catch(()=>{guides=[];render()})}
 function updateStats(){document.getElementById('totalCount').textContent=tools.length;document.getElementById('favCount').textContent=tools.filter(t=>favorites.includes(toolKey(t))).length;document.getElementById('groupCount').textContent=new Set(tools.map(t=>t.group||'Chung')).size}
@@ -101,7 +101,6 @@ document.getElementById('saveProfile').onclick=()=>{profile.name=document.getEle
 document.addEventListener('click',e=>{if(!e.target.closest('.avatar-wrap'))document.getElementById('avatarMenu').classList.add('hidden')});
 function setTheme(dark){document.documentElement.classList.toggle('dark',dark);write(THEME_KEY,dark);document.getElementById('themeGlyph').textContent=dark?'☀':'☾';document.getElementById('themeLabel').textContent=dark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối'}
 document.getElementById('themeBtn').onclick=()=>setTheme(!document.documentElement.classList.contains('dark'));
-document.getElementById('logoutBtn').onclick=logout;
 setTheme(read(THEME_KEY,false));
 showApp();
 </script>
