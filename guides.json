@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "description": "Hướng dẫn được biên soạn từ mã nguồn thực tế của từng công cụ trong FinHub. Mỗi guide.id phải trùng với id trong tools.json.",
+  "guides": [
+    {
+      "id": "smart-query",
+      "overview": "Công cụ xử lý và đối chiếu dữ liệu dạng bảng ngay trên trình duyệt. Phù hợp với dữ liệu kế toán xuất từ Excel/CSV: làm sạch, chuẩn hóa, ghép bảng, đối chiếu, tổng hợp, lưu quy trình và xuất kết quả.",
+      "sections": [
+        {
+          "title": "1. Bắt đầu và nạp dữ liệu",
+          "intro": "Mở SMART QUERY từ thẻ công cụ trong FinHub. Tại màn hình chính, dùng Lấy dữ liệu (Get Data) hoặc các tác vụ trong Làm nhanh.",
+          "steps": [
+            "Chọn Lấy dữ liệu hoặc biểu tượng Get Data trên thanh công cụ.",
+            "Chọn một hoặc nhiều tệp từ máy tính; công cụ cũng có vùng kéo-thả và tùy chọn kết nối thư mục.",
+            "Định dạng được khai báo trong giao diện nạp dữ liệu gồm XLSX, XLSM, XLS, CSV, TXT, TSV, JSON và XML. Nếu tệp XLS cũ không đọc được, hãy mở bằng Excel và lưu lại thành XLSX hoặc CSV.",
+            "Kiểm tra danh sách Sheet/Table và phần xem trước, chọn dữ liệu cần nạp rồi xác nhận Nạp vào SMART QUERY.",
+            "Mỗi bảng được nạp sẽ xuất hiện thành một Query riêng. Chọn Query để xem dữ liệu và thực hiện các bước xử lý."
+          ],
+          "notes": [
+            "Nên giữ bản sao tệp nguồn gốc trước khi xử lý.",
+            "Với Excel có macro (.xlsm), phần mềm có cảnh báo rằng macro VBA không được thực thi và không được bảo toàn khi xuất tệp mới.",
+            "Dữ liệu được xử lý trong trình duyệt theo mô tả của công cụ; không nên hiểu điều này là dữ liệu được sao lưu tự động."
+          ]
+        },
+        {
+          "title": "2. Sử dụng Làm nhanh (Quick Hub)",
+          "intro": "Đây là lối đi ngắn cho các công việc phổ biến. Chọn tác vụ, thả tệp vào vùng nhận dữ liệu rồi bấm nút chạy tương ứng.",
+          "steps": [
+            "Đối chiếu nhanh: chọn đúng 2 tệp, ví dụ sổ kế toán và bảng kê. Công cụ tự dò khóa chung như số hóa đơn, MST hoặc mã; nếu nhận diện được cột tiền ở cả hai bảng, công cụ tạo cột Chênh lệch và trạng thái Khớp đủ / Lệch tiền / Thiếu bên đối ứng.",
+            "Sửa lỗi nhanh: chọn 1 tệp. Công cụ tự xóa dòng trống, dòng có ô Error, làm sạch khoảng trắng/ký tự ẩn, điền xuống một số cột khóa có ô trống và xóa dòng trùng hoàn toàn.",
+            "Chuẩn hóa nhanh: chọn 1 hoặc nhiều tệp. Công cụ xóa dòng trống, làm sạch văn bản, chuẩn hóa tên, MST và số hóa đơn/mã chứng từ theo tên cột nhận diện được; nếu chọn nhiều tệp, chúng được gộp thành một bảng.",
+            "Tách XML Hóa đơn: chọn một hoặc nhiều tệp XML hóa đơn điện tử. Kết quả tạo hai Query: HD_TongHop và HD_ChiTiet."
+          ],
+          "notes": [
+            "Đối chiếu nhanh dựa trên khả năng tự nhận diện cột. Luôn kiểm tra cột khóa và cột tiền được chọn trong kết quả; nếu tên cột không rõ ràng, dùng Đối chiếu Pro để chỉ định thủ công.",
+            "Sửa lỗi nhanh có thể loại bỏ các dòng lỗi và dòng trùng hoàn toàn. Hãy kiểm tra số dòng trước/sau và dữ liệu nguồn trước khi dùng kết quả chính thức.",
+            "Chuẩn hóa nhanh chỉ xử lý các cột mà công cụ nhận diện được qua tên cột và kiểu dữ liệu; không mặc định rằng mọi cột đều đã được chuẩn hóa."
+          ]
+        },
+        {
+          "title": "3. Tự động 1-Click trên thanh công cụ",
+          "intro": "Nhóm nút này thực hiện nhanh một quy trình cụ thể trên dữ liệu đã nạp hoặc mở hộp thoại chọn tệp.",
+          "steps": [
+            "Làm sạch: tự động xóa dòng trống, cắt khoảng trắng, làm sạch văn bản và chuẩn hóa MST/số hóa đơn ở các cột được nhận diện.",
+            "Gộp nhiều file: chọn nhiều file Excel/CSV để ghép thành một bảng theo tên cột và loại dòng trống.",
+            "Đối chiếu Pro: mở công cụ đối chiếu có lựa chọn bảng, khóa so khớp, khóa phụ và cột tiền; phù hợp khi cần kiểm soát cách ghép.",
+            "XML Hóa đơn: đọc hàng loạt XML hóa đơn và tách bảng tổng hợp, chi tiết.",
+            "Gắn TK tự động: thiết lập từ khóa trên cột diễn giải và nhãn/tài khoản tương ứng để phân loại dữ liệu."
+          ],
+          "notes": [
+            "Sau mỗi tác vụ, xem lại Query mới hoặc Applied Steps để xác nhận thao tác đã chạy đúng.",
+            "Quy tắc gắn tài khoản phụ thuộc vào bộ từ khóa do người dùng khai báo; cần rà soát các trường hợp không khớp hoặc khớp nhiều từ khóa."
+          ]
+        },
+        {
+          "title": "4. Xử lý dữ liệu nâng cao",
+          "intro": "Sau khi nạp dữ liệu, chọn Query và cột cần xử lý, sau đó dùng các tab Trang chủ, Biến đổi, Thêm cột và Công cụ.",
+          "steps": [
+            "Xử lý cột: giữ/xóa cột, đổi tên, đổi kiểu dữ liệu, thay giá trị, thay ô lỗi, điền lên/điền xuống, tách cột và ghép cột.",
+            "Chuẩn hóa văn bản/kế toán: cắt khoảng trắng, xóa ký tự ẩn, chuyển chữ hoa/thường, viết hoa đầu từ, chuẩn hóa MST và mã chứng từ/số hóa đơn.",
+            "Xử lý dòng/bảng: giữ N dòng, bỏ N dòng đầu/cuối, xóa dòng trống, xóa trùng, xóa dòng lỗi, sắp xếp, lọc và đảo thứ tự dòng.",
+            "Ghép & Nối: Merge dùng để ghép hai bảng theo khóa; Append dùng để nối nhiều bảng theo tên cột. Với Merge, có các kiểu Join và tùy chọn xử lý khóa; kiểm tra cảnh báo trùng khóa và dòng không khớp.",
+            "Nhóm & Tổng: nhóm theo một hoặc nhiều cột và tính tổng, đếm dòng, trung bình, giá trị nhỏ nhất/lớn nhất hoặc trung vị.",
+            "Pivot/Unpivot/Transpose: chuyển đổi cấu trúc bảng giữa dạng ngang và dọc.",
+            "Thêm cột: tạo STT, cột công thức hoặc cột điều kiện. Công thức hỗ trợ các phép toán và một số hàm như IF, AND, OR, TRIM, YEAR."
+          ],
+          "notes": [
+            "Khi đổi kiểu dữ liệu, giá trị không chuyển đổi được sẽ được ghi nhận là Error thay vì tự động đổi thành 0 hoặc chuỗi rỗng.",
+            "Với thao tác xóa, thay thế hàng loạt hoặc ghép dữ liệu, kiểm tra kết quả trước khi xuất.",
+            "Có thể dùng Undo/Redo để quay lại hoặc làm lại bước gần nhất; Ctrl+Z và Ctrl+Y cũng được hỗ trợ."
+          ]
+        },
+        {
+          "title": "5. Theo dõi chất lượng và lỗi dữ liệu",
+          "intro": "SMART QUERY có các chức năng kiểm tra chất lượng dữ liệu và truy vết lỗi.",
+          "steps": [
+            "Chọn cột để xem thông tin kiểu dữ liệu và các chỉ số chất lượng/phân bố khi bật chế độ tương ứng.",
+            "Kiểm tra tỷ lệ giá trị hợp lệ, ô trống, ô Error, số lượng giá trị phân biệt và các giá trị xuất hiện nhiều.",
+            "Mở Error Log để xem lỗi theo Query, Applied Step, dòng, cột, mã lỗi và thông tin chi tiết.",
+            "Trước thao tác phức tạp, dùng Mốc lưu để lưu trạng thái hiện tại; khi cần có thể khôi phục về mốc đã lưu."
+          ],
+          "notes": [
+            "Một số thống kê hồ sơ cột có thể chạy trên mẫu 1.000 dòng hoặc toàn bộ dữ liệu tùy cấu hình trong công cụ; kiểm tra phạm vi phân tích trước khi kết luận.",
+            "Error Log là công cụ hỗ trợ truy vết trong phiên làm việc, không thay thế biên bản kiểm tra hoặc lưu bằng chứng độc lập."
+          ]
+        },
+        {
+          "title": "6. Lưu quy trình, thay nguồn và xuất kết quả",
+          "intro": "Dùng nhóm Dự án & Xuất file để tái sử dụng công việc hoặc bàn giao dữ liệu.",
+          "steps": [
+            "Lưu .sqp: lưu dự án và quy trình xử lý để mở lại trong lần làm việc sau.",
+            "Mở .sqp: nạp dự án đã lưu.",
+            "Đổi nguồn: thay tệp nguồn mới cho Query và giữ lại các bước xử lý cũ; kiểm tra lại cấu trúc cột của nguồn mới.",
+            "Mẫu bước (.sqw.json): xuất hoặc nạp các bước xử lý để tái sử dụng cho Query khác.",
+            "Xuất file: chọn kiểu xuất phù hợp như Excel Power Query Native, Excel nhiều Sheet hoặc CSV theo các lựa chọn được hiển thị trong hộp thoại.",
+            "Nếu cần báo cáo quản trị, chọn Báo cáo BGĐ, khai báo tên doanh nghiệp/kỳ báo cáo và chọn bảng nguồn."
+          ],
+          "notes": [
+            "Đổi nguồn chỉ phù hợp khi cấu trúc cột của tệp mới tương thích với quy trình cũ; sau khi đổi nguồn phải kiểm tra lại toàn bộ Applied Steps.",
+            "Kiểm tra số dòng, số cột, tổng tiền và các dòng lỗi trước/sau khi xuất.",
+            "Không ghi đè tệp nguồn gốc nếu chưa lưu bản dự phòng."
+          ]
+        },
+        {
+          "title": "7. Lập Báo cáo Ban Quản trị",
+          "intro": "Chức năng Báo cáo BGĐ tổng hợp dữ liệu tài chính và một số chỉ tiêu vận hành từ các Query đã nạp.",
+          "steps": [
+            "Nạp bảng Cân đối phát sinh (CĐPS) đã được chuẩn bị và làm sạch. Đây là dữ liệu bắt buộc để lập báo cáo.",
+            "Có thể chọn thêm bảng Công nợ 131/331, bảng Nhập-Xuất-Tồn và bảng Ngân sách/Kế hoạch nếu có.",
+            "Nhập tên doanh nghiệp, kỳ báo cáo và chọn chuẩn báo cáo TT99 hoặc TT133.",
+            "Bấm Lập Bộ Báo Cáo Ban Quản Trị. Kiểm tra các phần Tổng quan & Cảnh báo, B01, B02, B03, Tuổi nợ & Tồn kho và Thực tế vs Ngân sách.",
+            "Khi kết quả đã được rà soát, chọn xuất Excel hoặc Dashboard HTML/In PDF."
+          ],
+          "notes": [
+            "Báo cáo chỉ chính xác khi bảng nguồn đúng cấu trúc và số liệu đã được đối chiếu. Cần kiểm tra mapping tài khoản, kỳ kế toán, số dư và phân loại trước khi sử dụng.",
+            "Các cảnh báo tự động là tín hiệu để kiểm tra, không phải kết luận kiểm toán hay xác nhận tuân thủ.",
+            "Không sử dụng kết quả tự động làm báo cáo chính thức nếu chưa được người phụ trách kế toán kiểm tra và phê duyệt."
+          ]
+        },
+        {
+          "title": "8. Quy trình làm việc khuyến nghị",
+          "intro": "Một trình tự an toàn khi xử lý dữ liệu kế toán định kỳ:",
+          "steps": [
+            "Giữ nguyên file nguồn và tạo bản làm việc riêng.",
+            "Nạp dữ liệu, kiểm tra đúng Sheet/Table, tiêu đề cột và số dòng.",
+            "Lưu mốc ban đầu hoặc lưu dự án trước khi thực hiện các thao tác lớn.",
+            "Làm sạch/chuẩn hóa, kiểm tra Error Log và đối chiếu số lượng dòng.",
+            "Thực hiện Merge/Append/tổng hợp; rà soát khóa trùng, dòng thiếu và chênh lệch.",
+            "Kiểm tra tổng số liệu với báo cáo nguồn hoặc sổ kế toán.",
+            "Lưu dự án .sqp và xuất kết quả ra tệp riêng; không ghi đè nguồn."
+          ],
+          "notes": [
+            "SMART QUERY là công cụ xử lý dữ liệu. Người sử dụng vẫn chịu trách nhiệm xác nhận tính đầy đủ, chính xác và phù hợp nghiệp vụ của kết quả."
+          ]
+        }
+      ]
+    }
+  ]
+}
