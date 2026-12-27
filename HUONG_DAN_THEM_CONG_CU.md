@@ -74,3 +74,11 @@ Mở `tools.json`, thêm một object vào mảng JSON. Thay dấu ngoặc vuôn
 - HTML có thể chạy trực tiếp trên trình duyệt nếu không phụ thuộc backend hoặc môi trường cục bộ đặc biệt.
 - Không tải dữ liệu kế toán, khách hàng, nhà cung cấp hoặc thông tin nội bộ nhạy cảm lên repository công khai.
 - Không thay đổi đường dẫn hoặc tên các file phụ thuộc khi chưa kiểm tra tham chiếu trong HTML.
+
+## 7. Quy tắc quản lý phiên bản và khôi phục
+
+- Phiên bản FinHub được quản lý riêng trong `VERSION.json`; lịch sử phát hành ghi tại `CHANGELOG.md`.
+- Phiên bản của từng công cụ khai báo trong trường `version` của `tools.json`. Khi sửa logic hoặc giao diện của một công cụ, phải kiểm tra phiên bản hiện tại, tăng số phiên bản theo mức thay đổi và ghi rõ mã công cụ, phiên bản cũ → mới, nội dung thay đổi trong `CHANGELOG.md`.
+- Không tự đổi các nhãn phiên bản cũ như `Final` hoặc `V2` khi chưa xác định được phiên bản thực tế từ mã nguồn.
+- Trước khi cập nhật, giữ nguyên bản đang chạy bằng Git commit. Nếu bản mới phát sinh lỗi, dùng commit trước đó để tạo bản sửa/khôi phục; không ghi đè lịch sử commit.
+- Không ghi ngày cập nhật pháp lý nếu chưa kiểm tra văn bản, hiệu lực và phạm vi áp dụng. Để `lastReviewedAt: null` và trạng thái chưa rà soát cho đến khi có người kiểm chứng.
