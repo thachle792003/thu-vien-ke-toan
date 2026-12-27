@@ -8,11 +8,11 @@ const WATCH=path.join(DIR,"watchlist.json"), STATE=path.join(DIR,"state.json");
 const LATEST=path.join(DIR,"latest.json"), HISTORY=path.join(DIR,"history.json");
 const TIMEOUT_MS=25000, HISTORY_LIMIT=90;
 
-function decodeXml(s=""){return s.replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g,"$1").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim()}
+function decodeXml(s=""){return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim()}
 export function parseRss(xml){
  const out=[];
- for(const m of xml.matchAll(/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi)){
-  const b=m[1],read=tag=>decodeXml((b.match(new RegExp("<"+tag+"\\\\b[^>]*>([\\s\\S]*?)<\\\\/"+tag+">","i"))||[, ""])[1]);
+ for(const m of xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)){
+  const b=m[1],read=tag=>decodeXml((b.match(new RegExp("<"+tag+"\\b[^>]*>([\s\S]*?)<\\/"+tag+">","i"))||[, ""])[1]);
   const title=read("title"),url=read("link"),pubDate=read("pubDate"),description=read("description");
   if(title&&url)out.push({title,url,pubDate,description:description.slice(0,450)});
  }
@@ -21,9 +21,9 @@ export function parseRss(xml){
 export function isOfficialUrl(value,domains){
  try{const u=new URL(value);const h=u.hostname.toLowerCase();return u.protocol==="https:"&&domains.some(d=>h===d||h.endsWith("."+d))}catch{return false}
 }
-function normalize(text){return text.replace(/<script\\b[\\s\\S]*?<\\/script>/gi," ").replace(/<style\\b[\\s\\S]*?<\\/style>/gi," ").replace(/<svg\\b[\\s\\S]*?<\\/svg>/gi," ").replace(/<!--[\\s\\S]*?-->/g," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\\s+/g," ").trim()}
+function normalize(text){return text.replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<svg\b[\s\S]*?<\/svg>/gi," ").replace(/<!--[\s\S]*?-->/g," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/\s+/g," ").trim()}
 function hash(s){return crypto.createHash("sha256").update(s).digest("hex")}
-function write(file,data){fs.writeFileSync(file,JSON.stringify(data,null,2)+"\\n","utf8")}
+function write(file,data){fs.writeFileSync(file,JSON.stringify(data,null,2)+"\n","utf8")}
 async function fetchText(url){
  const r=await fetch(url,{headers:{"user-agent":"FinHub-Legal-Monitor/1.4.1","accept":"text/html,application/rss+xml,application/xml;q=0.9,*/*;q=0.8"},signal:AbortSignal.timeout(TIMEOUT_MS),redirect:"follow"});
  if(!r.ok)throw new Error("HTTP "+r.status);
