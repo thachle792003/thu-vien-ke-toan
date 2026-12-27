@@ -1,5 +1,5 @@
 name: Validate FinHub
-# Revalidate current Access-first UI and Worker implementation
+# Validate FinHub manifest, guides, paths and browser JavaScript
 
 on:
   push:
@@ -9,7 +9,6 @@ on:
       - "tools.json"
       - "guides.json"
       - "session-manager.js"
-      - "worker.js"
       - "scripts/**"
       - ".github/workflows/validate-finhub.yml"
   pull_request:
