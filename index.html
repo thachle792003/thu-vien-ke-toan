@@ -70,8 +70,7 @@ html.dark .login-screen{background:radial-gradient(circle at 12% 10%,#172554 0,t
 <div id="guideOverlay" class="guide-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle"><section class="guide-modal"><header class="guide-modal-head"><strong id="guideModalTitle">Hướng dẫn sử dụng</strong><button id="closeGuide" class="guide-modal-close" type="button">Đóng ✕</button></header><div id="guideModalBody" class="guide-modal-body"></div></section></div>
 <div id="toast" class="toast hidden"></div>
 <script>
-/* FinHub UI FINAL - GitHub-inspired. Password configuration will be completed in the next phase. */
-const PASSWORD_HASH='8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92'; // current temporary hash retained for UI preview
+/* FinHub UI – Cloudflare Access is the sole authentication layer. */
 const FAV_KEY='finhub_favorites_v1', THEME_KEY='finhub_dark_v1', PROFILE_KEY='finhub_profile_v1';
 let tools=[], guides=[], favorites=read(FAV_KEY,[]), profile=read(PROFILE_KEY,{name:'Pin',image:''}), activeView='all', activeGroup='Tất cả', toastTimer;
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
