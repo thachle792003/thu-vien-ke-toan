@@ -3,9 +3,9 @@
 const SESSION_DATA = {
   "smart-query": { indexedDB:["smart_query_v1_db"] },
   "smart-audit": { localStorageKeys:["smartaudit_user_prefs","sa13_templates","sa13_ap","sa13_tax_profile","sa13_dark","SmartAudit_BCTC_TT99_Mapping_v2","sa-sidebar-collapsed","sa-nav-labels"], indexedDB:["smartaudit","SmartAuditTemplateLibrary","SmartAudit_ExtModules_v1"] },
-  "tncn-tax-return": { localStorageKeys:["tncn05.v1"], indexedDB:["tncn05","tncn05.mstdb","tncn05.nptdb"] },
-  "pin-financial-intelligence": { localStoragePrefixes:["pin_"], indexedDB:["PIN_FINANCIAL_INTELLIGENCE_FINAL"] },
-  "fo-cash-flow-forecast": { localStoragePrefixes:["cff2.","cashflowForecast."], indexedDB:["cashflowForecast.store.v2"] },
+  "tncn-tax-return": { indexedDB:["tncn05"] },
+  "pin-financial-intelligence": { localStorageKeys:["pin_mapping_profiles","pin_custom_kb"], localStoragePrefixes:["pin_materiality_","pin_tb_map_","pin_thresholds_"] },
+  "fo-cash-flow-forecast": { localStoragePrefixes:["cff2."] },
   "one-for-all-v2": { localStorageKeys:["dc2-templates","dc2-hd-hide2","dc2-theme"], indexedDB:["doi-chieu-v2"] },
   "tax-return-summary": { localStorageKeys:["tool_tong_hop_tk_v1"], indexedDB:["tool_tong_hop_tk_xml"] },
   "hotel-cost-sales": { localStorageKeys:["hotelCostSalesMappingV5","hotelCostSalesMappingV4"] }
