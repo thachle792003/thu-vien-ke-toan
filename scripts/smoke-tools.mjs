@@ -48,14 +48,9 @@ try {
     if (!(await home.locator("#legalReviewPanel").count())) throw new Error("Missing legal review panel");
     await home.locator("#legalReviewPanel").evaluate(el => el.open = true);
     if (!(await home.locator(".legal-review-item").count() === 3)) throw new Error("Expected three declared legal-review tools");
-    if (!(await home.locator("#legalReviewCount").innerText()).includes("3 công cụ cần rà soát hôm nay")) throw new Error("Daily legal review due count is incorrect");
-    const legalSource = home.locator('[data-legal-check="tncn-tax-return"][data-legal-kind="source"]');
-    const legalLogic = home.locator('[data-legal-check="tncn-tax-return"][data-legal-kind="logic"]');
-    if (!(await home.locator('#legalReviewList a[href*="mof.gov.vn"]').count())) throw new Error("Legal review panel is missing official source links");
-    await legalSource.click();
-    await legalLogic.click();
-    if (await legalSource.getAttribute("aria-pressed") !== "true" || await legalLogic.getAttribute("aria-pressed") !== "true") throw new Error("Daily legal review confirmations were not saved");
-    if (!(await home.locator("#legalReviewCount").innerText()).includes("2 công cụ cần rà soát hôm nay")) throw new Error("Daily legal review count did not update");
+    if (!(await home.locator("#legalMonitorLastRun").count())) throw new Error("Missing automatic legal monitor status");
+    if (await home.locator("[data-legal-check], .legal-check").count()) throw new Error("Manual legal confirmation controls should be removed");
+    if (!(await home.locator('#legalReviewList a[href*="mof.gov.vn"]').count())) throw new Error("Legal monitor panel is missing official source links");
 
     await home.keyboard.press("/");
     if (await home.locator("#searchInput").evaluate(el => document.activeElement !== el)) throw new Error("Slash shortcut did not focus search");
@@ -119,7 +114,7 @@ try {
     // Restore light theme for the rest of the isolated test.
     await home.locator("#avatarBtn").click();
     await home.locator("#themeBtn").click();
-    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "daily legal review checklist", "official source links", "new badge", "backup reminder", "settings backup", "dark mode persistence"] });
+    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "automatic daily legal monitor", "no manual legal confirmations", "official source links", "new badge", "backup reminder", "settings backup", "dark mode persistence"] });
   } catch (e) {
     failed = true;
     results.push({ tool: "finhub-homepage", result: "FAIL", error: e.message, pageErrors: homeErrors });
