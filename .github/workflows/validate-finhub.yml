@@ -1,0 +1,30 @@
+name: Validate FinHub
+
+on:
+  push:
+    branches: [finhub-team-upgrade, main]
+    paths:
+      - "index.html"
+      - "tools.json"
+      - "guides.json"
+      - "session-manager.js"
+      - "worker.js"
+      - "scripts/**"
+      - ".github/workflows/validate-finhub.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate manifest, guides, paths and JavaScript
+        run: node scripts/validate-finhub.mjs
