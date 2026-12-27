@@ -66,6 +66,10 @@ async function run() {
   let successCount = 0, failureCount = 0;
 
   for (const source of watchlist.sources || []) {
+    if (source.snapshot === false) {
+      sources.push({ id: source.id, label: source.label, toolIds: source.toolIds, url: source.url, status: "search_only", checkedAt: runAt, note: source.monitorNote || "Theo dõi qua kết quả tìm kiếm; không so sánh nội dung trang." });
+      continue;
+    }
     try {
       const result = await fetchText(source.url);
       if (!isOfficialUrl(result.finalUrl, watchlist.officialDomains)) throw new Error("Redirect tới domain không nằm trong danh sách nguồn chính thức: " + new URL(result.finalUrl).hostname);
