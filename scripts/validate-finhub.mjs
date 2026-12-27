@@ -26,7 +26,7 @@ try {
 
   for (const file of ["worker.js", "session-manager.js"]) {
     const source = fs.readFileSync(file, "utf8");
-    const parseable = file === "worker.js" ? source.replace(/^\\s*export\\s+default\\s+/, "const worker = ") : source;
+    const parseable = file === "worker.js" ? source.replace("export default", "const worker =") : source;
     new vm.Script(parseable, { filename: file });
   }
 
