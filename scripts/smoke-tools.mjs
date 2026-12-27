@@ -43,8 +43,19 @@ try {
     await home.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "13", { timeout: 15000 });
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
-    if (!(await home.locator("#recentList").count())) throw new Error("Missing recent tools panel");
-    if (!(await home.locator("#workSetList").count())) throw new Error("Missing workset panel");
+    if (await home.locator("#recentList, #workSetList, #recentSection, #createWorkSetBtn, #favCount, #groupCount, .stats").count()) throw new Error("Removed bulky panels/stat cards are still present");
+    if (!(await home.locator(".library-count").innerText()).includes("13")) throw new Error("Compact tool count is missing");
+    if (!(await home.locator("#legalReviewPanel").count())) throw new Error("Missing legal review panel");
+    await home.locator("#legalReviewPanel").evaluate(el => el.open = true);
+    if (!(await home.locator(".legal-review-item").count() === 3)) throw new Error("Expected three declared legal-review tools");
+    if (!(await home.locator("#legalReviewCount").innerText()).includes("3 công cụ cần rà soát hôm nay")) throw new Error("Daily legal review due count is incorrect");
+    const legalSource = home.locator('[data-legal-check="tncn-tax-return"][data-legal-kind="source"]');
+    const legalLogic = home.locator('[data-legal-check="tncn-tax-return"][data-legal-kind="logic"]');
+    if (!(await home.locator('#legalReviewList a[href*="mof.gov.vn"]').count())) throw new Error("Legal review panel is missing official source links");
+    await legalSource.click();
+    await legalLogic.click();
+    if (await legalSource.getAttribute("aria-pressed") !== "true" || await legalLogic.getAttribute("aria-pressed") !== "true") throw new Error("Daily legal review confirmations were not saved");
+    if (!(await home.locator("#legalReviewCount").innerText()).includes("2 công cụ cần rà soát hôm nay")) throw new Error("Daily legal review count did not update");
 
     await home.keyboard.press("/");
     if (await home.locator("#searchInput").evaluate(el => document.activeElement !== el)) throw new Error("Slash shortcut did not focus search");
@@ -71,12 +82,8 @@ try {
       if (e.target.closest("[data-open-tool], [data-guide-modal-open], [data-guide-open-tool]")) e.preventDefault();
     }, true));
     await toolDetail.locator("[data-open-tool]").click();
-    let recentIds = await home.evaluate(() => JSON.parse(localStorage.getItem("finhub_recent_v1") || "[]"));
-    if (!recentIds.includes(firstToolId) || !(await home.locator("#recentList .recent-item").count())) throw new Error("Opening a tool did not populate recent tools");
     await toolDetail.locator("[data-guide-action]").click();
     await home.locator("[data-guide-modal-open]").click();
-    recentIds = await home.evaluate(() => JSON.parse(localStorage.getItem("finhub_recent_v1") || "[]"));
-    if (recentIds[0] !== firstToolId) throw new Error("Opening a tool from its guide did not update recent tools");
     await home.locator("[data-guide-modal-close]").click();
 
     const categoryButtons = home.locator("[data-category]");
@@ -95,15 +102,6 @@ try {
     for (let i = 0; i < 5; i++) await home.locator(".fav-toggle").nth(i).click();
     if (await home.locator("#backupReminder").evaluate(el => el.classList.contains("hidden"))) throw new Error("Backup reminder did not appear at five pinned tools");
 
-    await home.locator("#createWorkSetBtn").click();
-    await home.locator("#workSetName").fill("Chốt cuối ngày");
-    await home.locator("#workSetChoices input").nth(0).check();
-    await home.locator("#workSetChoices input").nth(1).check();
-    await home.locator("#saveWorkSet").click();
-    if (!(await home.locator("#workSetList").innerText()).includes("Chốt cuối ngày")) throw new Error("Workset did not save");
-    await home.locator(".workset-item").click();
-    if (await home.locator("#activeTaskHint").evaluate(el => el.classList.contains("hidden"))) throw new Error("Workset did not filter tools");
-
     const [settingsDownload] = await Promise.all([
       home.waitForEvent("download", { timeout: 15000 }),
       home.locator("#exportSettingsBtn").click()
@@ -121,7 +119,7 @@ try {
     // Restore light theme for the rest of the isolated test.
     await home.locator("#avatarBtn").click();
     await home.locator("#themeBtn").click();
-    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["recent panel", "slash/Ctrl+K", "tool-to-guide", "dated tax source", "new badge", "backup reminder", "workset create/run", "settings backup", "dark mode persistence"] });
+    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "daily legal review checklist", "official source links", "new badge", "backup reminder", "settings backup", "dark mode persistence"] });
   } catch (e) {
     failed = true;
     results.push({ tool: "finhub-homepage", result: "FAIL", error: e.message, pageErrors: homeErrors });
