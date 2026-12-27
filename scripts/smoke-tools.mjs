@@ -116,7 +116,6 @@ try {
     // Restore light theme for the rest of the isolated test.
     await home.locator("#avatarBtn").click();
     await home.locator("#themeBtn").click();
-    await home.locator("#avatarBtn").click();
     await home.locator("#settingsMenuBtn").click();
     await home.waitForURL("**/settings.html", { timeout: 10000 });
     for (const id of ["#ghRepo", "#ghBaseBranch", "#ghDestination", "#ghToken", "#ghSessionOnly", "#ghCheck", "#ghDeleteToken", "#ghFilesInput", "#ghFolderInput", "#ghUpload", "#ghFileRows"]) {
