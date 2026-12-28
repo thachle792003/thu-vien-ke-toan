@@ -80,6 +80,11 @@
           <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
           Tổng quan
         </button>
+        <button data-tab="suppliers" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
+          <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+          Nhà cung cấp
+          <span id="badgeSuppliers" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-semibold">0</span>
+        </button>
         <button data-tab="contracts" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
           <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
           1. Hợp đồng &amp; CT
@@ -181,6 +186,31 @@
           </div>
           <div id="dashExpiringList" class="space-y-2"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB: SUPPLIER DIRECTORY -->
+    <section id="tab-suppliers" class="tab-panel hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-900">Danh mục nhà cung cấp</h2>
+          <p class="text-xs text-slate-500 mt-1">Mỗi nhà cung cấp có một mã và MST duy nhất; một nhà cung cấp có thể liên kết nhiều hợp đồng.</p>
+        </div>
+        <div class="flex gap-2">
+          <input id="searchSupplier" type="search" placeholder="Tìm tên, mã NCC, MST..." class="text-xs border border-slate-200 rounded-lg px-3 py-2 w-52">
+          <button id="btnNewSupplier" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-2 rounded-lg"><i data-lucide="plus" class="w-4 h-4"></i>Thêm NCC</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left text-xs min-w-[760px]">
+          <thead class="bg-slate-50 text-slate-500"><tr>
+            <th class="px-4 py-3 font-medium">Mã NCC</th><th class="px-4 py-3 font-medium">Tên nhà cung cấp</th>
+            <th class="px-4 py-3 font-medium">MST</th><th class="px-4 py-3 font-medium">Ngân hàng / STK</th>
+            <th class="px-4 py-3 font-medium text-center">Số hợp đồng</th>
+          </tr></thead>
+          <tbody id="supplierTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+        <div id="supplierEmpty" class="hidden p-8 text-center text-xs text-slate-500">Chưa có nhà cung cấp. Thêm nhà cung cấp hoặc tạo hợp đồng để khởi tạo hồ sơ NCC.</div>
       </div>
     </section>
 
@@ -955,6 +985,36 @@
     </div>
   </div>
 
+  <!-- MODAL: ADD SUPPLIER -->
+  <div id="supplierModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-900">Thêm nhà cung cấp</h3>
+        <button data-close-modal="supplierModal" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="supplierForm" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="text-xs font-medium text-slate-700">Mã nhà cung cấp *<input name="code" required maxlength="40" placeholder="NCC-001" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono"></label>
+          <label class="text-xs font-medium text-slate-700">Mã số thuế<input name="taxCode" inputmode="numeric" placeholder="MST nhà cung cấp" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono"></label>
+        </div>
+        <label class="block text-xs font-medium text-slate-700">Tên nhà cung cấp *<input name="name" required placeholder="Tên pháp lý trên hợp đồng / hóa đơn" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="text-xs font-medium text-slate-700">Số tài khoản<input name="bankAccount" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono"></label>
+          <label class="text-xs font-medium text-slate-700">Ngân hàng<input name="bankName" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="text-xs font-medium text-slate-700">Email<input name="email" type="email" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></label>
+          <label class="text-xs font-medium text-slate-700">Điện thoại<input name="phone" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></label>
+        </div>
+        <label class="block text-xs font-medium text-slate-700">Địa chỉ<input name="address" class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="supplierModal" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 rounded-lg">Hủy</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg">Lưu nhà cung cấp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: PREVIEW IMAGE -->
   <div id="previewModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl space-y-3">
@@ -1011,6 +1071,7 @@
       return {
         role: 'Người thao tác',
         selectedContractId: null,
+        suppliers: [],
         contracts: [],
         dntts: [],
         payments: [],
@@ -1062,6 +1123,35 @@
     }
 
     let state = loadState();
+    if (!Array.isArray(state.suppliers)) state.suppliers = [];
+    function normalizeTaxCode(value) { return String(value || '').replace(/[^0-9]/g, ''); }
+    function supplierCodeKey(value) { return String(value || '').trim().toLocaleUpperCase('vi-VN'); }
+    function migrateSuppliersFromContracts() {
+      const byTax = new Map();
+      const byCode = new Map();
+      state.suppliers.forEach(v => {
+        if (v.taxCode) byTax.set(normalizeTaxCode(v.taxCode), v);
+        if (v.code) byCode.set(supplierCodeKey(v.code), v);
+      });
+      state.contracts.forEach(c => {
+        const tax = normalizeTaxCode(c.taxCode);
+        const code = String(c.maNCC || '').trim();
+        let v = (tax && byTax.get(tax)) || (code && byCode.get(supplierCodeKey(code)));
+        if (!v) {
+          const safeCode = code || ('NCC-LEGACY-' + String(state.suppliers.length + 1).padStart(4, '0'));
+          v = { id: 'SUP-' + safeCode.replace(/[^a-zA-Z0-9_-]/g, '-'), code: safeCode, name: c.vendorName || 'Nhà cung cấp chưa đặt tên', taxCode: c.taxCode || '', bankAccount: c.bankAccount || '', bankName: c.bankName || '', source: 'legacy' };
+          state.suppliers.push(v);
+          if (tax) byTax.set(tax, v);
+          if (code) byCode.set(supplierCodeKey(code), v);
+        } else {
+          if (!v.taxCode && c.taxCode) v.taxCode = c.taxCode;
+          if (!v.bankAccount && c.bankAccount) v.bankAccount = c.bankAccount;
+          if (!v.bankName && c.bankName) v.bankName = c.bankName;
+        }
+        c.supplierId = c.supplierId || v.id;
+      });
+    }
+    migrateSuppliersFromContracts();
     const SHEET_ID_KEY = 'finhub_custom_sheet_id_v1';
     const GAS_TOKEN_KEY = 'finhub_gas_secret_token_v1';
     const LAST_SYNC_KEY = 'finhub_last_sync_info_v1';
@@ -1375,6 +1465,8 @@ if (safe.status) safe.status = vnStatus(safe.status);
       document.getElementById('badgeDntt').textContent = state.dntts.filter(d => d.status !== 'DA_THANH_TOAN').length;
       document.getElementById('badgePayments').textContent = state.payments.length;
 
+      document.getElementById('badgeSuppliers').textContent = state.suppliers.length;
+      renderSuppliers();
       renderDashboard();
       renderWorkflowProgress();
       applySheetUi(typeof sheetEditMode === 'boolean' ? sheetEditMode : true);
@@ -1384,6 +1476,26 @@ if (safe.status) safe.status = vnStatus(safe.status);
       renderOcrSelectors();
       renderFinhub();
       if (window.lucide) lucide.createIcons();
+    }
+
+    // SUPPLIER DIRECTORY
+    function renderSuppliers() {
+      const q = (document.getElementById('searchSupplier')?.value || '').trim().toLocaleLowerCase('vi-VN');
+      const list = state.suppliers.filter(v => !q || [v.code, v.name, v.taxCode, v.bankAccount].some(x => String(x || '').toLocaleLowerCase('vi-VN').includes(q)));
+      const body = document.getElementById('supplierTableBody');
+      const empty = document.getElementById('supplierEmpty');
+      if (!body || !empty) return;
+      body.innerHTML = list.map(v => {
+        const count = state.contracts.filter(c => c.supplierId === v.id || (c.maNCC && supplierCodeKey(c.maNCC) === supplierCodeKey(v.code))).length;
+        return `<tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 font-mono font-semibold text-slate-700">${esc(v.code)}</td>
+          <td class="px-4 py-3 font-medium text-slate-900">${esc(v.name)}</td>
+          <td class="px-4 py-3 font-mono text-slate-600">${esc(v.taxCode || '—')}</td>
+          <td class="px-4 py-3 text-slate-600">${esc(v.bankName || '—')}<div class="font-mono text-[11px] text-slate-400">${esc(v.bankAccount || '')}</div></td>
+          <td class="px-4 py-3 text-center">${count}</td>
+        </tr>`;
+      }).join('');
+      empty.classList.toggle('hidden', list.length > 0);
     }
 
     // DASHBOARD
@@ -2345,6 +2457,47 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
     });
 
     // WIRE STATIC BUTTONS & FORMS
+    document.getElementById('btnNewSupplier').addEventListener('click', () => {
+      document.getElementById('supplierForm').reset();
+      openModal('supplierModal');
+    });
+    document.getElementById('searchSupplier').addEventListener('input', renderSuppliers);
+    document.getElementById('supplierForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const code = String(fd.get('code') || '').trim();
+      const name = String(fd.get('name') || '').trim();
+      const taxCode = String(fd.get('taxCode') || '').trim();
+      const taxKey = normalizeTaxCode(taxCode);
+      if (!code || !name) { toast('Vui lòng nhập mã và tên nhà cung cấp.', 'error'); return; }
+      if (state.suppliers.some(v => supplierCodeKey(v.code) === supplierCodeKey(code))) {
+        toast('Mã nhà cung cấp đã tồn tại.', 'error'); return;
+      }
+      if (taxKey && state.suppliers.some(v => normalizeTaxCode(v.taxCode) === taxKey)) {
+        toast('MST đã tồn tại trong danh mục nhà cung cấp. Không tạo bản ghi trùng.', 'error'); return;
+      }
+      const supplier = {
+        id: 'SUP-' + code.replace(/[^a-zA-Z0-9_-]/g, '-'),
+        code, name, taxCode,
+        bankAccount: String(fd.get('bankAccount') || '').trim(),
+        bankName: String(fd.get('bankName') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        address: String(fd.get('address') || '').trim(),
+        source: 'manual',
+        createdAt: new Date().toISOString()
+      };
+      if (state.suppliers.some(v => v.id === supplier.id)) {
+        toast('Mã định danh NCC bị trùng. Kiểm tra lại mã NCC.', 'error'); return;
+      }
+      state.suppliers.unshift(supplier);
+      addLog(supplier.code, 'Tạo nhà cung cấp', supplier.name + (taxCode ? ' · MST ' + taxCode : ''));
+      saveState();
+      e.target.reset();
+      closeModal('supplierModal');
+      renderAll();
+      toast('Đã thêm nhà cung cấp vào danh mục.', 'success');
+    });
     document.getElementById('btnGlobalNewContract').addEventListener('click', () => openModal('contractModal'));
     document.getElementById('btnOpenNewDntt').addEventListener('click', () => openNewDnttModal());
     document.getElementById('btnOpenNewPayment').addEventListener('click', () => openNewPaymentModal());
