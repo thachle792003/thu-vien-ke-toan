@@ -468,5 +468,14 @@
       "Lưu trữ hồ sơ",
       "Dữ liệu cá nhân"
     ]
+  },
+  {
+    "name": "Index",
+    "group": "Chung",
+    "version": "",
+    "ext": ".html",
+    "filename": "index.html",
+    "path": "./tools/pin-workspace-backup/index.html",
+    "id": "index"
   }
 ]
