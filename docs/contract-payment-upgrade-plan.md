@@ -114,3 +114,13 @@ Chỉ đề xuất hợp nhất sau khi các kiểm thử dữ liệu, nghiệp 
 - Không mở công cụ production qua FinHub launcher trước khi xuất bản sao lưu workspace; không sửa `session-manager.js` trong PR này.
 
 - Lượt CI đầy đủ gần nhất trước hai tinh chỉnh cuối: `Validate FinHub #151` đã thành công, gồm validate mã nguồn, test Workspace Backup, test nghiệp vụ hợp đồng/thanh toán và smoke test tất cả công cụ. Hai tinh chỉnh tiếp theo (dọn debug test và xử lý số hóa đơn trùng khác ký hiệu) đang chờ lượt CI xác nhận lại.
+
+## Kiểm thử hồi quy bổ sung — 28/12/2026
+- Bổ sung test OCR tạo hóa đơn trong hồ sơ hợp đồng; OCR tạo DNTT từ hóa đơn phải tạo hồ sơ hóa đơn và liên kết invoiceId.
+- Bổ sung test OCR ghi nhận thanh toán thiếu ảnh/link phải bị chặn.
+- Bổ sung test tạm ứng và thanh toán được ghi nhận riêng; thanh toán từng phần cập nhật trạng thái và số dư cam kết.
+- Bổ sung test phụ lục có ngày hiệu lực tương lai: vẫn lưu lịch sử nhưng không làm thay đổi giá trị hợp đồng hiện hành trước ngày hiệu lực.
+- Bảng kê CSV hợp đồng/thanh toán đã tách loại DNTT, tạm ứng đã chi, thanh toán đã chi, cam kết chưa chi và số dư chưa cam kết.
+- Đã dọn nhãn Newtown, nguồn quỹ, Maker/Checker và mô tả no-cors còn sót; nhật ký cũ vẫn giữ dữ liệu lịch sử nhưng hiển thị thống nhất “Người thao tác”.
+- Sửa thứ tự lưu token Google trước khi gửi lệnh kiểm tra kết nối; ngắt kết nối sẽ xóa token đã lưu trên trình duyệt.
+- CI Validate FinHub #164, #165, #166 và #167 đã thành công; #168–#171 đang chạy để xác nhận các chỉnh sửa cuối cùng.
