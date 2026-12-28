@@ -8,20 +8,14 @@ function node(tag,cls,html){var el=document.createElement(tag);if(cls)el.classNa
 function say(message,duration){if(!bubble)return;bubble.textContent=message;bubble.classList.add('show');clearTimeout(timer);if(duration)timer=setTimeout(function(){bubble.classList.remove('show');},duration);}
 var placementFrame=0;
 function placeMascot(){
- if(!root||root.classList.contains('collapsed'))return;
- var search=document.getElementById('searchInput');
- if(!search)return;
- var r=search.getBoundingClientRect(),mobile=window.innerWidth<=600;
- var scale=mobile?0.56:0.70,w=92*scale,h=108*scale,gap=mobile?5:8;
- // Neo Mèo Mỡ ngay bên trái thanh tìm kiếm, căn giữa theo chiều cao của ô tìm kiếm.
- root.classList.remove('mo-obstructed');
- root.style.left=Math.max(4,r.left-w-gap)+'px';
- root.style.right='auto';
- root.style.top=(r.top+(r.height-h)/2)+'px';
- root.style.bottom='auto';
- root.style.transform='scale('+scale+')';
- root.style.transformOrigin='top left';
- root.dataset.position='search-left';
+ if(!root)return;
+ var slot=document.querySelector('.mascot-slot');
+ if(!slot)return;
+ if(root.parentElement!==slot)slot.appendChild(root);
+ root.style.left='50%';root.style.top='50%';root.style.right='auto';root.style.bottom='auto';
+ root.style.transform='translate(-50%,-50%) scale(.43)';
+ root.style.transformOrigin='center center';
+ root.dataset.position='sidebar-footer';
 }
 function schedulePlacement(){
  if(placementFrame)return;
@@ -60,7 +54,7 @@ function init(){
 #finhub-mo .mo-mouth{position:absolute;left:29px;top:46px;width:12px;height:7px;border-bottom:1.5px solid #806457;border-radius:0 0 50% 50%}
 #finhub-mo .mo-whisker{position:absolute;top:42px;width:15px;height:1px;background:rgba(126,105,87,.6)}#finhub-mo .mo-whisker.l1{left:-1px;transform:rotate(9deg)}#finhub-mo .mo-whisker.l2{left:0;top:47px;transform:rotate(-8deg)}#finhub-mo .mo-whisker.r1{right:-1px;transform:rotate(-9deg)}#finhub-mo .mo-whisker.r2{right:0;top:47px;transform:rotate(8deg)}
 #finhub-mo .mo-scarf{position:absolute;left:19px;bottom:-4px;width:31px;height:9px;border-radius:5px;background:linear-gradient(90deg,#1769aa,#55a9d8 50%,#14578e);box-shadow:inset 0 2px 2px rgba(255,255,255,.45),0 2px 3px rgba(35,55,72,.2);transform:translateZ(3px)}
-#finhub-mo .mo-bubble{position:absolute;right:5px;bottom:112px;width:max-content;max-width:230px;padding:10px 13px;border:1px solid #e1e6eb;border-radius:14px;background:#fff;color:#30343b;font-size:12px;line-height:1.45;box-shadow:0 6px 22px rgba(22,29,38,.17);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s,transform .16s;pointer-events:none;overflow-wrap:anywhere}
+#finhub-mo .mo-bubble{position:absolute;left:0;right:auto;bottom:112px;width:max-content;max-width:230px;padding:10px 13px;border:1px solid #e1e6eb;border-radius:14px;background:#fff;color:#30343b;font-size:12px;line-height:1.45;box-shadow:0 6px 22px rgba(22,29,38,.17);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s,transform .16s;pointer-events:none;overflow-wrap:anywhere}
 #finhub-mo .mo-bubble:after{content:"";position:absolute;right:19px;bottom:-6px;width:10px;height:10px;background:#fff;border-right:1px solid #e1e6eb;border-bottom:1px solid #e1e6eb;transform:rotate(45deg)}
 #finhub-mo .mo-bubble.show{opacity:1;visibility:visible;transform:translateY(0)}
 #finhub-mo .mo-close{position:absolute;right:0;top:4px;width:19px;height:19px;min-width:19px;padding:0;border:1px solid #d7dce2;border-radius:50%;background:#fff;color:#58616d;font-size:14px;line-height:16px;cursor:pointer;pointer-events:auto;box-shadow:0 2px 5px rgba(0,0,0,.12)}
@@ -95,7 +89,7 @@ function init(){
  bubble=node('div','mo-bubble');bubble.setAttribute('role','status');bubble.setAttribute('aria-live','polite');
  var close=node('button','mo-close','×');close.type='button';close.setAttribute('aria-label','Thu gọn Mèo Mỡ');
  var paw=node('button','mo-paw-button','<svg viewBox="0 0 28 28" width="25" height="25" aria-hidden="true"><ellipse cx="14" cy="18" rx="7" ry="5.5" fill="currentColor"/><ellipse cx="6.5" cy="10" rx="3" ry="4" fill="currentColor"/><ellipse cx="13" cy="6.5" rx="3" ry="4" fill="currentColor"/><ellipse cx="20" cy="7.5" rx="3" ry="4" fill="currentColor"/><ellipse cx="24" cy="13" rx="2.5" ry="3.5" fill="currentColor"/></svg>');paw.type='button';paw.setAttribute('aria-label','Mở Mèo Mỡ');
- root.append(bubble,main,close,paw);document.body.appendChild(root);
+ root.append(bubble,main,close,paw);var slot=document.querySelector('.mascot-slot');(slot||document.body).appendChild(root);
  try{if(localStorage.getItem(KEY)==='1')root.classList.add('collapsed')}catch(_){}
  main.addEventListener('click',function(){main.classList.remove('jump','wink');void main.offsetWidth;main.classList.add('jump','wink');setTimeout(function(){main.classList.remove('wink')},450);say(lines[Math.floor(Math.random()*lines.length)],3600)});
  close.addEventListener('click',function(e){e.stopPropagation();root.classList.add('collapsed');try{localStorage.setItem(KEY,'1')}catch(_){}});
