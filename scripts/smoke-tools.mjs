@@ -78,7 +78,8 @@ try {
     const mascotBubble = home.locator("#finhub-mo .mo-bubble");
     await home.waitForFunction(() => document.querySelector("#finhub-mo .mo-bubble")?.classList.contains("show"), { timeout: 2000 });
     const mascotText = await mascotBubble.textContent();
-    if (!(["Xin chào! Mèo Mỡ đang trực đây.","Bạn cần tìm công cụ kế toán nào?","Nhớ kiểm tra chứng từ trước khi ghi sổ nhé!","Đối soát từng bước, số liệu sẽ rõ ràng hơn.","Chúc bạn hoàn thành công việc thuận lợi!"].some(x => (mascotText || "").includes(x)))) throw new Error("Mascot click message missing");
+    const englishPhrases = JSON.parse(fs.readFileSync("data/daily-english.json", "utf8")).phrases || [];
+    if (!englishPhrases.some(p => p.sentence && (mascotText || "").includes(p.sentence))) throw new Error("Mascot English phrase missing");
     await home.locator("#finhub-mo .mo-close").click({ force: true });
     if (!(await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed")))) throw new Error("Mascot collapse button failed");
     await home.reload({ waitUntil: "domcontentloaded" });
