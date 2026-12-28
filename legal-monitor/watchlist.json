@@ -156,6 +156,14 @@
       ],
       "label": "Bảo vệ dữ liệu cá nhân và dữ liệu hóa đơn điện tử",
       "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:chinhphu.vn bảo vệ dữ liệu cá nhân xử lý email hóa đơn điện tử lưu trữ dữ liệu 2026 2027"
+    },
+    {
+      "id": "q-contract-payment-docs",
+      "toolIds": [
+        "theo-doi-chung-tu"
+      ],
+      "label": "Hợp đồng, chứng từ thanh toán và bảo vệ dữ liệu hồ sơ",
+      "query": "site:vbpl.vn OR site:vanban.chinhphu.vn OR site:chinhphu.vn quy định hợp đồng lưu trữ chứng từ thanh toán bảo vệ dữ liệu cá nhân"
     }
   ]
 }
