@@ -336,6 +336,46 @@ try {
         if (!selfTestMessage.includes("thành công 100%")) throw new Error("POS reconciliation self-test did not report success: " + selfTestMessage);
       }
 
+      if (tool.id === "opera-vat-control") {
+        const checks = await page.evaluate(() => {
+          const positive = coerceNumericValue("1,234.50");
+          const negative = coerceNumericValue("(2,500)");
+          const invalid = coerceNumericValue("12 apples");
+          const cells = {
+            1: { value: "1,200" },
+            2: { value: "(300)" },
+            3: { value: { formula: "SUM(A1:A2)" } }
+          };
+          const converted = normalizeNumericColumn({ getCell: row => cells[row] }, 1, 3, 1, "amount");
+          const headers = ["BUSINESS_DATE", "ROOM", "BILL_NO", "DISPLAY_NAME", "TOTAL_NET", "TOTAL_TAX", "TOTAL_GROSS", "FISCAL_BILL_NO"];
+          const makeSheet = (rows) => ({
+            columnCount: 8,
+            rowCount: rows.length,
+            getCell: (row, col) => ({ value: (rows[row - 1] || [])[col - 1] })
+          });
+          const base = ["2026-11-30", 120, "FOLIO-001", "Guest A", 1000, 100, 1100, "INV-001"];
+          const same = parseFolio({ worksheets: [makeSheet([headers, base, [...base]])] });
+          let conflictRejected = false;
+          const conflict = [...base];
+          conflict[4] = 999;
+          try { parseFolio({ worksheets: [makeSheet([headers, base, conflict])] }); }
+          catch (error) { conflictRejected = /không nhất quán/.test(error.message); }
+          return {
+            positive, negative, invalid, converted,
+            numericCells: typeof cells[1].value === "number" && typeof cells[2].value === "number",
+            formulaPreserved: cells[3].value.formula === "SUM(A1:A2)",
+            duplicateCount: same.length,
+            duplicateSourceRows: same[0]?.sourceRows?.length,
+            conflictRejected
+          };
+        });
+        if (checks.positive !== 1234.5 || checks.negative !== -2500 || checks.invalid !== "12 apples" ||
+            checks.converted !== 2 || !checks.numericCells || !checks.formulaPreserved ||
+            checks.duplicateCount !== 1 || checks.duplicateSourceRows !== 2 || !checks.conflictRejected) {
+          throw new Error("OPERA VAT CONTROL numeric/Folio tests failed: " + JSON.stringify(checks));
+        }
+      }
+
       const sampleLinks = await page.locator('a[download][href^="../../resources/"]').evaluateAll(as =>
         as.map(a => a.getAttribute("href"))
       );
