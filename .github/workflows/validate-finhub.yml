@@ -4,14 +4,26 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "session.html"
       - "tools.json"
       - "guides.json"
       - "session-manager.js"
+      - "mascot-mo.js"
+      - "config.js"
+      - "settings.html"
+      - "settings.js"
+      - "sw.js"
+      - "manifest.webmanifest"
+      - "VERSION.json"
+      - "data/**"
+      - "legal-monitor/**"
+      - "services/**"
       - "scripts/**"
       - "assets/**"
       - "tools/**"
       - "workspace/**"
-      - ".github/workflows/validate-finhub.yml"
+      - "docs/**"
+      - ".github/workflows/**"
   pull_request:
     branches: [main]
   workflow_dispatch:
