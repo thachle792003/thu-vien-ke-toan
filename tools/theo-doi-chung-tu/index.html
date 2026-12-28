@@ -1129,27 +1129,36 @@
     function migrateSuppliersFromContracts() {
       const byTax = new Map();
       const byCode = new Map();
+      let changed = false;
       state.suppliers.forEach(v => {
         if (v.taxCode) byTax.set(normalizeTaxCode(v.taxCode), v);
         if (v.code) byCode.set(supplierCodeKey(v.code), v);
       });
-      state.contracts.forEach(c => {
+      state.contracts.forEach((c, index) => {
         const tax = normalizeTaxCode(c.taxCode);
         const code = String(c.maNCC || '').trim();
         let v = (tax && byTax.get(tax)) || (code && byCode.get(supplierCodeKey(code)));
         if (!v) {
-          const safeCode = code || ('NCC-LEGACY-' + String(state.suppliers.length + 1).padStart(4, '0'));
-          v = { id: 'SUP-' + safeCode.replace(/[^a-zA-Z0-9_-]/g, '-'), code: safeCode, name: c.vendorName || 'Nhà cung cấp chưa đặt tên', taxCode: c.taxCode || '', bankAccount: c.bankAccount || '', bankName: c.bankName || '', source: 'legacy' };
+          let safeCode = code || ('NCC-LEGACY-' + String(index + 1).padStart(4, '0'));
+          if (byCode.has(supplierCodeKey(safeCode))) {
+            safeCode = 'NCC-LEGACY-' + String(index + 1).padStart(4, '0');
+            while (byCode.has(supplierCodeKey(safeCode))) safeCode += '-X';
+          }
+          let safeId = 'SUP-' + safeCode.replace(/[^a-zA-Z0-9_-]/g, '-');
+          while (state.suppliers.some(item => item.id === safeId)) safeId += '-X';
+          v = { id: safeId, code: safeCode, name: c.vendorName || 'Nhà cung cấp chưa đặt tên', taxCode: c.taxCode || '', bankAccount: c.bankAccount || '', bankName: c.bankName || '', source: 'legacy' };
           state.suppliers.push(v);
           if (tax) byTax.set(tax, v);
-          if (code) byCode.set(supplierCodeKey(code), v);
+          if (code && !byCode.has(supplierCodeKey(code))) byCode.set(supplierCodeKey(code), v);
+          changed = true;
         } else {
-          if (!v.taxCode && c.taxCode) v.taxCode = c.taxCode;
-          if (!v.bankAccount && c.bankAccount) v.bankAccount = c.bankAccount;
-          if (!v.bankName && c.bankName) v.bankName = c.bankName;
+          if (!v.taxCode && c.taxCode) { v.taxCode = c.taxCode; changed = true; }
+          if (!v.bankAccount && c.bankAccount) { v.bankAccount = c.bankAccount; changed = true; }
+          if (!v.bankName && c.bankName) { v.bankName = c.bankName; changed = true; }
         }
-        c.supplierId = c.supplierId || v.id;
+        if (c.supplierId !== v.id) { c.supplierId = v.id; changed = true; }
       });
+      if (changed) saveState();
     }
     migrateSuppliersFromContracts();
     const SHEET_ID_KEY = 'finhub_custom_sheet_id_v1';
