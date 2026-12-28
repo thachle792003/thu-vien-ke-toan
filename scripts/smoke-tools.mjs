@@ -32,31 +32,14 @@ const catalog = JSON.parse(fs.readFileSync("tools.json", "utf8"));
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const results = [];
 let failed = false;
-const mockAccess = async (page, seed = true) => {
-  await page.route("https://script.google.com/macros/s/FINHUB_TEST_DEPLOYMENT/exec", async route => {
-    const payload = JSON.parse(route.request().postData() || "{}");
-    const user = { code: "CI-ADMIN", name: "FinHub CI", role: "Quản trị", status: "Hoạt động" };
-    let data = { ok: true, allowed: true, user };
-    if (payload.action === "admin_list") data = { ok: true, users: [user], logs: [{ time: "28/12/2026 10:00:00", code: user.code, name: user.name, action: "Mở công cụ: Đối chiếu dữ liệu Excel", status: "Cho phép" }] };
-    if (payload.action === "admin_add") data = { ok: true, accessCode: "CI-NEW-USER-CODE" };
-    await route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(data) });
-  });
-  if (seed) await page.addInitScript(() => {
-    localStorage.setItem("finhub_access_api_v1", "https://script.google.com/macros/s/FINHUB_TEST_DEPLOYMENT/exec");
-    localStorage.setItem("finhub_access_code_v1", "CI-ADMIN");
-  });
-};
-
 try {
   const firstVisit = await browser.newPage();
   await firstVisit.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await firstVisit.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated"), { timeout: 10000 });
   await firstVisit.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 10000 });
-  if (await firstVisit.locator("#fhApi, #fhCode, .fh-access-overlay").count()) throw new Error("FinHub must open as a guest when access tracking is not configured.");
+    if (await firstVisit.locator("#fhApi, #fhCode, .fh-access-overlay, #fhAccessAdminBtn").count()) throw new Error("Login and access administration UI must be removed.");
   await firstVisit.close();
 
   const home = await browser.newPage({ acceptDownloads: true });
-  await mockAccess(home);
   const homeErrors = [];
   const homeConsoleErrors = [];
   home.on("console", msg => { if (msg.type() === "error") homeConsoleErrors.push(msg.text()); });
@@ -65,8 +48,6 @@ try {
     const response = await home.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     if (response?.status() !== 200) throw new Error("Homepage HTTP " + response?.status());
     await home.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
-    await home.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated"), { timeout: 15000 });
-    if (!(await home.locator("#fhAccessAdminBtn").count())) throw new Error("Admin access button missing for administrator");
     if (!(await home.locator("#finhub-mo").count())) throw new Error("Mèo Mỡ mascot missing after authentication");
     const mascotBox = await home.locator("#finhub-mo .mo-main").boundingBox();
     if (!mascotBox || mascotBox.width !== 64 || mascotBox.height !== 64) throw new Error("Mascot desktop size must be 64x64");
@@ -90,19 +71,10 @@ try {
     await home.locator("#finhub-mo .mo-close").click();
     if (!(await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed")))) throw new Error("Mascot collapse button failed");
     await home.reload({ waitUntil: "domcontentloaded" });
-    await home.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated"), { timeout: 15000 });
     await home.waitForSelector("#finhub-mo", { timeout: 5000 });
     if (!(await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed")))) throw new Error("Mascot collapsed state did not persist in localStorage");
     await home.locator("#finhub-mo .mo-paw").click();
     if (await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed"))) throw new Error("Mascot paw restore failed");
-    await home.locator("#fhAccessAdminBtn").click();
-    if (!(await home.locator(".fh-admin-box").count())) throw new Error("Administrator access modal did not open");
-    await home.waitForFunction(() => document.querySelector("#fhAdminContent")?.innerText.includes("FinHub CI"), { timeout: 10000 });
-    if (!(await home.locator(".fh-admin-table tbody tr").count())) throw new Error("Admin user/log tables are empty in test fixture");
-    await home.locator("#fhNewName").fill("Người dùng kiểm thử");
-    await home.locator("#fhAddUser").click();
-    await home.waitForFunction(() => document.querySelector("#fhAdminContent")?.innerText.includes("CI-NEW-USER-CODE"), { timeout: 10000 });
-    await home.locator("#fhAdminClose").click();
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (homeConsoleErrors.length) throw new Error("Homepage console errors: " + homeConsoleErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
@@ -190,12 +162,11 @@ try {
     }
     if (homeErrors.length) throw new Error("Settings page runtime: " + homeErrors.join(" | "));
     const sessionPage = await browser.newPage();
-    await mockAccess(sessionPage);
     const sessionErrors = [];
     sessionPage.on("pageerror", e => sessionErrors.push(e.message));
     await sessionPage.addInitScript(() => localStorage.setItem("finhub_ap_suite_clean_v2", JSON.stringify({suppliers:[{id:"legacy-ci"}],invoices:[],contracts:[],dntts:[],payments:[],auditLog:[]})));
     await sessionPage.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
-    await sessionPage.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated") && !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    await sessionPage.waitForFunction(() => !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
     const legacyWorkspace = await sessionPage.evaluate(() => JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"));
     if (legacyWorkspace?.suppliers?.[0]?.id !== "legacy-ci") throw new Error("Session startup deleted legacy contract workspace data before migration.");
     if (sessionErrors.length) throw new Error("Session access runtime: " + sessionErrors.join(" | "));
@@ -226,7 +197,7 @@ try {
     const guestSessionErrors = [];
     guestSession.on("pageerror", e => guestSessionErrors.push(e.message));
     await guestSession.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
-    await guestSession.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated") && !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    await guestSession.waitForFunction(() => !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
     const guestDataDuring = await guestSession.evaluate(async () => ({
       legacy: JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"),
       prefs: JSON.parse(localStorage.getItem("smartaudit_user_prefs") || "null"),
@@ -251,7 +222,7 @@ try {
 
     const auditSession = await dataContext.newPage();
     await auditSession.goto("http://127.0.0.1:4173/session.html?id=smart-audit", { waitUntil: "domcontentloaded", timeout: 30000 });
-    await auditSession.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated") && !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    await auditSession.waitForFunction(() => !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
     await auditSession.close();
     const afterAuditClose = await dataContext.newPage();
     await afterAuditClose.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
@@ -263,7 +234,7 @@ try {
       throw new Error("Closing the matching tool session deleted that tool's own persistent data.");
     }
     await dataContext.close();
-    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["guest fallback without Apps Script", "configured server authentication", "guest session launch", "legacy contract data preservation", "cross-tool localStorage and IndexedDB preservation", "current-tool data preserved after session close", "compact homepage", "per-tool guides", "mascot desktop/mobile", "dark mode", "settings backup", "legal monitor panel"] });
+    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["direct public access without login", "tool session launch", "legacy contract data preservation", "cross-tool localStorage and IndexedDB preservation", "current-tool data preserved after session close", "compact homepage", "per-tool guides", "mascot desktop/mobile", "dark mode", "settings backup", "legal monitor panel"] });
   } catch (e) {
     failed = true;
     results.push({ tool: "finhub-homepage", result: "FAIL", error: e.message, pageErrors: homeErrors });
