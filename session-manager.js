@@ -1,5 +1,7 @@
 (() => {
 'use strict';
+const navigationEntry=performance.getEntriesByType('navigation')[0];
+if(navigationEntry?.type==='reload'){location.replace('./index.html');return;}
 const frame=document.getElementById('toolFrame'),statusBox=document.getElementById('status'),titleBox=document.getElementById('toolName');
 let ending=false,channel=null,sessionToken=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
 function setStatus(message,isError=false){statusBox.hidden=false;statusBox.textContent=message;statusBox.className=isError?'error':''}
