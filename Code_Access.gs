@@ -75,6 +75,24 @@ function doPost(e) {
         requireAdmin_(users, data.code);
         result = adminDelete_(users, data.targetCode, data.code);
         break;
+      case 'COMPANY_LIST':
+        result = companyList_(users, data.code);
+        break;
+      case 'COMPANY_CREATE':
+        result = companyCreate_(users, data.code, data.companyName);
+        break;
+      case 'COMPANY_ARCHIVE':
+        result = companyArchive_(users, data.code, data.companyId);
+        break;
+      case 'COMPANY_RESTORE':
+        result = companyRestore_(users, data.code, data.companyId);
+        break;
+      case 'WORKSPACE_LOAD':
+        result = workspaceLoad_(users, data.code, data.companyId);
+        break;
+      case 'WORKSPACE_SAVE':
+        result = workspaceSave_(users, data.code, data.companyId, data.workspace);
+        break;
       default:
         result = { ok: false, message: 'Hành động không được hỗ trợ.' };
     }
@@ -235,4 +253,119 @@ function countActiveAdmins_(sheet) {
   return sheet.getRange(2, 3, last - 1, 2).getValues().filter(function(r) {
     return String(r[0]) === 'Quản trị' && String(r[1]) === 'Hoạt động';
   }).length;
+}
+
+// Multi-company workspace: one private spreadsheet per active user/company.
+const COMPANY_TAB = 'Danh mục công ty';
+const COMPANY_HEADERS = ['Mã truy cập','Mã công ty','Tên công ty','Spreadsheet ID','Đường dẫn Google Sheet','Trạng thái','Ngày tạo','Cập nhật gần nhất','Revision hiện hành'];
+const WORKSPACE_TAB = 'Dữ liệu đồng bộ';
+const WORKSPACE_HEADERS = ['Revision','Phần','Tổng phần','Nội dung JSON','Thời điểm lưu'];
+const WORKSPACE_CHUNK_SIZE = 40000;
+const WORKSPACE_MAX_CHARS = 8000000;
+
+function ensureCompanyRegistry_() {
+  return ensureTab_(getAccessSpreadsheet_(), COMPANY_TAB, COMPANY_HEADERS);
+}
+function activeCompanyUser_(users, code) {
+  const user = findUser_(users, code);
+  if (!user || user.status !== 'Hoạt động') throw new Error('Mã truy cập không hợp lệ hoặc đã bị chặn.');
+  return user;
+}
+function findCompanyRow_(sheet, ownerCode, companyId) {
+  const last = sheet.getLastRow();
+  if (last < 2) return null;
+  const rows = sheet.getRange(2, 1, last - 1, COMPANY_HEADERS.length).getValues();
+  const owner = normalizeCode_(ownerCode), id = String(companyId || '').trim();
+  for (var i = 0; i < rows.length; i++) {
+    if (normalizeCode_(rows[i][0]) === owner && String(rows[i][1]) === id) {
+      return { row: i + 2, ownerCode: String(rows[i][0]), companyId: String(rows[i][1]), name: String(rows[i][2]), spreadsheetId: String(rows[i][3]), url: String(rows[i][4]), status: String(rows[i][5]), revision: String(rows[i][8] || '') };
+    }
+  }
+  return null;
+}
+function companyPublic_(row) {
+  return { companyId: row.companyId, name: row.name, spreadsheetId: row.spreadsheetId, url: row.url, status: row.status, createdAt: displayDate_(row.createdAt), updatedAt: displayDate_(row.updatedAt) };
+}
+function companyList_(users, code) {
+  activeCompanyUser_(users, code);
+  var sheet = ensureCompanyRegistry_(), last = sheet.getLastRow(), result = [];
+  if (last > 1) {
+    var rows = sheet.getRange(2, 1, last - 1, COMPANY_HEADERS.length).getValues();
+    rows.forEach(function(r) {
+      if (normalizeCode_(r[0]) === normalizeCode_(code)) {
+        result.push({ companyId: String(r[1]), name: String(r[2]), spreadsheetId: String(r[3]), url: String(r[4]), status: String(r[5]), createdAt: displayDate_(r[6]), updatedAt: displayDate_(r[7]) });
+      }
+    });
+  }
+  return { ok: true, companies: result };
+}
+function companyCreate_(users, code, companyName) {
+  var user = activeCompanyUser_(users, code);
+  var name = safeText_(companyName, 120);
+  if (!name) return { ok: false, message: 'Tên công ty không được để trống.' };
+  var registry = ensureCompanyRegistry_(), existing = companyList_(users, user.code).companies;
+  if (existing.some(function(c) { return c.status === 'Hoạt động' && c.name.toLocaleLowerCase() === name.toLocaleLowerCase(); })) {
+    return { ok: false, message: 'Tên công ty đang được theo dõi đã tồn tại.' };
+  }
+  var ss = SpreadsheetApp.create('FinHub - ' + name);
+  var workspace = ensureTab_(ss, WORKSPACE_TAB, WORKSPACE_HEADERS);
+  workspace.setFrozenRows(1);
+  var id = Utilities.getUuid().replace(/-/g, '').toUpperCase();
+  var now = new Date();
+  registry.appendRow([user.code, id, name, ss.getId(), ss.getUrl(), 'Hoạt động', now, now, '']);
+  logAccess_(getAccessSpreadsheet_().getSheetByName(LOG_TAB), user.code, user.name, 'Tạo vùng dữ liệu công ty: ' + name, 'Cho phép');
+  return { ok: true, company: { companyId: id, name: name, spreadsheetId: ss.getId(), url: ss.getUrl(), status: 'Hoạt động', createdAt: displayDate_(now), updatedAt: displayDate_(now) } };
+}
+function updateCompanyStatus_(users, code, companyId, status) {
+  activeCompanyUser_(users, code);
+  var registry = ensureCompanyRegistry_(), company = findCompanyRow_(registry, code, companyId);
+  if (!company) return { ok: false, message: 'Không tìm thấy công ty hoặc bạn không có quyền truy cập.' };
+  if (company.status === status) return { ok: true, companyId: company.companyId, status: status };
+  registry.getRange(company.row, 6, 1, 2).setValues([[status, new Date()]]);
+  var user = findUser_(users, code);
+  logAccess_(getAccessSpreadsheet_().getSheetByName(LOG_TAB), user.code, user.name, (status === 'Đã lưu trữ' ? 'Lưu trữ công ty: ' : 'Khôi phục công ty: ') + company.name, 'Cho phép');
+  return { ok: true, companyId: company.companyId, status: status };
+}
+function companyArchive_(users, code, companyId) {
+  return updateCompanyStatus_(users, code, companyId, 'Đã lưu trữ');
+}
+function companyRestore_(users, code, companyId) {
+  return updateCompanyStatus_(users, code, companyId, 'Hoạt động');
+}
+function workspaceLoad_(users, code, companyId) {
+  activeCompanyUser_(users, code);
+  var registry = ensureCompanyRegistry_(), company = findCompanyRow_(registry, code, companyId);
+  if (!company) return { ok: false, message: 'Không tìm thấy công ty hoặc bạn không có quyền truy cập.' };
+  if (company.status !== 'Hoạt động') return { ok: false, message: 'Công ty đã lưu trữ. Hãy khôi phục trước khi mở dữ liệu.' };
+  if (!company.revision) return { ok: true, companyId: company.companyId, revision: '', workspace: null };
+  var ss = SpreadsheetApp.openById(company.spreadsheetId), sh = ss.getSheetByName(WORKSPACE_TAB);
+  if (!sh || sh.getLastRow() < 2) return { ok: true, companyId: company.companyId, revision: '', workspace: null };
+  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, WORKSPACE_HEADERS.length).getValues();
+  var chunks = rows.filter(function(r) { return String(r[0]) === company.revision; }).sort(function(a,b) { return Number(a[1]) - Number(b[1]); });
+  if (!chunks.length) throw new Error('Không tìm thấy phiên bản dữ liệu đã lưu.');
+  var total = Number(chunks[0][2]);
+  if (chunks.length !== total) throw new Error('Bản dữ liệu trên Google Sheet chưa đầy đủ; dữ liệu cục bộ được giữ nguyên.');
+  var json = chunks.map(function(r) { return String(r[3]); }).join('');
+  return { ok: true, companyId: company.companyId, revision: company.revision, workspace: JSON.parse(json) };
+}
+function workspaceSave_(users, code, companyId, workspaceData) {
+  activeCompanyUser_(users, code);
+  var registry = ensureCompanyRegistry_(), company = findCompanyRow_(registry, code, companyId);
+  if (!company) return { ok: false, message: 'Không tìm thấy công ty hoặc bạn không có quyền truy cập.' };
+  if (company.status !== 'Hoạt động') return { ok: false, message: 'Công ty đã lưu trữ; không thể ghi dữ liệu.' };
+  if (!workspaceData || typeof workspaceData !== 'object' || Array.isArray(workspaceData)) return { ok: false, message: 'Dữ liệu workspace không hợp lệ.' };
+  var json = JSON.stringify(workspaceData);
+  if (json.length > WORKSPACE_MAX_CHARS) return { ok: false, message: 'Dữ liệu vượt giới hạn đồng bộ hiện tại. Hãy xuất JSON sao lưu và giảm dung lượng tệp đính kèm.' };
+  var revision = Utilities.getUuid().replace(/-/g, '').toUpperCase();
+  var total = Math.max(1, Math.ceil(json.length / WORKSPACE_CHUNK_SIZE));
+  var now = new Date(), rows = [];
+  for (var i = 0; i < total; i++) {
+    rows.push([revision, i + 1, total, json.substring(i * WORKSPACE_CHUNK_SIZE, (i + 1) * WORKSPACE_CHUNK_SIZE), now]);
+  }
+  var ss = SpreadsheetApp.openById(company.spreadsheetId);
+  var sh = ensureTab_(ss, WORKSPACE_TAB, WORKSPACE_HEADERS);
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, WORKSPACE_HEADERS.length).setValues(rows);
+  // Publish the new revision only after all chunks have been written.
+  registry.getRange(company.row, 8, 1, 2).setValues([[now, revision]]);
+  return { ok: true, companyId: company.companyId, revision: revision, savedAt: displayDate_(now), chunks: total };
 }
