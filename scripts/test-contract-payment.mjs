@@ -125,10 +125,9 @@ try {
   assert.equal(state.dntts[0].status, "DA_THANH_TOAN", "DNTT should close only after fully paid");
   assert.equal(state.payments.reduce((sum, p) => sum + p.amount, 0), 1000, "partial payments should total the DNTT amount");
 
-  await page.locator("#btnExportAllJson").click();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.locator("#btnExportAllJson").click().catch(() => null)
+    page.locator("#btnExportAllJson").click()
   ]);
   assert.ok(download.suggestedFilename().endsWith(".json"), "backup export should produce JSON");
   const backupPath = await download.path();
