@@ -310,7 +310,7 @@ try {
       }
 
       if (tool.id === "ai-file-preprocessor") {
-        const sampleText = "FINHUB CI SYNTHETIC DOCUMENT\\nMST: 0101234567\\nDoanh thu: 1250000";
+        const sampleText = "FINHUB CI SYNTHETIC DOCUMENT\nMST: 0101234567\nDoanh thu: 1250000";
         await page.locator("#picker").setInputFiles({ name: "finhub-ci.txt", mimeType: "text/plain", buffer: Buffer.from(sampleText, "utf8") });
         await page.locator("#run").click();
         await page.waitForFunction(needle => document.querySelector("#output")?.value.includes(needle), "FINHUB CI SYNTHETIC DOCUMENT", { timeout: 10000 });
@@ -323,8 +323,8 @@ try {
 
       if (tool.id === "so-sanh-2-file") {
         await page.locator("#btnPasteModal").click();
-        await page.locator("#pasteA").fill("Mã,Tên,Số tiền\\nA01,Alpha,100\\nA02,Beta,200");
-        await page.locator("#pasteB").fill("Mã,Tên,Số tiền\\nA01,Alpha,150\\nA03,Gamma,300");
+        await page.locator("#pasteA").fill("Mã,Tên,Số tiền\nA01,Alpha,100\nA02,Beta,200");
+        await page.locator("#pasteB").fill("Mã,Tên,Số tiền\nA01,Alpha,150\nA03,Gamma,300");
         await page.locator("#btnApplyPaste").click();
         await page.waitForFunction(() => document.querySelector("#kpiTotal")?.textContent.trim() === "3", { timeout: 10000 });
         const metrics = await page.evaluate(() => Object.fromEntries(["kpiChanged","kpiAdded","kpiRemoved","kpiUnchanged"].map(id => [id, document.getElementById(id)?.textContent.trim()])));
