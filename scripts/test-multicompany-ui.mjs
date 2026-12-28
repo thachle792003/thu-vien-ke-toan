@@ -40,6 +40,7 @@ try{
     localStorage.setItem("finhub_access_api_v1","https://script.google.com/macros/s/FINHUB_TEST/exec");
     localStorage.setItem("finhub_access_code_v1","TEST-ADMIN");
   });
+  await page.goto("http://127.0.0.1:4175/");
   await page.setContent('<div id="companyWorkspaceBar"><select id="companyWorkspaceSelect"></select><button id="btnAddCompany">Thêm</button><button id="btnArchiveCompany">Lưu trữ</button><span id="companyWorkspaceStatus"></span></div>');
   await page.addScriptTag({url:"http://127.0.0.1:4175/company-workspace.js"});
   await page.evaluate(()=>{
