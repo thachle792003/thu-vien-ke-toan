@@ -321,7 +321,8 @@ function updateCompanyStatus_(users, code, companyId, status) {
   var registry = ensureCompanyRegistry_(), company = findCompanyRow_(registry, code, companyId);
   if (!company) return { ok: false, message: 'Không tìm thấy công ty hoặc bạn không có quyền truy cập.' };
   if (company.status === status) return { ok: true, companyId: company.companyId, status: status };
-  registry.getRange(company.row, 6, 1, 2).setValues([[status, new Date()]]);
+  registry.getRange(company.row, 6).setValue(status);
+  registry.getRange(company.row, 8).setValue(new Date());
   var user = findUser_(users, code);
   logAccess_(getAccessSpreadsheet_().getSheetByName(LOG_TAB), user.code, user.name, (status === 'Đã lưu trữ' ? 'Lưu trữ công ty: ' : 'Khôi phục công ty: ') + company.name, 'Cho phép');
   return { ok: true, companyId: company.companyId, status: status };
