@@ -42,6 +42,9 @@ jobs:
           tools_dir = "tools"
           if os.path.isdir(tools_dir):
               for root, _, files in os.walk(tools_dir):
+              # Catalog tools must live in their own folder; ignore orphan files at tools/ root.
+              if root == tools_dir:
+                  continue
                   for fname in sorted(files):
                       if fname.lower() in ("readme.md", "readme.txt", ".gitkeep"):
                           continue
