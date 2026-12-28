@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>So sánh nhanh 2 file chung cấu trúc — FinHub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .drop-active { border-color: #0284c7 !important; background-color: #f0f9ff !important; }
+    .mono-num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold text-xs flex items-center justify-center shrink-0">SS</div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-slate-900 truncate">So sánh nhanh 2 file chung cấu trúc</div>
+          <div class="text-[11px] text-slate-500 truncate">FinHub • Excel (.xlsx, .xls), CSV, TSV hoặc dán trực tiếp • Xử lý 100% trên trình duyệt</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button id="btnPasteModal" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+          Dán từ Excel
+        </button>
+        <button id="btnSwapAB" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition disabled:opacity-40" disabled title="Đổi chỗ Bản A và Bản B">
+          Đảo A ↔ B
+        </button>
+        <button id="btnReset" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-medium text-slate-700 transition disabled:opacity-40" disabled>
+          Làm mới
+        </button>
+        <button id="btnCopySummary" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition disabled:opacity-40" disabled>
+          Chép tóm tắt
+        </button>
+        <button id="btnExportXlsx" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition disabled:opacity-40" disabled>
+          Xuất Excel 3 sheet
+        </button>
+        <button id="btnExportCsv" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition disabled:opacity-40" disabled>
+          Xuất CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-4 space-y-4">
+    <!-- Toast -->
+    <div id="toastBar" class="hidden fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border transition"></div>
+
+    <!-- Upload Cards -->
+    <section class="grid md:grid-cols-2 gap-3.5">
+      <!-- File A -->
+      <div id="dropA" class="bg-white rounded-2xl border-2 border-dashed border-slate-300 p-4 transition">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">Bản trước (A)</span>
+            <p id="fileNameA" class="text-xs font-semibold text-slate-900 mt-2 break-all">Kéo thả file Excel / CSV / TSV vào đây</p>
+            <p id="fileMetaA" class="text-[11px] text-slate-500 mt-0.5">Chưa có dữ liệu</p>
+          </div>
+          <label class="cursor-pointer shrink-0 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-xs font-semibold transition">
+            Chọn file A
+            <input id="inputFileA" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" class="hidden" />
+          </label>
+        </div>
+        <div id="sheetWrapA" class="hidden mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+          <label for="sheetSelectA" class="text-slate-500">Sheet:</label>
+          <select id="sheetSelectA" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 max-w-[170px]"></select>
+          <label for="headerRowA" class="text-slate-500">Tiêu đề dòng:</label>
+          <input id="headerRowA" type="number" min="1" max="100" value="1" class="w-14 px-2 py-1 rounded-lg border border-slate-300 text-xs mono-num" />
+          <button id="btnAutoHeaderA" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">Tự dò</button>
+        </div>
+      </div>
+
+      <!-- File B -->
+      <div id="dropB" class="bg-white rounded-2xl border-2 border-dashed border-slate-300 p-4 transition">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">Bản sau (B)</span>
+            <p id="fileNameB" class="text-xs font-semibold text-slate-900 mt-2 break-all">Kéo thả file Excel / CSV / TSV vào đây</p>
+            <p id="fileMetaB" class="text-[11px] text-slate-500 mt-0.5">Chưa có dữ liệu</p>
+          </div>
+          <label class="cursor-pointer shrink-0 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-xs font-semibold transition">
+            Chọn file B
+            <input id="inputFileB" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" class="hidden" />
+          </label>
+        </div>
+        <div id="sheetWrapB" class="hidden mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+          <label for="sheetSelectB" class="text-slate-500">Sheet:</label>
+          <select id="sheetSelectB" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 max-w-[170px]"></select>
+          <label for="headerRowB" class="text-slate-500">Tiêu đề dòng:</label>
+          <input id="headerRowB" type="number" min="1" max="100" value="1" class="w-14 px-2 py-1 rounded-lg border border-slate-300 text-xs mono-num" />
+          <button id="btnAutoHeaderB" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">Tự dò</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structure Diagnostics Banner -->
+    <section id="schemaBanner" class="hidden rounded-xl border p-3 text-xs flex flex-wrap items-center justify-between gap-2"></section>
+
+    <!-- Comparison Controls -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div>
+          <label for="matchMode" class="block text-slate-500 font-medium mb-1">Chế độ ghép dòng</label>
+          <select id="matchMode" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="key" selected>Theo cột khóa (chống lệch dòng)</option>
+            <option value="index">Theo thứ tự dòng (1-1)</option>
+          </select>
+        </div>
+        <div>
+          <label for="toleranceInput" class="block text-slate-500 font-medium mb-1">Sai số tuyệt đối bỏ qua</label>
+          <input id="toleranceInput" type="number" min="0" step="1" value="0" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 mono-num focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div>
+          <label for="pctToleranceInput" class="block text-slate-500 font-medium mb-1">Sai số % bỏ qua</label>
+          <input id="pctToleranceInput" type="number" min="0" step="0.1" value="0" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 mono-num focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div>
+          <label for="numFormatSelect" class="block text-slate-500 font-medium mb-1">Định dạng số nguồn</label>
+          <select id="numFormatSelect" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="auto" selected>Tự nhận diện (VN / EN)</option>
+            <option value="vi">Việt Nam (1.234.567,89)</option>
+            <option value="en">Quốc tế (1,234,567.89)</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortSelect" class="block text-slate-500 font-medium mb-1">Sắp xếp kết quả</label>
+          <select id="sortSelect" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="order" selected>Thứ tự gốc</option>
+            <option value="delta_desc">Chênh lệch lớn nhất trước</option>
+            <option value="key_asc">Mã khóa A → Z</option>
+            <option value="changed_cols">Nhiều ô lệch nhất trước</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Normalization toggles -->
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-4 text-xs text-slate-700">
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input id="optIgnoreCase" type="checkbox" checked class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+          <span>Bỏ qua chữ HOA/thường</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input id="optIgnoreSpaces" type="checkbox" checked class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+          <span>Bỏ khoảng trắng thừa</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input id="optIgnoreAccent" type="checkbox" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+          <span>Bỏ dấu tiếng Việt khi khớp</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input id="optBlankAsZero" type="checkbox" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+          <span>Coi ô trống = 0 khi so số</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input id="optOnlyDiffCols" type="checkbox" class="rounded border-slate-300 text-sky-600 focus:ring-sky-500" />
+          <span>Ẩn cột không bị lệch</span>
+        </label>
+      </div>
+
+      <!-- Key columns -->
+      <div id="keyColWrap" class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-500 font-medium shrink-0">Cột khóa (chọn 1 hoặc ghép nhiều cột):</span>
+        <div id="keyColsChips" class="flex flex-wrap gap-1.5"><span class="text-slate-400">Chưa có dữ liệu</span></div>
+      </div>
+
+      <!-- Compare columns -->
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-500 font-medium shrink-0">Cột so sánh:</span>
+        <button id="btnSelectNumCols" type="button" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">Chỉ cột số</button>
+        <button id="btnSelectAllCols" type="button" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">Tất cả</button>
+        <button id="btnClearCols" type="button" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">Bỏ chọn</button>
+        <div id="compareColsWrap" class="flex flex-wrap gap-1.5"><span class="text-slate-400">Chưa có dữ liệu</span></div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+        <div class="text-[11px] font-medium text-slate-500">Tổng dòng đối chiếu</div>
+        <div id="kpiTotal" class="text-xl font-bold text-slate-900 mt-1 mono-num">0</div>
+        <div id="kpiSubTotal" class="text-[11px] text-slate-500 mt-0.5 mono-num">A: 0 • B: 0</div>
+      </div>
+      <div class="bg-amber-50 rounded-xl border border-amber-200 p-3.5">
+        <div class="text-[11px] font-medium text-amber-800">Thay đổi giá trị</div>
+        <div id="kpiChanged" class="text-xl font-bold text-amber-700 mt-1 mono-num">0</div>
+        <div id="kpiChangedCells" class="text-[11px] text-amber-700/80 mt-0.5 mono-num">0 ô lệch</div>
+      </div>
+      <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-3.5">
+        <div class="text-[11px] font-medium text-emerald-800">Thêm mới ở bản B</div>
+        <div id="kpiAdded" class="text-xl font-bold text-emerald-700 mt-1 mono-num">0</div>
+        <div class="text-[11px] text-emerald-700/80 mt-0.5">Không có ở bản A</div>
+      </div>
+      <div class="bg-rose-50 rounded-xl border border-rose-200 p-3.5">
+        <div class="text-[11px] font-medium text-rose-800">Bị xóa khỏi bản A</div>
+        <div id="kpiRemoved" class="text-xl font-bold text-rose-700 mt-1 mono-num">0</div>
+        <div class="text-[11px] text-rose-700/80 mt-0.5">Không còn ở bản B</div>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 col-span-2 sm:col-span-1">
+        <div class="text-[11px] font-medium text-slate-500">Không thay đổi</div>
+        <div id="kpiUnchanged" class="text-xl font-bold text-slate-700 mt-1 mono-num">0</div>
+        <div id="kpiMaxDelta" class="text-[11px] text-slate-500 mt-0.5 mono-num truncate">Lệch lớn nhất: 0</div>
+      </div>
+    </section>
+
+    <!-- Per-column Variance Summary -->
+    <section id="colSummarySection" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden">
+      <button id="btnToggleColSummary" type="button" class="w-full px-4 py-2.5 flex items-center justify-between text-left bg-slate-50 hover:bg-slate-100 border-b border-slate-200 transition">
+        <span class="text-xs font-bold text-slate-800">Tóm tắt biến động tổng theo từng cột số</span>
+        <span id="colSummaryChevron" class="text-xs text-slate-500">Thu gọn</span>
+      </button>
+      <div id="colSummaryWrap" class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse">
+          <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="px-3 py-2 text-left font-semibold">Cột số</th>
+              <th class="px-3 py-2 text-right font-semibold">Tổng Bản A</th>
+              <th class="px-3 py-2 text-right font-semibold">Tổng Bản B</th>
+              <th class="px-3 py-2 text-right font-semibold">Chênh lệch (B − A)</th>
+              <th class="px-3 py-2 text-right font-semibold">% Biến động</th>
+              <th class="px-3 py-2 text-right font-semibold">Số dòng lệch</th>
+            </tr>
+          </thead>
+          <tbody id="colSummaryBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Filter Toolbar & Main Diff Table -->
+    <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+      <div class="p-3 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap gap-1.5" id="filterTabs">
+          <button data-filter="diff" type="button" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">Chỉ dòng khác biệt</button>
+          <button data-filter="all" type="button" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Tất cả</button>
+          <button data-filter="changed" type="button" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-800 hover:bg-amber-100 transition">Thay đổi</button>
+          <button data-filter="added" type="button" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">Thêm mới</button>
+          <button data-filter="removed" type="button" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-800 hover:bg-rose-100 transition">Bị xóa</button>
+          <button data-filter="unchanged" type="button" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Không đổi</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="searchInput" type="text" placeholder="Tìm mã khóa, tên, nội dung..." class="w-full lg:w-64 px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <select id="pageSizeSelect" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white text-slate-700 shrink-0">
+            <option value="50">50/trang</option>
+            <option value="100" selected>100/trang</option>
+            <option value="250">250/trang</option>
+            <option value="500">500/trang</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead id="diffTableHead" class="bg-slate-100 text-slate-700 sticky top-0 z-10 border-b border-slate-200"></thead>
+          <tbody id="diffTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-2">
+        <span id="footerCount">Hiển thị 0 dòng</span>
+        <div class="flex items-center gap-2">
+          <button id="btnPrevPage" type="button" class="px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40" disabled>← Trước</button>
+          <span id="pageInfo" class="mono-num">Trang 1/1</span>
+          <button id="btnNextPage" type="button" class="px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40" disabled>Sau →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paste Modal -->
+    <div id="pasteModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border border-slate-200 max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-xl">
+        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Dán trực tiếp vùng dữ liệu từ Excel / Google Sheets</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Copy nguyên bảng (kể cả dòng tiêu đề) rồi dán vào 2 ô bên dưới — hỗ trợ cả phân cách Tab và dấu phẩy (CSV).</p>
+          </div>
+          <button id="btnClosePasteModal" type="button" class="text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-0.5">✕</button>
+        </div>
+        <div class="p-4 grid md:grid-cols-2 gap-3 overflow-y-auto text-xs">
+          <div>
+            <label for="pasteA" class="block font-semibold text-slate-700 mb-1">Bản trước (A)</label>
+            <textarea id="pasteA" rows="10" placeholder="Dán dữ liệu bản A tại đây..." class="w-full p-2.5 rounded-xl border border-slate-300 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+          </div>
+          <div>
+            <label for="pasteB" class="block font-semibold text-slate-700 mb-1">Bản sau (B)</label>
+            <textarea id="pasteB" rows="10" placeholder="Dán dữ liệu bản B tại đây..." class="w-full p-2.5 rounded-xl border border-slate-300 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-slate-200 flex justify-end gap-2">
+          <button id="btnCancelPaste" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-700 hover:bg-slate-50">Hủy</button>
+          <button id="btnApplyPaste" type="button" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">So sánh dữ liệu đã dán</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-xl">
+        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 id="detailTitle" class="text-sm font-bold text-slate-900 truncate">Chi tiết dòng đối chiếu</h3>
+            <p id="detailSubtitle" class="text-[11px] text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btnCopyRowDetail" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">Chép dòng</button>
+            <button id="btnCloseDetailModal" type="button" class="text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-0.5">✕</button>
+          </div>
+        </div>
+        <div class="p-4 overflow-y-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="px-3 py-2 text-left font-semibold">Cột</th>
+                <th class="px-3 py-2 text-right font-semibold">Bản trước (A)</th>
+                <th class="px-3 py-2 text-right font-semibold">Bản sau (B)</th>
+                <th class="px-3 py-2 text-right font-semibold">Chênh lệch (B − A)</th>
+              </tr>
+            </thead>
+            <tbody id="detailBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ---------- App State (with cached parsed tables for large files) ----------
+    const state = {
+      wbA: null, wbB: null,
+      nameA: '', nameB: '',
+      rawA: [], rawB: [],
+      tableA: { headers: [], records: [] },
+      tableB: { headers: [], records: [] },
+      headerRowA: 1, headerRowB: 1,
+      headersA: [], headersB: [], headers: [],
+      commonCols: [], onlyACols: [], onlyBCols: [],
+      keyCols: [],
+      compareCols: new Set(),
+      numericCols: [],
+      numColSet: new Set(),
+      matchMode: 'key',
+      tolerance: 0,
+      pctTolerance: 0,
+      numFormat: 'auto',
+      sortBy: 'order',
+      ignoreCase: true,
+      ignoreSpaces: true,
+      ignoreAccent: false,
+      blankAsZero: false,
+      onlyDiffCols: false,
+      filter: 'diff',
+      search: '',
+      page: 1,
+      pageSize: 100,
+      diffRows: [],
+      filteredRows: [],
+      colSummary: [],
+      dupCountA: 0,
+      dupCountB: 0,
+      activeDetailItem: null
+    };
+
+    // ---------- Helpers ----------
+    function debounce(fn, ms = 120) {
+      let timer = null;
+      return (...args) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), ms);
+      };
+    }
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toastBar');
+      el.textContent = msg;
+      el.className = 'fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg border transition ';
+      if (type === 'ok') el.className += 'bg-emerald-50 border-emerald-200 text-emerald-900';
+      else if (type === 'err') el.className += 'bg-rose-50 border-rose-200 text-rose-900';
+      else el.className += 'bg-slate-900 border-slate-800 text-white';
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function stripVietnameseAccents(s) {
+      return String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+    }
+
+    function normText(v) {
+      let s = String(v ?? '');
+      if (state.ignoreSpaces) s = s.trim().replace(/\s+/g, ' ');
+      if (state.ignoreCase) s = s.toLowerCase();
+      if (state.ignoreAccent) s = stripVietnameseAccents(s);
+      return s;
+    }
+
+    function parseNumberSmart(val, fmt = state.numFormat) {
+      if (typeof val === 'number' && Number.isFinite(val)) return val;
+      if (val === null || val === undefined) return null;
+      let s = String(val).trim();
+      if (!s) return null;
+      // Preserve ID-like strings with leading zero (e.g. "0102345678", "001") as text
+      if (/^0\d+$/.test(s)) return null;
+
+      s = s.replace(/\s+/g, '').replace(/[₫đ$€%]/gi, '');
+      let neg = false;
+      if (s.startsWith('(') && s.endsWith(')')) {
+        neg = true;
+        s = s.slice(1, -1);
+      }
+      if (!/^[+-]?[\d.,]+$/.test(s)) return null;
+
+      if (fmt === 'vi') {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else if (fmt === 'en') {
+        s = s.replace(/,/g, '');
+      } else {
+        const lastDot = s.lastIndexOf('.');
+        const lastComma = s.lastIndexOf(',');
+        if (lastDot !== -1 && lastComma !== -1) {
+          if (lastComma > lastDot) s = s.replace(/\./g, '').replace(',', '.');
+          else s = s.replace(/,/g, '');
+        } else if (lastDot !== -1) {
+          const dots = (s.match(/\./g) || []).length;
+          if (dots > 1 || (s.length - lastDot - 1 === 3)) s = s.replace(/\./g, '');
+        } else if (lastComma !== -1) {
+          const commas = (s.match(/,/g) || []).length;
+          if (commas > 1 || (s.length - lastComma - 1 === 3)) s = s.replace(/,/g, '');
+          else s = s.replace(',', '.');
+        }
+      }
+      const n = Number(s);
+      if (!Number.isFinite(n)) return null;
+      return neg ? -n : n;
+    }
+
+    function fmtNum(n) {
+      if (n === null || n === undefined || !Number.isFinite(n)) return '—';
+      return n.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+    }
+
+    function fmtSigned(n) {
+      if (n === null || n === undefined || !Number.isFinite(n)) return '';
+      return (n > 0 ? '+' : '') + n.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép vào clipboard.', 'ok')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép vào clipboard.', 'ok');
+      } catch (e) {
+        showToast('Không thể sao chép tự động.', 'err');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function detectHeaderRow(rawRows) {
+      const limit = Math.min(25, rawRows.length);
+      let bestIdx = 0;
+      let bestScore = -1;
+      for (let i = 0; i < limit; i++) {
+        const row = rawRows[i] || [];
+        let nonEmpty = 0;
+        let textCount = 0;
+        row.forEach((cell) => {
+          const s = String(cell ?? '').trim();
+          if (!s) return;
+          nonEmpty += 1;
+          if (parseNumberSmart(s, 'auto') === null) textCount += 1;
+        });
+        const score = nonEmpty * 2 + textCount * 3;
+        if (nonEmpty >= 2 && score > bestScore) {
+          bestScore = score;
+          bestIdx = i;
+        }
+      }
+      return bestIdx + 1;
+    }
+
+    function sheetToTable(rawRows, headerRowIdx1) {
+      if (!rawRows || !rawRows.length) return { headers: [], records: [] };
+      const idx = Math.max(0, (parseInt(headerRowIdx1, 10) || 1) - 1);
+      const headerArr = (rawRows[idx] || []).map((h, i) => {
+        const clean = String(h ?? '').trim();
+        return clean || `Cột ${i + 1}`;
+      });
+      const seen = {};
+      const headers = headerArr.map((h) => {
+        if (!seen[h]) { seen[h] = 1; return h; }
+        seen[h] += 1;
+        return `${h} (${seen[h]})`;
+      });
+      const records = [];
+      for (let r = idx + 1; r < rawRows.length; r++) {
+        const row = rawRows[r] || [];
+        if (!row.some((c) => String(c ?? '').trim() !== '')) continue;
+        const obj = { __rowNum: r + 1 };
+        for (let i = 0; i < headers.length; i++) {
+          obj[headers[i]] = row[i] !== undefined ? row[i] : '';
+        }
+        records.push(obj);
+      }
+      return { headers, records };
+    }
+
+    function detectNumericCols(headers, recordsA, recordsB) {
+      const sample = [];
+      const maxS = 100;
+      for (let i = 0; i < Math.min(maxS, recordsA.length); i++) sample.push(recordsA[i]);
+      for (let i = 0; i < Math.min(maxS, recordsB.length); i++) sample.push(recordsB[i]);
+      const numCols = [];
+      for (const h of headers) {
+        if (state.keyCols.includes(h)) continue;
+        let nonEmpty = 0, numHits = 0;
+        for (let i = 0; i < sample.length; i++) {
+          const v = sample[i][h];
+          if (v !== '' && v !== null && v !== undefined) {
+            nonEmpty += 1;
+            if (parseNumberSmart(v) !== null) numHits += 1;
+          }
+        }
+        if (nonEmpty > 0 && numHits / nonEmpty >= 0.7) numCols.push(h);
+      }
+      return numCols;
+    }
+
+    function detectDefaultKeyCols(headers) {
+      const kw = ['số tk', 'tk', 'mã số', 'mã hàng', 'mã kh', 'số hđ', 'mst', 'mã', 'sku', 'code', 'account', 'id', 'chỉ tiêu'];
+      for (const k of kw) {
+        const hit = headers.find((h) => h.toLowerCase().includes(k));
+        if (hit) return [hit];
+      }
+      return headers[0] ? [headers[0]] : [];
+    }
+
+    function parseDelimitedText(text) {
+      const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter((l) => l.trim() !== '');
+      if (!lines.length) return [];
+      const delim = lines[0].includes('\t') ? '\t' : ',';
+      return lines.map((line) => {
+        if (delim === '\t') return line.split('\t').map((c) => c.trim());
+        const out = [];
+        let cur = '', inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i += 1; }
+            else inQ = !inQ;
+          } else if (ch === ',' && !inQ) {
+            out.push(cur.trim()); cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      });
+    }
+
+    function updateActionButtons() {
+      const hasAny = state.rawA.length > 0 || state.rawB.length > 0;
+      const hasDiff = state.diffRows.length > 0;
+      document.getElementById('btnSwapAB').disabled = !hasAny;
+      document.getElementById('btnReset').disabled = !hasAny;
+      document.getElementById('btnExportXlsx').disabled = !hasDiff;
+      document.getElementById('btnExportCsv').disabled = !hasDiff;
+      document.getElementById('btnCopySummary').disabled = !hasDiff;
+    }
+
+    // ---------- File Handling ----------
+    function handleFileUpload(file, side) {
+      if (!file) return;
+      if (typeof XLSX === 'undefined') {
+        showToast('Thư viện đọc Excel chưa tải xong. Vui lòng kiểm tra kết nối mạng.', 'err');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+          if (side === 'A') { state.wbA = wb; state.nameA = file.name; populateSheetSelect('A', wb); }
+          else { state.wbB = wb; state.nameB = file.name; populateSheetSelect('B', wb); }
+          loadSheetData(side, true);
+          rebuildSchemaAndCompare();
+          showToast(`Đã nạp ${side === 'A' ? 'Bản trước (A)' : 'Bản sau (B)'}: ${file.name}`, 'ok');
+        } catch (err) {
+          showToast('Không thể đọc file: ' + err.message, 'err');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function populateSheetSelect(side, wb) {
+      const wrap = document.getElementById('sheetWrap' + side);
+      const sel = document.getElementById('sheetSelect' + side);
+      sel.innerHTML = wb.SheetNames.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      wrap.classList.remove('hidden');
+    }
+
+    function loadSheetData(side, autoHeader = false) {
+      const wb = side === 'A' ? state.wbA : state.wbB;
+      if (!wb) return;
+      const sheetName = document.getElementById('sheetSelect' + side).value || wb.SheetNames[0];
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+      const hRow = autoHeader ? detectHeaderRow(rows) : (parseInt(document.getElementById('headerRow' + side).value, 10) || 1);
+      document.getElementById('headerRow' + side).value = String(hRow);
+      if (side === 'A') {
+        state.rawA = rows;
+        state.headerRowA = hRow;
+        document.getElementById('fileNameA').textContent = state.nameA;
+        document.getElementById('fileMetaA').textContent = `${rows.length} dòng • Sheet: ${sheetName}`;
+      } else {
+        state.rawB = rows;
+        state.headerRowB = hRow;
+        document.getElementById('fileNameB').textContent = state.nameB;
+        document.getElementById('fileMetaB').textContent = `${rows.length} dòng • Sheet: ${sheetName}`;
+      }
+    }
+
+    function resetAll() {
+      state.wbA = null; state.wbB = null;
+      state.nameA = ''; state.nameB = '';
+      state.rawA = []; state.rawB = [];
+      state.tableA = { headers: [], records: [] };
+      state.tableB = { headers: [], records: [] };
+      state.headerRowA = 1; state.headerRowB = 1;
+      state.headersA = []; state.headersB = []; state.headers = [];
+      state.commonCols = []; state.onlyACols = []; state.onlyBCols = [];
+      state.keyCols = []; state.compareCols = new Set();
+      state.numericCols = []; state.numColSet = new Set();
+      state.diffRows = []; state.filteredRows = []; state.colSummary = [];
+      state.dupCountA = 0; state.dupCountB = 0;
+      state.page = 1; state.search = '';
+      document.getElementById('inputFileA').value = '';
+      document.getElementById('inputFileB').value = '';
+      document.getElementById('fileNameA').textContent = 'Kéo thả file Excel / CSV / TSV vào đây';
+      document.getElementById('fileNameB').textContent = 'Kéo thả file Excel / CSV / TSV vào đây';
+      document.getElementById('fileMetaA').textContent = 'Chưa có dữ liệu';
+      document.getElementById('fileMetaB').textContent = 'Chưa có dữ liệu';
+      document.getElementById('sheetWrapA').classList.add('hidden');
+      document.getElementById('sheetWrapB').classList.add('hidden');
+      document.getElementById('schemaBanner').classList.add('hidden');
+      document.getElementById('colSummarySection').classList.add('hidden');
+      document.getElementById('searchInput').value = '';
+      document.getElementById('keyColsChips').innerHTML = '<span class="text-slate-400">Chưa có dữ liệu</span>';
+      document.getElementById('compareColsWrap').innerHTML = '<span class="text-slate-400">Chưa có dữ liệu</span>';
+      updateKPIs(0, 0, []);
+      renderTable();
+      updateActionButtons();
+      showToast('Đã xóa dữ liệu và đặt lại công cụ.', 'ok');
+    }
+
+    function rebuildSchemaAndCompare(keepKeys = false) {
+      // Cache parsed tables so subsequent filter/tolerance changes are instant
+      state.tableA = sheetToTable(state.rawA, state.headerRowA);
+      state.tableB = sheetToTable(state.rawB, state.headerRowB);
+      state.headersA = state.tableA.headers;
+      state.headersB = state.tableB.headers;
+
+      const merged = [];
+      const seen = new Set();
+      [...state.headersA, ...state.headersB].forEach((h) => {
+        if (!seen.has(h)) { seen.add(h); merged.push(h); }
+      });
+      state.headers = merged;
+
+      const setA = new Set(state.headersA);
+      const setB = new Set(state.headersB);
+      state.commonCols = state.headersA.filter((h) => setB.has(h));
+      state.onlyACols = state.headersA.filter((h) => !setB.has(h));
+      state.onlyBCols = state.headersB.filter((h) => !setA.has(h));
+
+      if (!keepKeys) {
+        const valid = state.keyCols.filter((k) => seen.has(k));
+        state.keyCols = valid.length ? valid : detectDefaultKeyCols(merged);
+      } else {
+        state.keyCols = state.keyCols.filter((k) => seen.has(k));
+        if (!state.keyCols.length) state.keyCols = detectDefaultKeyCols(merged);
+      }
+
+      state.numericCols = detectNumericCols(merged, state.tableA.records, state.tableB.records);
+      state.numColSet = new Set(state.numericCols);
+      state.compareCols = new Set(state.numericCols.length ? state.numericCols : merged.filter((h) => !state.keyCols.includes(h)));
+      state.page = 1;
+
+      renderKeyColsChips();
+      renderCompareColChips();
+      runDiff();
+    }
+
+    function renderSchemaBanner() {
+      const el = document.getElementById('schemaBanner');
+      if (!state.headers.length) { el.classList.add('hidden'); return; }
+      const dupWarn = (state.dupCountA > 0 || state.dupCountB > 0)
+        ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 font-semibold">Khóa trùng: A(${state.dupCountA}) / B(${state.dupCountB})</span>`
+        : '';
+
+      if (!state.rawA.length || !state.rawB.length) {
+        const missing = !state.rawA.length ? 'Bản trước (A)' : 'Bản sau (B)';
+        el.className = 'rounded-xl border border-sky-200 bg-sky-50 text-sky-900 p-3 text-xs flex flex-wrap items-center justify-between gap-2';
+        el.innerHTML = `<span>Đã nạp 1 file. Hãy chọn thêm <strong>${missing}</strong> để bắt đầu đối chiếu.</span>${dupWarn}`;
+        el.classList.remove('hidden');
+        return;
+      }
+
+      const sameSchema = state.onlyACols.length === 0 && state.onlyBCols.length === 0;
+      if (sameSchema) {
+        el.className = 'rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 p-3 text-xs flex flex-wrap items-center justify-between gap-2';
+        el.innerHTML = `<span><strong>Khớp cấu trúc hoàn toàn:</strong> ${state.commonCols.length} cột chung giữa Bản A và Bản B.</span>${dupWarn}`;
+      } else {
+        el.className = 'rounded-xl border border-amber-200 bg-amber-50 text-amber-900 p-3 text-xs flex flex-wrap items-center justify-between gap-2';
+        const parts = [`<strong>Lệch cấu trúc cột:</strong> ${state.commonCols.length} cột chung`];
+        if (state.onlyACols.length) parts.push(`Chỉ có ở A: <code>${escapeHtml(state.onlyACols.join(', '))}</code>`);
+        if (state.onlyBCols.length) parts.push(`Chỉ có ở B: <code>${escapeHtml(state.onlyBCols.join(', '))}</code>`);
+        el.innerHTML = `<span>${parts.join(' • ')}</span>${dupWarn}`;
+      }
+      el.classList.remove('hidden');
+    }
+
+    function renderKeyColsChips() {
+      const wrap = document.getElementById('keyColsChips');
+      if (!state.headers.length) { wrap.innerHTML = '<span class="text-slate-400">Chưa có dữ liệu</span>'; return; }
+      wrap.innerHTML = state.headers.map((h) => {
+        const active = state.keyCols.includes(h);
+        const cls = active
+          ? 'bg-slate-900 text-white border-slate-900'
+          : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+        return `<button type="button" data-keycol="${escapeHtml(h)}" class="key-chip px-2.5 py-1 rounded-full border text-[11px] font-medium transition ${cls}">${escapeHtml(h)}</button>`;
+      }).join('');
+      wrap.querySelectorAll('.key-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const col = btn.getAttribute('data-keycol');
+          if (state.keyCols.includes(col)) {
+            if (state.keyCols.length === 1) { showToast('Cần giữ ít nhất 1 cột khóa.', 'err'); return; }
+            state.keyCols = state.keyCols.filter((k) => k !== col);
+          } else {
+            state.keyCols.push(col);
+          }
+          state.page = 1;
+          renderKeyColsChips();
+          runDiff();
+        });
+      });
+    }
+
+    function renderCompareColChips() {
+      const wrap = document.getElementById('compareColsWrap');
+      if (!state.headers.length) { wrap.innerHTML = '<span class="text-slate-400">Chưa có dữ liệu</span>'; return; }
+      wrap.innerHTML = state.headers.map((h) => {
+        const active = state.compareCols.has(h);
+        const cls = active
+          ? 'bg-sky-600 text-white border-sky-600'
+          : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+        return `<button type="button" data-col="${escapeHtml(h)}" class="col-chip px-2.5 py-1 rounded-full border text-[11px] font-medium transition ${cls}">${escapeHtml(h)}</button>`;
+      }).join('');
+      wrap.querySelectorAll('.col-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const col = btn.getAttribute('data-col');
+          if (state.compareCols.has(col)) state.compareCols.delete(col);
+          else state.compareCols.add(col);
+          renderCompareColChips();
+          runDiff();
+        });
+      });
+    }
+
+    // ---------- Diff Engine (uses cached tables & precomputed search index) ----------
+    function makeCompositeKey(rec) {
+      if (!state.keyCols.length) return `__ROW_${rec.__rowNum}`;
+      return state.keyCols.map((k) => normText(rec[k])).join(' || ');
+    }
+
+    function makeKeyDisplay(rec) {
+      if (!rec) return '';
+      return state.keyCols.map((k) => String(rec[k] ?? '').trim()).join(' | ');
+    }
+
+    function buildSearchHay(keyLabel, a, b) {
+      const parts = [keyLabel];
+      if (a) for (const h of state.headers) if (a[h] !== undefined && a[h] !== '') parts.push(a[h]);
+      if (b) for (const h of state.headers) if (b[h] !== undefined && b[h] !== '') parts.push(b[h]);
+      return normText(parts.join(' '));
+    }
+
+    function runDiff() {
+      const recA = state.tableA.records;
+      const recB = state.tableB.records;
+      const compareCols = state.headers.filter((h) => state.compareCols.has(h));
+      const tol = Math.max(0, Number(state.tolerance) || 0);
+      const pctTol = Math.max(0, Number(state.pctTolerance) || 0);
+
+      if (!recA.length && !recB.length) {
+        state.diffRows = [];
+        state.colSummary = [];
+        state.dupCountA = 0;
+        state.dupCountB = 0;
+        renderSchemaBanner();
+        document.getElementById('colSummarySection').classList.add('hidden');
+        updateKPIs(0, 0, []);
+        renderTable();
+        updateActionButtons();
+        return;
+      }
+
+      const rows = [];
+      let dupA = 0, dupB = 0;
+
+      if (state.matchMode === 'index') {
+        const maxLen = Math.max(recA.length, recB.length);
+        for (let i = 0; i < maxLen; i++) {
+          const a = recA[i] || null;
+          const b = recB[i] || null;
+          const keyLabel = makeKeyDisplay(b || a) || `Dòng ${i + 1}`;
+          rows.push(comparePair(keyLabel, a, b, compareCols, tol, pctTol, i));
+        }
+      } else {
+        const mapA = new Map();
+        const cntA = new Map();
+        for (let i = 0; i < recA.length; i++) {
+          const r = recA[i];
+          const base = makeCompositeKey(r) || `__ROW_${r.__rowNum}`;
+          const c = (cntA.get(base) || 0) + 1;
+          cntA.set(base, c);
+          if (c > 1) dupA += 1;
+          mapA.set(c > 1 ? `${base}#${c}` : base, r);
+        }
+
+        const mapB = new Map();
+        const cntB = new Map();
+        for (let i = 0; i < recB.length; i++) {
+          const r = recB[i];
+          const base = makeCompositeKey(r) || `__ROW_${r.__rowNum}`;
+          const c = (cntB.get(base) || 0) + 1;
+          cntB.set(base, c);
+          if (c > 1) dupB += 1;
+          mapB.set(c > 1 ? `${base}#${c}` : base, r);
+        }
+
+        let idx = 0;
+        mapA.forEach((a, k) => {
+          const b = mapB.get(k) || null;
+          const label = makeKeyDisplay(b || a) || k;
+          rows.push(comparePair(label, a, b, compareCols, tol, pctTol, idx++));
+        });
+        mapB.forEach((b, k) => {
+          if (!mapA.has(k)) {
+            const label = makeKeyDisplay(b) || k;
+            rows.push(comparePair(label, null, b, compareCols, tol, pctTol, idx++));
+          }
+        });
+      }
+
+      state.dupCountA = dupA;
+      state.dupCountB = dupB;
+      state.diffRows = rows;
+      renderSchemaBanner();
+      computeColumnSummary(recA, recB, rows, compareCols);
+      updateKPIs(recA.length, recB.length, rows);
+      renderTable();
+      updateActionButtons();
+    }
+
+    function comparePair(keyLabel, a, b, compareCols, tol, pctTol, origIndex) {
+      const searchHay = buildSearchHay(keyLabel, a, b);
+      if (!a && b) {
+        return { origIndex, keyLabel, status: 'added', a: null, b, diffs: {}, maxAbsDelta: 0, changedCount: compareCols.length, searchHay };
+      }
+      if (a && !b) {
+        return { origIndex, keyLabel, status: 'removed', a, b: null, diffs: {}, maxAbsDelta: 0, changedCount: compareCols.length, searchHay };
+      }
+
+      const diffs = {};
+      let changedCount = 0;
+      let maxAbsDelta = 0;
+
+      for (let i = 0; i < compareCols.length; i++) {
+        const col = compareCols[i];
+        const va = a[col];
+        const vb = b[col];
+        let na = parseNumberSmart(va);
+        let nb = parseNumberSmart(vb);
+
+        if (state.blankAsZero && state.numColSet.has(col)) {
+          if (na === null && String(va ?? '').trim() === '') na = 0;
+          if (nb === null && String(vb ?? '').trim() === '') nb = 0;
+        }
+
+        if (na !== null && nb !== null) {
+          const delta = nb - na;
+          const absD = Math.abs(delta);
+          const pct = na !== 0 ? (delta / Math.abs(na)) * 100 : null;
+          const overAbs = absD > tol;
+          const overPct = pctTol <= 0 ? true : (pct === null ? absD > tol : Math.abs(pct) > pctTol);
+          if (overAbs && overPct) {
+            diffs[col] = { type: 'num', oldVal: na, newVal: nb, delta, pct };
+            changedCount += 1;
+            if (absD > maxAbsDelta) maxAbsDelta = absD;
+          }
+        } else {
+          const sa = normText(va);
+          const sb = normText(vb);
+          if (sa !== sb) {
+            diffs[col] = { type: 'text', oldVal: String(va ?? '').trim(), newVal: String(vb ?? '').trim(), delta: null, pct: null };
+            changedCount += 1;
+          }
+        }
+      }
+
+      return {
+        origIndex,
+        keyLabel,
+        status: changedCount > 0 ? 'changed' : 'unchanged',
+        a, b, diffs, maxAbsDelta, changedCount, searchHay
+      };
+    }
+
+    function computeColumnSummary(recordsA, recordsB, diffRows, compareCols) {
+      const numCompare = compareCols.filter((c) => state.numColSet.has(c));
+      const sec = document.getElementById('colSummarySection');
+      const body = document.getElementById('colSummaryBody');
+      if (!numCompare.length || !recordsA.length || !recordsB.length) {
+        state.colSummary = [];
+        sec.classList.add('hidden');
+        return;
+      }
+      const summary = numCompare.map((col) => {
+        let sumA = 0, sumB = 0, diffLines = 0;
+        for (let i = 0; i < recordsA.length; i++) {
+          const n = parseNumberSmart(recordsA[i][col]);
+          if (n !== null) sumA += n;
+        }
+        for (let i = 0; i < recordsB.length; i++) {
+          const n = parseNumberSmart(recordsB[i][col]);
+          if (n !== null) sumB += n;
+        }
+        for (let i = 0; i < diffRows.length; i++) {
+          const dr = diffRows[i];
+          if (dr.diffs[col]) diffLines += 1;
+          else if (dr.status === 'added' && parseNumberSmart(dr.b[col]) !== null) diffLines += 1;
+          else if (dr.status === 'removed' && parseNumberSmart(dr.a[col]) !== null) diffLines += 1;
+        }
+        const delta = sumB - sumA;
+        const pct = sumA !== 0 ? (delta / Math.abs(sumA)) * 100 : null;
+        return { col, sumA, sumB, delta, pct, diffLines };
+      });
+      state.colSummary = summary;
+      body.innerHTML = summary.map((s) => {
+        const cls = s.delta > 0 ? 'text-emerald-700' : s.delta < 0 ? 'text-rose-700' : 'text-slate-500';
+        const pctTxt = s.pct !== null ? `${s.delta > 0 ? '+' : ''}${s.pct.toFixed(2)}%` : '—';
+        return `<tr class="hover:bg-slate-50">
+          <td class="px-3 py-2 font-medium text-slate-800">${escapeHtml(s.col)}</td>
+          <td class="px-3 py-2 text-right mono-num text-slate-600">${fmtNum(s.sumA)}</td>
+          <td class="px-3 py-2 text-right mono-num text-slate-900 font-medium">${fmtNum(s.sumB)}</td>
+          <td class="px-3 py-2 text-right mono-num font-semibold ${cls}">${fmtSigned(s.delta)}</td>
+          <td class="px-3 py-2 text-right mono-num ${cls}">${pctTxt}</td>
+          <td class="px-3 py-2 text-right mono-num">${s.diffLines}</td>
+        </tr>`;
+      }).join('');
+      sec.classList.remove('hidden');
+    }
+
+    function updateKPIs(countA, countB, rows) {
+      let changed = 0, added = 0, removed = 0, unchanged = 0, changedCells = 0, maxDelta = 0;
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        if (r.status === 'changed') {
+          changed += 1;
+          changedCells += r.changedCount;
+          if (r.maxAbsDelta > maxDelta) maxDelta = r.maxAbsDelta;
+        } else if (r.status === 'added') added += 1;
+        else if (r.status === 'removed') removed += 1;
+        else unchanged += 1;
+      }
+      document.getElementById('kpiTotal').textContent = rows.length.toLocaleString('vi-VN');
+      document.getElementById('kpiSubTotal').textContent = `A: ${countA.toLocaleString('vi-VN')} • B: ${countB.toLocaleString('vi-VN')}`;
+      document.getElementById('kpiChanged').textContent = changed.toLocaleString('vi-VN');
+      document.getElementById('kpiChangedCells').textContent = `${changedCells.toLocaleString('vi-VN')} ô lệch`;
+      document.getElementById('kpiAdded').textContent = added.toLocaleString('vi-VN');
+      document.getElementById('kpiRemoved').textContent = removed.toLocaleString('vi-VN');
+      document.getElementById('kpiUnchanged').textContent = unchanged.toLocaleString('vi-VN');
+      document.getElementById('kpiMaxDelta').textContent = `Lệch lớn nhất: ${fmtNum(maxDelta)}`;
+    }
+
+    function renderTable() {
+      const thead = document.getElementById('diffTableHead');
+      const tbody = document.getElementById('diffTableBody');
+
+      if (!state.headers.length) {
+        thead.innerHTML = '';
+        tbody.innerHTML = `<tr><td class="p-10 text-center">
+          <div class="max-w-md mx-auto space-y-1.5">
+            <div class="text-sm font-semibold text-slate-700">Chưa có dữ liệu để so sánh</div>
+            <div class="text-xs text-slate-500 leading-relaxed">Hãy kéo thả 2 file Excel / CSV / TSV vào 2 khung <strong>Bản trước (A)</strong> và <strong>Bản sau (B)</strong> phía trên, hoặc bấm <strong>Dán từ Excel</strong> để kiểm tra trực tiếp.</div>
+          </div>
+        </td></tr>`;
+        document.getElementById('footerCount').textContent = 'Hiển thị 0 dòng';
+        document.getElementById('pageInfo').textContent = 'Trang 1/1';
+        document.getElementById('btnPrevPage').disabled = true;
+        document.getElementById('btnNextPage').disabled = true;
+        return;
+      }
+
+      const q = normText(state.search);
+      const filtered = state.diffRows.filter((r) => {
+        if (state.filter === 'diff' && r.status === 'unchanged') return false;
+        if (['changed', 'added', 'removed', 'unchanged'].includes(state.filter) && r.status !== state.filter) return false;
+        if (q && !r.searchHay.includes(q)) return false;
+        return true;
+      });
+
+      if (state.sortBy === 'delta_desc') filtered.sort((a, b) => b.maxAbsDelta - a.maxAbsDelta);
+      else if (state.sortBy === 'key_asc') filtered.sort((a, b) => a.keyLabel.localeCompare(b.keyLabel, 'vi'));
+      else if (state.sortBy === 'changed_cols') filtered.sort((a, b) => b.changedCount - a.changedCount);
+      else filtered.sort((a, b) => a.origIndex - b.origIndex);
+
+      state.filteredRows = filtered;
+
+      let displayCols = state.headers;
+      if (state.onlyDiffCols) {
+        const diffSet = new Set(state.keyCols);
+        for (let i = 0; i < filtered.length; i++) {
+          for (const c of Object.keys(filtered[i].diffs)) diffSet.add(c);
+        }
+        displayCols = state.headers.filter((h) => diffSet.has(h));
+        if (!displayCols.length) displayCols = state.headers;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.pageSize;
+      const pageRows = filtered.slice(start, start + state.pageSize);
+
+      thead.innerHTML = `<tr>
+        <th class="px-3 py-2.5 font-semibold whitespace-nowrap">Trạng thái</th>
+        ${displayCols.map((c) => `<th class="px-3 py-2.5 font-semibold whitespace-nowrap ${state.compareCols.has(c) ? 'text-right' : 'text-left'}">${escapeHtml(c)}</th>`).join('')}
+      </tr>`;
+
+      const statusBadges = {
+        changed: '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">Thay đổi</span>',
+        added: '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Thêm mới</span>',
+        removed: '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-800 border border-rose-200">Bị xóa</span>',
+        unchanged: '<span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600">Không đổi</span>'
+      };
+
+      if (!pageRows.length) {
+        tbody.innerHTML = `<tr><td colspan="${displayCols.length + 1}" class="p-8 text-center text-slate-400">Không có dòng nào khớp bộ lọc hiện tại.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageRows.map((r, i) => {
+          const rowBg = r.status === 'added'
+            ? 'bg-emerald-50/50 hover:bg-emerald-50'
+            : r.status === 'removed'
+              ? 'bg-rose-50/50 hover:bg-rose-50'
+              : r.status === 'changed'
+                ? 'bg-white hover:bg-amber-50/40'
+                : 'bg-white hover:bg-slate-50';
+
+          const cells = displayCols.map((c) => {
+            const isComp = state.compareCols.has(c);
+            const diff = r.diffs[c];
+            if (diff) {
+              if (diff.type === 'num') {
+                const deltaCls = diff.delta > 0 ? 'text-emerald-700' : 'text-rose-700';
+                const pctTxt = diff.pct !== null ? ` (${diff.delta > 0 ? '+' : ''}${diff.pct.toFixed(1)}%)` : '';
+                return `<td class="px-3 py-2 text-right mono-num bg-amber-100/80 border-x border-amber-200/70 whitespace-nowrap">
+                  <div class="font-semibold text-slate-900">${fmtNum(diff.newVal)}</div>
+                  <div class="text-[10px] text-slate-500 line-through">${fmtNum(diff.oldVal)}</div>
+                  <div class="text-[10px] font-semibold ${deltaCls}">${fmtSigned(diff.delta)}${pctTxt}</div>
+                </td>`;
+              }
+              return `<td class="px-3 py-2 bg-amber-100/80 border-x border-amber-200/70 whitespace-nowrap">
+                <div class="font-semibold text-slate-900">${escapeHtml(diff.newVal || '—')}</div>
+                <div class="text-[10px] text-slate-500 line-through">${escapeHtml(diff.oldVal || '—')}</div>
+              </td>`;
+            }
+            const rawVal = r.b ? r.b[c] : (r.a ? r.a[c] : '');
+            const nVal = isComp && state.numColSet.has(c) ? parseNumberSmart(rawVal) : null;
+            const display = nVal !== null ? fmtNum(nVal) : escapeHtml(rawVal);
+            return `<td class="px-3 py-2 whitespace-nowrap ${isComp ? 'text-right mono-num' : 'text-left'} ${r.status === 'removed' ? 'line-through text-rose-700/80' : ''}">${display}</td>`;
+          }).join('');
+
+          return `<tr data-pidx="${i}" class="diff-row cursor-pointer transition ${rowBg}">
+            <td class="px-3 py-2 whitespace-nowrap">${statusBadges[r.status]}</td>
+            ${cells}
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('.diff-row').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            const item = pageRows[parseInt(tr.getAttribute('data-pidx'), 10)];
+            if (item) openDetailModal(item);
+          });
+        });
+      }
+
+      document.getElementById('footerCount').textContent = `Hiển thị ${pageRows.length ? start + 1 : 0}–${start + pageRows.length} / ${filtered.length.toLocaleString('vi-VN')} dòng (Tổng: ${state.diffRows.length.toLocaleString('vi-VN')})`;
+      document.getElementById('pageInfo').textContent = `Trang ${state.page}/${totalPages}`;
+      document.getElementById('btnPrevPage').disabled = state.page <= 1;
+      document.getElementById('btnNextPage').disabled = state.page >= totalPages;
+    }
+
+    function openDetailModal(item) {
+      state.activeDetailItem = item;
+      const labelMap = { changed: 'Thay đổi giá trị', added: 'Thêm mới ở bản B', removed: 'Bị xóa khỏi bản A', unchanged: 'Không thay đổi' };
+      document.getElementById('detailTitle').textContent = `Khóa: ${item.keyLabel}`;
+      document.getElementById('detailSubtitle').textContent = labelMap[item.status] || '';
+      const body = document.getElementById('detailBody');
+      body.innerHTML = state.headers.map((c) => {
+        const va = item.a ? item.a[c] : '';
+        const vb = item.b ? item.b[c] : '';
+        const na = parseNumberSmart(va);
+        const nb = parseNumberSmart(vb);
+        const diff = item.diffs[c];
+        let deltaHtml = '—';
+        if (na !== null && nb !== null && item.a && item.b) {
+          const d = nb - na;
+          deltaHtml = `<span class="font-semibold ${d > 0 ? 'text-emerald-700' : d < 0 ? 'text-rose-700' : 'text-slate-400'}">${fmtSigned(d)}</span>`;
+        } else if (diff) {
+          deltaHtml = '<span class="text-amber-700 font-medium">Khác nội dung</span>';
+        }
+        return `<tr class="${diff ? 'bg-amber-50' : ''}">
+          <td class="px-3 py-2 font-medium text-slate-700">${escapeHtml(c)}</td>
+          <td class="px-3 py-2 text-right mono-num text-slate-600">${item.a ? (na !== null ? fmtNum(na) : escapeHtml(va)) : '—'}</td>
+          <td class="px-3 py-2 text-right mono-num text-slate-900 font-medium">${item.b ? (nb !== null ? fmtNum(nb) : escapeHtml(vb)) : '—'}</td>
+          <td class="px-3 py-2 text-right mono-num">${deltaHtml}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    // ---------- Export ----------
+    function buildDiffMatrix(sourceRows) {
+      const compareCols = state.headers.filter((h) => state.compareCols.has(h));
+      const head = ['Trạng thái', state.keyCols.join(' | ') || 'Khóa'];
+      compareCols.forEach((c) => head.push(`${c} (A)`, `${c} (B)`, `${c} (B-A)`, `${c} (%)`));
+      const statusVi = { changed: 'Thay đổi', added: 'Thêm mới', removed: 'Bị xóa', unchanged: 'Không đổi' };
+      const out = [head];
+      for (let i = 0; i < sourceRows.length; i++) {
+        const r = sourceRows[i];
+        const line = [statusVi[r.status] || r.status, r.keyLabel];
+        compareCols.forEach((c) => {
+          const va = r.a ? r.a[c] : '';
+          const vb = r.b ? r.b[c] : '';
+          const diff = r.diffs[c];
+          if (diff && diff.type === 'num') {
+            line.push(diff.oldVal, diff.newVal, diff.delta, diff.pct !== null ? Number(diff.pct.toFixed(2)) : '');
+          } else {
+            const na = parseNumberSmart(va);
+            const nb = parseNumberSmart(vb);
+            if (r.a && r.b && na !== null && nb !== null) {
+              const d = nb - na;
+              const pct = na !== 0 ? Number(((d / Math.abs(na)) * 100).toFixed(2)) : '';
+              line.push(na, nb, d, pct);
+            } else {
+              line.push(na !== null ? na : va, nb !== null ? nb : vb, '', '');
+            }
+          }
+        });
+        out.push(line);
+      }
+      return out;
+    }
+
+    function exportXlsx() {
+      if (typeof XLSX === 'undefined') { showToast('Chưa tải được thư viện xuất Excel.', 'err'); return; }
+      const wb = XLSX.utils.book_new();
+      const changed = state.diffRows.filter((r) => r.status === 'changed').length;
+      const added = state.diffRows.filter((r) => r.status === 'added').length;
+      const removed = state.diffRows.filter((r) => r.status === 'removed').length;
+      const unchanged = state.diffRows.filter((r) => r.status === 'unchanged').length;
+
+      const summaryRows = [
+        ['BÁO CÁO SO SÁNH 2 FILE CHUNG CẤU TRÚC'],
+        ['Bản trước (A)', state.nameA],
+        ['Bản sau (B)', state.nameB],
+        ['Cột khóa đối chiếu', state.keyCols.join(' | ') || 'Theo thứ tự dòng'],
+        ['Cột chỉ có ở A', state.onlyACols.join(', ') || '(Không)'],
+        ['Cột chỉ có ở B', state.onlyBCols.join(', ') || '(Không)'],
+        [],
+        ['Chỉ tiêu', 'Số lượng'],
+        ['Tổng dòng đối chiếu', state.diffRows.length],
+        ['Dòng thay đổi giá trị', changed],
+        ['Dòng thêm mới ở B', added],
+        ['Dòng bị xóa khỏi A', removed],
+        ['Dòng không đổi', unchanged],
+        [],
+        ['Cột số', 'Tổng A', 'Tổng B', 'Chênh lệch (B-A)', '% Biến động', 'Số dòng lệch'],
+        ...state.colSummary.map((s) => [s.col, s.sumA, s.sumB, s.delta, s.pct !== null ? Number(s.pct.toFixed(2)) : '', s.diffLines])
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryRows), 'TongQuan');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildDiffMatrix(state.diffRows.filter((r) => r.status !== 'unchanged'))), 'ChiTiet_ChenhLech');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildDiffMatrix(state.diffRows)), 'TatCa_DoiChieu');
+      XLSX.writeFile(wb, 'KetQua_SoSanh_2File.xlsx');
+      showToast('Đã xuất KetQua_SoSanh_2File.xlsx (3 sheet).', 'ok');
+    }
+
+    function exportCsv() {
+      const rows = buildDiffMatrix(state.filteredRows);
+      const csv = rows.map((line) => line.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'KetQua_SoSanh_2File.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất KetQua_SoSanh_2File.csv.', 'ok');
+    }
+
+    function copySummaryText() {
+      const changed = state.diffRows.filter((r) => r.status === 'changed').length;
+      const added = state.diffRows.filter((r) => r.status === 'added').length;
+      const removed = state.diffRows.filter((r) => r.status === 'removed').length;
+      const unchanged = state.diffRows.filter((r) => r.status === 'unchanged').length;
+      const lines = [
+        `Tóm tắt so sánh: ${state.nameA} ↔ ${state.nameB}`,
+        `- Tổng dòng: ${state.diffRows.length} | Thay đổi: ${changed} | Thêm mới (B): ${added} | Bị xóa (A): ${removed} | Không đổi: ${unchanged}`
+      ];
+      state.colSummary.forEach((s) => {
+        if (s.delta !== 0) lines.push(`- ${s.col}: A=${fmtNum(s.sumA)} → B=${fmtNum(s.sumB)} (Lệch: ${fmtSigned(s.delta)})`);
+      });
+      copyTextSafe(lines.join('\n'));
+    }
+
+    // ---------- Event Wiring ----------
+    function wireDropzone(zoneId, inputId, side) {
+      const zone = document.getElementById(zoneId);
+      const input = document.getElementById(inputId);
+      input.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) handleFileUpload(e.target.files[0], side); });
+      ['dragenter', 'dragover'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add('drop-active'); }));
+      ['dragleave', 'drop'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove('drop-active'); }));
+      zone.addEventListener('drop', (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) handleFileUpload(f, side);
+      });
+    }
+
+    wireDropzone('dropA', 'inputFileA', 'A');
+    wireDropzone('dropB', 'inputFileB', 'B');
+
+    ['A', 'B'].forEach((side) => {
+      document.getElementById('sheetSelect' + side).addEventListener('change', () => { loadSheetData(side, true); rebuildSchemaAndCompare(); });
+      document.getElementById('headerRow' + side).addEventListener('change', () => {
+        if (side === 'A') state.headerRowA = parseInt(document.getElementById('headerRowA').value, 10) || 1;
+        else state.headerRowB = parseInt(document.getElementById('headerRowB').value, 10) || 1;
+        rebuildSchemaAndCompare();
+      });
+      document.getElementById('btnAutoHeader' + side).addEventListener('click', () => {
+        const rows = side === 'A' ? state.rawA : state.rawB;
+        if (!rows.length) return;
+        const h = detectHeaderRow(rows);
+        document.getElementById('headerRow' + side).value = String(h);
+        if (side === 'A') state.headerRowA = h; else state.headerRowB = h;
+        rebuildSchemaAndCompare();
+        showToast(`Đã tự dò tiêu đề Bản ${side} tại dòng ${h}.`, 'ok');
+      });
+    });
+
+    document.getElementById('btnSwapAB').addEventListener('click', () => {
+      [state.wbA, state.wbB] = [state.wbB, state.wbA];
+      [state.nameA, state.nameB] = [state.nameB, state.nameA];
+      [state.rawA, state.rawB] = [state.rawB, state.rawA];
+      [state.headerRowA, state.headerRowB] = [state.headerRowB, state.headerRowA];
+      document.getElementById('fileNameA').textContent = state.nameA || 'Kéo thả file Excel / CSV / TSV vào đây';
+      document.getElementById('fileNameB').textContent = state.nameB || 'Kéo thả file Excel / CSV / TSV vào đây';
+      document.getElementById('headerRowA').value = String(state.headerRowA);
+      document.getElementById('headerRowB').value = String(state.headerRowB);
+      rebuildSchemaAndCompare(true);
+      showToast('Đã đảo chiều so sánh A ↔ B.', 'ok');
+    });
+
+    document.getElementById('btnReset').addEventListener('click', resetAll);
+
+    const debouncedRunDiff = debounce(() => { state.page = 1; runDiff(); }, 120);
+    const debouncedRenderTable = debounce(() => { state.page = 1; renderTable(); }, 120);
+
+    document.getElementById('matchMode').addEventListener('change', (e) => {
+      state.matchMode = e.target.value;
+      document.getElementById('keyColWrap').classList.toggle('opacity-50', state.matchMode === 'index');
+      state.page = 1;
+      runDiff();
+    });
+    document.getElementById('toleranceInput').addEventListener('input', (e) => { state.tolerance = Number(e.target.value) || 0; debouncedRunDiff(); });
+    document.getElementById('pctToleranceInput').addEventListener('input', (e) => { state.pctTolerance = Number(e.target.value) || 0; debouncedRunDiff(); });
+    document.getElementById('numFormatSelect').addEventListener('change', (e) => { state.numFormat = e.target.value; rebuildSchemaAndCompare(true); });
+    document.getElementById('sortSelect').addEventListener('change', (e) => { state.sortBy = e.target.value; state.page = 1; renderTable(); });
+    document.getElementById('optIgnoreCase').addEventListener('change', (e) => { state.ignoreCase = e.target.checked; runDiff(); });
+    document.getElementById('optIgnoreSpaces').addEventListener('change', (e) => { state.ignoreSpaces = e.target.checked; runDiff(); });
+    document.getElementById('optIgnoreAccent').addEventListener('change', (e) => { state.ignoreAccent = e.target.checked; runDiff(); });
+    document.getElementById('optBlankAsZero').addEventListener('change', (e) => { state.blankAsZero = e.target.checked; runDiff(); });
+    document.getElementById('optOnlyDiffCols').addEventListener('change', (e) => { state.onlyDiffCols = e.target.checked; renderTable(); });
+
+    document.getElementById('btnSelectNumCols').addEventListener('click', () => {
+      state.compareCols = new Set(state.numericCols);
+      renderCompareColChips();
+      runDiff();
+    });
+    document.getElementById('btnSelectAllCols').addEventListener('click', () => {
+      state.compareCols = new Set(state.headers.filter((h) => !state.keyCols.includes(h)));
+      renderCompareColChips();
+      runDiff();
+    });
+    document.getElementById('btnClearCols').addEventListener('click', () => {
+      state.compareCols = new Set();
+      renderCompareColChips();
+      runDiff();
+    });
+
+    document.getElementById('btnToggleColSummary').addEventListener('click', () => {
+      const wrap = document.getElementById('colSummaryWrap');
+      const hidden = wrap.classList.toggle('hidden');
+      document.getElementById('colSummaryChevron').textContent = hidden ? 'Mở rộng' : 'Thu gọn';
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; debouncedRenderTable(); });
+    document.getElementById('pageSizeSelect').addEventListener('change', (e) => { state.pageSize = parseInt(e.target.value, 10) || 100; state.page = 1; renderTable(); });
+    document.getElementById('btnPrevPage').addEventListener('click', () => { if (state.page > 1) { state.page -= 1; renderTable(); } });
+    document.getElementById('btnNextPage').addEventListener('click', () => {
+      const total = Math.max(1, Math.ceil(state.filteredRows.length / state.pageSize));
+      if (state.page < total) { state.page += 1; renderTable(); }
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.getAttribute('data-filter');
+        state.page = 1;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = 'filter-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        });
+        btn.className = 'filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition';
+        renderTable();
+      });
+    });
+
+    // Paste Modal
+    document.getElementById('btnPasteModal').addEventListener('click', () => document.getElementById('pasteModal').classList.remove('hidden'));
+    document.getElementById('btnClosePasteModal').addEventListener('click', () => document.getElementById('pasteModal').classList.add('hidden'));
+    document.getElementById('btnCancelPaste').addEventListener('click', () => document.getElementById('pasteModal').classList.add('hidden'));
+    document.getElementById('pasteModal').addEventListener('click', (e) => { if (e.target.id === 'pasteModal') e.target.classList.add('hidden'); });
+    document.getElementById('btnApplyPaste').addEventListener('click', () => {
+      const a = parseDelimitedText(document.getElementById('pasteA').value);
+      const b = parseDelimitedText(document.getElementById('pasteB').value);
+      if (!a.length || !b.length) { showToast('Hãy dán đủ dữ liệu vào cả Bản A và Bản B.', 'err'); return; }
+      state.wbA = null; state.wbB = null;
+      state.nameA = 'Dữ liệu dán (A)'; state.nameB = 'Dữ liệu dán (B)';
+      state.rawA = a; state.rawB = b;
+      state.headerRowA = 1; state.headerRowB = 1;
+      document.getElementById('sheetWrapA').classList.add('hidden');
+      document.getElementById('sheetWrapB').classList.add('hidden');
+      document.getElementById('fileNameA').textContent = state.nameA;
+      document.getElementById('fileMetaA').textContent = `${a.length - 1} dòng dữ liệu dán`;
+      document.getElementById('fileNameB').textContent = state.nameB;
+      document.getElementById('fileMetaB').textContent = `${b.length - 1} dòng dữ liệu dán`;
+      document.getElementById('pasteModal').classList.add('hidden');
+      rebuildSchemaAndCompare(false);
+      showToast('Đã so sánh dữ liệu dán trực tiếp.', 'ok');
+    });
+
+    // Detail Modal
+    document.getElementById('btnCloseDetailModal').addEventListener('click', () => document.getElementById('detailModal').classList.add('hidden'));
+    document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') e.target.classList.add('hidden'); });
+    document.getElementById('btnCopyRowDetail').addEventListener('click', () => {
+      const item = state.activeDetailItem;
+      if (!item) return;
+      const lines = [`Khóa: ${item.keyLabel}`];
+      state.headers.forEach((c) => {
+        const diff = item.diffs[c];
+        if (diff) {
+          lines.push(`- ${c}: A=${diff.oldVal} → B=${diff.newVal}` + (diff.delta !== null ? ` (Lệch ${fmtSigned(diff.delta)})` : ''));
+        }
+      });
+      copyTextSafe(lines.join('\n'));
+    });
+
+    document.getElementById('btnCopySummary').addEventListener('click', copySummaryText);
+    document.getElementById('btnExportXlsx').addEventListener('click', exportXlsx);
+    document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+
+    // Clean empty initial state
+    renderTable();
+  </script>
+</body>
+</html>
