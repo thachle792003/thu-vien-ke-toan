@@ -2742,11 +2742,19 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         switchTab('contracts');
       } else if (target === 'NEW_DNTT') {
         const id = `DNTT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.dntts.length + 1).padStart(3, '0')}`;
-        state.dntts.unshift({ id, contractId: cid, amount, dueDate: docDate, content: note || `ĐNTT từ OCR (${docNo || ''})`, url, checkedDocs: [docType], status: 'MOI_TAO', rejectReason: '', previewDataUrl: img });
+        const itemDescription = note || `Khoản chi từ OCR ${docNo || ''}`;
+        state.dntts.unshift({ id, contractId: cid, requestType: 'THANH_TOAN', items: [{ description: itemDescription, invoiceNo: docType === 'HOA_DON' ? docNo : '', amount }], amount, dueDate: docDate, content: itemDescription, url, checkedDocs: [docType], status: 'MOI_TAO', rejectReason: '', previewDataUrl: img });
         addLog(id, 'Tạo ĐNTT từ OCR', `${cid} · ${fmtMoney(amount)}`);
         syncToSheets('ADD_DNTT', state.dntts[0]);
         switchTab('dntt');
       } else {
+        const linkedRequest = linkedDntt ? getDntt(linkedDntt) : null;
+        if (linkedDntt && (!linkedRequest || linkedRequest.contractId !== cid)) {
+          toast('DNTT được chọn không thuộc hợp đồng đang xử lý.', 'error'); return;
+        }
+        if (linkedRequest && amount > remainingForDntt(linkedRequest)) {
+          toast(`Số tiền OCR vượt số còn lại của DNTT (${fmtMoney(remainingForDntt(linkedRequest))}).`, 'error'); return;
+        }
         const id = `TT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.payments.length + 1).padStart(3, '0')}`;
         const status = 'DA_THANH_TOAN';
         state.payments.unshift({ id, contractId: cid, dnttId: linkedDntt, amount, payDate: docDate, uncNo: docNo, method: 'CHUYEN_KHOAN', url, note: note || 'Thanh toán từ OCR', previewDataUrl: img, status });
