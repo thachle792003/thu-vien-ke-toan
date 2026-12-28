@@ -749,6 +749,26 @@
     </div>
   </div>
 
+  <!-- MODAL: ADD CONTRACT APPENDIX -->
+  <div id="appendixModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between"><h3 class="text-base font-semibold text-slate-900">Thêm phụ lục hợp đồng</h3><button data-close-modal="appendixModal" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">×</button></div>
+      <form id="appendixForm" class="space-y-3">
+        <input type="hidden" name="contractId" id="appendixContractId">
+        <div><label class="block text-xs font-medium text-slate-700 mb-1">Số phụ lục *</label><input name="number" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2" placeholder="PL-01"></div>
+        <div><label class="block text-xs font-medium text-slate-700 mb-1">Tên / nội dung điều chỉnh *</label><input name="title" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2" placeholder="Điều chỉnh giá trị, thời hạn..."></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-xs font-medium text-slate-700 mb-1">Ngày ký *</label><input name="date" type="date" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></div>
+          <div><label class="block text-xs font-medium text-slate-700 mb-1">Ngày hiệu lực</label><input name="effectiveDate" type="date" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></div>
+        </div>
+        <div><label class="block text-xs font-medium text-slate-700 mb-1">Mức điều chỉnh giá trị (VND)</label><input name="valueAdjustment" type="number" step="1000" value="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"><p class="text-[10px] text-slate-500 mt-1">Nhập số dương để tăng, số âm để giảm. Nhập 0 nếu không điều chỉnh giá trị.</p></div>
+        <div><label class="block text-xs font-medium text-slate-700 mb-1">Tình trạng hiệu lực *</label><select name="status" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"><option value="CHUA_HIEU_LUC">Chưa có hiệu lực</option><option value="DA_HIEU_LUC">Đã có hiệu lực</option></select></div>
+        <div><label class="block text-xs font-medium text-slate-700 mb-1">Link file phụ lục</label><input name="fileUrl" type="url" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2" placeholder="https://..."></div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" data-close-modal="appendixModal" class="px-3 py-2 text-sm rounded-lg bg-slate-100">Hủy</button><button type="submit" class="px-3 py-2 text-sm rounded-lg bg-violet-600 text-white">Lưu phụ lục</button></div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: ADD DOC TO CONTRACT -->
   <div id="addDocModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4">
@@ -1367,12 +1387,12 @@ if (safe.status) safe.status = vnStatus(safe.status);
     }
     function checkOverBudget(cid, newAmt, excludeDnttId = '') {
       const c = getContract(cid);
-      if (!c || !(Number(c.totalValue) > 0)) return { over: false };
+      if (!c || !(effectiveContractValue(c) > 0)) return { over: false };
       const paid = paidForContract(cid);
       const pending = pendingDnttForContract(cid, excludeDnttId);
       const totalAfter = paid + pending + (Number(newAmt) || 0);
-      const overAmt = totalAfter - Number(c.totalValue);
-      return { over: overAmt > 0, overAmt, totalValue: Number(c.totalValue), paid, pending, totalAfter };
+      const overAmt = totalAfter - effectiveContractValue(c);
+      return { over: overAmt > 0, overAmt, totalValue: effectiveContractValue(c), paid, pending, totalAfter };
     }
     function normInvNo(v) { return String(v || '').trim().toUpperCase().replace(/\s+/g, ''); }
     function normMst(v) { return String(v || '').replace(/[^\d]/g, ''); }
@@ -1429,6 +1449,13 @@ if (safe.status) safe.status = vnStatus(safe.status);
       return state.payments
         .filter(p => p.contractId === cid && p.status === 'DA_THANH_TOAN')
         .reduce((s, p) => s + (Number(p.amount) || 0), 0);
+    }
+    function effectiveContractValue(contract) {
+      const base = Number(contract?.totalValue) || 0;
+      const adjustments = (contract?.appendices || [])
+        .filter(a => a.status === 'DA_HIEU_LUC')
+        .reduce((sum, a) => sum + (Number(a.valueAdjustment) || 0), 0);
+      return Math.max(0, base + adjustments);
     }
     function getContract(cid) { return state.contracts.find(c => c.id === cid); }
     function getDntt(did) { return state.dntts.find(d => d.id === did); }
@@ -1513,7 +1540,7 @@ if (safe.status) safe.status = vnStatus(safe.status);
 
     // DASHBOARD
     function renderDashboard() {
-      const totalVal = state.contracts.reduce((s, c) => s + Number(c.totalValue || 0), 0);
+      const totalVal = state.contracts.reduce((s, c) => s + effectiveContractValue(c), 0);
       const totalPaid = state.payments.filter(p => p.status === 'DA_THANH_TOAN').reduce((s, p) => s + Number(p.amount || 0), 0);
       const completeDntt = state.dntts.filter(d => getDnttMissing(d).length === 0).length;
       const expiring = state.contracts.filter(c => daysUntil(c.endDate) <= 60);
@@ -1552,7 +1579,7 @@ if (safe.status) safe.status = vnStatus(safe.status);
             data: {
               labels: state.contracts.map(c => c.id),
               datasets: [
-                { label: 'Giá trị HĐ (tr)', data: state.contracts.map(c => Math.round(c.totalValue / 1e6)), backgroundColor: '#e2e8f0', borderRadius: 6 },
+                { label: 'Giá trị HĐ (tr)', data: state.contracts.map(c => Math.round(effectiveContractValue(c) / 1e6)), backgroundColor: '#e2e8f0', borderRadius: 6 },
                 { label: 'Đã chi (tr)', data: state.contracts.map(c => Math.round(paidForContract(c.id) / 1e6)), backgroundColor: '#059669', borderRadius: 6 }
               ]
             },
@@ -1597,7 +1624,8 @@ if (safe.status) safe.status = vnStatus(safe.status);
       } else {
         listEl.innerHTML = list.map(c => {
           const paid = paidForContract(c.id);
-          const pct = c.totalValue > 0 ? Math.min(100, Math.round((paid / c.totalValue) * 100)) : 0;
+          const contractValue = effectiveContractValue(c);
+          const pct = contractValue > 0 ? Math.min(100, Math.round((paid / contractValue) * 100)) : 0;
           const active = c.id === state.selectedContractId;
           const hasSet = new Set((c.docs || []).map(d => d.type));
           const missingCount = REQUIRED_DOCS.filter(t => !hasSet.has(t)).length;
@@ -1612,7 +1640,7 @@ if (safe.status) safe.status = vnStatus(safe.status);
             <p class="text-sm font-medium text-slate-800 mt-1">${esc(c.title)}</p>
             <p class="text-xs text-slate-500">${esc(c.vendorName)}</p>
             <div class="mt-2.5">
-              <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-500">Đã chi ${fmtShort(paid)} / ${fmtShort(c.totalValue)}</span><strong>${pct}%</strong></div>
+              <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-500">Đã chi ${fmtShort(paid)} / ${fmtShort(contractValue)}</span><strong>${pct}%</strong></div>
               <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-emerald-600 h-1.5 rounded-full" style="width:${pct}%"></div></div>
             </div>
           </button>`;
@@ -1627,7 +1655,8 @@ if (safe.status) safe.status = vnStatus(safe.status);
       }
       state.selectedContractId = c.id;
       const paid = paidForContract(c.id);
-      const remain = Math.max(0, c.totalValue - paid);
+      const contractValue = effectiveContractValue(c);
+      const remain = Math.max(0, contractValue - paid);
       const hasTypes = new Set((c.docs || []).map(d => d.type));
 
       detailEl.innerHTML = `
@@ -1645,6 +1674,7 @@ if (safe.status) safe.status = vnStatus(safe.status);
               ${c.folderUrl ? `<a href="${safeUrl(c.folderUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:underline"><i data-lucide="external-link" class="w-3 h-3"></i>Mở thư mục chứng từ gốc</a>` : ''}
             </div>
             <div class="flex flex-wrap gap-1.5">
+              <button data-add-appendix="${esc(c.id)}" class="inline-flex items-center gap-1 bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-medium px-2.5 py-1.5 rounded-lg"><i data-lucide="file-plus" class="w-3.5 h-3.5"></i>Thêm phụ lục</button>
               <button data-add-doc="${esc(c.id)}" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium px-2.5 py-1.5 rounded-lg"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>Thêm CT</button>
               <button data-ocr-for="${esc(c.id)}" class="inline-flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg"><i data-lucide="scan-text" class="w-3.5 h-3.5"></i>Quét OCR</button>
               <button data-new-dntt-for="${esc(c.id)}" class="inline-flex items-center gap-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg"><i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>Tạo ĐNTT</button>
@@ -1653,7 +1683,7 @@ if (safe.status) safe.status = vnStatus(safe.status);
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Giá trị HĐ</span><strong class="text-slate-900">${fmtMoney(c.totalValue)}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Giá trị HĐ</span><strong class="text-slate-900">${fmtMoney(contractValue)}</strong></div>
             <div class="p-3 rounded-xl bg-emerald-50"><span class="text-emerald-700 block">Đã giải ngân</span><strong class="text-emerald-800">${fmtMoney(paid)}</strong></div>
             <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Còn lại</span><strong class="text-slate-900">${fmtMoney(remain)}</strong></div>
             <div class="p-3 rounded-xl ${daysUntil(c.endDate) <= 60 ? 'bg-amber-50' : 'bg-slate-50'}"><span class="text-slate-500 block">Hết hạn</span><strong>${esc(c.endDate)}</strong></div>
@@ -1666,6 +1696,26 @@ if (safe.status) safe.status = vnStatus(safe.status);
             ${c.paymentTerms ? `<div><strong class="text-slate-700">Thời gian thanh toán:</strong> ${esc(c.paymentTerms)}</div>` : ''}
             ${(c.requiredDocsList && c.requiredDocsList.length) ? `<div class="flex flex-wrap gap-1 pt-0.5"><strong class="text-slate-700 mr-1">Hồ sơ cần thiết:</strong>${c.requiredDocsList.map(x => `<span class="px-1.5 py-0.5 rounded bg-white border border-blue-200 text-[10.5px] text-slate-800">${esc(x)}</span>`).join('')}</div>` : ''}
           </div>` : ''}
+
+          <section class="p-3 rounded-xl border border-violet-200 bg-violet-50/40 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div><h3 class="text-xs font-semibold text-violet-950">Phụ lục & lịch sử điều chỉnh</h3><p class="text-[10px] text-slate-500">Giá trị gốc được giữ nguyên; chỉ phụ lục đã có hiệu lực mới điều chỉnh giá trị hiện hành.</p></div>
+              <button data-add-appendix="${esc(c.id)}" class="shrink-0 text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white">+ Phụ lục</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-lg bg-white border border-violet-100 p-2"><span class="text-slate-500 block">Giá trị hợp đồng gốc</span><strong>${fmtMoney(c.totalValue)}</strong></div>
+              <div class="rounded-lg bg-white border border-violet-100 p-2"><span class="text-slate-500 block">Giá trị hiện hành</span><strong>${fmtMoney(contractValue)}</strong></div>
+            </div>
+            ${(c.appendices || []).length ? `<div class="space-y-2">${(c.appendices || []).slice().sort((a,b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).map(a => {
+              const active = a.status === 'DA_HIEU_LUC';
+              const delta = Number(a.valueAdjustment) || 0;
+              return `<div class="rounded-lg bg-white border border-slate-200 p-2.5 text-xs">
+                <div class="flex items-start justify-between gap-2"><div class="min-w-0"><strong>${esc(a.number || 'Phụ lục')}</strong><span class="text-slate-500"> · ${esc(a.date || '')}</span><p class="text-[11px] text-slate-600 mt-0.5">${esc(a.title || '')}</p></div><span class="shrink-0 px-2 py-0.5 rounded ${active ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${active ? 'Đã có hiệu lực' : 'Chưa có hiệu lực'}</span></div>
+                <div class="mt-1 flex flex-wrap justify-between gap-2 text-[11px]"><span>Điều chỉnh: <strong class="${delta < 0 ? 'text-rose-700' : 'text-emerald-700'}">${delta > 0 ? '+' : ''}${fmtMoney(delta)}</strong></span><span>Hiệu lực: ${esc(a.effectiveDate || 'Chưa xác định')}</span></div>
+                ${a.fileUrl ? `<a href="${safeUrl(a.fileUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-blue-600 hover:underline">Mở file phụ lục</a>` : ''}
+              </div>`;
+            }).join('')}</div>` : '<p class="text-[11px] text-slate-400 text-center py-2">Chưa ghi nhận phụ lục.</p>'}
+          </section>
 
           <!-- JD Required Docs Checklist -->
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
@@ -2200,7 +2250,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
               <h2 style="margin:6px 0 2px;font-size:15px">${esc(c.title)}</h2>
               <div style="font-size:12px;color:#64748b">${esc(c.vendorName)} · Hiệu lực: ${esc(c.startDate)} → ${esc(c.endDate)} ${c.folderUrl ? `<a class="link" href="${safeUrl(c.folderUrl)}" target="_blank">Thư mục gốc</a>` : ''}</div>
             </div>
-            <div style="font-size:12px;text-align:right">Giá trị HĐ: <strong>${fmtMoney(c.totalValue)}</strong><br>Đã chi: <strong style="color:#047857">${fmtMoney(paid)}</strong><br>Còn lại: <strong>${fmtMoney(Math.max(0, c.totalValue - paid))}</strong></div>
+            <div style="font-size:12px;text-align:right">Giá trị HĐ: <strong>${fmtMoney(c.totalValue)}</strong><br>Đã chi: <strong style="color:#047857">${fmtMoney(paid)}</strong><br>Còn lại: <strong>${fmtMoney(Math.max(0, effectiveContractValue(c) - paid))}</strong></div>
           </div>
           <table><thead><tr><th>Loại chứng từ</th><th>Số CT</th><th>Ngày</th><th class="num">Số tiền</th><th>Ghi chú</th><th>Ảnh scan / Link</th></tr></thead><tbody>${rows}</tbody></table>
         </div>`;
@@ -2308,10 +2358,10 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       const c = getContract(document.getElementById('dnttContractSelect').value);
       const box = document.getElementById('dnttContractSummary');
       if (!c) { box.classList.add('hidden'); return; }
-      const remain = Math.max(0, c.totalValue - paidForContract(c.id));
+      const remain = Math.max(0, effectiveContractValue(c) - paidForContract(c.id));
       box.classList.remove('hidden');
       const pend = pendingDnttForContract(c.id);
-      box.innerHTML = `Đã chi: <strong>${fmtMoney(paidForContract(c.id))}</strong> · Đang ĐNTT: <strong>${fmtMoney(pend)}</strong> · Còn lại: <strong>${fmtMoney(Math.max(0, c.totalValue - paidForContract(c.id) - pend))}</strong>`;
+      box.innerHTML = `Đã chi: <strong>${fmtMoney(paidForContract(c.id))}</strong> · Đang ĐNTT: <strong>${fmtMoney(pend)}</strong> · Còn lại: <strong>${fmtMoney(Math.max(0, effectiveContractValue(c) - paidForContract(c.id) - pend))}</strong>`;
       refreshDnttBudgetAlert();
     }
 
@@ -2390,6 +2440,15 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
 
       const sc = e.target.closest('[data-select-contract]');
       if (sc) { state.selectedContractId = sc.dataset.selectContract; renderContracts(); if (window.lucide) lucide.createIcons(); return; }
+
+      const addAppendix = e.target.closest('[data-add-appendix]');
+      if (addAppendix) {
+        document.getElementById('appendixForm').reset();
+        document.getElementById('appendixContractId').value = addAppendix.dataset.addAppendix;
+        document.getElementById('appendixForm').elements.valueAdjustment.value = '0';
+        openModal('appendixModal');
+        return;
+      }
 
       const addDoc = e.target.closest('[data-add-doc]');
       if (addDoc) {
@@ -2589,6 +2648,48 @@ totalValue: Number(fd.get('totalValue')) || 0,
       closeModal('contractModal');
       switchTab('contracts');
       toast(`Đã thêm hợp đồng ${id}!`, 'success');
+    });
+
+    // Appendix submit: append-only; original contract value is never overwritten.
+    document.getElementById('appendixForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const cid = String(fd.get('contractId') || '');
+      const c = getContract(cid);
+      if (!c) { toast('Không tìm thấy hợp đồng liên kết.', 'error'); return; }
+      const number = String(fd.get('number') || '').trim();
+      c.appendices = Array.isArray(c.appendices) ? c.appendices : [];
+      if (c.appendices.some(a => String(a.number || '').trim().toLocaleUpperCase('vi-VN') === number.toLocaleUpperCase('vi-VN'))) {
+        toast('Số phụ lục đã tồn tại trong hợp đồng này.', 'error'); return;
+      }
+      const adjustment = Number(fd.get('valueAdjustment')) || 0;
+      const currentValue = effectiveContractValue(c);
+      if (fd.get('status') === 'DA_HIEU_LUC' && currentValue + adjustment < 0) {
+        toast('Mức điều chỉnh làm giá trị hợp đồng âm. Không thể lưu.', 'error'); return;
+      }
+      const appendix = {
+        id: 'PL-' + Date.now(),
+        contractId: cid,
+        number,
+        title: String(fd.get('title') || '').trim(),
+        date: String(fd.get('date') || ''),
+        effectiveDate: String(fd.get('effectiveDate') || ''),
+        valueAdjustment: adjustment,
+        status: String(fd.get('status') || 'CHUA_HIEU_LUC'),
+        fileUrl: String(fd.get('fileUrl') || '').trim(),
+        createdAt: new Date().toISOString()
+      };
+      if (appendix.status === 'DA_HIEU_LUC' && !appendix.effectiveDate) {
+        toast('Phụ lục đã có hiệu lực phải có ngày hiệu lực.', 'warning'); return;
+      }
+      c.appendices.unshift(appendix);
+      addLog(cid, 'Thêm phụ lục hợp đồng', number + ' · ' + (appendix.status === 'DA_HIEU_LUC' ? 'Đã có hiệu lực' : 'Chưa có hiệu lực') + ' · Điều chỉnh ' + fmtMoney(adjustment));
+      syncToSheets('ADD_APPENDIX', appendix);
+      saveState();
+      e.target.reset();
+      closeModal('appendixModal');
+      renderAll();
+      toast('Đã lưu phụ lục và ghi nhận lịch sử hợp đồng.', 'success');
     });
 
     // Add Doc submit
