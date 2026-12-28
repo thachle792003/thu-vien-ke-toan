@@ -111,7 +111,8 @@
   async function saveNow() {
     if (!activeId || !initialized) return true;
     if (inFlight) {
-      await inFlight;
+      const completed = await inFlight;
+      if (!completed) return false;
       if (localStorage.getItem(dirtyKey(activeId)) === '1') return saveNow();
       return true;
     }
@@ -161,7 +162,12 @@
     if (!name) { error.textContent = 'Hãy nhập tên công ty.'; input.focus(); return; }
     button.disabled = true; button.textContent = 'Đang tạo…'; error.textContent = '';
     try {
-      const original = clone(cfg.getState());
+      if (activeId) {
+        if (timer) { clearTimeout(timer); timer = null; }
+        const flushed = await saveNow();
+        if (!flushed) throw new Error('Công ty hiện tại chưa đồng bộ được. Hãy xử lý lỗi đồng bộ trước khi tạo công ty mới.');
+      }
+      const original = activeId ? cfg.emptyState() : clone(cfg.getState());
       const result = await request('COMPANY_CREATE', { companyName: name });
       companies.push(result.company);
       activeId = result.company.companyId;
