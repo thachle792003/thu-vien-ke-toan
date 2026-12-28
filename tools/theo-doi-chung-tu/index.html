@@ -156,19 +156,7 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-semibold text-slate-900">Cơ cấu nguồn quỹ đã chi</h2>
-            <span class="text-xs text-slate-500">Tách bạch JD</span>
-          </div>
-          <div class="relative h-44 w-full flex items-center justify-center">
-            <canvas id="fundChart"></canvas>
-            <div id="fundChartEmpty" class="absolute inset-0 flex items-center justify-center text-xs text-slate-400 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
-              Chưa phát sinh thanh toán
-            </div>
-          </div>
-          <div id="fundBreakdown" class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs"></div>
-        </div>
+
       </div>
 
       <!-- Quick Start / Action Panels -->
@@ -205,12 +193,7 @@
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input id="searchContract" type="text" placeholder="Tìm mã HĐ, mã NCC, tên NCC, gói dịch vụ..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
           </div>
-          <select id="filterContractFund" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
-            <option value="ALL">Mọi nguồn quỹ</option>
-            <option value="VAN_HANH">Quỹ vận hành</option>
-            <option value="BAO_TRI">Quỹ bảo trì</option>
-          </select>
-        </div>
+</div>
         <div class="flex flex-wrap gap-2">
           <button id="btnExportContractLedgerHtml" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3 py-2 rounded-lg">
             <i data-lucide="file-image" class="w-3.5 h-3.5"></i>
@@ -267,12 +250,7 @@
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input id="searchPayment" type="text" placeholder="Tìm mã chi, số UNC, mã HĐ, mã ĐNTT, tên NCC..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
           </div>
-          <select id="filterPaymentFund" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
-            <option value="ALL">Mọi nguồn quỹ</option>
-            <option value="VAN_HANH">Quỹ vận hành</option>
-            <option value="BAO_TRI">Quỹ bảo trì</option>
-          </select>
-        </div>
+</div>
         <div class="flex flex-wrap gap-2">
           <button id="btnOpenNewPayment" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-2 rounded-lg">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -297,7 +275,6 @@
                 <th class="py-3 px-4 font-semibold">Mã TT / Số UNC</th>
                 <th class="py-3 px-3 font-semibold">Thanh toán cho HĐ</th>
                 <th class="py-3 px-3 font-semibold">Mã ĐNTT</th>
-                <th class="py-3 px-3 font-semibold">Nguồn quỹ</th>
                 <th class="py-3 px-3 font-semibold">Ngày chi</th>
                 <th class="py-3 px-3 font-semibold text-right">Số tiền (VND)</th>
                 <th class="py-3 px-3 font-semibold">Chứng từ / Note ảnh</th>
@@ -702,14 +679,7 @@
           <input name="title" required placeholder="Nội dung chính của hợp đồng" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Nguồn quỹ *</label>
-            <select name="maQuy" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
-              <option value="VAN_HANH">Quỹ vận hành</option>
-              <option value="BAO_TRI">Quỹ bảo trì</option>
-            </select>
-          </div>
-          <div>
+<div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Giá trị HĐ (VND) *</label>
             <input name="totalValue" type="number" min="0" step="1000" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
           </div>
@@ -1197,16 +1167,14 @@
         b.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200';
       }
     }
-    function vnFund(code) { return code === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'; }
-    function vnStatus(code) {
+function vnStatus(code) {
       return ({ MOI_TAO: 'Mới tạo / Chờ KT', THIEU_CHUNG_TU: 'Trả thiếu chứng từ', CHO_DUYET_CHI: 'Chờ người duyệt', DA_THANH_TOAN: 'Đã giải ngân' })[code] || code;
     }
     async function syncToSheets(action, payload) {
       const url = getGasUrl();
       if (!url || !url.startsWith('https://')) return;
       const safe = Object.assign({}, payload);
-      if (safe.maQuy) safe.maQuy = vnFund(safe.maQuy);
-      if (safe.status) safe.status = vnStatus(safe.status);
+if (safe.status) safe.status = vnStatus(safe.status);
       if (safe.method) safe.method = safe.method === 'TIEN_MAT' ? 'Tiền mặt (Phiếu chi)' : 'Chuyển khoản (E-Banking)';
       payload = safe;
       try {
@@ -1225,9 +1193,7 @@
       }
     }
     let budgetChart = null;
-    let fundChart = null;
-
-    // OCR Runtime State (Persistent reusable worker for speed!)
+// OCR Runtime State (Persistent reusable worker for speed!)
     let ocrWorker = null;
     let ocrWorkerLang = null;
     let ocrQueue = []; // { id, name, rawDataUrl, processedDataUrl, status, text, confidence, elapsed }
@@ -1463,28 +1429,13 @@
               labels: state.contracts.map(c => c.id),
               datasets: [
                 { label: 'Giá trị HĐ (tr)', data: state.contracts.map(c => Math.round(c.totalValue / 1e6)), backgroundColor: '#e2e8f0', borderRadius: 6 },
-                { label: 'Đã chi (tr)', data: state.contracts.map(c => Math.round(paidForContract(c.id) / 1e6)), backgroundColor: state.contracts.map(c => c.maQuy === 'BAO_TRI' ? '#f59e0b' : '#059669'), borderRadius: 6 }
+                { label: 'Đã chi (tr)', data: state.contracts.map(c => Math.round(paidForContract(c.id) / 1e6)), backgroundColor: '#059669', borderRadius: 6 }
               ]
             },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }, scales: { y: { beginAtZero: true } } }
           });
         }
-        const vh = state.payments.filter(p => p.status === 'DA_THANH_TOAN' && (getContract(p.contractId)?.maQuy || 'VAN_HANH') === 'VAN_HANH').reduce((s, p) => s + Number(p.amount || 0), 0);
-        const bt = state.payments.filter(p => p.status === 'DA_THANH_TOAN' && getContract(p.contractId)?.maQuy === 'BAO_TRI').reduce((s, p) => s + Number(p.amount || 0), 0);
-        document.getElementById('fundChartEmpty').classList.toggle('hidden', (vh + bt) > 0);
-        if (fundChart) fundChart.destroy();
-        if (vh + bt > 0) {
-          fundChart = new Chart(document.getElementById('fundChart').getContext('2d'), {
-            type: 'doughnut',
-            data: { labels: ['Quỹ vận hành', 'Quỹ bảo trì'], datasets: [{ data: [vh, bt], backgroundColor: ['#059669', '#f59e0b'], borderColor: '#fff', borderWidth: 2 }] },
-            options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
-          });
-        }
-        document.getElementById('fundBreakdown').innerHTML = `
-          <div class="flex justify-between"><span class="flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Quỹ vận hành</span><strong>${fmtMoney(vh)}</strong></div>
-          <div class="flex justify-between"><span class="flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Quỹ bảo trì</span><strong>${fmtMoney(bt)}</strong></div>
-        `;
-      }
+}
 
       document.getElementById('dashDnttList').innerHTML = state.dntts.length
         ? state.dntts.slice(0, 5).map(d => {
@@ -1510,12 +1461,7 @@
     // MODULE 1: CONTRACTS
     function renderContracts() {
       const q = (document.getElementById('searchContract').value || '').toLowerCase().trim();
-      const ff = document.getElementById('filterContractFund').value;
-      const list = state.contracts.filter(c => {
-        const mt = !q || [c.id, c.maNCC, c.vendorName, c.title, c.taxCode].some(x => (x || '').toLowerCase().includes(q));
-        const mf = ff === 'ALL' || c.maQuy === ff;
-        return mt && mf;
-      });
+      const list = state.contracts.filter(c => !q || [c.id, c.maNCC, c.vendorName, c.title, c.taxCode].some(x => (x || '').toLowerCase().includes(q)));
 
       const listEl = document.getElementById('contractList');
       if (!list.length) {
@@ -1535,7 +1481,7 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5">
                 <span class="text-xs font-mono font-bold text-slate-900">${esc(c.id)}</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${c.maQuy === 'BAO_TRI' ? 'badge-bt' : 'badge-vh'}">${c.maQuy === 'BAO_TRI' ? 'Bảo trì' : 'Vận hành'}</span>
+                
               </div>
               <span class="text-[10px] font-medium px-1.5 py-0.5 rounded ${missingCount === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${missingCount === 0 ? 'Đủ 5/5 CT' : `Thiếu ${missingCount} CT`}</span>
             </div>
@@ -1567,7 +1513,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-mono text-xs font-bold px-2 py-0.5 bg-slate-100 rounded">${esc(c.id)}</span>
                 <span class="font-mono text-xs text-slate-500">${esc(c.maNCC)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${c.maQuy === 'BAO_TRI' ? 'badge-bt' : 'badge-vh'}">${c.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'}</span>
+                
               </div>
               <h2 class="text-base font-semibold text-slate-900">${esc(c.title)}</h2>
               <p class="text-xs text-slate-600">${esc(c.vendorName)}${c.taxCode ? ` · MST: <span class="font-mono">${esc(c.taxCode)}</span>` : ''}</p>
@@ -1683,7 +1629,7 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-mono text-xs font-bold text-slate-900">${esc(d.id)}</span>
                 <span class="font-mono text-[11px] px-1.5 py-0.5 bg-slate-100 rounded">${esc(d.contractId)}</span>
-                ${c ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${c.maQuy === 'BAO_TRI' ? 'badge-bt' : 'badge-vh'}">${c.maQuy === 'BAO_TRI' ? 'Bảo trì' : 'Vận hành'}</span>` : ''}
+                ${c ? `` : ''}
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${miss.length === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${miss.length === 0 ? 'ĐỦ 5/5 CHỨNG TỪ' : `THIẾU ${miss.length} CHỨNG TỪ (${doneCount}/5)`}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${st.cls}">${st.label}</span>
               </div>
@@ -1723,14 +1669,7 @@
     // MODULE 3: PAYMENTS
     function renderPayments() {
       const q = (document.getElementById('searchPayment').value || '').toLowerCase().trim();
-      const ff = document.getElementById('filterPaymentFund').value;
-
-      const list = state.payments.filter(p => {
-        const c = getContract(p.contractId);
-        const mt = !q || [p.id, p.uncNo, p.contractId, p.dnttId, c?.vendorName].some(x => (x || '').toLowerCase().includes(q));
-        const mf = ff === 'ALL' || (c?.maQuy === ff);
-        return mt && mf;
-      });
+      const list = state.payments.filter(p => { const c = getContract(p.contractId); return !q || [p.id, p.uncNo, p.contractId, p.dnttId, c?.vendorName].some(x => (x || '').toLowerCase().includes(q)); });
 
       const tbody = document.getElementById('paymentTableBody');
       if (!list.length) {
@@ -1751,7 +1690,7 @@
             <p class="text-[11px] text-slate-500 max-w-[180px] truncate">${esc(c?.vendorName || '')}</p>
           </td>
           <td class="py-3 px-3 font-mono text-slate-600">${esc(p.dnttId || '—')}</td>
-          <td class="py-3 px-3">${c ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${c.maQuy === 'BAO_TRI' ? 'badge-bt' : 'badge-vh'}">${c.maQuy === 'BAO_TRI' ? 'Bảo trì' : 'Vận hành'}</span>` : '—'}</td>
+          <td class="py-3 px-3">${c ? `` : '—'}</td>
           <td class="py-3 px-3 font-mono text-slate-600">${esc(p.payDate)}</td>
           <td class="py-3 px-3 text-right font-bold text-slate-900 whitespace-nowrap">${fmtMoney(p.amount)}</td>
           <td class="py-3 px-3">
@@ -2020,10 +1959,7 @@
       ];
       const requiredDocsList = docDict.filter(d => d.k.test(text)).map(d => d.label);
 
-      const isBaoTri = /b[aả]o\s*tr[iì]|b[aả]o\s*d[uư][oỡ]ng|thang\s*m[aá]y|PCCC|s[uử]a\s*ch[uữ]a/i.test(text);
-      const maQuy = isBaoTri ? 'BAO_TRI' : 'VAN_HANH';
-
-      lastContractBrief = { contractNo, vendorName, taxCode, bankAccount, bankName, totalValue, advancePct, advanceAmount, advanceText, paymentTerms, startDate, endDate, requiredDocsList, maQuy };
+      lastContractBrief = { contractNo, vendorName, taxCode, bankAccount, bankName, totalValue, advancePct, advanceAmount, advanceText, paymentTerms, startDate, endDate, requiredDocsList };
 
       const card = document.getElementById('contractBriefCard');
       card.classList.remove('hidden');
@@ -2140,7 +2076,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
           </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:12px">Chưa có chứng từ.</td></tr>`;
         return `<div class="card">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
-            <div><span class="mono" style="font-weight:700">${esc(c.id)}</span> · <span class="pill ${c.maQuy === 'BAO_TRI' ? 'bt' : 'vh'}">${c.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'}</span>
+            <div><span class="mono" style="font-weight:700">${esc(c.id)}</span> · 
               <h2 style="margin:6px 0 2px;font-size:15px">${esc(c.title)}</h2>
               <div style="font-size:12px;color:#64748b">${esc(c.vendorName)} · Hiệu lực: ${esc(c.startDate)} → ${esc(c.endDate)} ${c.folderUrl ? `<a class="link" href="${safeUrl(c.folderUrl)}" target="_blank">Thư mục gốc</a>` : ''}</div>
             </div>
@@ -2164,7 +2100,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
           <td class="mono"><strong>${esc(p.id)}</strong><br><span style="color:#64748b">${esc(p.uncNo || '')}</span></td>
           <td class="mono">${esc(p.contractId)}<br><span style="font-family:Inter,sans-serif;color:#64748b">${esc(c?.vendorName || '')}</span></td>
           <td class="mono">${esc(p.dnttId || '—')}</td>
-          <td>${c ? `<span class="pill ${c.maQuy === 'BAO_TRI' ? 'bt' : 'vh'}">${c.maQuy === 'BAO_TRI' ? 'Bảo trì' : 'Vận hành'}</span>` : '—'}</td>
+          <td>${c ? `` : '—'}</td>
           <td class="mono">${esc(p.payDate)}</td>
           <td class="num">${fmtMoney(p.amount)}</td>
           <td>
@@ -2187,7 +2123,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       const body = `<div class="card">
         <h2 style="margin:0 0 10px">PHIẾU ĐỀ NGHỊ THANH TOÁN: ${esc(d.id)}</h2>
         <p style="font-size:13px"><strong>Hợp đồng:</strong> ${esc(d.contractId)} — ${esc(c?.vendorName || '')}<br>
-        <strong>Nguồn quỹ:</strong> ${c?.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'} · <strong>Số tài khoản nhận:</strong> ${esc(c?.bankAccount || '—')} ${esc(c?.bankName || '')}<br>
+        <strong>Số tài khoản nhận:</strong> ${esc(c?.bankAccount || '—')} ${esc(c?.bankName || '')}<br>
         <strong>Số tiền đề nghị:</strong> <span style="font-size:16px;font-weight:700;color:#1d4ed8">${fmtMoney(d.amount)}</span><br>
         <strong>Hạn thanh toán:</strong> ${esc(d.dueDate)} · <strong>Nội dung:</strong> ${esc(d.content)}</p>
         <p style="font-size:12px"><strong>Tình trạng chứng từ:</strong> ${miss.length === 0 ? '✓ ĐỦ 5/5 CHỨNG TỪ' : `Thiếu ${miss.length} mục: ${miss.map(m => DOC_LABELS[m]).join(', ')}`}</p>
@@ -2256,7 +2192,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       const remain = Math.max(0, c.totalValue - paidForContract(c.id));
       box.classList.remove('hidden');
       const pend = pendingDnttForContract(c.id);
-      box.innerHTML = `Quỹ: <strong>${c.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'}</strong> · Đã chi: <strong>${fmtMoney(paidForContract(c.id))}</strong> · Đang ĐNTT: <strong>${fmtMoney(pend)}</strong> · Còn lại: <strong>${fmtMoney(Math.max(0, c.totalValue - paidForContract(c.id) - pend))}</strong>`;
+      box.innerHTML = `Đã chi: <strong>${fmtMoney(paidForContract(c.id))}</strong> · Đang ĐNTT: <strong>${fmtMoney(pend)}</strong> · Còn lại: <strong>${fmtMoney(Math.max(0, c.totalValue - paidForContract(c.id) - pend))}</strong>`;
       refreshDnttBudgetAlert();
     }
 
@@ -2429,9 +2365,9 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       toast('Đã xóa sạch toàn bộ dữ liệu.', 'info');
     });
 
-    ['searchContract', 'filterContractFund'].forEach(id => document.getElementById(id).addEventListener('input', renderContracts));
+    document.getElementById('searchContract').addEventListener('input', renderContracts);
     ['searchDntt', 'filterDnttDocs', 'filterDnttStatus'].forEach(id => document.getElementById(id).addEventListener('input', renderDntts));
-    ['searchPayment', 'filterPaymentFund'].forEach(id => document.getElementById(id).addEventListener('input', renderPayments));
+    document.getElementById('searchPayment').addEventListener('input', renderPayments);
     document.getElementById('dnttContractSelect').addEventListener('change', updateDnttModalSummary);
     document.getElementById('payContractSelect').addEventListener('change', refreshPaymentDnttSelect);
 
@@ -2446,8 +2382,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         maNCC: String(fd.get('maNCC')).trim(),
         vendorName: String(fd.get('vendorName')).trim(),
         title: String(fd.get('title')).trim(),
-        maQuy: fd.get('maQuy'),
-        totalValue: Number(fd.get('totalValue')) || 0,
+totalValue: Number(fd.get('totalValue')) || 0,
         taxCode: String(fd.get('taxCode') || '').trim(),
         bankAccount: String(fd.get('bankAccount') || '').trim(),
         bankName: String(fd.get('bankName') || '').trim(),
@@ -2591,7 +2526,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
           }
         }
         addLog(id, isOver ? 'Thanh toán (Vượt HĐ)' : 'Ghi nhận thanh toán', `${fd.get('contractId')} · ${fmtMoney(fd.get('amount'))}${isOver ? ` · Vượt ${fmtMoney(overAmt)}` : ''}`);
-        syncToSheets('ADD_PAYMENT', { maQuy: getContract(fd.get('contractId'))?.maQuy || '', ...(state.payments[0]) });
+        syncToSheets('ADD_PAYMENT', state.payments[0]);
         e.target.reset();
         closeModal('paymentModal');
         switchTab('payments');
@@ -2766,7 +2701,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
           }
         }
         addLog(id, 'Tạo TT từ OCR', `${cid} · ${fmtMoney(amount)}`);
-        syncToSheets('ADD_PAYMENT', { maQuy: c.maQuy, ...(state.payments[0]) });
+        syncToSheets('ADD_PAYMENT', state.payments[0]);
         switchTab('payments');
       }
       toast('Đã lưu chứng từ OCR kèm ảnh Hover Note!', 'success');
@@ -2774,14 +2709,12 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
 
     // CSV & JSON Exports
     document.getElementById('btnExportContractCsv').addEventListener('click', () => {
-      const rows = ['Mã HĐ,Mã NCC,Tên nhà cung cấp,Nguồn quỹ,Giá trị hợp đồng,Đã chi,Ngày hết hạn,Link thư mục'];
-      state.contracts.forEach(c => rows.push([c.id, c.maNCC, `"${c.vendorName}"`, c.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành', c.totalValue, paidForContract(c.id), c.endDate, `"${c.folderUrl || ''}"`].join(',')));
+      const rows = ['Mã HĐ,Mã NCC,Tên nhà cung cấp,Giá trị hợp đồng,Đã chi,Ngày hết hạn,Link thư mục']; state.contracts.forEach(c => rows.push([c.id, c.maNCC, `"${c.vendorName}"`, c.totalValue, paidForContract(c.id), c.endDate, `"${c.folderUrl || ''}"`].join(',')));
       downloadFile('BangKe_HopDong.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
       toast('Đã xuất BangKe_HopDong.csv', 'success');
     });
     document.getElementById('btnExportPaymentCsv').addEventListener('click', () => {
-      const rows = ['Mã thanh toán,Số UNC,Mã HĐ,Mã ĐNTT,Nguồn quỹ,Ngày chi,Số tiền,Trạng thái,Link chứng từ'];
-      state.payments.forEach(p => rows.push([p.id, p.uncNo, p.contractId, p.dnttId, getContract(p.contractId)?.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành', p.payDate, p.amount, p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ người duyệt', `"${p.url || ''}"`].join(',')));
+      const rows = ['Mã thanh toán,Số UNC,Mã HĐ,Mã ĐNTT,Ngày chi,Số tiền,Trạng thái,Link chứng từ']; state.payments.forEach(p => rows.push([p.id, p.uncNo, p.contractId, p.dnttId, p.payDate, p.amount, p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ người duyệt', `"${p.url || ''}"`].join(',')));
       downloadFile('BangKe_ThanhToan.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
       toast('Đã xuất BangKe_ThanhToan.csv', 'success');
     });
@@ -2826,8 +2759,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         maNCC: `NCC-${String(state.contracts.length + 1).padStart(3, '0')}`,
         vendorName: b.vendorName || 'Nhà cung cấp (từ OCR)',
         title: document.getElementById('ocrNote').value.trim() || `Hợp đồng ${newId}`,
-        maQuy: b.maQuy,
-        totalValue: b.totalValue || 0,
+totalValue: b.totalValue || 0,
         taxCode: b.taxCode || '',
         bankAccount: b.bankAccount || '',
         bankName: b.bankName || '',
