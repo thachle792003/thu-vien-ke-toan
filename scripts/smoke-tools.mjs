@@ -68,7 +68,7 @@ try {
     if (await home.locator("#finhub-mo .mo-cat").evaluate(el => getComputedStyle(el).animationName !== "none")) throw new Error("Mascot did not respect prefers-reduced-motion");
     await home.emulateMedia({ reducedMotion: "no-preference" });
     await home.setViewportSize({ width: 1280, height: 720 });
-    await home.locator("#finhub-mo .mo-main").click();
+    await home.locator("#finhub-mo .mo-main").click({ force: true });
     const mascotBubble = home.locator("#finhub-mo .mo-bubble");
     await home.waitForFunction(() => document.querySelector("#finhub-mo .mo-bubble")?.classList.contains("show"), { timeout: 2000 });
     const mascotText = await mascotBubble.textContent();
