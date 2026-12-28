@@ -91,6 +91,14 @@ try {
   await second.locator("[data-item-amount]").fill("600000");
   await page.locator('#dnttForm [name="content"]').fill("Đề nghị thanh toán nhiều dòng");
   await page.locator('#dnttForm button[type="submit"]').click();
+  await page.waitForTimeout(300);
+  const dnttDebug = await page.evaluate(() => ({
+    valid: document.getElementById("dnttForm")?.checkValidity(),
+    invalid: [...(document.getElementById("dnttForm")?.querySelectorAll(":invalid") || [])].map(el => ({ name: el.name, value: el.value, placeholder: el.placeholder })),
+    overBudgetVisible: !document.getElementById("overBudgetModal")?.classList.contains("hidden"),
+    toast: document.querySelector("#toast")?.innerText || ""
+  }));
+  console.log("DEBUG DNTT SUBMIT:", JSON.stringify(dnttDebug));
   await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 1, key, { timeout: 5000 });
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   const dntt = state.dntts[0];
