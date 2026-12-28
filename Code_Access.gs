@@ -262,6 +262,7 @@ const WORKSPACE_TAB = 'Dữ liệu đồng bộ';
 const WORKSPACE_HEADERS = ['Revision','Phần','Tổng phần','Nội dung JSON','Thời điểm lưu'];
 const WORKSPACE_CHUNK_SIZE = 40000;
 const WORKSPACE_MAX_CHARS = 8000000;
+const WORKSPACE_KEEP_REVISIONS = 5;
 
 function ensureCompanyRegistry_() {
   return ensureTab_(getAccessSpreadsheet_(), COMPANY_TAB, COMPANY_HEADERS);
@@ -371,5 +372,25 @@ function workspaceSave_(users, code, companyId, workspaceData) {
   sh.getRange(sh.getLastRow() + 1, 1, rows.length, WORKSPACE_HEADERS.length).setValues(rows);
   // Publish the new revision only after all chunks have been written.
   registry.getRange(company.row, 8, 1, 2).setValues([[now, revision]]);
+  // Keep the newest five complete revisions as recovery points; prune older chunks only after publish.
+  try {
+    var savedRows = sh.getRange(2, 1, Math.max(0, sh.getLastRow() - 1), WORKSPACE_HEADERS.length).getValues();
+    var keep = {};
+    var revisionOrder = [];
+    for (var ri = savedRows.length - 1; ri >= 0; ri--) {
+      var rev = String(savedRows[ri][0] || '');
+      if (rev && !keep[rev]) {
+        keep[rev] = true;
+        revisionOrder.push(rev);
+        if (revisionOrder.length >= WORKSPACE_KEEP_REVISIONS) break;
+      }
+    }
+    for (var di = savedRows.length - 1; di >= 0; di--) {
+      if (!keep[String(savedRows[di][0] || '')]) sh.deleteRow(di + 2);
+    }
+  } catch (cleanupError) {
+    // Cleanup is best-effort; the published revision remains authoritative.
+    console.log('Workspace revision cleanup deferred: ' + cleanupError.message);
+  }
   return { ok: true, companyId: company.companyId, revision: revision, savedAt: displayDate_(now), chunks: total };
 }
