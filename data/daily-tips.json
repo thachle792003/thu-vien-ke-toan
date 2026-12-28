@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "tips": [
+    {
+      "topic": "USALI · Doanh thu",
+      "text": "Trong báo cáo vận hành khách sạn, cần tách doanh thu phòng, F&B và các bộ phận hoạt động khác để theo dõi hiệu quả từng bộ phận."
+    },
+    {
+      "topic": "Kế toán khách sạn · Đối chiếu",
+      "text": "Đối chiếu doanh thu PMS/POS với báo cáo doanh thu, hóa đơn và số tiền thanh toán; giữ riêng các khoản void, điều chỉnh và hoàn tiền để truy vết."
+    },
+    {
+      "topic": "Thuế GTGT · Hóa đơn",
+      "text": "Khi kiểm tra thuế suất, đối chiếu bản chất hàng hóa/dịch vụ và thời điểm phát sinh với quy định có hiệu lực; không áp một mức thuế suất chung cho mọi giao dịch."
+    },
+    {
+      "topic": "Tài sản · Kiểm soát",
+      "text": "Hồ sơ ghi tăng tài sản nên liên kết được đề nghị mua, hợp đồng, hóa đơn, biên bản bàn giao và thông tin vị trí sử dụng."
+    },
+    {
+      "topic": "English for Accounting",
+      "text": "Accrual basis: cơ sở dồn tích — ghi nhận doanh thu và chi phí khi phát sinh, không chỉ căn cứ thời điểm thu hoặc chi tiền."
+    },
+    {
+      "topic": "USALI · Chi phí",
+      "text": "Phân loại chi phí theo bộ phận và tính chất giúp so sánh hiệu quả vận hành; cần nhất quán giữa kỳ báo cáo và thuyết minh."
+    }
+  ]
+}
