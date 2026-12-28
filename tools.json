@@ -468,5 +468,14 @@
       "Lưu trữ hồ sơ",
       "Dữ liệu cá nhân"
     ]
+  },
+  {
+    "name": "Plan",
+    "group": "UPGRADE",
+    "version": "",
+    "ext": ".md",
+    "filename": "UPGRADE_PLAN.md",
+    "path": "./tools/theo-doi-chung-tu/UPGRADE_PLAN.md",
+    "id": "upgrade-plan"
   }
 ]
