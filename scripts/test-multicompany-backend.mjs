@@ -90,7 +90,7 @@ for(let i=1;i<=7;i++){
   assert.equal(post({action:"WORKSPACE_SAVE",code,companyId:company.companyId,workspace:next}).ok,true);
 }
 const sheet=db.get(company.spreadsheetId).getSheetByName("Dữ liệu đồng bộ");
-const savedRevisions=sheet.getRange(2,1,sheet.getLastRow()-1,WORKSPACE_HEADERS.length).getValues().map(r=>String(r[0]));
+const savedRevisions=sheet.getRange(2,1,sheet.getLastRow()-1,sheet.getLastColumn()).getValues().map(r=>String(r[0]));
 assert.equal(new Set(savedRevisions).size,5,"only five newest workspace revisions should be retained");
 const latest=post({action:"WORKSPACE_LOAD",code,companyId:company.companyId});
 assert.equal(latest.workspace.contracts[0].id,"HD-7","latest workspace revision must remain readable");
