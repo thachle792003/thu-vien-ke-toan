@@ -444,12 +444,29 @@
     "lastReviewedAt": null
   },
   {
-    "name": "S Nh Nhanh 2 File Chung C U Tr C Finhub (1)",
-    "group": "SO",
-    "version": "",
+    "name": "QUẢN LÝ HỢP ĐỒNG & THANH TOÁN",
+    "displayName": "Theo dõi hợp đồng, chứng từ & thanh toán",
+    "group": "Kế toán & kiểm toán",
+    "category": "Kế toán & kiểm toán",
+    "version": "1.0",
     "ext": ".html",
-    "filename": "so_s_nh_nhanh_2_file_chung_c_u_tr_c_finhub (1).html",
-    "path": "./tools/so_s_nh_nhanh_2_file_chung_c_u_tr_c_finhub (1).html",
-    "id": "so-s-nh-nhanh-2-file-chung-c-u-tr-c-finhub-1"
+    "filename": "index.html",
+    "path": "./tools/theo-doi-chung-tu/index.html",
+    "desc": "Theo dõi hợp đồng, hồ sơ đề nghị thanh toán, khoản chi, hạn mức hợp đồng, nhật ký và OCR ảnh/PDF; có tùy chọn đồng bộ Google Sheets/Drive. Giao diện nguồn hiện cấu hình theo Newtown Diamond.",
+    "icon": "HD",
+    "id": "theo-doi-chung-tu",
+    "image": "./assets/tool-covers.svg#theo-doi-chung-tu",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Cần rà soát hợp đồng, chứng từ, lưu trữ và bảo vệ dữ liệu.",
+    "legalReviewRequired": true,
+    "legalCoverageLevel": "potential",
+    "legalReviewStatus": "Công cụ theo dõi hồ sơ và trạng thái thanh toán; vai trò Maker/Checker chưa được xác thực phía máy chủ, không thay thế phê duyệt nội bộ độc lập.",
+    "legalReferences": [],
+    "legalTopics": [
+      "Hợp đồng",
+      "Chứng từ thanh toán",
+      "Lưu trữ hồ sơ",
+      "Dữ liệu cá nhân"
+    ]
   }
 ]
