@@ -80,7 +80,7 @@ try {
     const catalogCategoryCount = new Set(catalog.map(tool => tool.category || "Khác")).size;
     if (await home.locator(".category-group").count() !== catalogCategoryCount) throw new Error("Tool library category groups do not match tools.json.");
     await home.locator("#searchInput").fill("opera-vat-control");
-    if (await home.locator(".tool-entry").count() !== 1 || !(await home.locator(".tool-name-toggle").first().innerText()).includes("OPERA VAT CONTROL")) throw new Error("Tool library search did not return the expected tool.");
+    if (await home.locator(".tool-entry").count() !== 1 || !(await home.locator(".tool-original-name").first().innerText()).includes("OPERA VAT CONTROL")) throw new Error("Tool library search did not return the expected tool.");
     await home.locator("#searchInput").fill("finhub-no-match-ci");
     if (await home.locator(".tool-entry").count() !== 0 || !(await home.locator("#resultCount").innerText()).startsWith("0 công cụ")) throw new Error("Tool library empty-state count is stale.");
     await home.locator("#searchInput").fill("");
