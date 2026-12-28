@@ -31,3 +31,14 @@ Sheet được tạo trong Drive của tài khoản triển khai và mặc đị
 - Trình duyệt gọi Apps Script bằng POST đơn giản với body JSON dạng text/plain để tránh preflight CORS; Apps Script ContentService có thể chuyển hướng phản hồi sang miền googleusercontent.com. Khả năng đọc phản hồi vẫn phải được kiểm tra trên URL triển khai thật. Nếu trình duyệt báo CORS hoặc không nhận JSON, đăng nhập sẽ bị giữ khóa chứ không tự cho qua.
 - Chưa có URL Web App thật nên chưa thể kiểm thử tích hợp Google Sheet/Apps Script trong môi trường người dùng. CI chỉ kiểm tra mã và mô phỏng endpoint; không thay thế bước Deploy và kiểm tra bằng tài khoản thật.
 - Đăng nhập lại trang chủ sẽ cập nhật số lần truy cập. Mở công cụ cập nhật lần truy cập cuối và thêm nhật ký nhưng không tăng số lần đăng nhập.
+
+## Cập nhật API cho Quản lý Hợp đồng & Thanh toán nhiều công ty
+Sau khi nhận phiên bản mới của FinHub, cần cập nhật mã Code_Access.gs trong cùng dự án Apps Script đang triển khai:
+1. Sao lưu nội dung Code_Access.gs hiện tại.
+2. Thay nội dung bằng phiên bản mới trong nhánh triển khai đã được duyệt.
+3. Lưu và triển khai phiên bản mới của Web App (cập nhật deployment hiện có để giữ nguyên URL nếu Google cho phép).
+4. Giữ nguyên quyền truy cập và tài khoản quản trị hiện có; không chạy lại setupAccessControl() nếu Sheet quản trị đã được khởi tạo.
+5. Đăng nhập FinHub rồi mở công cụ Quản lý Hợp đồng & Thanh toán. Công cụ sẽ đọc URL và mã truy cập từ phiên đăng nhập hiện có, sau đó gọi các hành động quản lý công ty.
+6. Kiểm tra tạo Sheet riêng, lưu/nạp dữ liệu, chuyển công ty, lưu trữ và khôi phục bằng dữ liệu thử trước khi nhập dữ liệu kế toán thật.
+
+Lưu ý: Apps Script chạy với quyền của tài khoản triển khai. Google Spreadsheet mới được tạo trong Drive của tài khoản đó và mặc định không được chia sẻ tự động. Không xóa Sheet quản trị truy cập hoặc Sheet công ty khi đang kiểm thử.
