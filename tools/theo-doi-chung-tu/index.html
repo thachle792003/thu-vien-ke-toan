@@ -3177,7 +3177,7 @@ totalValue: Number(fd.get('totalValue')) || 0,
 
     // CSV & JSON Exports
     document.getElementById('btnExportContractCsv').addEventListener('click', () => {
-      const rows = ['Mã HĐ,Mã NCC,Tên nhà cung cấp,Giá trị hợp đồng gốc,Điều chỉnh phụ lục đã hiệu lực,Giá trị hợp đồng hiện hành,Đã chi,Ngày hết hạn,Link thư mục']; state.contracts.forEach(c => { const effective = effectiveContractValue(c); const adjustment = effective - (Number(c.totalValue) || 0); rows.push([c.id, c.maNCC, `"${c.vendorName}"`, c.totalValue, adjustment, effective, paidForContract(c.id), c.endDate, `"${c.folderUrl || ''}"`].join(',')); });
+      const rows = ['Mã HĐ,Mã NCC,Tên nhà cung cấp,Giá trị HĐ gốc,Điều chỉnh phụ lục,Giá trị HĐ hiện hành,Tạm ứng đã chi,Thanh toán đã chi,Chi chưa gắn ĐNTT,Tổng giải ngân,ĐNTT còn chờ chi,Còn lại chưa cam kết,Ngày hết hạn,Link thư mục']; state.contracts.forEach(c => { const effective = effectiveContractValue(c); const adjustment = effective - (Number(c.totalValue) || 0); const paid = paidForContract(c.id); const pending = pendingDnttForContract(c.id); rows.push([c.id, c.maNCC, `"${c.vendorName}"`, c.totalValue, adjustment, effective, paidForContractRequestType(c.id, 'TAM_UNG'), paidForContractRequestType(c.id, 'THANH_TOAN'), paidForContractUnlinked(c.id), paid, pending, Math.max(0, effective - paid - pending), c.endDate, `"${c.folderUrl || ''}"`].join(',')); });
       downloadFile('BangKe_HopDong.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
       toast('Đã xuất BangKe_HopDong.csv', 'success');
     });
