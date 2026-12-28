@@ -1,41 +1,28 @@
 {
   "schemaVersion": 2,
-  "runAt": "2026-12-28T00:39:51.058Z",
+  "runAt": "2026-12-28T13:55:22.502Z",
   "timezone": "UTC (07:00 Asia/Ho_Chi_Minh theo lịch GitHub Actions)",
-  "status": "warning",
+  "status": "ok",
   "baseline": false,
   "monitorMode": "public-web-discovery",
   "confidence": "limited",
-  "summary": "Có thay đổi nội dung hoặc kết quả tìm kiếm mới cần xác minh văn bản gốc.",
+  "summary": "Không phát hiện khác biệt trong các nguồn và truy vấn công khai đã kiểm tra. Đây không phải xác nhận đầy đủ về tình trạng hiệu lực hoặc tính tuân thủ.",
   "coverage": {
     "sourcesConfigured": 3,
-    "queriesConfigured": 12,
-    "successfulChecks": 13,
+    "queriesConfigured": 13,
+    "successfulChecks": 14,
     "failedChecks": 0,
     "officialApiConnected": false,
     "officialApiNote": "Chưa có thông tin cấp quyền/đầu mối NDXP hoặc API credentials để kết nối trực tiếp CSDLQGPL. Bing RSS chỉ là lớp phát hiện công khai dự phòng."
   },
   "counts": {
     "monitoredSources": 3,
-    "successfulChecks": 13,
+    "successfulChecks": 14,
     "failedChecks": 0,
-    "alerts": 1,
+    "alerts": 0,
     "newSearchResults": 0
   },
-  "alerts": [
-    {
-      "type": "source_content_changed",
-      "severity": "warning",
-      "sourceId": "tt-89-2026",
-      "toolIds": [
-        "tncn-tax-return",
-        "tax-return-summary"
-      ],
-      "title": "Nội dung trang nguồn đã thay đổi",
-      "detail": "Phát hiện khác biệt kỹ thuật so với lần trước. Đây có thể là thay đổi trình bày hoặc nội dung; cần mở văn bản gốc để xác minh hiệu lực và tác động.",
-      "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
-    }
-  ],
+  "alerts": [],
   "sources": [
     {
       "id": "tt-89-2026",
@@ -45,9 +32,9 @@
         "tax-return-summary"
       ],
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
-      "status": "content_changed",
-      "checkedAt": "2026-12-28T00:39:51.058Z",
-      "hash": "28d617bd4cfb2ab6f82eef50a3c2c2afcdbe629d01cc9790a9f08b7934a4f62a"
+      "status": "content_unchanged",
+      "checkedAt": "2026-12-28T13:55:22.502Z",
+      "hash": "72b53370ddb11951a0676756f037344affa3cdc1e7b366b0897bbd9362b961b9"
     },
     {
       "id": "nd-398-2026",
@@ -57,7 +44,7 @@
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
       "status": "discovery_only",
-      "checkedAt": "2026-12-28T00:39:51.058Z",
+      "checkedAt": "2026-12-28T13:55:22.502Z",
       "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     },
     {
@@ -68,7 +55,7 @@
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
       "status": "discovery_only",
-      "checkedAt": "2026-12-28T00:39:51.058Z",
+      "checkedAt": "2026-12-28T13:55:22.502Z",
       "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     }
   ],
