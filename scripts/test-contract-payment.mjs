@@ -34,16 +34,18 @@ const seed = {
 };
 const page = await browser.newPage({ acceptDownloads: true });
 const errors = [];
-page.on("pageerror", e => errors.push(e.message));
+page.on("pageerror", e => { errors.push(e.message); console.error("BROWSER PAGEERROR:", e.message); });
+page.on("console", msg => { if (msg.type() === "error") console.error("BROWSER CONSOLE:", msg.text()); });
 try {
   const response = await page.goto("http://127.0.0.1:4174/tools/theo-doi-chung-tu/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.equal(response?.status(), 200, "tool page should load");
   await page.evaluate(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), { key, seed });
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForFunction(k => {
-    const state = JSON.parse(localStorage.getItem(k) || "{}");
-    return Array.isArray(state.suppliers) && state.suppliers.length === 1 && Array.isArray(state.invoices) && state.invoices.length === 1;
-  }, key, { timeout: 15000 });
+  await page.waitForTimeout(1500);
+  const migrated = await page.evaluate(k => JSON.parse(localStorage.getItem(k) || "{}"), key);
+  console.log("DEBUG INITIAL STATE:", JSON.stringify({ suppliers: migrated.suppliers?.length, invoices: migrated.invoices?.length, contracts: migrated.contracts?.length, docs: migrated.contracts?.[0]?.docs?.length, errors }));
+  assert.ok(Array.isArray(migrated.suppliers) && migrated.suppliers.length === 1, "legacy contract should migrate one supplier");
+  assert.ok(Array.isArray(migrated.invoices) && migrated.invoices.length === 1, "legacy invoice should migrate to invoice register");
 
   await page.locator('[data-tab="invoices"]').click();
   assert.equal(await page.locator("#invoiceTableBody tr").count(), 1, "legacy invoice should migrate to invoice register");
