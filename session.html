@@ -32,12 +32,19 @@ html.dark{color-scheme:dark;--bg:#242522;--panel:#2D2E2A;--panel2:#34352F;--text
 .mascot-slot{height:48px;min-width:0;position:relative;margin-bottom:5px}
 @media(max-width:680px){.sidebar{width:248px;flex-basis:248px}.topbar{height:58px;flex-basis:58px;padding:0 12px;gap:9px}.tool-name{font-size:12px}}
 
+
+/* GitHub Invertocat is used only as a direct link to the GitHub repository. */
+.brand.github-mark-link{width:38px;height:38px;flex:0 0 38px;background:transparent;color:var(--text);border-radius:8px}
+.brand.github-mark-link svg{display:block;width:27px;height:27px;fill:currentColor}
+.brand.github-mark-link:hover,.back-home:hover{background:var(--panel2)}
+.back-home{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:auto;border-radius:7px;color:var(--muted);text-decoration:none}
+.back-home svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside id="sidebar" class="sidebar">
- <div class="side-head"><a class="brand" href="./index.html" aria-label="Về Sảnh chờ FinHub"><span class="brand-mark">F</span><span>FinHub</span></a></div>
+ <div class="side-head"><a class="brand github-mark-link" href="https://github.com/thachle792003/thu-vien-ke-toan" target="_blank" rel="noopener noreferrer" aria-label="Mở repository FinHub trên GitHub" title="Mở FinHub trên GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a class="back-home" href="./index.html" aria-label="Về Sảnh chờ FinHub" title="Về Sảnh chờ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6M9 12h12"/></svg></a></div>
  <nav class="nav" aria-label="Điều hướng chính">
   <a class="nav-link" href="./index.html" title="Sảnh chờ"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Sảnh chờ</span></a>
   <a class="nav-link active" href="./index.html?view=all" title="Thư viện công cụ"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/></svg><span>Thư viện công cụ</span></a>
