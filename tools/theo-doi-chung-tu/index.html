@@ -12,6 +12,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="./company-workspace.js"></script>
   <style>
     body {
       font-family: 'Be Vietnam Pro', Arial, 'Segoe UI', sans-serif;
@@ -71,6 +72,16 @@
           <span class="hidden sm:inline">Thêm hợp đồng</span>
         </button>
       </div>
+    </div>
+
+    <div id="companyWorkspaceBar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2 flex flex-wrap items-center gap-2">
+      <label for="companyWorkspaceSelect" class="text-[11px] font-semibold text-slate-600">Công ty:</label>
+      <select id="companyWorkspaceSelect" class="min-w-0 flex-1 sm:flex-none sm:w-64 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800">
+        <option value="">— Đang tải danh sách —</option>
+      </select>
+      <button id="btnAddCompany" type="button" class="rounded-lg bg-blue-600 px-3 py-2 text-[11px] font-semibold text-white hover:bg-blue-700">+ Thêm công ty</button>
+      <button id="btnArchiveCompany" type="button" disabled class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-medium text-slate-600 disabled:opacity-40">Lưu trữ công ty</button>
+      <span id="companyWorkspaceStatus" class="w-full text-[10px] text-slate-500">Đang kiểm tra kết nối…</span>
     </div>
 
     <!-- Navigation -->
@@ -1109,6 +1120,7 @@
 
   <script>
     const STORAGE_KEY = 'finhub_ap_suite_clean_v2';
+    let activeStorageKey = STORAGE_KEY;
     const REQUIRED_DOCS = ['HOP_DONG', 'DNTT', 'NGHIEM_THU', 'HOA_DON', 'UNC'];
     const DOC_LABELS = {
       HOP_DONG: 'Hợp đồng / Phụ lục',
@@ -1141,9 +1153,9 @@
       };
     }
 
-    function loadState() {
+    function loadState(storageKey = activeStorageKey) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(storageKey);
         if (raw) {
           const p = JSON.parse(raw);
           if (p && Array.isArray(p.contracts) && Array.isArray(p.dntts) && Array.isArray(p.payments)) {
@@ -1181,7 +1193,8 @@
       } catch (e) { return 0; }
     }
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(activeStorageKey, JSON.stringify(state)); } catch (e) {}
+      if (window.FinHubCompanyWorkspace) window.FinHubCompanyWorkspace.scheduleSave();
     }
 
     let state = loadState();
@@ -3382,6 +3395,18 @@ totalValue: b.totalValue || 0,
       const tokInp = document.getElementById('gasTokenInput');
       if (tokInp) tokInp.value = getGasToken();
       renderAll();
+      if (window.FinHubCompanyWorkspace) {
+        window.FinHubCompanyWorkspace.init({
+          getState: () => state,
+          setState: value => { state = value; },
+          saveLocal: () => saveState(),
+          loadLocal: key => loadState(key),
+          setStorageKey: key => { activeStorageKey = key; },
+          emptyState: () => emptyState(),
+          render: () => renderAll(),
+          setSheetId: id => { setSavedSheetId(id); applySheetUi(true); renderWorkflowProgress(); }
+        });
+      }
     });
   </script>
 </body>
