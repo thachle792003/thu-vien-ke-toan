@@ -226,7 +226,9 @@ try {
   assert.match(detailText, /Tạm ứng đã chi/, "contract detail should show advance paid separately");
   assert.match(detailText, /Thanh toán đã chi/, "contract detail should show settlement paid separately");
   assert.match(detailText, /ĐNTT còn chờ chi/, "contract detail should show pending DNTT balance");
+  assert.match(detailText, /1\.300\.000/, "pending balance should include OCR DNTT and unpaid advance remainder");
   assert.match(detailText, /Còn lại chưa cam kết/, "contract detail should show uncommitted contract balance");
+  assert.match(detailText, /7\.700\.000/, "uncommitted contract balance should subtract paid and pending commitments");
 
   await page.locator('[data-tab="finhub"]').click();
   const [download] = await Promise.all([
