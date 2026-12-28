@@ -79,9 +79,10 @@ assert.ok(db.has(company.spreadsheetId),"a dedicated spreadsheet should be creat
 let list=post({action:"COMPANY_LIST",code});
 assert.equal(list.companies.length,1);
 assert.equal(list.companies[0].companyId,company.companyId);
-const workspace={suppliers:[{id:"SUP-1",name:"Nhà cung cấp A"}],contracts:[{id:"HD-01",totalValue:125000}],dntts:[],payments:[],auditLog:[{action:"Tạo hợp đồng"}]};
+const workspace={suppliers:[{id:"SUP-1",name:"Nhà cung cấp A"}],contracts:[{id:"HD-01",totalValue:125000}],dntts:[],payments:[],auditLog:[{action:"Tạo hợp đồng"}],longText:"x".repeat(45000)};
 const saved=post({action:"WORKSPACE_SAVE",code,companyId:company.companyId,workspace});
 assert.equal(saved.ok,true,"workspace should save");
+assert.equal(saved.chunks,2,"large workspace should be split into multiple safe cell chunks");
 const loaded=post({action:"WORKSPACE_LOAD",code,companyId:company.companyId});
 assert.equal(JSON.stringify(loaded.workspace),JSON.stringify(workspace),"workspace should round-trip without changes");
 const registry=db.get(props.get("SHEET_ID")).getSheetByName("Danh mục công ty");
