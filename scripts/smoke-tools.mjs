@@ -313,6 +313,13 @@ try {
         execFileSync("unzip", ["-t", filePath], { stdio: "pipe" });
       }
 
+      if (tool.id === "pos-3way-reconciliation") {
+        await page.locator("#btnRunSelfTest").click();
+        await page.waitForFunction(() => !document.querySelector("#selfTestBanner")?.classList.contains("hidden"), { timeout: 5000 });
+        const selfTestMessage = await page.locator("#selfTestMsg").innerText();
+        if (!selfTestMessage.includes("thành công 100%")) throw new Error("POS reconciliation self-test did not report success: " + selfTestMessage);
+      }
+
       const sampleLinks = await page.locator('a[download][href^="../../resources/"]').evaluateAll(as =>
         as.map(a => a.getAttribute("href"))
       );
