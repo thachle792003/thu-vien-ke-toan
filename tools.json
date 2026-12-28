@@ -468,14 +468,5 @@
       "Lưu trữ hồ sơ",
       "Dữ liệu cá nhân"
     ]
-  },
-  {
-    "name": "Company Workspace",
-    "group": "Chung",
-    "version": "",
-    "ext": ".js",
-    "filename": "company-workspace.js",
-    "path": "./tools/theo-doi-chung-tu/company-workspace.js",
-    "id": "company-workspace"
   }
 ]
