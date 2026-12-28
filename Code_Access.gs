@@ -166,7 +166,7 @@ function login_(users, logs, code) {
 
 function toolOpen_(users, logs, code, toolId) {
   const user = findUser_(users, code);
-  const tool = safeText_(toolId || 'Không rõ công cụ', 180);
+  const tool = safeText_(arguments.length > 3 && arguments[3] ? arguments[3] : (toolId || 'Không rõ công cụ'), 180);
   if (!user || user.status !== 'Hoạt động') {
     logAccess_(logs, normalizeCode_(code), user ? user.name : '', 'Mở công cụ: ' + tool, 'Bị chặn');
     return { ok: true, allowed: false, message: 'Tài khoản không còn quyền truy cập.' };
