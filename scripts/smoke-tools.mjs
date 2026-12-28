@@ -96,6 +96,7 @@ try {
     if (await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed"))) throw new Error("Mascot paw restore failed");
     await home.locator("#fhAccessAdminBtn").click();
     if (!(await home.locator(".fh-admin-box").count())) throw new Error("Administrator access modal did not open");
+    await home.waitForFunction(() => document.querySelector("#fhAdminContent")?.innerText.includes("FinHub CI"), { timeout: 10000 });
     if (!(await home.locator(".fh-admin-table tbody tr").count())) throw new Error("Admin user/log tables are empty in test fixture");
     await home.locator("#fhNewName").fill("Người dùng kiểm thử");
     await home.locator("#fhAddUser").click();
