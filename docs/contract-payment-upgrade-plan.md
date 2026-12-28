@@ -24,6 +24,12 @@
 7. Theo dõi riêng tiền tạm ứng thực tế, tiền thanh toán thực tế, DNTT chờ xử lý và số dư hợp đồng. Có thể tạm ứng một phần rồi thanh toán phần còn lại hoặc theo nhiều lần.
 8. Báo cáo danh sách nhà cung cấp, hợp đồng, DNTT, lịch sử thanh toán, số dư và tình trạng hồ sơ.
 
+- Đã bổ sung phụ lục hợp đồng theo dạng append-only: số phụ lục, nội dung, ngày ký, ngày hiệu lực, mức điều chỉnh tăng/giảm, trạng thái hiệu lực và liên kết file.
+- Giá trị hợp đồng gốc `totalValue` được giữ nguyên; giá trị hiện hành được tính bằng giá trị gốc cộng các điều chỉnh của phụ lục đã có hiệu lực. Phụ lục chưa có hiệu lực không ảnh hưởng giá trị hiện hành.
+- Kiểm tra trùng số phụ lục trong cùng hợp đồng; chặn điều chỉnh khiến giá trị hợp đồng âm; phụ lục đánh dấu đã có hiệu lực bắt buộc có ngày hiệu lực.
+- Đã đưa giá trị hiện hành vào kiểm tra vượt ngân sách, tổng quan, chi tiết và bảng kê xuất; CSV phân biệt giá trị gốc, điều chỉnh và giá trị hiện hành.
+- Phụ lục được lưu cục bộ và ghi nhật ký thao tác; chưa gửi qua endpoint Google Sheets cũ vì endpoint `no-cors` không xác nhận được kết quả ghi.
+
 ## Phạm vi giao diện
 - Tổng quan
 - Nhà cung cấp
