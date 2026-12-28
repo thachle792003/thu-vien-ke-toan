@@ -2396,12 +2396,6 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       const expDntt = e.target.closest('[data-export-dntt-slip]');
       if (expDntt) { exportDnttSlipHtml(expDntt.dataset.exportDnttSlip); return; }
 
-      const appPay = e.target.closest('[data-approve-pay]');
-      if (appPay) {
-        toast('Khoản chi đã được ghi nhận khi tạo giao dịch thanh toán. Không sử dụng chức năng tự duyệt bằng cách đổi vai trò.', 'info');
-        return;
-      }
-
       const prevBtn = e.target.closest('[data-preview-key]');
       if (prevBtn) {
         const info = hoverDataMap.get(prevBtn.dataset.previewKey);
