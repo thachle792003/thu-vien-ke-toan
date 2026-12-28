@@ -92,6 +92,12 @@ Chỉ đề xuất hợp nhất sau khi các kiểm thử dữ liệu, nghiệp 
 - Danh mục hóa đơn hiển thị nhà cung cấp/MST, hợp đồng, ký hiệu, số hóa đơn, ngày, giá trị và liên kết hồ sơ.
 - Bổ sung trường ký hiệu hóa đơn; kiểm tra trùng theo MST + số hóa đơn + ký hiệu, đồng thời coi dữ liệu lịch sử thiếu ký hiệu là trường hợp cần chặn trùng thận trọng.
 - Dòng chi tiết DNTT tự liên kết `invoiceId` khi số hóa đơn khớp duy nhất trong cùng hợp đồng; vẫn giữ `invoiceNo` để đọc dữ liệu cũ.
+- Các luồng OCR lưu hóa đơn vào danh mục hóa đơn độc lập; OCR tạo DNTT từ hóa đơn cũng tạo hồ sơ hóa đơn và liên kết `invoiceId` vào dòng DNTT.
+- OCR ghi nhận thanh toán chỉ chấp nhận loại UNC/Phiếu chi, có số tham chiếu, số tiền dương và bằng chứng dạng ảnh hoặc link; chặn trùng số UNC trong cùng hợp đồng.
+- Bảng tổng hợp hợp đồng tách riêng tạm ứng đã chi, thanh toán đã chi, tổng giải ngân, khoản chưa gắn DNTT, ĐNTT còn chờ chi và phần giá trị hợp đồng chưa cam kết.
+- Số dư hợp đồng chưa cam kết được tính sau khi trừ giải ngân thực tế và phần DNTT chưa chi; DNTT trả thiếu chứng từ vẫn được tính là cam kết đang chờ.
+- Chỉ phụ lục đã đến ngày hiệu lực mới điều chỉnh giá trị hợp đồng hiện hành; phụ lục tương lai vẫn được lưu trong lịch sử nhưng chưa làm tăng/giảm giá trị hiện hành.
+- Bảng kê CSV hợp đồng và thanh toán có các cột phân tách tạm ứng/thanh toán và số dư cam kết.
 - Bổ sung kiểm soát khi ghi nhận thanh toán: bắt buộc số UNC/phiếu chi và bằng chứng dạng link hoặc ảnh; chặn trùng số tham chiếu trong cùng hợp đồng. DNTT chỉ chuyển đã thanh toán khi tổng giao dịch thanh toán thực tế đủ số tiền DNTT.
 - Sửa tính tổng DNTT từ các dòng chi tiết để cảnh báo vượt giá trị hợp đồng hoạt động đúng với giao diện mới.
 - Chuẩn hóa bước nhập các trường tiền VND thành số nguyên 1 đồng; tránh lỗi trình duyệt từ chối số tiền hợp lệ do kết hợp `min=1` và `step=1000`.
