@@ -92,6 +92,33 @@ body::before{display:none}
 @media(max-width:680px){.sidebar{position:fixed;z-index:80;left:0;top:0;bottom:0;height:100dvh;min-height:0;width:248px;flex-basis:248px;transform:translateX(-100%);transition:transform .2s}.sidebar.mobile-open{transform:translateX(0)}.sidebar .side-head .icon-btn{display:grid}.lobby-page{padding:28px 20px 40px}.lobby-head h1{font-size:20px}.lobby-rates{gap:12px;padding:14px 0}.rate-item{font-size:12px;flex-wrap:wrap}.rate-item small{display:none}.lobby-columns{grid-template-columns:1fr;gap:28px}.daily-tip{margin-bottom:25px}.note-delete{opacity:1}.library-page .topbar{padding:0 14px}.library-page .search{width:min(48vw,250px)}.sidebar .side-foot{margin-top:auto}.sidebar.collapsed{width:76px;flex-basis:76px}}
 @media(max-width:480px){.lobby-page{padding:23px 16px}.lobby-head{padding-bottom:22px}.period-clock{font-size:11px}.lobby-rates{grid-template-columns:1fr 1fr}.rate-item{gap:6px}.lobby-columns{gap:22px}}
 
+
+/* FinHub unified shell: shared geometry and controls across lobby/library/session */
+.sidebar{width:220px!important;flex:0 0 220px!important}
+.sidebar.collapsed{width:76px!important;flex-basis:76px!important}
+.side-head{height:64px!important;min-height:64px!important}
+.nav{padding:14px 10px!important;gap:4px!important}
+.nav-btn{height:40px!important;border-radius:7px!important;font-size:12px!important;gap:12px!important}
+.library-page .topbar{height:64px;min-height:64px;display:flex;align-items:center;gap:12px;padding:0 24px}
+.library-page .crumb{font-size:14px;font-weight:650;flex:1;min-width:0}
+.library-page .top-actions{flex:0 1 auto}
+.library-page .search{width:min(360px,34vw)}
+.library-toolbar{align-items:center;flex-wrap:wrap}
+.legal-review{max-width:min(100%,560px)}
+@media(max-width:680px){
+ .sidebar{width:248px!important;flex-basis:248px!important}
+ .sidebar.collapsed{width:76px!important;flex-basis:76px!important}
+ .library-page .topbar{height:58px;min-height:58px;padding:0 12px;gap:9px}
+ .library-page .mobile-menu-btn{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border:1px solid var(--line);border-radius:7px}
+ .library-page .crumb{font-size:13px}
+ .library-page .top-actions{min-width:0}
+ .library-page .search{width:min(48vw,250px)}
+ .library-toolbar{align-items:stretch;gap:9px}
+ .library-count{min-height:30px}
+ .legal-review{width:100%;max-width:none;margin-left:0}
+ .legal-review>summary{align-items:center;flex-direction:row;justify-content:space-between;gap:8px}
+}
+
 </style>
 
 </head>
@@ -138,7 +165,7 @@ body::before{display:none}
   </main>
   <section id="libraryPage" class="library-page hidden"><main class="main">
     <header class="topbar">
-      <div class="crumb" id="pageTitle">Thư viện công cụ</div>
+      <button id="libraryMobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Mở thanh điều hướng">☰</button><div class="crumb" id="pageTitle">Thư viện công cụ</div>
       <div class="top-actions">
         <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" placeholder="Tìm công cụ..."></div>
 
@@ -254,7 +281,7 @@ function switchView(view){
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 document.getElementById('lobbyHome').onclick=()=>switchView('lobby');
 document.getElementById('favoritesViewBtn').onclick=()=>{activeView=activeView==='favorites'?'all':'favorites';document.getElementById('favoritesViewBtn').textContent=activeView==='favorites'?'Xem tất cả công cụ':'Xem công cụ đã ghim';render()};
-document.getElementById('mobileMenuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');
+document.getElementById('mobileMenuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');document.getElementById('libraryMobileMenuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');
 document.getElementById('settingsQuickBtn').onclick=()=>location.href='./settings.html';
 document.getElementById('exportSettingsMenuBtn').onclick=()=>{document.getElementById('avatarMenu').classList.add('hidden');document.getElementById('exportSettingsBtn').click()};
 document.getElementById('importSettingsMenuBtn').onclick=()=>{document.getElementById('avatarMenu').classList.add('hidden');document.getElementById('importSettingsBtn').click()};
