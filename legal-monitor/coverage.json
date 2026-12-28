@@ -211,6 +211,20 @@
         "Bảo vệ dữ liệu cá nhân"
       ],
       "reviewRequired": true
+    },
+    {
+      "id": "theo-doi-chung-tu",
+      "name": "Theo dõi hợp đồng, chứng từ & thanh toán",
+      "level": "potential",
+      "status": "Có xử lý hợp đồng, hồ sơ thanh toán, dữ liệu nhà cung cấp và chứng từ scan; cần rà soát lưu trữ, bảo vệ dữ liệu và kiểm soát phê duyệt.",
+      "references": [],
+      "topics": [
+        "Hợp đồng",
+        "Chứng từ thanh toán",
+        "Lưu trữ hồ sơ",
+        "Dữ liệu cá nhân"
+      ],
+      "reviewRequired": true
     }
   ]
 }
