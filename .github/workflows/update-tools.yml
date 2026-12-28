@@ -46,7 +46,8 @@ jobs:
                       # Catalog tools must live in their own folder; ignore orphan files at tools/ root.
                       if root == tools_dir:
                           continue
-                      if fname.lower() in ("readme.md", "readme.txt", ".gitkeep"):
+                      # Only index.html is a launchable tool entry point; never catalog assets or helper files.
+                      if fname.lower() != "index.html":
                           continue
                       rel_path = os.path.join(root, fname).replace("\\", "/")
                       public_path = "./" + rel_path
