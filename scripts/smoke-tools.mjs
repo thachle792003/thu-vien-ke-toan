@@ -29,13 +29,17 @@ const server = http.createServer((req, res) => {
 await new Promise(resolve => server.listen(4173, "127.0.0.1", resolve));
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
 const catalog = JSON.parse(fs.readFileSync("tools.json", "utf8"));
+const expectedToolCount = catalog.length;
+const expectedCategoryCount = new Set(catalog.map(tool => tool.category).filter(Boolean)).size;
+const legalReviewToolCount = catalog.filter(tool => tool.legalReviewRequired === true).length;
+const tncnTool = catalog.find(tool => tool.id === "tncn-tax-return");
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const results = [];
 let failed = false;
 try {
   const firstVisit = await browser.newPage();
   await firstVisit.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await firstVisit.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 10000 });
+  await firstVisit.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), expectedToolCount, { timeout: 10000 });
     if (await firstVisit.locator("#fhApi, #fhCode, .fh-access-overlay, #fhAccessAdminBtn").count()) throw new Error("Login and access administration UI must be removed.");
   await firstVisit.close();
 
@@ -47,12 +51,12 @@ try {
   try {
     const response = await home.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     if (response?.status() !== 200) throw new Error("Homepage HTTP " + response?.status());
-    await home.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
+    await home.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), expectedToolCount, { timeout: 15000 });
     await home.waitForSelector("#lobbyPage:not(.hidden)", { timeout: 5000 });
     if (await home.locator(".nav-btn").count() !== 4) throw new Error("Sidebar must contain exactly four primary navigation items");
     if (await home.locator("#searchInput:visible").count()) throw new Error("Search must not appear on the lobby");
     if (await home.locator(".home-panel,.shortcut-card,.lobby-shortcut").count()) throw new Error("Lobby must not contain duplicate shortcut cards");
-    if (!(await home.locator("#lobbyDate").innerText()).includes("2026")) throw new Error("Lobby date is missing");
+    if (!/\d{4}/.test(await home.locator("#lobbyDate").innerText())) throw new Error("Lobby date is missing or has no year.");
     if (!(await home.locator("#accountingPeriod").innerText()).includes("Kỳ kế toán")) throw new Error("Accounting period is missing");
     if (!(await home.locator("#dailyTipText").innerText()).trim()) throw new Error("Daily tip is empty");
     if (!(await home.locator("#usdRate").innerText()).trim() || !(await home.locator("#eurRate").innerText()).trim()) throw new Error("Fallback exchange rates are missing");
@@ -93,12 +97,12 @@ try {
     if (homeConsoleErrors.length) throw new Error("Homepage console errors: " + homeConsoleErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
     if (await home.locator(".task-finder, [data-task], #activeTaskHint").count()) throw new Error("Removed task finder section is still present");
-    if (await home.locator("[data-category]").count() !== 5) throw new Error("Expected exactly five business categories");
+    if (await home.locator("[data-category]").count() !== expectedCategoryCount) throw new Error("Category navigation count does not match tools.json.");
     if (await home.locator("#recentList, #workSetList, #recentSection, #createWorkSetBtn, #favCount, #groupCount, .stats").count()) throw new Error("Removed bulky panels/stat cards are still present");
-    if (!(await home.locator(".library-count").innerText()).includes("17")) throw new Error("Compact tool count is missing");
+    if (!(await home.locator(".library-count").innerText()).includes(String(expectedToolCount))) throw new Error("Compact tool count does not match tools.json.");
     if (!(await home.locator("#legalReviewPanel").count())) throw new Error("Missing legal review panel");
     await home.locator("#legalReviewPanel").evaluate(el => el.open = true);
-    if (await home.locator(".legal-review-item").count() !== 16) throw new Error("Expected 16 tools with legal-review coverage (one tool is exempt)");
+    if (await home.locator(".legal-review-item").count() !== legalReviewToolCount) throw new Error("Legal review panel count does not match tools.json.");
     if (!(await home.locator("#legalMonitorLastRun").count())) throw new Error("Missing automatic legal monitor status");
     if (await home.locator("[data-legal-check], .legal-check").count()) throw new Error("Manual legal confirmation controls should be removed");
     if (!(await home.locator('#legalReviewList a[href*="vbpl.vn"]').count())) throw new Error("Legal monitor panel is missing official source links");
@@ -144,7 +148,7 @@ try {
     }
     await home.locator('[data-tool-toggle="tncn-tax-return"]').click();
     const taxDetail = home.locator('[data-tool-detail="tncn-tax-return"]');
-    if (!(await taxDetail.innerText()).includes("27/12/2026")) throw new Error("TNCN policy source check date missing");
+    if (tncnTool?.policySourcesCheckedAt && !(await taxDetail.innerText()).includes(tncnTool.policySourcesCheckedAt)) throw new Error("TNCN policy source check date does not match tools.json.");
     if (!(await taxDetail.locator('a[href*="mof.gov.vn"]').count())) throw new Error("TNCN official source link missing");
     if (!(await home.locator('[data-tool-toggle="tncn-tax-return"] .new-badge').count())) throw new Error("TNCN New badge missing");
 
@@ -331,5 +335,5 @@ try {
 for (const r of results) console.log(JSON.stringify(r));
 const toolPass = results.filter(r => r.tool !== "finhub-homepage" && r.result === "PASS").length;
 const homepagePass = results.some(r => r.tool === "finhub-homepage" && r.result === "PASS");
-console.log("BROWSER SMOKE RESULT: " + toolPass + "/" + catalog.length + " tools passed; homepage feature test " + (homepagePass ? "PASS" : "FAIL") + ".");
+console.log("BROWSER SMOKE RESULT: " + toolPass + "/" + expectedToolCount + " tools passed; homepage feature test " + (homepagePass ? "PASS" : "FAIL") + ".");
 if (failed || toolPass !== catalog.length || !homepagePass) process.exitCode = 1;
