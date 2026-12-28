@@ -2,8 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hệ thống Quản lý Hợp đồng, Thanh toán &amp; OCR — Newtown Diamond</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Quản lý Hợp đồng &amp; Thanh toán</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -11,7 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-family: 'Be Vietnam Pro', Arial, 'Segoe UI', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
     }
@@ -57,7 +57,7 @@
           <i data-lucide="layers" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-semibold text-slate-900 truncate">Quản lý Hợp đồng &amp; Thanh toán — Newtown Diamond</h1>
+          <h1 class="text-sm sm:text-base font-semibold text-slate-900 truncate">Quản lý Hợp đồng &amp; Thanh toán</h1>
           <p class="text-[11px] sm:text-xs text-slate-500 truncate">Hợp đồng · Đề nghị thanh toán · Thanh toán &amp; OCR Bản scan</p>
         </div>
       </div>
@@ -592,7 +592,7 @@
           <span class="font-mono text-emerald-700">Mã Sheet: <span id="sheetIdDisplay">Chưa liên kết</span></span>
         </div>
         <div class="relative w-full" style="height: 680px;">
-          <iframe id="embeddedSheetFrame" src="about:blank" class="w-full h-full border-0" title="Bảng kê Google Sheets Newtown Diamond" loading="lazy"></iframe>
+          <iframe id="embeddedSheetFrame" src="about:blank" class="w-full h-full border-0" title="Bảng kê Google Sheets" loading="lazy"></iframe>
         </div>
       </div>
     </section>
@@ -2076,7 +2076,7 @@
     function buildStandaloneLedgerHtml(title, subtitle, bodyHtml) {
       return `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <style>
-body{font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:24px;line-height:1.45}
+body{font-family:'Be Vietnam Pro',Arial,'Segoe UI',sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:24px;line-height:1.45}
 .wrap{max-width:1200px;margin:0 auto}
 .top{background:#0f172a;color:#fff;padding:18px 22px;border-radius:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
 .top h1{margin:0;font-size:17px}.top p{margin:4px 0 0;font-size:12px;color:#cbd5e1}
@@ -2126,7 +2126,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
           <table><thead><tr><th>Loại chứng từ</th><th>Số CT</th><th>Ngày</th><th class="num">Số tiền</th><th>Ghi chú</th><th>Ảnh scan / Link</th></tr></thead><tbody>${rows}</tbody></table>
         </div>`;
       }).join('');
-      const name = onlyId ? `BangKe_HopDong_${onlyId}.html` : 'BangKe_HopDong_ChungTu_NewtownDiamond.html';
+      const name = onlyId ? `BangKe_HopDong_${onlyId}.html` : 'BangKe_HopDong_ChungTu.html';
       downloadFile(name, buildStandaloneLedgerHtml('BẢNG KÊ HỢP ĐỒNG & CHỨNG TỪ KÈM ẢNH SCAN', 'Di chuột vào ô Note ảnh để xem bản scan trực tiếp hoặc bấm Link CT để mở file gốc.', body), 'text/html;charset=utf-8');
       addLog(onlyId || 'ALL', 'Xuất Bảng kê HĐ', `Xuất file ${name}`);
       toast(`Đã xuất ${name}!`, 'success');
@@ -2171,7 +2171,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         ${d.previewDataUrl ? `<div style="margin-top:12px"><span class="note-hover">📎 Di chuột xem ảnh đính kèm<span class="hover-card"><img src="${d.previewDataUrl}"></span></span></div>` : ''}
         ${d.url ? `<p><a class="link" href="${safeUrl(d.url)}" target="_blank">Mở link hồ sơ ĐNTT</a></p>` : ''}
       </div>`;
-      downloadFile(`Phieu_DNTT_${d.id}.html`, buildStandaloneLedgerHtml(`PHIẾU ĐNTT ${d.id}`, 'Newtown Diamond — Phòng Kế toán', body), 'text/html;charset=utf-8');
+      downloadFile(`Phieu_DNTT_${d.id}.html`, buildStandaloneLedgerHtml(`PHIẾU ĐNTT ${d.id}`, 'Quản lý Hợp đồng & Thanh toán', body), 'text/html;charset=utf-8');
       toast(`Đã xuất Phieu_DNTT_${d.id}.html!`, 'success');
     }
 
