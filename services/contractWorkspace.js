@@ -117,7 +117,7 @@
       return true;
     }
     const id = activeId, seq = sequence, snapshot = clone(cfg.getState());
-    inFlight = request('WORKSPACE_SAVE', { companyId: id, workspace: snapshot }).then(result => {
+    inFlight = request('WORKSPACE_SAVE', { companyId: id, workspace: snapshot, expectedRevision: localStorage.getItem(revisionKey(id)) || '' }).then(result => {
       localStorage.setItem(revisionKey(id), result.revision || '');
       if (seq === sequence) localStorage.removeItem(dirtyKey(id));
       setStatus('Đã đồng bộ Google Sheet · ' + (result.savedAt || 'vừa xong'), 'success');
