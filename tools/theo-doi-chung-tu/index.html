@@ -3295,13 +3295,16 @@ totalValue: b.totalValue || 0,
         return;
       }
       setGasUrl(url);
+      setGasToken(document.getElementById('gasTokenInput').value.trim());
       updateGasBadge();
       const verified = await syncToSheets('PING', { note: 'Kiểm tra kết nối từ Finhub AP Suite' });
       if (!verified) toast('URL đã lưu nhưng kết nối chưa được xác minh. Kiểm tra quyền triển khai và phản hồi JSON của Apps Script.', 'warning');
     });
     document.getElementById('btnClearGasUrl').addEventListener('click', () => {
       setGasUrl('');
+      setGasToken('');
       document.getElementById('gasUrlInput').value = '';
+      document.getElementById('gasTokenInput').value = '';
       updateGasBadge();
       toast('Đã ngắt kết nối Google Sheets.', 'info');
     });
@@ -3374,10 +3377,6 @@ totalValue: b.totalValue || 0,
       applySheetUi(true);
       renderWorkflowProgress();
       toast('Đã xóa liên kết Sheet hiện tại. Bạn có thể dán link Sheet mới.', 'info');
-    });
-    document.getElementById('btnSaveGasUrl').addEventListener('click', () => {
-      const tok = document.getElementById('gasTokenInput').value.trim();
-      setGasToken(tok);
     });
     window.addEventListener('DOMContentLoaded', () => {
       const tokInp = document.getElementById('gasTokenInput');
