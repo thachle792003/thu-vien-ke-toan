@@ -54,7 +54,7 @@ const sandbox={
     create:name=>{const s=new Spreadsheet("SHEET-"+(++nextId),name);db.set(s.id,s);return s;},
     openById:id=>{const s=db.get(id);if(!s)throw new Error("Unknown spreadsheet "+id);return s;}
   },
-  Utilities:{getUuid:()=>("00000000-0000-0000-0000-"+String(++uuid).padStart(12,"0")),formatDate:(value)=>new Date(value).toISOString()},
+  Utilities:{getUuid:()=>String(++uuid).padStart(8,"0")+"-0000-0000-0000-000000000000",formatDate:(value)=>new Date(value).toISOString()},
   LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})},
   ContentService:{MimeType:{JSON:"JSON"},createTextOutput:content=>({content,setMimeType(){return this;}})},
   Session:{getScriptTimeZone:()=>"Asia/Ho_Chi_Minh"},
