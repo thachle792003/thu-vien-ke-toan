@@ -92,6 +92,10 @@ try {
     if (!(["Cần em giúp tính gì không ạ?","Hôm nay đối soát mượt mà nha!","Cẩn thận trùng số hóa đơn nhé!","Uống ngụm nước rồi làm tiếp nè~","Chúc bạn chốt sổ nhanh gọn!"].some(x => (mascotText || "").includes(x)))) throw new Error("Mascot click message missing");
     await home.locator("#finhub-mo .mo-close").click();
     if (!(await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed")))) throw new Error("Mascot collapse button failed");
+    await home.reload({ waitUntil: "domcontentloaded" });
+    await home.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated"), { timeout: 15000 });
+    await home.waitForSelector("#finhub-mo", { timeout: 5000 });
+    if (!(await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed")))) throw new Error("Mascot collapsed state did not persist in localStorage");
     await home.locator("#finhub-mo .mo-paw").click();
     if (await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed"))) throw new Error("Mascot paw restore failed");
     await home.locator("#fhAccessAdminBtn").click();
