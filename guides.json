@@ -699,6 +699,60 @@
           ]
         }
       ]
+    },
+    {
+      "id": "so-sanh-2-file",
+      "overview": "So sánh hai bộ dữ liệu có cấu trúc giống hoặc gần giống, xác định dòng thay đổi, thêm mới, bị xóa và tổng hợp chênh lệch theo từng cột.",
+      "sections": [
+        {
+          "title": "1. Nạp hai file nguồn",
+          "steps": [
+            "Chọn file A là bản trước và file B là bản sau; có thể kéo thả file vào từng vùng.",
+            "Hỗ trợ Excel (.xlsx, .xls), CSV, TSV và TXT; với workbook nhiều Sheet, chọn đúng Sheet cần đối chiếu.",
+            "Kiểm tra dòng tiêu đề. Dùng Tự dò nếu tiêu đề không nằm ở dòng đầu, sau đó xác nhận lại tên cột."
+          ],
+          "notes": [
+            "Công cụ làm việc trên dữ liệu trong trình duyệt; không ghi đè file nguồn.",
+            "Thư viện đọc Excel được tải từ CDN nên cần kết nối Internet khi mở công cụ."
+          ]
+        },
+        {
+          "title": "2. Thiết lập cách ghép và cột so sánh",
+          "steps": [
+            "Chọn Theo cột khóa để ghép các dòng theo mã định danh; có thể chọn một hoặc nhiều cột khóa. Chọn Theo thứ tự dòng nếu hai file đã cùng thứ tự.",
+            "Kiểm tra cảnh báo cột chỉ có ở A/B và cảnh báo khóa trùng trước khi chạy kết luận.",
+            "Chọn các cột cần so sánh hoặc dùng Chỉ cột số / Tất cả; các cột số được công cụ tự nhận diện ban đầu.",
+            "Thiết lập sai số tuyệt đối, sai số phần trăm và định dạng số Việt Nam/quốc tế nếu dữ liệu có dấu phân cách không rõ.",
+            "Bật các tùy chọn bỏ qua HOA/thường, khoảng trắng, dấu tiếng Việt hoặc coi ô trống là 0 khi phù hợp với quy tắc đối chiếu."
+          ],
+          "notes": [
+            "Không dùng chế độ theo thứ tự dòng nếu hai file đã bị sắp xếp khác nhau.",
+            "Nếu mã khóa bị trùng, cần kiểm tra dữ liệu nguồn và cách ghép trước khi chấp nhận kết quả.",
+            "Định dạng số tự nhận diện có thể mơ hồ với chuỗi số có một dấu phân cách; hãy chọn định dạng nguồn rõ ràng."
+          ]
+        },
+        {
+          "title": "3. Rà soát kết quả",
+          "steps": [
+            "Xem các chỉ tiêu tổng dòng, thay đổi giá trị, thêm mới ở B, bị xóa khỏi A và không thay đổi.",
+            "Dùng các bộ lọc Thay đổi, Thêm mới, Bị xóa, Không đổi hoặc tìm kiếm mã khóa/nội dung.",
+            "Bấm vào một dòng để xem chi tiết giá trị A, giá trị B và chênh lệch từng cột.",
+            "Mở Tóm tắt biến động tổng theo từng cột số để kiểm tra tổng A, tổng B và chênh lệch."
+          ]
+        },
+        {
+          "title": "4. Xuất và lưu kết quả",
+          "steps": [
+            "Bấm Xuất Excel 3 sheet để tạo báo cáo gồm Tổng quan, Chi tiết chênh lệch và Tất cả đối chiếu.",
+            "Bấm Xuất CSV để tải dữ liệu theo bộ lọc hiện tại.",
+            "Dùng Chép tóm tắt để sao chép nhanh các chỉ tiêu và chênh lệch tổng."
+          ],
+          "notes": [
+            "Kiểm tra lại tổng số dòng và tổng tiền trong file xuất so với hai file nguồn trước khi sử dụng làm bằng chứng hoặc báo cáo chính thức.",
+            "Dữ liệu không được lưu lâu dài trong FinHub; tải kết quả về máy trước khi làm mới, tải lại trang hoặc rời công cụ."
+          ]
+        }
+      ]
     }
   ]
 }
