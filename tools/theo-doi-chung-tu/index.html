@@ -85,6 +85,11 @@
           Nhà cung cấp
           <span id="badgeSuppliers" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-semibold">0</span>
         </button>
+        <button data-tab="invoices" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
+          <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+          Hóa đơn
+          <span id="badgeInvoices" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-semibold">0</span>
+        </button>
         <button data-tab="contracts" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
           <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
           1. Hợp đồng &amp; CT
@@ -211,6 +216,34 @@
           <tbody id="supplierTableBody" class="divide-y divide-slate-100"></tbody>
         </table>
         <div id="supplierEmpty" class="hidden p-8 text-center text-xs text-slate-500">Chưa có nhà cung cấp. Thêm nhà cung cấp hoặc tạo hợp đồng để khởi tạo hồ sơ NCC.</div>
+      </div>
+    </section>
+
+    <!-- TAB: INVOICE REGISTER -->
+    <section id="tab-invoices" class="tab-panel hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-900">Danh mục hóa đơn</h2>
+          <p class="text-xs text-slate-500 mt-1">Hóa đơn được quản lý theo nhà cung cấp và hợp đồng; kiểm tra trùng theo MST, ký hiệu và số hóa đơn.</p>
+        </div>
+        <div class="flex gap-2">
+          <input id="searchInvoice" type="search" placeholder="Tìm số HĐ, ký hiệu, MST, hợp đồng..." class="text-xs border border-slate-200 rounded-lg px-3 py-2 w-64">
+          <button data-goto="contracts" class="text-xs border border-slate-200 rounded-lg px-3 py-2">Mở hợp đồng để thêm hóa đơn</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left text-xs min-w-[900px]">
+          <thead class="bg-slate-50 text-slate-500"><tr>
+            <th class="px-4 py-3 font-medium">Nhà cung cấp / MST</th>
+            <th class="px-4 py-3 font-medium">Hợp đồng</th>
+            <th class="px-4 py-3 font-medium">Ký hiệu / Số hóa đơn</th>
+            <th class="px-4 py-3 font-medium">Ngày hóa đơn</th>
+            <th class="px-4 py-3 font-medium text-right">Giá trị</th>
+            <th class="px-4 py-3 font-medium">Hồ sơ</th>
+          </tr></thead>
+          <tbody id="invoiceTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+        <div id="invoiceEmpty" class="hidden p-8 text-center text-xs text-slate-500">Chưa có hóa đơn. Thêm hóa đơn GTGT từ hồ sơ của hợp đồng.</div>
       </div>
     </section>
 
@@ -1536,7 +1569,9 @@ if (safe.status) safe.status = vnStatus(safe.status);
       document.getElementById('badgePayments').textContent = state.payments.length;
 
       document.getElementById('badgeSuppliers').textContent = state.suppliers.length;
+      document.getElementById('badgeInvoices').textContent = state.invoices.length;
       renderSuppliers();
+      renderInvoices();
       renderDashboard();
       renderWorkflowProgress();
       applySheetUi(typeof sheetEditMode === 'boolean' ? sheetEditMode : true);
@@ -1563,6 +1598,30 @@ if (safe.status) safe.status = vnStatus(safe.status);
           <td class="px-4 py-3 font-mono text-slate-600">${esc(v.taxCode || '—')}</td>
           <td class="px-4 py-3 text-slate-600">${esc(v.bankName || '—')}<div class="font-mono text-[11px] text-slate-400">${esc(v.bankAccount || '')}</div></td>
           <td class="px-4 py-3 text-center">${count}</td>
+        </tr>`;
+      }).join('');
+      empty.classList.toggle('hidden', list.length > 0);
+    }
+
+    function renderInvoices() {
+      const q = (document.getElementById('searchInvoice')?.value || '').trim().toLocaleLowerCase('vi-VN');
+      const list = state.invoices.filter(inv => {
+        const c = getContract(inv.contractId);
+        return !q || [inv.invoiceNumber, inv.invoiceSymbol, inv.supplierTaxCode, inv.contractId, c?.vendorName]
+          .some(v => String(v || '').toLocaleLowerCase('vi-VN').includes(q));
+      });
+      const body = document.getElementById('invoiceTableBody');
+      const empty = document.getElementById('invoiceEmpty');
+      if (!body || !empty) return;
+      body.innerHTML = list.map(inv => {
+        const c = getContract(inv.contractId);
+        return `<tr class="hover:bg-slate-50">
+          <td class="px-4 py-3"><strong class="block text-slate-800">${esc(c?.vendorName || 'Nhà cung cấp chưa xác định')}</strong><span class="font-mono text-[11px] text-slate-500">${esc(inv.supplierTaxCode || c?.taxCode || '—')}</span></td>
+          <td class="px-4 py-3 font-mono text-slate-700">${esc(inv.contractId)}</td>
+          <td class="px-4 py-3 font-mono"><strong>${esc(inv.invoiceSymbol || '—')}</strong><div>${esc(inv.invoiceNumber || '—')}</div></td>
+          <td class="px-4 py-3">${esc(inv.invoiceDate || '—')}</td>
+          <td class="px-4 py-3 text-right font-semibold">${fmtMoney(inv.amount)}</td>
+          <td class="px-4 py-3">${inv.fileUrl ? `<a href="${safeUrl(inv.fileUrl)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">Mở file</a>` : esc(inv.fileName || 'Chưa gắn file')}</td>
         </tr>`;
       }).join('');
       empty.classList.toggle('hidden', list.length > 0);
@@ -2564,6 +2623,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       openModal('supplierModal');
     });
     document.getElementById('searchSupplier').addEventListener('input', renderSuppliers);
+    document.getElementById('searchInvoice').addEventListener('input', renderInvoices);
     document.getElementById('supplierForm').addEventListener('submit', e => {
       e.preventDefault();
       const fd = new FormData(e.target);
