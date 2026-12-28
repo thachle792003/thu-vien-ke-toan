@@ -189,8 +189,10 @@ try {
     // Restore light theme for the rest of the isolated test.
     await home.locator("#avatarBtn").click();
     await home.locator("#themeBtn").click();
+    await home.evaluate(() => { localStorage.removeItem("finhub_github_pat_v1"); sessionStorage.removeItem("finhub_github_pat_v1"); });
     await home.locator("#settingsMenuBtn").click();
     await home.waitForURL("**/settings.html", { timeout: 10000 });
+    if (!(await home.locator("#ghSessionOnly").isChecked())) throw new Error("GitHub PAT must default to session-only storage when no saved token exists.");
     for (const id of ["#ghRepo", "#ghBaseBranch", "#ghDestination", "#ghToken", "#ghSessionOnly", "#ghCheck", "#ghDeleteToken", "#ghFilesInput", "#ghFolderInput", "#ghUpload", "#ghFileRows"]) {
       if (!(await home.locator(id).count())) throw new Error("GitHub import settings missing control: " + id);
     }
