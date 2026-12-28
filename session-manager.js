@@ -9,7 +9,8 @@ const SESSION_DATA = {
   "one-for-all-v2": { localStorageKeys:["dc2-templates","dc2-hd-hide2","dc2-theme"], indexedDB:["doi-chieu-v2"] },
   "tax-return-summary": { localStorageKeys:["tool_tong_hop_tk_v1"], indexedDB:["tool_tong_hop_tk_xml"] },
   "hotel-cost-sales": { localStorageKeys:["hotelCostSalesMappingV5","hotelCostSalesMappingV4"] },
-  "theo-doi-chung-tu": { localStorageKeys:["finhub_ap_suite_clean_v2","finhub_custom_sheet_id_v1","finhub_gas_secret_token_v1","finhub_last_sync_info_v1","finhub_gas_webhook_url_v1"] }
+  // Preserve legacy workspace data so the upgraded contract tool can migrate it into the first company.
+  "theo-doi-chung-tu": { localStorageKeys:["finhub_custom_sheet_id_v1","finhub_gas_secret_token_v1","finhub_last_sync_info_v1","finhub_gas_webhook_url_v1"] }
 };
 const frame=document.getElementById('toolFrame'),statusBox=document.getElementById('status'),titleBox=document.getElementById('toolName');
 let activeSpec=null,ending=false,channel=null,sessionToken=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2);
