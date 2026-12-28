@@ -63,3 +63,7 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs
         run: node scripts/smoke-tools.mjs
+      - name: Test PWA offline shell and catalog
+        env:
+          PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs
+        run: node scripts/test-pwa-offline.mjs
