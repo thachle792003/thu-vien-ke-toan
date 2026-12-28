@@ -63,13 +63,7 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <div class="hidden md:flex items-center gap-2 bg-slate-100 rounded-lg p-1 text-xs">
-          <span class="text-slate-500 pl-2">Vai trò:</span>
-          <select id="roleSelect" class="bg-white border border-slate-200 rounded-md px-2 py-1 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="MAKER">Kế toán Thanh toán (Người lập)</option>
-            <option value="CHECKER">Phó phòng Kế toán (Người duyệt)</option>
-          </select>
-        </div>
+        <span class="hidden sm:inline text-[11px] text-slate-500">Theo dõi hồ sơ và thanh toán</span>
         <button id="btnGlobalNewContract" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-2 rounded-lg transition-colors">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Thêm hợp đồng</span>
@@ -112,12 +106,7 @@
           Đồng bộ &amp; Nhật ký
         </button>
       </nav>
-      <div class="flex md:hidden items-center shrink-0">
-        <select id="roleSelectMobile" class="text-xs bg-slate-100 border border-slate-200 rounded-md px-2 py-1 font-medium text-slate-800">
-          <option value="MAKER">Người lập</option>
-          <option value="CHECKER">Người duyệt</option>
-        </select>
-      </div>
+      
     </div>
   </header>
 
@@ -829,17 +818,39 @@
         <div id="dnttOverBudgetAlert" class="hidden text-xs p-2.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 font-medium"></div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền đề nghị (VND) *</label>
-            <input name="amount" type="number" min="1" step="1000" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
+            <label class="block text-xs font-medium text-slate-700 mb-1">Loại đề nghị *</label>
+            <select name="requestType" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+              <option value="TAM_UNG">Tạm ứng</option>
+              <option value="THANH_TOAN">Thanh toán</option>
+            </select>
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Hạn thanh toán *</label>
             <input name="dueDate" type="date" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
           </div>
         </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-xs font-semibold text-slate-700">Chi tiết khoản đề nghị *</label>
+            <button type="button" id="btnAddDnttItem" class="text-xs font-medium text-blue-700 hover:underline">+ Thêm dòng</button>
+          </div>
+          <div id="dnttItems" class="space-y-2">
+            <div data-dntt-item class="grid grid-cols-12 gap-2 rounded-lg border border-slate-200 p-2">
+              <input data-item-description class="col-span-5 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Nội dung khoản chi" required>
+              <input data-item-invoice class="col-span-4 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Số hóa đơn (nếu có)">
+              <input data-item-amount type="number" min="1" step="1000" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required>
+              <button type="button" data-remove-dntt-item class="col-span-12 text-[11px] text-rose-600 text-right">Xóa dòng</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs">
+            <span class="font-medium text-slate-600">Tổng số tiền đề nghị</span>
+            <strong id="dnttItemsTotal" class="text-sm text-slate-900">0 đ</strong>
+          </div>
+          <input type="hidden" name="amount" id="dnttAmountTotal" value="0">
+        </div>
         <div>
-          <label class="block text-xs font-medium text-slate-700 mb-1">Nội dung thanh toán *</label>
-          <input name="content" required placeholder="VD: Thanh toán đợt 2 phí bảo trì tháng 12/2026" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          <label class="block text-xs font-medium text-slate-700 mb-1">Nội dung chung *</label>
+          <input name="content" required placeholder="Mô tả đợt tạm ứng/thanh toán" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Link hồ sơ ĐNTT (nếu có)</label>
@@ -1385,8 +1396,6 @@
       document.getElementById('badgeContracts').textContent = state.contracts.length;
       document.getElementById('badgeDntt').textContent = state.dntts.filter(d => d.status !== 'DA_THANH_TOAN').length;
       document.getElementById('badgePayments').textContent = state.payments.length;
-      document.getElementById('roleSelect').value = state.role;
-      document.getElementById('roleSelectMobile').value = state.role;
 
       renderDashboard();
       renderWorkflowProgress();
@@ -1665,8 +1674,9 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${miss.length === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${miss.length === 0 ? 'ĐỦ 5/5 CHỨNG TỪ' : `THIẾU ${miss.length} CHỨNG TỪ (${doneCount}/5)`}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${st.cls}">${st.label}</span>
               </div>
-              <p class="text-sm font-semibold text-slate-900 mt-1">${fmtMoney(d.amount)} <span class="font-normal text-slate-500 text-xs">· Hạn: ${esc(d.dueDate || '—')}</span></p>
+              <p class="text-sm font-semibold text-slate-900 mt-1">${d.requestType === 'TAM_UNG' ? 'Tạm ứng' : 'Thanh toán'} · ${fmtMoney(d.amount)} <span class="font-normal text-slate-500 text-xs">· Hạn: ${esc(d.dueDate || '—')}</span></p>
               <p class="text-xs text-slate-600">${esc(d.content)} ${c ? `· <em>${esc(c.vendorName)}</em>` : ''}</p>
+              ${Array.isArray(d.items) && d.items.length ? `<div class="mt-2 rounded-lg bg-slate-50 p-2 text-[11px] space-y-1">${d.items.map((it, idx) => `<div class="flex justify-between gap-2"><span>${idx + 1}. ${esc(it.description)} ${it.invoiceNo ? `· HĐ ${esc(it.invoiceNo)}` : ''}</span><strong class="whitespace-nowrap">${fmtMoney(it.amount)}</strong></div>`).join('')}</div>` : ''}
               ${d.rejectReason ? `<p class="text-xs text-rose-600 mt-1">Lý do trả hồ sơ: ${esc(d.rejectReason)}</p>` : ''}
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1742,7 +1752,7 @@
             <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.status === 'DA_THANH_TOAN' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ duyệt'}</span>
           </td>
           <td class="py-3 px-4 text-right whitespace-nowrap">
-            ${p.status !== 'DA_THANH_TOAN' ? `<button data-approve-pay="${esc(p.id)}" class="text-[11px] font-medium bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg">${state.role === 'CHECKER' ? 'Duyệt chi' : 'Chuyển người duyệt'}</button>` : `<span class="text-[11px] text-emerald-700">✓ Hoàn tất</span>`}
+            <span class="text-[11px] ${p.status === 'DA_THANH_TOAN' ? 'text-emerald-700' : 'text-amber-700'}">${p.status === 'DA_THANH_TOAN' ? '✓ Đã ghi nhận thanh toán' : 'Chưa xác nhận thanh toán'}</span>
           </td>
         </tr>`;
       }).join('');
@@ -2375,16 +2385,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
 
       const appPay = e.target.closest('[data-approve-pay]');
       if (appPay) {
-        if (state.role !== 'CHECKER') { toast('Hãy chuyển vai trò sang Người duyệt (Phó phòng Kế toán) để duyệt chi!', 'warning'); return; }
-        const p = state.payments.find(x => x.id === appPay.dataset.approvePay);
-        if (p) {
-          p.status = 'DA_THANH_TOAN';
-          if (p.dnttId) { const d = getDntt(p.dnttId); if (d) d.status = 'DA_THANH_TOAN'; }
-          addLog(p.id, 'Duyệt giải ngân', `${p.contractId} · ${fmtMoney(p.amount)}`);
-          syncToSheets('ADD_PAYMENT', Object.assign({ maQuy: getContract(p.contractId)?.maQuy || 'VAN_HANH' }, p));
-          renderAll();
-          toast(`Đã duyệt giải ngân ${p.id}!`, 'success');
-        }
+        toast('Khoản chi đã được ghi nhận khi tạo giao dịch thanh toán. Không sử dụng chức năng tự duyệt bằng cách đổi vai trò.', 'info');
         return;
       }
 
@@ -2416,15 +2417,6 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       closeModal('wipeModal');
       renderAll();
       toast('Đã xóa sạch toàn bộ dữ liệu.', 'info');
-    });
-
-    ['roleSelect', 'roleSelectMobile'].forEach(id => {
-      document.getElementById(id).addEventListener('change', e => {
-        state.role = e.target.value;
-        saveState();
-        renderAll();
-        toast(`Vai trò hiện tại: ${state.role === 'CHECKER' ? 'Người duyệt (Phó phòng)' : 'Người lập (KT Thanh toán)'}`, 'info');
-      });
     });
 
     ['searchContract', 'filterContractFund'].forEach(id => document.getElementById(id).addEventListener('input', renderContracts));
@@ -2515,12 +2507,22 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       e.preventDefault();
       const fd = new FormData(e.target);
       const cid = fd.get('contractId');
-      const amt = Number(fd.get('amount')) || 0;
+      const itemRows = [...document.querySelectorAll('#dnttItems [data-dntt-item]')];
+      const items = itemRows.map(row => ({
+        description: row.querySelector('[data-item-description]').value.trim(),
+        invoiceNo: row.querySelector('[data-item-invoice]').value.trim(),
+        amount: Number(row.querySelector('[data-item-amount]').value) || 0
+      })).filter(item => item.description && item.amount > 0);
+      if (!items.length || items.length !== itemRows.length) { toast('Kiểm tra nội dung và số tiền của từng dòng khoản chi.', 'warning'); return; }
+      const amt = items.reduce((sum, item) => sum + item.amount, 0);
+      if (amt <= 0) { toast('Tổng số tiền đề nghị phải lớn hơn 0.', 'warning'); return; }
       const doSaveDntt = (isOver = false, overAmt = 0) => {
         const id = `DNTT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.dntts.length + 1).padStart(3, '0')}`;
         state.dntts.unshift({
           id,
           contractId: cid,
+          requestType: fd.get('requestType') || 'THANH_TOAN',
+          items,
           amount: amt,
           dueDate: fd.get('dueDate'),
           content: String(fd.get('content')).trim() + (isOver ? ` [Vượt HĐ: ${fmtMoney(overAmt)}]` : ''),
@@ -2533,6 +2535,9 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         addLog(id, isOver ? 'Tạo ĐNTT (Vượt HĐ)' : 'Tạo ĐNTT', `${cid} · ${fmtMoney(amt)}${isOver ? ` · Vượt ${fmtMoney(overAmt)}` : ''}`);
         syncToSheets('ADD_DNTT', getDntt(id));
         e.target.reset();
+        document.getElementById('dnttItems').innerHTML = '<div data-dntt-item class="grid grid-cols-12 gap-2 rounded-lg border border-slate-200 p-2"><input data-item-description class="col-span-5 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Nội dung khoản chi" required><input data-item-invoice class="col-span-4 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Số hóa đơn (nếu có)"><input data-item-amount type="number" min="1" step="1000" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required><button type="button" data-remove-dntt-item class="col-span-12 text-[11px] text-rose-600 text-right">Xóa dòng</button></div>';
+        document.getElementById('dnttAmountTotal').value = '0';
+        document.getElementById('dnttItemsTotal').textContent = fmtMoney(0);
         document.getElementById('dnttOverBudgetAlert').classList.add('hidden');
         closeModal('dnttModal');
         switchTab('dntt');
@@ -2554,7 +2559,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       const savePay = (previewDataUrl, isOver = false, overAmt = 0) => {
         const id = `TT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.payments.length + 1).padStart(3, '0')}`;
         const dnttId = fd.get('dnttId') || '';
-        const status = state.role === 'CHECKER' ? 'DA_THANH_TOAN' : 'CHO_DUYET_CHI';
+        const status = 'DA_THANH_TOAN';
         state.payments.unshift({
           id,
           contractId: fd.get('contractId'),
@@ -2570,7 +2575,10 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         });
         if (dnttId) {
           const d = getDntt(dnttId);
-          if (d) d.status = status;
+          if (d) {
+            const paidForRequest = state.payments.filter(x => x.dnttId === dnttId).reduce((sum, x) => sum + Number(x.amount || 0), 0) + Number(fd.get('amount') || 0);
+            d.status = paidForRequest >= Number(d.amount || 0) ? 'DA_THANH_TOAN' : 'CHO_DUYET_CHI';
+          }
         }
         addLog(id, isOver ? 'Thanh toán (Vượt HĐ)' : 'Ghi nhận thanh toán', `${fd.get('contractId')} · ${fmtMoney(fd.get('amount'))}${isOver ? ` · Vượt ${fmtMoney(overAmt)}` : ''}`);
         syncToSheets('ADD_PAYMENT', { maQuy: getContract(fd.get('contractId'))?.maQuy || '', ...(state.payments[0]) });
@@ -2719,9 +2727,15 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         switchTab('dntt');
       } else {
         const id = `TT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.payments.length + 1).padStart(3, '0')}`;
-        const status = state.role === 'CHECKER' ? 'DA_THANH_TOAN' : 'CHO_DUYET_CHI';
+        const status = 'DA_THANH_TOAN';
         state.payments.unshift({ id, contractId: cid, dnttId: linkedDntt, amount, payDate: docDate, uncNo: docNo, method: 'CHUYEN_KHOAN', url, note: note || 'Thanh toán từ OCR', previewDataUrl: img, status });
-        if (linkedDntt) { const d = getDntt(linkedDntt); if (d) d.status = status; }
+        if (linkedDntt) {
+          const d = getDntt(linkedDntt);
+          if (d) {
+            const paidForRequest = state.payments.filter(x => x.dnttId === linkedDntt).reduce((sum, x) => sum + Number(x.amount || 0), 0) + amount;
+            d.status = paidForRequest >= Number(d.amount || 0) ? 'DA_THANH_TOAN' : 'CHO_DUYET_CHI';
+          }
+        }
         addLog(id, 'Tạo TT từ OCR', `${cid} · ${fmtMoney(amount)}`);
         syncToSheets('ADD_PAYMENT', { maQuy: c.maQuy, ...(state.payments[0]) });
         switchTab('payments');
@@ -2870,7 +2884,32 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       });
     }
 
-    document.getElementById('dnttForm').elements.amount.addEventListener('input', refreshDnttBudgetAlert);
+    document.getElementById('dnttItems').addEventListener('input', e => {
+      if (e.target.matches('[data-item-amount]')) {
+        const total = [...document.querySelectorAll('[data-item-amount]')].reduce((sum, el) => sum + (Number(el.value) || 0), 0);
+        document.getElementById('dnttAmountTotal').value = String(total);
+        document.getElementById('dnttItemsTotal').textContent = fmtMoney(total);
+        refreshDnttBudgetAlert();
+      }
+    });
+    document.getElementById('btnAddDnttItem').addEventListener('click', () => {
+      const row = document.createElement('div');
+      row.setAttribute('data-dntt-item', '');
+      row.className = 'grid grid-cols-12 gap-2 rounded-lg border border-slate-200 p-2';
+      row.innerHTML = '<input data-item-description class="col-span-5 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Nội dung khoản chi" required><input data-item-invoice class="col-span-4 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Số hóa đơn (nếu có)"><input data-item-amount type="number" min="1" step="1000" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required><button type="button" data-remove-dntt-item class="col-span-12 text-[11px] text-rose-600 text-right">Xóa dòng</button>';
+      document.getElementById('dnttItems').appendChild(row);
+    });
+    document.getElementById('dnttItems').addEventListener('click', e => {
+      const btn = e.target.closest('[data-remove-dntt-item]');
+      if (!btn) return;
+      const rows = document.querySelectorAll('[data-dntt-item]');
+      if (rows.length <= 1) { toast('DNTT phải có ít nhất một dòng khoản chi.', 'warning'); return; }
+      btn.closest('[data-dntt-item]').remove();
+      const total = [...document.querySelectorAll('[data-item-amount]')].reduce((sum, el) => sum + (Number(el.value) || 0), 0);
+      document.getElementById('dnttAmountTotal').value = String(total);
+      document.getElementById('dnttItemsTotal').textContent = fmtMoney(total);
+      refreshDnttBudgetAlert();
+    });
     document.getElementById('payAmountInput').addEventListener('input', refreshPayBudgetAlert);
     document.getElementById('payContractSelect').addEventListener('change', refreshPayBudgetAlert);
     document.getElementById('payDnttSelect').addEventListener('change', refreshPayBudgetAlert);
