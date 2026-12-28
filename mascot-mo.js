@@ -91,6 +91,20 @@ function init(){
 @keyframes mo-float{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-2px) rotateX(2deg)}}
 @keyframes mo-tail{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(7deg)}}
 @keyframes mo-jump{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-13px) rotate(-5deg)}65%{transform:translateY(1px) rotate(4deg)}}
+
+/* Mèo đen: lông than đen bóng, mắt hổ phách và tai hồng */
+#finhub-mo .mo-body{background:radial-gradient(ellipse at 30% 18%,#62636a 0 5%,#292b31 38%,#111318 100%);box-shadow:inset -5px -5px 9px rgba(0,0,0,.48),inset 4px 4px 8px rgba(255,255,255,.16),0 5px 8px rgba(0,0,0,.28)}
+#finhub-mo .mo-belly{background:radial-gradient(ellipse at 35% 25%,#777980,#41434a 68%,#292b31);box-shadow:inset -2px -3px 5px rgba(0,0,0,.3)}
+#finhub-mo .mo-tail{border-color:#202228;border-left-color:#555861;border-bottom-color:#30333a;box-shadow:inset 0 2px 2px rgba(255,255,255,.16),0 2px 3px rgba(0,0,0,.25)}
+#finhub-mo .mo-paw-front{background:linear-gradient(145deg,#555861,#202228);box-shadow:inset -2px -2px 3px rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.22)}
+#finhub-mo .mo-head{background:radial-gradient(ellipse at 31% 20%,#65666e 0 4%,#303239 42%,#111318 100%);box-shadow:inset -6px -7px 10px rgba(0,0,0,.5),inset 5px 5px 9px rgba(255,255,255,.17),0 5px 8px rgba(0,0,0,.3)}
+#finhub-mo .mo-ear{background:linear-gradient(145deg,#555861,#17191e);box-shadow:inset -3px -3px 5px rgba(0,0,0,.38),inset 2px 2px 4px rgba(255,255,255,.15)}
+#finhub-mo .mo-ear:after{background:linear-gradient(145deg,#e8a6ad,#ad6878)}
+#finhub-mo .mo-patch,#finhub-mo .mo-patch-two{display:none}
+#finhub-mo .mo-eye{background:radial-gradient(circle at 35% 25%,#fff 0 10%,#f5c75e 24% 54%,#8b541b 76% 100%);box-shadow:0 0 5px rgba(255,193,75,.25)}
+#finhub-mo .mo-glasses i{border-color:rgba(210,181,119,.95);box-shadow:inset 1px 1px 2px rgba(255,255,255,.25),0 1px 2px rgba(0,0,0,.4)}
+#finhub-mo .mo-glasses:after{border-color:rgba(210,181,119,.95)}
+#finhub-mo .mo-whisker{background:rgba(205,207,214,.62)}
 @media(max-width:600px){#finhub-mo{right:9px;bottom:10px;transform:scale(.84);transform-origin:bottom right}#finhub-mo .mo-bubble{bottom:105px;max-width:205px}}
 @media(prefers-reduced-motion:reduce){#finhub-mo *,#finhub-mo *:before{animation:none!important;transition:none!important}}
 `;
