@@ -40,7 +40,6 @@ try{
     localStorage.setItem("finhub_access_api_v1","https://script.google.com/macros/s/FINHUB_TEST/exec");
     localStorage.setItem("finhub_access_code_v1","TEST-ADMIN");
   });
-  await page.goto("http://127.0.0.1:4175/");
   await page.setContent('<div id="companyWorkspaceBar"><select id="companyWorkspaceSelect"></select><button id="btnAddCompany">Thêm</button><button id="btnArchiveCompany">Lưu trữ</button><span id="companyWorkspaceStatus"></span></div>');
   await page.addScriptTag({url:"http://127.0.0.1:4175/company-workspace.js"});
   await page.evaluate(()=>{
@@ -89,13 +88,13 @@ try{
   assert.equal(await page.evaluate(()=>window.testSheetId),"SHEET-"+first);
   await page.locator("#companyWorkspaceSelect").selectOption(second);
   await page.waitForFunction(()=>window.testState.contracts.some(c=>c.id==="B-ONLY"),{timeout:8000});
-  await page.locator("#btnArchiveCompany").click();
   page.once("dialog",d=>d.accept());
+  await page.locator("#btnArchiveCompany").click();
   await page.waitForFunction(()=>document.querySelector("#companyWorkspaceStatus")?.textContent.includes("Đã lưu trữ"),{timeout:8000});
   assert.equal(companies.find(c=>c.companyId===second).status,"Đã lưu trữ");
   assert.ok(workspaces.get(second).contracts.some(c=>c.id==="B-ONLY"),"archiving must preserve company data");
-  await page.locator("#companyWorkspaceSelect").selectOption("archived:"+second);
   page.once("dialog",d=>d.accept());
+  await page.locator("#companyWorkspaceSelect").selectOption("archived:"+second);
   await page.waitForFunction(()=>document.querySelector("#companyWorkspaceStatus")?.textContent.includes("Công ty B"),{timeout:8000});
   assert.equal(companies.find(c=>c.companyId===second).status,"Hoạt động");
   assert.ok(workspaces.get(second).contracts.some(c=>c.id==="B-ONLY"),"restoring must retain archived data");
