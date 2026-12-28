@@ -42,7 +42,7 @@ function schedulePlacement(){
 }
 function init(){
  if(root||!document.body)return;
- var css=String.raw\`
+ var css=String.raw`
 #finhub-mo{position:fixed;right:18px;bottom:16px;z-index:40;width:92px;height:108px;font-family:Arial,sans-serif;pointer-events:none;isolation:isolate;animation:mo-roam 4.6s ease-in-out infinite}
 #finhub-mo *{box-sizing:border-box}
 #finhub-mo.mo-obstructed{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
@@ -86,7 +86,7 @@ function init(){
 @keyframes mo-jump{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-13px) rotate(-5deg)}65%{transform:translateY(1px) rotate(4deg)}}
 @media(max-width:600px){#finhub-mo{right:9px;bottom:10px;transform:scale(.84);transform-origin:bottom right}#finhub-mo .mo-bubble{bottom:105px;max-width:205px}}
 @media(prefers-reduced-motion:reduce){#finhub-mo *,#finhub-mo *:before{animation:none!important;transition:none!important}}
-\`;
+`;
  document.head.appendChild(node('style',null,css));
  root=node('div');root.id='finhub-mo';
  var art='<span class="mo-scene" aria-hidden="true"><span class="mo-shadow"></span><span class="mo-cat"><span class="mo-tail"></span><span class="mo-body"><span class="mo-belly"></span></span><span class="mo-paw-front left"></span><span class="mo-paw-front right"></span><span class="mo-head"><span class="mo-ear left"></span><span class="mo-ear right"></span><span class="mo-patch"></span><span class="mo-patch-two"></span><span class="mo-eye left"><i class="mo-pupil"></i></span><span class="mo-eye right"><i class="mo-pupil"></i></span><span class="mo-glasses"><i></i><i></i></span><span class="mo-cheek left"></span><span class="mo-cheek right"></span><span class="mo-nose"></span><span class="mo-mouth"></span><span class="mo-whisker l1"></span><span class="mo-whisker l2"></span><span class="mo-whisker r1"></span><span class="mo-whisker r2"></span><span class="mo-scarf"></span></span></span></span>';
