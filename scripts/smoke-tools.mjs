@@ -51,6 +51,11 @@ try {
     if (!(await home.locator("#finhub-mo").count())) throw new Error("Mèo Mỡ mascot missing after authentication");
     const mascotBox = await home.locator("#finhub-mo .mo-main").boundingBox();
     if (!mascotBox || Math.abs(mascotBox.width - 92) > 1 || Math.abs(mascotBox.height - 108) > 1) throw new Error("Mascot 3D desktop size must be 92x108");
+    await home.evaluate(() => { const blocker=document.createElement("div"); blocker.dataset.mascotObstacle=""; blocker.style.cssText="position:fixed;right:0;bottom:0;width:150px;height:150px;z-index:99999;background:transparent"; document.body.appendChild(blocker); });
+    await home.waitForFunction(() => document.querySelector("#finhub-mo")?.dataset.position === "left" || document.querySelector("#finhub-mo")?.classList.contains("mo-obstructed"), { timeout: 3000 });
+    const obstacleClear = await home.evaluate(() => { const cat=document.querySelector("#finhub-mo"), blocker=document.querySelector("[data-mascot-obstacle]"); if (getComputedStyle(cat).visibility === "hidden") return true; const a=cat.getBoundingClientRect(),b=blocker.getBoundingClientRect(); return a.right<=b.left || a.left>=b.right || a.bottom<=b.top || a.top>=b.bottom; });
+    if (!obstacleClear) throw new Error("Mascot overlaps a fixed content obstacle");
+    await home.locator("[data-mascot-obstacle]").evaluate(el => el.remove());
     const collapseSvg = home.locator("#collapseBtn svg");
     if (!(await collapseSvg.count()) || await collapseSvg.getAttribute("width") !== "18" || await collapseSvg.getAttribute("height") !== "18") throw new Error("Collapse menu must use an 18x18 SVG icon");
     await home.locator("#searchInput").focus();
