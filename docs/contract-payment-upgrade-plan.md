@@ -5,6 +5,11 @@
 - Bản chính hiện tại được giữ nguyên; chưa hợp nhất vào `main`.
 - Phạm vi nghiệp vụ đã được người dùng duyệt.
 - Bước đầu đã chuẩn hóa tên hiển thị và font tiếng Việt.
+- Đã bổ sung tab **Nhà cung cấp**, biểu mẫu tạo NCC và danh sách tra cứu.
+- Đã thêm kiểm tra trùng mã NCC và MST khi tạo mới; MST được chuẩn hóa về chữ số để tránh trùng do dấu cách/ký tự phân cách.
+- Dữ liệu hợp đồng cũ được chuyển đổi bổ sung thành hồ sơ NCC và liên kết bằng `supplierId`; giữ nguyên mã hợp đồng, nội dung và các trường lịch sử.
+- Khi tạo hợp đồng mới, hệ thống liên kết NCC theo MST trước, sau đó theo mã NCC; nếu thông tin mã và MST xung đột thì chặn lưu để người dùng rà soát.
+- Phần danh mục NCC mới chưa được kiểm thử trên dữ liệu thực; chưa coi đây là bản sẵn sàng vận hành.
 
 ## Quy trình nghiệp vụ được duyệt
 1. Quản lý danh mục nhà cung cấp; một nhà cung cấp có nhiều hợp đồng.
