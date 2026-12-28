@@ -57,7 +57,7 @@ function doPost(e) {
         result = login_(users, logs, data.code);
         break;
       case 'tool_open':
-        result = toolOpen_(users, logs, data.code, data.toolId);
+        result = toolOpen_(users, logs, data.code, data.toolId, data.toolName);
         break;
       case 'admin_list':
         requireAdmin_(users, data.code);
@@ -164,9 +164,9 @@ function login_(users, logs, code) {
   return { ok: true, allowed: true, user: { code: user.code, name: user.name, role: user.role, status: user.status, lastAccess: displayDate_(now), count: user.count + 1 } };
 }
 
-function toolOpen_(users, logs, code, toolId) {
+function toolOpen_(users, logs, code, toolId, toolName) {
   const user = findUser_(users, code);
-  const tool = safeText_(arguments.length > 3 && arguments[3] ? arguments[3] : (toolId || 'Không rõ công cụ'), 180);
+  const tool = safeText_(toolName || toolId || 'Không rõ công cụ', 180);
   if (!user || user.status !== 'Hoạt động') {
     logAccess_(logs, normalizeCode_(code), user ? user.name : '', 'Mở công cụ: ' + tool, 'Bị chặn');
     return { ok: true, allowed: false, message: 'Tài khoản không còn quyền truy cập.' };
