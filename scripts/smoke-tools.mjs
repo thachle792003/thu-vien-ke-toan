@@ -196,8 +196,11 @@ try {
     await mockAccess(sessionPage);
     const sessionErrors = [];
     sessionPage.on("pageerror", e => sessionErrors.push(e.message));
+    await sessionPage.addInitScript(() => localStorage.setItem("finhub_ap_suite_clean_v2", JSON.stringify({suppliers:[{id:"legacy-ci"}],invoices:[],contracts:[],dntts:[],payments:[],auditLog:[]})));
     await sessionPage.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
     await sessionPage.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated") && !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    const legacyWorkspace = await sessionPage.evaluate(() => JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"));
+    if (legacyWorkspace?.suppliers?.[0]?.id !== "legacy-ci") throw new Error("Session startup deleted legacy contract workspace data before migration.");
     if (sessionErrors.length) throw new Error("Session access runtime: " + sessionErrors.join(" | "));
     await sessionPage.close();
     results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "16-tool legal coverage inventory", "automatic daily legal monitor", "no manual legal confirmations", "official source links", "settings backup", "dark mode persistence", "GitHub import settings navigation and controls"] });
