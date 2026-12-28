@@ -119,6 +119,15 @@ body::before{display:none}
  .legal-review>summary{align-items:center;flex-direction:row;justify-content:space-between;gap:8px}
 }
 
+
+/* Toolbar mark: the unmodified GitHub Invertocat links directly to the repository. */
+.github-mark-link{display:inline-grid;place-items:center;width:38px;height:38px;flex:0 0 38px;color:var(--text);border-radius:8px;text-decoration:none}
+.github-mark-link svg{display:block;width:27px;height:27px;fill:currentColor}
+.github-mark-link:hover{background:var(--panel2)}
+.home-brand,.back-home{display:inline-grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;text-decoration:none}
+.home-brand svg,.back-home svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.home-brand:hover,.back-home:hover{background:var(--panel2);color:var(--text)}
+.sidebar.collapsed .home-brand{display:none}
 </style>
 
 </head>
@@ -126,7 +135,7 @@ body::before{display:none}
 
 <div id="app" class="app">
   <aside id="sidebar" class="sidebar">
-    <div class="side-head"><button class="side-brand" id="lobbyHome" type="button" aria-label="Về Sảnh chờ"><span class="side-name">FinHub</span><span class="brand-dot">·</span></button><button id="collapseBtn" class="icon-btn" title="Thu gọn thanh điều hướng" aria-label="Thu gọn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/></svg></button></div>
+    <div class="side-head"><a class="github-mark-link" href="https://github.com/thachle792003/thu-vien-ke-toan" target="_blank" rel="noopener noreferrer" aria-label="Mở repository FinHub trên GitHub" title="Mở FinHub trên GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><button class="home-brand" id="lobbyHome" type="button" aria-label="Về Sảnh chờ" title="Về Sảnh chờ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button id="collapseBtn" class="icon-btn" title="Thu gọn thanh điều hướng" aria-label="Thu gọn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/></svg></button></div>
     <nav class="nav" aria-label="Điều hướng chính">
       <button class="nav-btn" data-view="all" title="Thư viện công cụ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/></svg><span class="nav-label">Thư viện công cụ</span></button>
       <button class="nav-btn" data-view="law" title="Tra cứu luật"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m14 3 7 7M4 20l6-6m-3-3 6 6m-9-9 8-5 6 6-5 8z"/></svg><span class="nav-label">Tra cứu luật</span></button>
