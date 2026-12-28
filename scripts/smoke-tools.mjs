@@ -32,15 +32,47 @@ const catalog = JSON.parse(fs.readFileSync("tools.json", "utf8"));
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const results = [];
 let failed = false;
+const mockAccess = async page => {
+  await page.route("https://script.google.com/macros/s/FINHUB_TEST_DEPLOYMENT/exec", async route => {
+    const payload = JSON.parse(route.request().postData() || "{}");
+    const user = { code: "CI-ADMIN", name: "FinHub CI", role: "Quản trị", status: "Hoạt động" };
+    let data = { ok: true, allowed: true, user };
+    if (payload.action === "admin_list") data = { ok: true, users: [user], logs: [{ time: "28/12/2026 10:00:00", code: user.code, name: user.name, action: "Mở công cụ: Đối chiếu dữ liệu Excel", status: "Cho phép" }] };
+    if (payload.action === "admin_add") data = { ok: true, accessCode: "CI-NEW-USER-CODE" };
+    await route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(data) });
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem("finhub_access_api_v1", "https://script.google.com/macros/s/FINHUB_TEST_DEPLOYMENT/exec");
+    localStorage.setItem("finhub_access_code_v1", "CI-ADMIN");
+  });
+};
 
 try {
   const home = await browser.newPage({ acceptDownloads: true });
+  await mockAccess(home);
   const homeErrors = [];
   home.on("pageerror", e => homeErrors.push(e.message));
   try {
     const response = await home.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     if (response?.status() !== 200) throw new Error("Homepage HTTP " + response?.status());
     await home.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
+    await home.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated"), { timeout: 15000 });
+    if (!(await home.locator("#fhAccessAdminBtn").count())) throw new Error("Admin access button missing for administrator");
+    if (!(await home.locator("#finhub-mo").count())) throw new Error("Mèo Mỡ mascot missing after authentication");
+    const mascotBox = await home.locator("#finhub-mo .mo-main").boundingBox();
+    if (!mascotBox || mascotBox.width !== 64 || mascotBox.height !== 64) throw new Error("Mascot desktop size must be 64x64");
+    await home.locator("#finhub-mo .mo-main").click();
+    const mascotBubble = home.locator("#finhub-mo .mo-bubble");
+    await home.waitForFunction(() => document.querySelector("#finhub-mo .mo-bubble")?.classList.contains("show"), { timeout: 2000 });
+    if (!(["Cần em giúp tính gì không ạ?","Hôm nay đối soát mượt mà nha!","Cẩn thận trùng số hóa đơn nhé!","Uống ngụm nước rồi làm tiếp nè~","Chúc bạn chốt sổ nhanh gọn!"].some(x => (mascotBubble.textContent || "").includes(x)))) throw new Error("Mascot click message missing");
+    await home.locator("#finhub-mo .mo-close").click();
+    if (!(await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed")))) throw new Error("Mascot collapse button failed");
+    await home.locator("#finhub-mo .mo-paw").click();
+    if (await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed"))) throw new Error("Mascot paw restore failed");
+    await home.locator("#fhAccessAdminBtn").click();
+    if (!(await home.locator(".fh-admin-box").count())) throw new Error("Administrator access modal did not open");
+    if (!(await home.locator(".fh-admin-table tbody tr").count())) throw new Error("Admin user/log tables are empty in test fixture");
+    await home.locator("#fhAdminClose").click();
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
     if (await home.locator(".task-finder, [data-task], #activeTaskHint").count()) throw new Error("Removed task finder section is still present");
@@ -62,6 +94,10 @@ try {
     if (await home.locator('[data-view="guide"]').count()) throw new Error("Standalone guide navigation should be removed");
     const firstCategory = home.locator("[data-category]").first();
     await firstCategory.click();
+    const firstToolEntry = home.locator(".tool-entry").first();
+    await firstToolEntry.hover();
+    await home.waitForTimeout(220);
+    if (!(await home.locator("#finhub-mo .mo-bubble").evaluate(el => el.classList.contains("show")))) throw new Error("Mascot tool hover bubble did not appear");
     const firstToolToggle = home.locator("[data-tool-toggle]").first();
     const firstToolId = await firstToolToggle.getAttribute("data-tool-toggle");
     await firstToolToggle.click();
@@ -122,6 +158,14 @@ try {
       if (!(await home.locator(id).count())) throw new Error("GitHub import settings missing control: " + id);
     }
     if (homeErrors.length) throw new Error("Settings page runtime: " + homeErrors.join(" | "));
+    const sessionPage = await browser.newPage();
+    await mockAccess(sessionPage);
+    const sessionErrors = [];
+    sessionPage.on("pageerror", e => sessionErrors.push(e.message));
+    await sessionPage.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await sessionPage.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated") && !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    if (sessionErrors.length) throw new Error("Session access runtime: " + sessionErrors.join(" | "));
+    await sessionPage.close();
     results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "16-tool legal coverage inventory", "automatic daily legal monitor", "no manual legal confirmations", "official source links", "settings backup", "dark mode persistence", "GitHub import settings navigation and controls"] });
   } catch (e) {
     failed = true;
