@@ -128,6 +128,7 @@ try {
   assert.equal(state.dntts[0].status, "DA_THANH_TOAN", "DNTT should close only after fully paid");
   assert.equal(state.payments.reduce((sum, p) => sum + p.amount, 0), 1000000, "partial payments should total the DNTT amount");
 
+  await page.locator('[data-tab="finhub"]').click();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.locator("#btnExportAllJson").click()
