@@ -1,0 +1,2917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ thống Quản lý Hợp đồng, Thanh toán &amp; OCR — Newtown Diamond</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .badge-vh { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .badge-bt { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .note-pin { cursor: zoom-in; transition: all 0.14s ease; }
+    .note-pin:hover { background: #eff6ff; border-color: #60a5fa; }
+    #hoverScanPopover {
+      position: fixed;
+      z-index: 80;
+      width: 340px;
+      max-width: calc(100vw - 24px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    #hoverScanPopover.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.18s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold text-slate-900 truncate">Quản lý Hợp đồng &amp; Thanh toán — Newtown Diamond</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">Hợp đồng · Đề nghị thanh toán · Thanh toán &amp; OCR Bản scan</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden md:flex items-center gap-2 bg-slate-100 rounded-lg p-1 text-xs">
+          <span class="text-slate-500 pl-2">Vai trò:</span>
+          <select id="roleSelect" class="bg-white border border-slate-200 rounded-md px-2 py-1 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="MAKER">Kế toán Thanh toán (Người lập)</option>
+            <option value="CHECKER">Phó phòng Kế toán (Người duyệt)</option>
+          </select>
+        </div>
+        <button id="btnGlobalNewContract" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-2 rounded-lg transition-colors">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Thêm hợp đồng</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2.5 flex items-center justify-between gap-3 overflow-x-auto custom-scroll">
+      <nav class="flex items-center gap-1 shrink-0" role="tablist">
+        <button data-tab="dashboard" class="tab-btn active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+          Tổng quan
+        </button>
+        <button data-tab="contracts" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          1. Hợp đồng &amp; CT
+          <span id="badgeContracts" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-semibold">0</span>
+        </button>
+        <button data-tab="dntt" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
+          <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+          2. Đề nghị TT (ĐNTT)
+          <span id="badgeDntt" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 font-semibold">0</span>
+        </button>
+        <button data-tab="payments" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
+          <i data-lucide="banknote" class="w-3.5 h-3.5"></i>
+          3. Thanh toán HĐ
+          <span id="badgePayments" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 font-semibold">0</span>
+        </button>
+        <button data-tab="ocr" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
+          <i data-lucide="scan-text" class="w-3.5 h-3.5"></i>
+          Quét OCR
+        </button>
+        <button data-tab="gsheet" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-700 hover:bg-emerald-50">
+          <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
+          Bảng kê Google Sheet
+        </button>
+        <button data-tab="finhub" class="tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i>
+          Đồng bộ &amp; Nhật ký
+        </button>
+      </nav>
+      <div class="flex md:hidden items-center shrink-0">
+        <select id="roleSelectMobile" class="text-xs bg-slate-100 border border-slate-200 rounded-md px-2 py-1 font-medium text-slate-800">
+          <option value="MAKER">Người lập</option>
+          <option value="CHECKER">Người duyệt</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+    <div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900 space-y-1">
+      <p class="font-semibold">Lưu ý kiểm soát và dữ liệu</p>
+      <p>Vai trò Người lập / Người duyệt chỉ là lựa chọn giao diện, không có xác thực tài khoản hoặc phân quyền máy chủ; không dùng thay quy trình phê duyệt độc lập. Kết nối Apps Script gửi dữ liệu (có thể gồm ảnh chứng từ) đến URL bạn cấu hình. Do kết nối dùng no-cors, thông báo gửi không xác nhận máy chủ đã ghi thành công. Hãy kiểm tra Sheet và xuất bản sao lưu trước khi kết thúc phiên.</p>
+    </div>
+    <!-- TAB 0: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-5 animate-fade-in">
+      <!-- Live Workflow & Sheet Sync Progress Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-900">Tiến độ quy trình &amp; trạng thái Google Sheet</h2>
+            <p class="text-[11px] text-slate-500">Tự động nhận diện công việc đang ở bước nào và kết nối bảng tính đã lưu</p>
+          </div>
+          <span id="dashSyncPill" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">Chưa gắn Google Sheet</span>
+        </div>
+        <div id="workflowProgressSteps" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+      </div>
+
+      <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-900">Giá trị hợp đồng &amp; thực chi (triệu VND)</h2>
+              <p class="text-xs text-slate-500">Tự động liên kết từ module Thanh toán đã duyệt</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px]">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600"></span>Vận hành</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>Bảo trì</span>
+            </div>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="budgetChart"></canvas>
+            <div id="budgetChartEmpty" class="absolute inset-0 flex flex-col items-center justify-center text-center bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
+              <i data-lucide="bar-chart-3" class="w-7 h-7 text-slate-300 mb-2"></i>
+              <p class="text-xs font-medium text-slate-600">Chưa có dữ liệu hợp đồng</p>
+              <button data-open-modal="contractModal" class="mt-2 text-xs text-blue-600 hover:underline font-medium">+ Thêm hợp đồng đầu tiên</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900">Cơ cấu nguồn quỹ đã chi</h2>
+            <span class="text-xs text-slate-500">Tách bạch JD</span>
+          </div>
+          <div class="relative h-44 w-full flex items-center justify-center">
+            <canvas id="fundChart"></canvas>
+            <div id="fundChartEmpty" class="absolute inset-0 flex items-center justify-center text-xs text-slate-400 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
+              Chưa phát sinh thanh toán
+            </div>
+          </div>
+          <div id="fundBreakdown" class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Quick Start / Action Panels -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-blue-600"></i>
+              ĐNTT đang theo dõi &amp; tình trạng đủ chứng từ
+            </h2>
+            <button data-goto="dntt" class="text-xs text-blue-600 hover:underline font-medium">Mở module ĐNTT</button>
+          </div>
+          <div id="dashDnttList" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-500"></i>
+              Hợp đồng sắp hết hạn (≤ 60 ngày)
+            </h2>
+            <button data-goto="contracts" class="text-xs text-blue-600 hover:underline font-medium">Mở Hợp đồng</button>
+          </div>
+          <div id="dashExpiringList" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: CONTRACTS & SUPPORTING DOCS -->
+    <section id="tab-contracts" class="tab-panel hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row gap-2 flex-1">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchContract" type="text" placeholder="Tìm mã HĐ, mã NCC, tên NCC, gói dịch vụ..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <select id="filterContractFund" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+            <option value="ALL">Mọi nguồn quỹ</option>
+            <option value="VAN_HANH">Quỹ vận hành</option>
+            <option value="BAO_TRI">Quỹ bảo trì</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnExportContractLedgerHtml" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3 py-2 rounded-lg">
+            <i data-lucide="file-image" class="w-3.5 h-3.5"></i>
+            Xuất Bảng kê HĐ (Ảnh Hover + Link)
+          </button>
+          <button id="btnExportContractCsv" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3 py-2 rounded-lg">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            Xuất CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-5 space-y-2.5" id="contractList"></div>
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5" id="contractDetail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PAYMENT REQUESTS (DNTT) -->
+    <section id="tab-dntt" class="tab-panel hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row gap-2 flex-1">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchDntt" type="text" placeholder="Tìm mã ĐNTT, mã HĐ, tên NCC..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <select id="filterDnttDocs" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+            <option value="ALL">Mọi tình trạng chứng từ</option>
+            <option value="COMPLETE">Đã đủ chứng từ (5/5)</option>
+            <option value="MISSING">Còn thiếu chứng từ</option>
+          </select>
+          <select id="filterDnttStatus" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+            <option value="ALL">Mọi trạng thái</option>
+            <option value="MOI_TAO">Mới tạo / Chờ KT</option>
+            <option value="THIEU_CHUNG_TU">Trả thiếu CT</option>
+            <option value="CHO_DUYET_CHI">Chờ người duyệt</option>
+            <option value="DA_THANH_TOAN">Đã thanh toán</option>
+          </select>
+        </div>
+        <button id="btnOpenNewDntt" class="inline-flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3.5 py-2 rounded-lg shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          Tạo Đề nghị thanh toán
+        </button>
+      </div>
+
+      <div id="dnttList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: PAYMENTS TRACKING & LEDGER -->
+    <section id="tab-payments" class="tab-panel hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row gap-2 flex-1">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchPayment" type="text" placeholder="Tìm mã chi, số UNC, mã HĐ, mã ĐNTT, tên NCC..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <select id="filterPaymentFund" class="text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+            <option value="ALL">Mọi nguồn quỹ</option>
+            <option value="VAN_HANH">Quỹ vận hành</option>
+            <option value="BAO_TRI">Quỹ bảo trì</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnOpenNewPayment" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-2 rounded-lg">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            Ghi nhận thanh toán
+          </button>
+          <button id="btnExportPaymentLedgerHtml" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3 py-2 rounded-lg">
+            <i data-lucide="file-image" class="w-3.5 h-3.5"></i>
+            Xuất Bảng kê TT (Ảnh Hover + Link)
+          </button>
+          <button id="btnExportPaymentCsv" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3 py-2 rounded-lg">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            Xuất CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th class="py-3 px-4 font-semibold">Mã TT / Số UNC</th>
+                <th class="py-3 px-3 font-semibold">Thanh toán cho HĐ</th>
+                <th class="py-3 px-3 font-semibold">Mã ĐNTT</th>
+                <th class="py-3 px-3 font-semibold">Nguồn quỹ</th>
+                <th class="py-3 px-3 font-semibold">Ngày chi</th>
+                <th class="py-3 px-3 font-semibold text-right">Số tiền (VND)</th>
+                <th class="py-3 px-3 font-semibold">Chứng từ / Note ảnh</th>
+                <th class="py-3 px-3 font-semibold">Trạng thái</th>
+                <th class="py-3 px-4 font-semibold text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="paymentTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HIGH-ACCURACY FAST OCR STUDIO -->
+    <section id="tab-ocr" class="tab-panel hidden space-y-5 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Upload, Preprocess & Run -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-slate-900">Quét OCR Toàn diện (Ảnh &amp; PDF)</h2>
+              <p class="text-xs text-slate-500">Tiền xử lý tăng nét ảnh scan &amp; đọc thẳng PDF điện tử siêu nhanh</p>
+            </div>
+            <span id="ocrWorkerStatus" class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600 border border-slate-200">Bộ đọc OCR: Chờ khởi tạo</span>
+          </div>
+
+          <label class="block border-2 border-dashed border-slate-300 hover:border-blue-500 hover:bg-blue-50/40 rounded-xl p-5 text-center cursor-pointer transition-colors">
+            <input id="ocrFileInput" type="file" accept="image/*,.pdf" multiple class="hidden">
+            <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 mx-auto mb-2 flex items-center justify-center">
+              <i data-lucide="scan-line" class="w-5 h-5"></i>
+            </div>
+            <p class="text-sm font-medium text-slate-800">Kéo thả nhiều ảnh scan (JPG/PNG/WEBP) hoặc file PDF</p>
+            <p class="text-xs text-slate-500 mt-1">Tự động thu phóng tối ưu, khử nhiễu tương phản và đọc cả số liệu hóa đơn tiếng Việt</p>
+          </label>
+
+          <!-- Batch Queue -->
+          <div id="ocrQueueWrap" class="hidden space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-700">Hàng đợi quét (<span id="ocrQueueCount">0</span> file)</span>
+              <button id="btnClearOcrQueue" class="text-rose-600 hover:underline text-[11px]">Xóa hàng đợi</button>
+            </div>
+            <div id="ocrQueueList" class="max-h-32 overflow-y-auto custom-scroll space-y-1"></div>
+          </div>
+
+          <!-- Options & Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Chế độ nhận diện</label>
+              <select id="ocrLang" class="w-full border border-slate-200 rounded-lg px-2.5 py-2 bg-white">
+                <option value="vie+eng">Chuẩn Tiếng Việt + Anh (Khuyên dùng)</option>
+                <option value="eng">Nhanh — Số liệu / Hóa đơn điện tử</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Tiền xử lý ảnh scan</label>
+              <select id="ocrPreprocess" class="w-full border border-slate-200 rounded-lg px-2.5 py-2 bg-white">
+                <option value="contrast">Tối ưu tương phản (Cân bằng tốc độ/chuẩn)</option>
+                <option value="binary">Nhị phân đen-trắng (Bản chụp mờ/bóng)</option>
+                <option value="none">Giữ nguyên ảnh gốc (Hóa đơn PDF nét)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="btnRunOcr" class="flex-1 inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2.5 rounded-lg transition-colors">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              Quét OCR ngay
+            </button>
+            <button id="btnTogglePreviewMode" class="px-3 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg hidden">
+              Xem ảnh gốc / Đã xử lý
+            </button>
+          </div>
+
+          <!-- Progress & Metrics -->
+          <div id="ocrProgressWrap" class="hidden space-y-1.5 bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="flex items-center justify-between text-xs">
+              <span id="ocrStatusText" class="font-medium text-slate-700">Đang chuẩn bị...</span>
+              <span id="ocrPercentText" class="font-semibold text-blue-600">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div id="ocrProgressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-100" style="width: 0%"></div>
+            </div>
+            <div id="ocrMetricsRow" class="hidden flex items-center justify-between text-[11px] text-slate-500 pt-1">
+              <span>Độ tin cậy: <strong id="ocrConfidence" class="text-emerald-700">—</strong></span>
+              <span>Thời gian quét: <strong id="ocrElapsed" class="text-slate-800">—</strong></span>
+            </div>
+          </div>
+
+          <!-- Preview -->
+          <div id="ocrPreviewWrap" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-2">
+            <img id="ocrPreviewImg" alt="Ảnh scan OCR" class="max-w-full max-h-64 mx-auto object-contain rounded-lg">
+          </div>
+
+          <!-- Raw text fallback -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="ocrRawText" class="text-xs font-medium text-slate-700">Văn bản trích xuất (có thể dán text để bóc tách tức thì)</label>
+              <button id="btnParseRawText" class="text-xs text-blue-600 hover:underline font-medium">Bóc tách lại</button>
+            </div>
+            <textarea id="ocrRawText" rows="5" placeholder="Kết quả quét sẽ xuất hiện tại đây..." class="w-full text-xs font-mono border border-slate-200 rounded-lg p-3 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+        </div>
+
+        <!-- Right: Parsed Form & Route to Contract / DNTT / Payment -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <!-- Contract Quick Brief Card (Auto-extracted) -->
+          <div id="contractBriefCard" class="hidden rounded-2xl border border-blue-200 bg-blue-50/50 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center"><i data-lucide="file-search" class="w-4 h-4"></i></span>
+                <div>
+                  <h3 class="text-xs font-bold text-slate-900">Tóm tắt nhanh Hợp đồng (Trích xuất tự động)</h3>
+                  <p id="briefSourceTag" class="text-[10.5px] text-blue-700">Phát hiện điều khoản thanh toán, tạm ứng &amp; hồ sơ cần thiết</p>
+                </div>
+              </div>
+              <span id="briefFundBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold badge-vh">Gợi ý: Quỹ vận hành</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-white border border-blue-100">
+                <span class="text-[10.5px] text-slate-500 block">Tổng tiền hợp đồng</span>
+                <strong id="briefTotal" class="text-sm text-slate-900">—</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-blue-100">
+                <span class="text-[10.5px] text-slate-500 block">Tạm ứng</span>
+                <strong id="briefAdvance" class="text-sm text-amber-700">Không thấy ghi rõ</strong>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-white border border-blue-100 text-xs space-y-1">
+              <div class="flex flex-wrap gap-x-4 gap-y-1">
+                <span><strong class="text-slate-600">Số HĐ:</strong> <span id="briefContractNo" class="font-mono text-slate-900">—</span></span>
+                <span><strong class="text-slate-600">Hiệu lực:</strong> <span id="briefDates" class="text-slate-900">—</span></span>
+              </div>
+              <div><strong class="text-slate-600">Bên B / NCC:</strong> <span id="briefVendor" class="text-slate-900">—</span></div>
+              <div><strong class="text-slate-600">MST / Ngân hàng:</strong> <span id="briefBank" class="font-mono text-[11px] text-slate-800">—</span></div>
+              <div><strong class="text-slate-600">Thời gian thanh toán:</strong> <span id="briefPayTerms" class="text-slate-900">—</span></div>
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="text-[11px] font-semibold text-slate-700 block">Hồ sơ cần thiết để thanh toán (phát hiện trong hợp đồng):</span>
+              <div id="briefDocsList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" id="btnCreateContractFromBrief" class="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-2 rounded-lg">
+                <i data-lucide="file-plus" class="w-3.5 h-3.5"></i>
+                Tạo Hợp đồng mới từ bản tóm tắt
+              </button>
+              <button type="button" id="btnCreateAdvanceDntt" class="hidden inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium px-3 py-2 rounded-lg">
+                <i data-lucide="banknote" class="w-3.5 h-3.5"></i>
+                Tạo ĐNTT tạm ứng ngay
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Lưu kết quả OCR vào hệ thống</h2>
+            <p class="text-xs text-slate-500">Chọn nơi gắn chứng từ (Hợp đồng, ĐNTT hoặc Khoản thanh toán) — ảnh gốc sẽ tự lưu kèm làm Hover Note</p>
+          </div>
+
+          <form id="ocrSaveForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Đích lưu chứng từ *</label>
+                <select id="ocrTargetType" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white font-medium">
+                  <option value="CONTRACT_DOC">1. Hồ sơ Hợp đồng &amp; Chứng từ</option>
+                  <option value="NEW_DNTT">2. Tạo mới / Gắn vào ĐNTT</option>
+                  <option value="NEW_PAYMENT">3. Ghi nhận Thanh toán (UNC)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Hợp đồng liên kết *</label>
+                <select id="ocrContractSelect" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Loại chứng từ *</label>
+                <select id="ocrDocType" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                  <option value="HOA_DON">Hóa đơn GTGT</option>
+                  <option value="HOP_DONG">Hợp đồng / Phụ lục</option>
+                  <option value="NGHIEM_THU">Biên bản nghiệm thu</option>
+                  <option value="DNTT">Đề nghị thanh toán (ĐNTT)</option>
+                  <option value="UNC">Ủy nhiệm chi / Phiếu chi</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Gắn vào ĐNTT (tùy chọn)</label>
+                <select id="ocrDnttSelect" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+                  <option value="">-- Không chọn / Tạo mới --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Số chứng từ / Hóa đơn / UNC</label>
+                <input id="ocrDocNo" type="text" placeholder="Tự bóc tách..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Ngày chứng từ</label>
+                <input id="ocrDocDate" type="date" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền (VND) *</label>
+                <input id="ocrAmount" type="number" min="0" step="1000" required placeholder="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">MST Nhà cung cấp</label>
+                <input id="ocrTaxCode" type="text" placeholder="10 hoặc 13 chữ số" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Link chứng từ gốc (Google Drive / SharePoint / URL)</label>
+              <input id="ocrDocUrl" type="url" placeholder="https://drive.google.com/..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Nội dung / Ghi chú</label>
+              <input id="ocrNote" type="text" placeholder="Tự bóc tách hoặc nhập ghi chú kiểm tra..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium px-4 py-2.5 rounded-lg">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                Lưu chứng từ &amp; liên kết
+              </button>
+              <button type="button" id="btnClearOcrForm" class="px-3.5 py-2.5 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">
+                Xóa form
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB GOOGLE SHEET (EMBEDDED LIVE) -->
+    <section id="tab-gsheet" class="tab-panel hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-emerald-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900 flex items-center gap-2">
+            <i data-lucide="sheet" class="w-5 h-5 text-emerald-600"></i>
+            Bảng kê Google Sheet tích hợp trực tiếp
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5">File: <strong class="font-mono text-slate-800">Finhub_Newtown_Diamond_BangKe_HopDong_ChungTu</strong> — gồm 6 trang liên kết (Tổng hợp quỹ, Hợp đồng, Chứng từ, ĐNTT, Thanh toán, Nhật ký).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnSheetModeToggle" type="button" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium px-3 py-2 rounded-lg">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            Đổi chế độ Xem / Sửa
+          </button>
+          <a id="btnSheetXlsxLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-3 py-2 rounded-lg pointer-events-none opacity-50">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            Tải về Excel (.xlsx)
+          </a>
+          <a id="btnSheetOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3 py-2 rounded-lg pointer-events-none opacity-50">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            Mở toàn màn hình
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-semibold text-slate-800">Tự động nhận diện Google Sheet (chỉ nhập 1 lần — trình duyệt tự ghi nhớ cho các lần sau)</span>
+          <span id="sheetAutoDetectStatus" class="text-[11px] text-slate-500">Chưa liên kết</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="customSheetInput" type="text" placeholder="Dán toàn bộ link Google Sheet (https://docs.google.com/spreadsheets/d/...) hoặc chỉ Mã ID Sheet" class="flex-1 text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <button id="btnApplySheetLink" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2 rounded-lg shrink-0">Nhận diện &amp; Lưu</button>
+          <button id="btnResetSheetLink" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium px-3 py-2 rounded-lg shrink-0">Đổi Sheet khác</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="bg-slate-50 border-b border-slate-200 px-4 py-2 text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-2">
+          <span>Nếu khung bên dưới yêu cầu đăng nhập hoặc bị chặn hiển thị trong trình duyệt, hãy bấm <strong>Mở toàn màn hình</strong> ở góc phải.</span>
+          <span class="font-mono text-emerald-700">Mã Sheet: <span id="sheetIdDisplay">Chưa liên kết</span></span>
+        </div>
+        <div class="relative w-full" style="height: 680px;">
+          <iframe id="embeddedSheetFrame" src="about:blank" class="w-full h-full border-0" title="Bảng kê Google Sheets Newtown Diamond" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FINHUB EXPORT & AUDIT LOG -->
+    <section id="tab-finhub" class="tab-panel hidden space-y-5 animate-fade-in">
+      <div class="bg-white rounded-2xl border border-blue-200 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sheet" class="w-4 h-4 text-emerald-600"></i>
+              Kết nối trực tiếp Google Sheets &amp; Google Drive
+            </h2>
+            <p class="text-xs text-slate-500">Mỗi khi lưu Hợp đồng, Chứng từ, ĐNTT hoặc Thanh toán, hệ thống tự tải ảnh lên Drive và thêm 1 dòng vào bảng kê.</p>
+          </div>
+          <span id="gasStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">Chưa kết nối</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="gasUrlInput" type="url" placeholder="Dán URL Web App (https://script.google.com/macros/s/.../exec)" class="flex-1 text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <input id="gasTokenInput" type="password" placeholder="Mã bí mật (tùy chọn)" class="sm:w-44 text-xs sm:text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <button id="btnSaveGasUrl" type="button" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-4 py-2 rounded-lg shrink-0">Lưu &amp; Kiểm tra</button>
+          <button id="btnClearGasUrl" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium px-3 py-2 rounded-lg shrink-0">Ngắt kết nối</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Đồng bộ dữ liệu &amp; sao lưu Finhub</h2>
+            <p class="text-xs text-slate-500">Toàn bộ dữ liệu được lưu tự động trên trình duyệt với 4 khóa liên kết: <code class="bg-slate-100 px-1 rounded">Ma_NCC</code>, <code class="bg-slate-100 px-1 rounded">Ma_HD</code>, <code class="bg-slate-100 px-1 rounded">Ma_Quy</code>, <code class="bg-slate-100 px-1 rounded">Ma_DNTT</code></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportAllJson" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3 py-2 rounded-lg">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Xuất file sao lưu JSON
+            </button>
+            <label class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium px-3 py-2 rounded-lg cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              Nhập file JSON khôi phục
+              <input id="importJsonInput" type="file" accept=".json" class="hidden">
+            </label>
+            <button id="btnOpenWipeModal" class="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium px-3 py-2 rounded-lg">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              Xóa toàn bộ dữ liệu
+            </button>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-medium text-slate-700">Dung lượng bộ nhớ trình duyệt đang dùng</span>
+            <span id="storageUsageText" class="font-mono font-semibold text-slate-900">0 KB / ~5.000 KB</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+            <div id="storageUsageBar" class="bg-emerald-600 h-2 rounded-full transition-all" style="width: 1%"></div>
+          </div>
+          <p class="text-[11px] text-slate-500">Khuyến nghị: kết nối Google Sheets &amp; Drive để lưu ảnh lâu dài 5+ năm không giới hạn và xuất JSON sao lưu định kỳ mỗi tháng.</p>
+        </div>
+        <div class="hidden">
+          <div>
+          </div>
+        </div>
+          </div>
+        </div>
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-4 overflow-x-auto custom-scroll max-h-64">
+          <pre id="jsonPreview" class="text-[11px] font-mono leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-slate-900">Nhật ký thao tác &amp; kiểm soát</h2>
+          <span id="auditCount" class="text-xs text-slate-500">0 bản ghi</span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3 font-medium">Thời gian</th>
+                <th class="py-2 pr-3 font-medium">Vai trò</th>
+                <th class="py-2 pr-3 font-medium">Mã liên kết</th>
+                <th class="py-2 pr-3 font-medium">Hành động</th>
+                <th class="py-2 font-medium">Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: ADD/EDIT CONTRACT -->
+  <div id="contractModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-900">Thêm hợp đồng mới</h3>
+        <button data-close-modal="contractModal" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="contractForm" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Mã hợp đồng *</label>
+            <input name="id" required placeholder="HD-2026-001" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Mã NCC *</label>
+            <input name="maNCC" required placeholder="NCC-001" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Tên nhà cung cấp *</label>
+          <input name="vendorName" required placeholder="Tên công ty / đơn vị cung cấp" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Nội dung / Gói dịch vụ *</label>
+          <input name="title" required placeholder="Nội dung chính của hợp đồng" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Nguồn quỹ *</label>
+            <select name="maQuy" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+              <option value="VAN_HANH">Quỹ vận hành</option>
+              <option value="BAO_TRI">Quỹ bảo trì</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Giá trị HĐ (VND) *</label>
+            <input name="totalValue" type="number" min="0" step="1000" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">MST</label>
+            <input name="taxCode" placeholder="040xxxxxxx" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Số tài khoản NCC</label>
+            <input name="bankAccount" placeholder="STK nhận tiền" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Ngân hàng</label>
+            <input name="bankName" placeholder="VD: Vietcombank Đà Nẵng" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Ngày hiệu lực *</label>
+            <input name="startDate" type="date" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Ngày hết hạn *</label>
+            <input name="endDate" type="date" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Link thư mục chứng từ gốc (Google Drive / SharePoint)</label>
+          <input name="folderUrl" type="url" placeholder="https://drive.google.com/..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="contractModal" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">Hủy</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg">Lưu hợp đồng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD DOC TO CONTRACT -->
+  <div id="addDocModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-900">Thêm chứng từ / File mềm</h3>
+        <button data-close-modal="addDocModal" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="addDocForm" class="space-y-3">
+        <input type="hidden" id="addDocContractId">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Loại chứng từ *</label>
+            <select name="type" id="addDocType" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+              <option value="HOP_DONG">Hợp đồng / Phụ lục</option>
+              <option value="DNTT">Đề nghị thanh toán</option>
+              <option value="NGHIEM_THU">Biên bản nghiệm thu</option>
+              <option value="HOA_DON">Hóa đơn GTGT</option>
+              <option value="UNC">Ủy nhiệm chi / Phiếu chi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Số chứng từ</label>
+            <input name="docNo" placeholder="Số HĐ / Số hóa đơn" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Ngày chứng từ</label>
+            <input name="date" type="date" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền (VND)</label>
+            <input name="amount" type="number" min="0" step="1000" value="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Link chứng từ (Google Drive / URL)</label>
+          <input name="url" type="url" placeholder="https://..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Đính kèm ảnh scan (sẽ nhúng vào Hover Note &amp; Bảng kê)</label>
+          <input id="addDocFileInput" type="file" accept="image/*,.pdf" class="w-full text-xs border border-slate-200 rounded-lg p-2 bg-slate-50">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Ghi chú</label>
+          <input name="note" placeholder="Mô tả ngắn gọn..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="addDocModal" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">Hủy</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg">Lưu chứng từ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE DNTT -->
+  <div id="dnttModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-900">Tạo Đề nghị thanh toán (ĐNTT)</h3>
+        <button data-close-modal="dnttModal" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="dnttForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Thuộc hợp đồng *</label>
+          <select name="contractId" id="dnttContractSelect" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white"></select>
+        </div>
+        <div id="dnttContractSummary" class="text-[11px] p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 hidden"></div>
+        <div id="dnttOverBudgetAlert" class="hidden text-xs p-2.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 font-medium"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền đề nghị (VND) *</label>
+            <input name="amount" type="number" min="1" step="1000" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Hạn thanh toán *</label>
+            <input name="dueDate" type="date" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Nội dung thanh toán *</label>
+          <input name="content" required placeholder="VD: Thanh toán đợt 2 phí bảo trì tháng 12/2026" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Link hồ sơ ĐNTT (nếu có)</label>
+          <input name="url" type="url" placeholder="https://..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1.5">Đánh dấu chứng từ đã có kèm bộ hồ sơ này</label>
+          <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <label class="flex items-center gap-2"><input type="checkbox" name="chk" value="HOP_DONG" checked> Hợp đồng / Phụ lục</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="chk" value="DNTT" checked> Phiếu ĐNTT</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="chk" value="NGHIEM_THU"> Biên bản nghiệm thu</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="chk" value="HOA_DON"> Hóa đơn GTGT</label>
+            <label class="flex items-center gap-2"><input type="checkbox" name="chk" value="UNC"> UNC / Phiếu chi</label>
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="dnttModal" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">Hủy</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg">Tạo ĐNTT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RECORD PAYMENT -->
+  <div id="paymentModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-900">Ghi nhận thanh toán hợp đồng</h3>
+        <button data-close-modal="paymentModal" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="paymentForm" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Thanh toán cho hợp đồng *</label>
+            <select name="contractId" id="payContractSelect" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Liên kết ĐNTT</label>
+            <select name="dnttId" id="payDnttSelect" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+              <option value="">-- Thanh toán trực tiếp --</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền chi (VND) *</label>
+            <input name="amount" id="payAmountInput" type="number" min="1" step="1000" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Ngày thanh toán *</label>
+            <input name="payDate" type="date" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+          </div>
+        </div>
+        <div id="payOverBudgetAlert" class="hidden text-xs p-2.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 font-medium"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Số UNC / Phiếu chi</label>
+            <input name="uncNo" placeholder="VD: UNC-2026-001" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Hình thức</label>
+            <select name="method" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white">
+              <option value="CHUYEN_KHOAN">Chuyển khoản (E-Banking)</option>
+              <option value="TIEN_MAT">Tiền mặt (Phiếu chi)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Link chứng từ UNC / Sao kê</label>
+          <input name="url" type="url" placeholder="https://..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Đính kèm ảnh scan UNC / Phiếu chi</label>
+          <input id="payFileInput" type="file" accept="image/*" class="w-full text-xs border border-slate-200 rounded-lg p-2 bg-slate-50">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Ghi chú</label>
+          <input name="note" placeholder="Nội dung lệnh chi..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close-modal="paymentModal" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg">Hủy</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg">Lưu lệnh chi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REJECT REASON -->
+  <div id="rejectModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-slate-900">Trả lại hồ sơ thiếu chứng từ</h3>
+        <button data-close-modal="rejectModal" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="rejectForm" class="space-y-3">
+        <input type="hidden" id="rejectDnttId">
+        <textarea id="rejectReason" rows="3" required placeholder="Ghi rõ chứng từ còn thiếu hoặc sai số liệu..." class="w-full text-sm border border-slate-200 rounded-lg p-3"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close-modal="rejectModal" class="px-4 py-2 text-sm text-slate-600 bg-slate-100 rounded-lg">Hủy</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-lg">Xác nhận trả hồ sơ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: OVER-BUDGET WARNING -->
+  <div id="overBudgetModal" class="fixed inset-0 bg-slate-900/60 z-[70] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3 border border-rose-200">
+      <div class="flex items-center gap-2 text-rose-700">
+        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+        <h3 class="text-base font-semibold">Cảnh báo vượt giá trị hợp đồng!</h3>
+      </div>
+      <p id="overBudgetMsg" class="text-xs text-slate-700 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnCancelOverBudget" type="button" class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg">Quay lại chỉnh số tiền</button>
+        <button id="btnConfirmOverBudget" type="button" class="px-3.5 py-2 text-xs font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-lg">Vẫn lưu &amp; ghi log cảnh báo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: WIPE ALL DATA -->
+  <div id="wipeModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-3">
+      <h3 class="text-base font-semibold text-rose-700">Xóa toàn bộ dữ liệu?</h3>
+      <p class="text-xs text-slate-600">Toàn bộ hợp đồng, ĐNTT, thanh toán và ảnh đã lưu trên trình duyệt sẽ bị xóa. Hãy xuất JSON sao lưu trước nếu cần.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button data-close-modal="wipeModal" class="px-3.5 py-2 text-xs text-slate-600 bg-slate-100 rounded-lg">Hủy</button>
+        <button id="btnConfirmWipe" class="px-3.5 py-2 text-xs font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-lg">Xóa sạch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PREVIEW IMAGE -->
+  <div id="previewModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="previewModalTitle" class="text-sm font-semibold text-slate-900 truncate">Xem chứng từ</h3>
+        <button data-close-modal="previewModal" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="previewModalBody" class="bg-slate-50 rounded-xl border border-slate-200 p-3 max-h-[72vh] overflow-auto text-center"></div>
+    </div>
+  </div>
+
+  <!-- Floating Hover Note Preview -->
+  <div id="hoverScanPopover" class="bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+    <div class="px-3 py-2 bg-slate-900 text-white flex items-center justify-between gap-2 text-[11px]">
+      <span id="popTitle" class="font-semibold truncate">Bản scan</span>
+      <span id="popTag" class="px-1.5 py-0.5 rounded bg-blue-500/30 text-blue-100 font-mono shrink-0"></span>
+    </div>
+    <div id="popImgWrap" class="bg-slate-50 p-2 border-b border-slate-100">
+      <img id="popImg" alt="Preview" class="w-full max-h-60 object-contain rounded-lg border border-slate-200 bg-white">
+    </div>
+    <div class="px-3 py-2 text-[11px] space-y-0.5">
+      <div class="flex items-center justify-between">
+        <span id="popAmount" class="font-bold text-slate-900"></span>
+        <span id="popDate" class="text-slate-500 font-mono"></span>
+      </div>
+      <p id="popNote" class="text-slate-600 line-clamp-2"></p>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    const STORAGE_KEY = 'finhub_ap_suite_clean_v2';
+    const REQUIRED_DOCS = ['HOP_DONG', 'DNTT', 'NGHIEM_THU', 'HOA_DON', 'UNC'];
+    const DOC_LABELS = {
+      HOP_DONG: 'Hợp đồng / Phụ lục',
+      DNTT: 'Đề nghị thanh toán',
+      NGHIEM_THU: 'Biên bản nghiệm thu',
+      HOA_DON: 'Hóa đơn GTGT',
+      UNC: 'UNC / Phiếu chi'
+    };
+    const DNTT_STATUS = {
+      MOI_TAO: { label: 'Mới tạo / Chờ KT', cls: 'bg-slate-100 text-slate-700 border-slate-200' },
+      THIEU_CHUNG_TU: { label: 'Trả thiếu CT', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+      CHO_DUYET_CHI: { label: 'Chờ người duyệt', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+      DA_THANH_TOAN: { label: 'Đã giải ngân', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+    };
+
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    function emptyState() {
+      return {
+        role: 'MAKER',
+        selectedContractId: null,
+        contracts: [],
+        dntts: [],
+        payments: [],
+        auditLog: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && Array.isArray(p.contracts) && Array.isArray(p.dntts) && Array.isArray(p.payments)) {
+            return p;
+          }
+        }
+      } catch (e) {}
+      return emptyState();
+    }
+
+    function compressDataUrl(dataUrl, maxW = 1024, quality = 0.72) {
+      return new Promise(resolve => {
+        if (!dataUrl || !dataUrl.startsWith('data:image/')) { resolve(dataUrl); return; }
+        const img = new Image();
+        img.onload = () => {
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+    function getStorageUsedKB() {
+      try {
+        let total = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          total += (k.length + (localStorage.getItem(k) || '').length) * 2;
+        }
+        return Math.round(total / 1024);
+      } catch (e) { return 0; }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    const SHEET_ID_KEY = 'finhub_custom_sheet_id_v1';
+    const GAS_TOKEN_KEY = 'finhub_gas_secret_token_v1';
+    const LAST_SYNC_KEY = 'finhub_last_sync_info_v1';
+
+    function extractSheetId(input) {
+      const s = String(input || '').trim();
+      const m = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]{20,})/);
+      if (m) return m[1];
+      if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+      return '';
+    }
+    function getSavedSheetId() { try { return localStorage.getItem(SHEET_ID_KEY) || ''; } catch (e) { return ''; } }
+    function setSavedSheetId(id) { try { if (id) localStorage.setItem(SHEET_ID_KEY, id); else localStorage.removeItem(SHEET_ID_KEY); } catch (e) {} }
+    function getGasToken() { try { return localStorage.getItem(GAS_TOKEN_KEY) || ''; } catch (e) { return ''; } }
+    function setGasToken(t) { try { if (t) localStorage.setItem(GAS_TOKEN_KEY, t); else localStorage.removeItem(GAS_TOKEN_KEY); } catch (e) {} }
+    function getLastSyncInfo() { try { return localStorage.getItem(LAST_SYNC_KEY) || ''; } catch (e) { return ''; } }
+    function setLastSyncInfo(msg) { try { localStorage.setItem(LAST_SYNC_KEY, msg); } catch (e) {} }
+
+    function applySheetUi(editMode = true) {
+      const sid = getSavedSheetId();
+      const frame = document.getElementById('embeddedSheetFrame');
+      const disp = document.getElementById('sheetIdDisplay');
+      const st = document.getElementById('sheetAutoDetectStatus');
+      const inp = document.getElementById('customSheetInput');
+      const xlsxA = document.getElementById('btnSheetXlsxLink');
+      const openA = document.getElementById('btnSheetOpenLink');
+      const dashPill = document.getElementById('dashSyncPill');
+
+      if (inp && sid && !inp.value) inp.value = sid;
+      if (sid) {
+        if (disp) disp.textContent = sid;
+        if (st) { st.textContent = '✓ Đã tự động nhận diện & ghi nhớ Sheet'; st.className = 'text-[11px] font-medium text-emerald-700'; }
+        const targetSrc = editMode
+          ? `https://docs.google.com/spreadsheets/d/${sid}/edit?rm=minimal&widget=true`
+          : `https://docs.google.com/spreadsheets/d/${sid}/preview`;
+        if (frame && frame.getAttribute('src') !== targetSrc) frame.setAttribute('src', targetSrc);
+        if (xlsxA) { xlsxA.href = `https://docs.google.com/spreadsheets/d/${sid}/export?format=xlsx`; xlsxA.classList.remove('pointer-events-none', 'opacity-50'); }
+        if (openA) { openA.href = `https://docs.google.com/spreadsheets/d/${sid}/edit`; openA.classList.remove('pointer-events-none', 'opacity-50'); }
+        if (dashPill) {
+          const last = getLastSyncInfo();
+          dashPill.textContent = last ? `Sheet đã nối · Lần gửi cuối: ${last}` : `Đã nhận diện Sheet (${sid.slice(0, 8)}…)`;
+          dashPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+        }
+      } else {
+        if (disp) disp.textContent = 'Chưa liên kết';
+        if (st) { st.textContent = 'Dán link Google Sheet của bạn vào ô dưới để bắt đầu'; st.className = 'text-[11px] text-amber-700'; }
+        if (frame) frame.setAttribute('src', 'about:blank');
+        if (xlsxA) { xlsxA.href = '#'; xlsxA.classList.add('pointer-events-none', 'opacity-50'); }
+        if (openA) { openA.href = '#'; openA.classList.add('pointer-events-none', 'opacity-50'); }
+        if (dashPill) {
+          dashPill.textContent = 'Chưa gắn Google Sheet';
+          dashPill.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200';
+        }
+      }
+    }
+
+    function renderWorkflowProgress() {
+      const el = document.getElementById('workflowProgressSteps');
+      if (!el) return;
+      const cCount = state.contracts.length;
+      const dComplete = state.dntts.filter(d => getDnttMissing(d).length === 0).length;
+      const dTotal = state.dntts.length;
+      const pPending = state.payments.filter(p => p.status !== 'DA_THANH_TOAN').length;
+      const pDone = state.payments.filter(p => p.status === 'DA_THANH_TOAN').length;
+      const lastSync = getLastSyncInfo();
+
+      const steps = [
+        { title: '1. Tiếp nhận HĐ', val: `${cCount} HĐ`, sub: cCount ? 'Đang theo dõi' : 'Chưa nhập HĐ', done: cCount > 0 },
+        { title: '2. Hồ sơ ĐNTT (5/5)', val: `${dComplete}/${dTotal}`, sub: dTotal ? `${dTotal - dComplete} còn thiếu CT` : 'Chưa tạo ĐNTT', done: dTotal > 0 && dComplete === dTotal },
+        { title: '3. Duyệt & Lệnh chi', val: `${pDone} xong`, sub: pPending ? `${pPending} chờ người duyệt` : 'Không tồn lệnh', done: pDone > 0 && pPending === 0 },
+        { title: '4. Đồng bộ Sheet', val: getSavedSheetId() ? 'Đã nối' : 'Chưa nối', sub: lastSync ? `Gần nhất: ${lastSync}` : 'Vào tab Bảng kê để gắn', done: !!getSavedSheetId() }
+      ];
+      el.innerHTML = steps.map(st => `
+        <div class="p-3 rounded-xl border ${st.done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+          <div class="flex items-center justify-between gap-1 text-[11px] font-semibold ${st.done ? 'text-emerald-800' : 'text-slate-700'}">
+            <span>${st.title}</span>
+            <span>${st.done ? '✓' : '•'}</span>
+          </div>
+          <p class="text-sm font-bold text-slate-900 mt-1">${st.val}</p>
+          <p class="text-[10.5px] text-slate-500 truncate">${st.sub}</p>
+        </div>
+      `).join('');
+    }
+    const GAS_URL_KEY = 'finhub_gas_webhook_url_v1';
+    function getGasUrl() {
+      try { return localStorage.getItem(GAS_URL_KEY) || ''; } catch (e) { return ''; }
+    }
+    function setGasUrl(url) {
+      try { if (url) localStorage.setItem(GAS_URL_KEY, url); else localStorage.removeItem(GAS_URL_KEY); } catch (e) {}
+    }
+    function updateGasBadge() {
+      const url = getGasUrl();
+      const inp = document.getElementById('gasUrlInput');
+      const b = document.getElementById('gasStatusBadge');
+      if (inp && !inp.value) inp.value = url;
+      if (!b) return;
+      if (url) {
+        b.textContent = 'Đã kết nối Google Sheet';
+        b.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        b.textContent = 'Chưa kết nối';
+        b.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200';
+      }
+    }
+    function vnFund(code) { return code === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'; }
+    function vnStatus(code) {
+      return ({ MOI_TAO: 'Mới tạo / Chờ KT', THIEU_CHUNG_TU: 'Trả thiếu chứng từ', CHO_DUYET_CHI: 'Chờ người duyệt', DA_THANH_TOAN: 'Đã giải ngân' })[code] || code;
+    }
+    async function syncToSheets(action, payload) {
+      const url = getGasUrl();
+      if (!url || !url.startsWith('https://')) return;
+      const safe = Object.assign({}, payload);
+      if (safe.maQuy) safe.maQuy = vnFund(safe.maQuy);
+      if (safe.status) safe.status = vnStatus(safe.status);
+      if (safe.method) safe.method = safe.method === 'TIEN_MAT' ? 'Tiền mặt (Phiếu chi)' : 'Chuyển khoản (E-Banking)';
+      payload = safe;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, token: getGasToken(), role: state.role === 'CHECKER' ? 'Người duyệt' : 'Người lập', timestamp: nowStamp(), data: payload })
+        });
+        setLastSyncInfo(nowStamp());
+        applySheetUi(sheetEditMode);
+        renderWorkflowProgress();
+        toast('Đã gửi yêu cầu đồng bộ. Hãy kiểm tra Google Sheet để xác nhận dữ liệu đã được ghi.', 'warning');
+      } catch (e) {
+        toast('Không gửi được sang Google Sheets — dữ liệu vẫn lưu cục bộ.', 'warning');
+      }
+    }
+    let budgetChart = null;
+    let fundChart = null;
+
+    // OCR Runtime State (Persistent reusable worker for speed!)
+    let ocrWorker = null;
+    let ocrWorkerLang = null;
+    let ocrQueue = []; // { id, name, rawDataUrl, processedDataUrl, status, text, confidence, elapsed }
+    let activeOcrIndex = -1;
+    let showProcessedPreview = false;
+
+    // Utils
+    function fmtMoney(n) {
+      return new Intl.NumberFormat('vi-VN').format(Math.round(Number(n) || 0)) + ' đ';
+    }
+    function fmtShort(n) {
+      const m = (Number(n) || 0) / 1e6;
+      return m >= 1000 ? (m / 1000).toFixed(2) + ' tỷ' : Math.round(m) + ' tr';
+    }
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function nowStamp() {
+      const d = new Date();
+      const pad = x => String(x).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+    function daysUntil(dateStr) {
+      if (!dateStr) return 9999;
+      const t = new Date(dateStr + 'T00:00:00');
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      return Math.ceil((t - now) / 86400000);
+    }
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function safeUrl(value) {
+      try {
+        const u = new URL(String(value || '').trim());
+        return ['https:', 'http:'].includes(u.protocol) ? esc(u.href) : '#';
+      } catch (e) { return '#'; }
+    }
+    function toast(msg, type = 'info') {
+      const wrap = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const cls = {
+        success: 'bg-emerald-700 text-white',
+        error: 'bg-rose-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        info: 'bg-slate-900 text-white'
+      }[type] || 'bg-slate-900 text-white';
+      el.className = `pointer-events-auto rounded-xl px-4 py-2.5 text-xs font-medium shadow-lg animate-fade-in ${cls}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 3200);
+    }
+    function addLog(refCode, action, detail) {
+      state.auditLog.unshift({ time: nowStamp(), role: state.role, refCode, action, detail });
+      saveState();
+    }
+    function pendingDnttForContract(cid, excludeDnttId = '') {
+      return state.dntts
+        .filter(d => d.contractId === cid && d.id !== excludeDnttId && (d.status === 'MOI_TAO' || d.status === 'CHO_DUYET_CHI'))
+        .reduce((s, d) => s + (Number(d.amount) || 0), 0);
+    }
+    function checkOverBudget(cid, newAmt, excludeDnttId = '') {
+      const c = getContract(cid);
+      if (!c || !(Number(c.totalValue) > 0)) return { over: false };
+      const paid = paidForContract(cid);
+      const pending = pendingDnttForContract(cid, excludeDnttId);
+      const totalAfter = paid + pending + (Number(newAmt) || 0);
+      const overAmt = totalAfter - Number(c.totalValue);
+      return { over: overAmt > 0, overAmt, totalValue: Number(c.totalValue), paid, pending, totalAfter };
+    }
+    function normInvNo(v) { return String(v || '').trim().toUpperCase().replace(/\s+/g, ''); }
+    function normMst(v) { return String(v || '').replace(/[^\d]/g, ''); }
+    function findDuplicateInvoice(docNo, taxCode, contractId) {
+      const nNo = normInvNo(docNo);
+      const cObj = getContract(contractId);
+      const nMst = normMst(taxCode || cObj?.taxCode || '');
+      if (!nNo || !nMst) return null;
+      for (const c of state.contracts) {
+        const cMst = normMst(c.taxCode || '');
+        for (const d of (c.docs || [])) {
+          if (d.type !== 'HOA_DON') continue;
+          const dNo = normInvNo(d.docNo);
+          const dMst = normMst(d.taxCode || cMst);
+          if (dNo && dMst && dNo === nNo && dMst === nMst) {
+            return { contractId: c.id, vendorName: c.vendorName, doc: d };
+          }
+        }
+      }
+      return null;
+    }
+    let pendingOverBudgetAction = null;
+    function promptOverBudget(msg, onConfirm) {
+      document.getElementById('overBudgetMsg').textContent = msg;
+      pendingOverBudgetAction = onConfirm;
+      openModal('overBudgetModal');
+    }
+    function refreshDnttBudgetAlert() {
+      const cid = document.getElementById('dnttContractSelect').value;
+      const amt = Number(document.getElementById('dnttForm').elements.amount.value) || 0;
+      const el = document.getElementById('dnttOverBudgetAlert');
+      const res = checkOverBudget(cid, amt);
+      if (amt > 0 && res.over) {
+        el.classList.remove('hidden');
+        el.textContent = `Cảnh báo: Đã chi (${fmtMoney(res.paid)}) + Đang đề nghị (${fmtMoney(res.pending)}) + Đợt này (${fmtMoney(amt)}) vượt giá trị hợp đồng ${fmtMoney(res.overAmt)}!`;
+      } else el.classList.add('hidden');
+    }
+    function refreshPayBudgetAlert() {
+      const cid = document.getElementById('payContractSelect').value;
+      const did = document.getElementById('payDnttSelect').value;
+      const amt = Number(document.getElementById('payAmountInput').value) || 0;
+      const el = document.getElementById('payOverBudgetAlert');
+      const res = checkOverBudget(cid, amt, did);
+      if (amt > 0 && res.over) {
+        el.classList.remove('hidden');
+        el.textContent = `Cảnh báo: Tổng lũy kế thanh toán (${fmtMoney(res.totalAfter)}) vượt giá trị hợp đồng (${fmtMoney(res.totalValue)}) là ${fmtMoney(res.overAmt)}!`;
+      } else el.classList.add('hidden');
+    }
+
+    function paidForContract(cid) {
+      return state.payments
+        .filter(p => p.contractId === cid && p.status === 'DA_THANH_TOAN')
+        .reduce((s, p) => s + (Number(p.amount) || 0), 0);
+    }
+    function getContract(cid) { return state.contracts.find(c => c.id === cid); }
+    function getDntt(did) { return state.dntts.find(d => d.id === did); }
+    function getDnttMissing(dntt) {
+      const has = new Set(dntt.checkedDocs || []);
+      const c = getContract(dntt.contractId);
+      if (c && Array.isArray(c.docs)) c.docs.forEach(doc => has.add(doc.type));
+      if (state.payments.some(p => p.dnttId === dntt.id && p.status === 'DA_THANH_TOAN')) has.add('UNC');
+      return REQUIRED_DOCS.filter(t => !has.has(t));
+    }
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      renderAll();
+    }
+
+    // Hover Popover Registry (supports contract docs, DNTT docs, payment scans)
+    const hoverDataMap = new Map();
+    function registerHover(key, obj) { hoverDataMap.set(key, obj); return key; }
+
+    // RENDER ALL
+    function renderAll() {
+      document.getElementById('badgeContracts').textContent = state.contracts.length;
+      document.getElementById('badgeDntt').textContent = state.dntts.filter(d => d.status !== 'DA_THANH_TOAN').length;
+      document.getElementById('badgePayments').textContent = state.payments.length;
+      document.getElementById('roleSelect').value = state.role;
+      document.getElementById('roleSelectMobile').value = state.role;
+
+      renderDashboard();
+      renderWorkflowProgress();
+      applySheetUi(typeof sheetEditMode === 'boolean' ? sheetEditMode : true);
+      renderContracts();
+      renderDntts();
+      renderPayments();
+      renderOcrSelectors();
+      renderFinhub();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // DASHBOARD
+    function renderDashboard() {
+      const totalVal = state.contracts.reduce((s, c) => s + Number(c.totalValue || 0), 0);
+      const totalPaid = state.payments.filter(p => p.status === 'DA_THANH_TOAN').reduce((s, p) => s + Number(p.amount || 0), 0);
+      const completeDntt = state.dntts.filter(d => getDnttMissing(d).length === 0).length;
+      const expiring = state.contracts.filter(c => daysUntil(c.endDate) <= 60);
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex justify-between text-xs text-slate-500 mb-1.5"><span>Tổng giá trị HĐ</span><i data-lucide="file-text" class="w-4 h-4 text-slate-400"></i></div>
+          <p class="text-xl font-bold text-slate-900">${fmtShort(totalVal)}</p>
+          <p class="text-[11px] text-slate-500 mt-1">${state.contracts.length} hợp đồng đang theo dõi</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex justify-between text-xs text-slate-500 mb-1.5"><span>Đã thanh toán (Duyệt)</span><i data-lucide="badge-check" class="w-4 h-4 text-emerald-500"></i></div>
+          <p class="text-xl font-bold text-emerald-700">${fmtShort(totalPaid)}</p>
+          <p class="text-[11px] text-slate-500 mt-1">${totalVal > 0 ? Math.round((totalPaid / totalVal) * 100) : 0}% tổng giá trị HĐ</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex justify-between text-xs text-slate-500 mb-1.5"><span>ĐNTT đủ chứng từ</span><i data-lucide="file-check-2" class="w-4 h-4 text-blue-500"></i></div>
+          <p class="text-xl font-bold text-blue-700">${completeDntt} / ${state.dntts.length}</p>
+          <p class="text-[11px] text-slate-500 mt-1">Đạt chuẩn kiểm tra 5/5 mục JD</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex justify-between text-xs text-slate-500 mb-1.5"><span>HĐ sắp hết hạn (≤ 60 ngày)</span><i data-lucide="calendar-clock" class="w-4 h-4 text-amber-500"></i></div>
+          <p class="text-xl font-bold text-amber-600">${expiring.length}</p>
+          <p class="text-[11px] text-slate-500 mt-1">Cần đối chiếu gia hạn dịch vụ</p>
+        </div>
+      `;
+
+      // Charts
+      const emptyB = document.getElementById('budgetChartEmpty');
+      emptyB.classList.toggle('hidden', state.contracts.length > 0);
+      if (typeof Chart !== 'undefined') {
+        if (budgetChart) budgetChart.destroy();
+        if (state.contracts.length > 0) {
+          budgetChart = new Chart(document.getElementById('budgetChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: state.contracts.map(c => c.id),
+              datasets: [
+                { label: 'Giá trị HĐ (tr)', data: state.contracts.map(c => Math.round(c.totalValue / 1e6)), backgroundColor: '#e2e8f0', borderRadius: 6 },
+                { label: 'Đã chi (tr)', data: state.contracts.map(c => Math.round(paidForContract(c.id) / 1e6)), backgroundColor: state.contracts.map(c => c.maQuy === 'BAO_TRI' ? '#f59e0b' : '#059669'), borderRadius: 6 }
+              ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }, scales: { y: { beginAtZero: true } } }
+          });
+        }
+        const vh = state.payments.filter(p => p.status === 'DA_THANH_TOAN' && (getContract(p.contractId)?.maQuy || 'VAN_HANH') === 'VAN_HANH').reduce((s, p) => s + Number(p.amount || 0), 0);
+        const bt = state.payments.filter(p => p.status === 'DA_THANH_TOAN' && getContract(p.contractId)?.maQuy === 'BAO_TRI').reduce((s, p) => s + Number(p.amount || 0), 0);
+        document.getElementById('fundChartEmpty').classList.toggle('hidden', (vh + bt) > 0);
+        if (fundChart) fundChart.destroy();
+        if (vh + bt > 0) {
+          fundChart = new Chart(document.getElementById('fundChart').getContext('2d'), {
+            type: 'doughnut',
+            data: { labels: ['Quỹ vận hành', 'Quỹ bảo trì'], datasets: [{ data: [vh, bt], backgroundColor: ['#059669', '#f59e0b'], borderColor: '#fff', borderWidth: 2 }] },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { display: false } } }
+          });
+        }
+        document.getElementById('fundBreakdown').innerHTML = `
+          <div class="flex justify-between"><span class="flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Quỹ vận hành</span><strong>${fmtMoney(vh)}</strong></div>
+          <div class="flex justify-between"><span class="flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Quỹ bảo trì</span><strong>${fmtMoney(bt)}</strong></div>
+        `;
+      }
+
+      document.getElementById('dashDnttList').innerHTML = state.dntts.length
+        ? state.dntts.slice(0, 5).map(d => {
+            const miss = getDnttMissing(d);
+            return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="min-w-0"><strong class="font-mono">${esc(d.id)}</strong> · ${esc(d.contractId)} <p class="text-[11px] text-slate-500 truncate">${fmtMoney(d.amount)} — ${esc(d.content)}</p></div>
+              <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold ${miss.length === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${miss.length === 0 ? 'Đủ 5/5 CT' : `Thiếu ${miss.length} CT`}</span>
+            </div>`;
+          }).join('')
+        : `<p class="text-xs text-slate-400 text-center py-5">Chưa có đề nghị thanh toán nào.</p>`;
+
+      document.getElementById('dashExpiringList').innerHTML = expiring.length
+        ? expiring.map(c => {
+            const d = daysUntil(c.endDate);
+            return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="min-w-0"><strong>${esc(c.id)}</strong><p class="text-[11px] text-slate-500 truncate">${esc(c.title)}</p></div>
+              <span class="shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-semibold ${d < 0 ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${d < 0 ? `Quá hạn ${Math.abs(d)} ngày` : `Còn ${d} ngày`}</span>
+            </div>`;
+          }).join('')
+        : `<p class="text-xs text-slate-400 text-center py-5">Chưa có hợp đồng sắp hết hạn.</p>`;
+    }
+
+    // MODULE 1: CONTRACTS
+    function renderContracts() {
+      const q = (document.getElementById('searchContract').value || '').toLowerCase().trim();
+      const ff = document.getElementById('filterContractFund').value;
+      const list = state.contracts.filter(c => {
+        const mt = !q || [c.id, c.maNCC, c.vendorName, c.title, c.taxCode].some(x => (x || '').toLowerCase().includes(q));
+        const mf = ff === 'ALL' || c.maQuy === ff;
+        return mt && mf;
+      });
+
+      const listEl = document.getElementById('contractList');
+      if (!list.length) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
+          <p class="text-sm font-medium text-slate-700">${state.contracts.length ? 'Không tìm thấy hợp đồng phù hợp' : 'Chưa có hợp đồng nào'}</p>
+          <p class="text-xs text-slate-500">Bắt đầu bằng cách thêm hợp đồng thực để theo dõi chứng từ, ĐNTT và thanh toán.</p>
+          <button data-open-modal="contractModal" class="mt-1 inline-flex items-center gap-1.5 bg-blue-600 text-white text-xs font-medium px-3.5 py-2 rounded-lg">+ Thêm hợp đồng</button>
+        </div>`;
+      } else {
+        listEl.innerHTML = list.map(c => {
+          const paid = paidForContract(c.id);
+          const pct = c.totalValue > 0 ? Math.min(100, Math.round((paid / c.totalValue) * 100)) : 0;
+          const active = c.id === state.selectedContractId;
+          const hasSet = new Set((c.docs || []).map(d => d.type));
+          const missingCount = REQUIRED_DOCS.filter(t => !hasSet.has(t)).length;
+          return `<button data-select-contract="${esc(c.id)}" class="w-full text-left bg-white rounded-2xl border p-4 transition-all ${active ? 'border-blue-600 ring-2 ring-blue-100' : 'border-slate-200 hover:border-slate-300'}">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-mono font-bold text-slate-900">${esc(c.id)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${c.maQuy === 'BAO_TRI' ? 'badge-bt' : 'badge-vh'}">${c.maQuy === 'BAO_TRI' ? 'Bảo trì' : 'Vận hành'}</span>
+              </div>
+              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded ${missingCount === 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${missingCount === 0 ? 'Đủ 5/5 CT' : `Thiếu ${missingCount} CT`}</span>
+            </div>
+            <p class="text-sm font-medium text-slate-800 mt-1">${esc(c.title)}</p>
+            <p class="text-xs text-slate-500">${esc(c.vendorName)}</p>
+            <div class="mt-2.5">
+              <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-500">Đã chi ${fmtShort(paid)} / ${fmtShort(c.totalValue)}</span><strong>${pct}%</strong></div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="${c.maQuy === 'BAO_TRI' ? 'bg-amber-500' : 'bg-emerald-600'} h-1.5 rounded-full" style="width:${pct}%"></div></div>
+            </div>
+          </button>`;
+        }).join('');
+      }
+
+      const detailEl = document.getElementById('contractDetail');
+      const c = getContract(state.selectedContractId) || list[0];
+      if (!c) {
+        detailEl.innerHTML = `<div class="py-16 text-center text-xs text-slate-400">Chọn hoặc thêm 1 hợp đồng để quản lý hồ sơ mềm, chứng từ, ĐNTT và xuất bảng kê.</div>`;
+        return;
+      }
+      state.selectedContractId = c.id;
+      const paid = paidForContract(c.id);
+      const remain = Math.max(0, c.totalValue - paid);
+      const hasTypes = new Set((c.docs || []).map(d => d.type));
+
+      detailEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-xs font-bold px-2 py-0.5 bg-slate-100 rounded">${esc(c.id)}</span>
+                <span class="font-mono text-xs text-slate-500">${esc(c.maNCC)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${c.maQuy === 'BAO_TRI' ? 'badge-bt' : 'badge-vh'}">${c.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'}</span>
+              </div>
+              <h2 class="text-base font-semibold text-slate-900">${esc(c.title)}</h2>
+              <p class="text-xs text-slate-600">${esc(c.vendorName)}${c.taxCode ? ` · MST: <span class="font-mono">${esc(c.taxCode)}</span>` : ''}</p>
+              ${c.bankAccount ? `<p class="text-[11px] text-slate-500">TK: <span class="font-mono">${esc(c.bankAccount)}</span> ${esc(c.bankName || '')}</p>` : ''}
+              ${c.folderUrl ? `<a href="${safeUrl(c.folderUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-blue-600 hover:underline"><i data-lucide="external-link" class="w-3 h-3"></i>Mở thư mục chứng từ gốc</a>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button data-add-doc="${esc(c.id)}" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium px-2.5 py-1.5 rounded-lg"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i>Thêm CT</button>
+              <button data-ocr-for="${esc(c.id)}" class="inline-flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg"><i data-lucide="scan-text" class="w-3.5 h-3.5"></i>Quét OCR</button>
+              <button data-new-dntt-for="${esc(c.id)}" class="inline-flex items-center gap-1 bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg"><i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>Tạo ĐNTT</button>
+              <button data-export-one-contract="${esc(c.id)}" class="inline-flex items-center gap-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg"><i data-lucide="file-image" class="w-3.5 h-3.5"></i>Bảng kê</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Giá trị HĐ</span><strong class="text-slate-900">${fmtMoney(c.totalValue)}</strong></div>
+            <div class="p-3 rounded-xl bg-emerald-50"><span class="text-emerald-700 block">Đã giải ngân</span><strong class="text-emerald-800">${fmtMoney(paid)}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Còn lại</span><strong class="text-slate-900">${fmtMoney(remain)}</strong></div>
+            <div class="p-3 rounded-xl ${daysUntil(c.endDate) <= 60 ? 'bg-amber-50' : 'bg-slate-50'}"><span class="text-slate-500 block">Hết hạn</span><strong>${esc(c.endDate)}</strong></div>
+          </div>
+
+          ${(c.advanceText || c.paymentTerms || (c.requiredDocsList && c.requiredDocsList.length)) ? `
+          <div class="p-3 rounded-xl bg-blue-50/50 border border-blue-200 text-xs space-y-1.5">
+            <div class="font-semibold text-blue-900 flex items-center gap-1.5"><i data-lucide="file-search" class="w-3.5 h-3.5"></i>Điều khoản thanh toán trích xuất từ Hợp đồng</div>
+            ${c.advanceText ? `<div><strong class="text-slate-700">Tạm ứng:</strong> ${esc(c.advanceText)} ${c.advanceAmount ? `<strong class="text-amber-700">(${fmtMoney(c.advanceAmount)})</strong>` : ''}</div>` : ''}
+            ${c.paymentTerms ? `<div><strong class="text-slate-700">Thời gian thanh toán:</strong> ${esc(c.paymentTerms)}</div>` : ''}
+            ${(c.requiredDocsList && c.requiredDocsList.length) ? `<div class="flex flex-wrap gap-1 pt-0.5"><strong class="text-slate-700 mr-1">Hồ sơ cần thiết:</strong>${c.requiredDocsList.map(x => `<span class="px-1.5 py-0.5 rounded bg-white border border-blue-200 text-[10.5px] text-slate-800">${esc(x)}</span>`).join('')}</div>` : ''}
+          </div>` : ''}
+
+          <!-- JD Required Docs Checklist -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-[11px] font-semibold text-slate-700 flex items-center justify-between">
+              <span>Checklist 5 chứng từ cần theo dõi theo JD</span>
+              <span class="font-normal text-slate-500">Bấm mục thiếu để quét bổ sung</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${REQUIRED_DOCS.map(t => {
+                const doc = (c.docs || []).find(d => d.type === t);
+                if (doc) {
+                  const key = registerHover(`cdoc_${c.id}_${doc.id}`, { title: `${DOC_LABELS[t]} · ${doc.docNo || doc.id}`, tag: c.id, img: doc.previewDataUrl || null, amount: doc.amount, date: doc.date, note: doc.note || doc.fileName || '' });
+                  return `<span ${doc.previewDataUrl ? `data-hover-key="${key}"` : ''} class="${doc.previewDataUrl ? 'note-pin' : ''} inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200"><i data-lucide="check-circle-2" class="w-3 h-3"></i>${DOC_LABELS[t]}</span>`;
+                }
+                return `<button data-quick-ocr="${esc(c.id)}|${t}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200"><i data-lucide="alert-circle" class="w-3 h-3"></i>Thiếu: ${DOC_LABELS[t]}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Docs List -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-semibold text-slate-900">Danh sách chứng từ đã lưu (${(c.docs || []).length})</h3>
+            ${!(c.docs || []).length
+              ? `<p class="text-xs text-slate-400 p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center">Chưa có chứng từ nào. Bấm <strong>Thêm CT</strong> hoặc <strong>Quét OCR</strong> để lưu ảnh scan / link.</p>`
+              : c.docs.map(d => {
+                  const key = registerHover(`cdoc_row_${c.id}_${d.id}`, { title: `${DOC_LABELS[d.type] || d.type} · ${d.docNo || d.id}`, tag: c.id, img: d.previewDataUrl || null, amount: d.amount, date: d.date, note: d.note || d.fileName || '' });
+                  return `<div class="p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="font-semibold text-slate-900">${esc(DOC_LABELS[d.type] || d.type)}</span>
+                        ${d.docNo ? `<span class="font-mono text-[11px] bg-slate-100 px-1.5 py-0.5 rounded">${esc(d.docNo)}</span>` : ''}
+                        ${d.source === 'OCR' ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">OCR</span>` : ''}
+                      </div>
+                      <p class="text-[11px] text-slate-500 mt-0.5">${d.amount ? `<strong>${fmtMoney(d.amount)}</strong> · ` : ''}${esc(d.date || '')} ${d.note ? `· ${esc(d.note)}` : ''}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${d.previewDataUrl ? `<button data-hover-key="${key}" data-preview-key="${key}" class="note-pin inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-blue-700 bg-blue-50 border border-blue-200"><i data-lucide="image" class="w-3 h-3"></i>Note ảnh</button>` : ''}
+                      ${d.url ? `<a href="${safeUrl(d.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-700 bg-slate-100 hover:bg-slate-200"><i data-lucide="external-link" class="w-3 h-3"></i>Link</a>` : ''}
+                      <button data-del-doc="${esc(c.id)}|${esc(d.id)}" class="p-1 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>`;
+                }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // MODULE 2: DNTT
+    function renderDntts() {
+      const q = (document.getElementById('searchDntt').value || '').toLowerCase().trim();
+      const fd = document.getElementById('filterDnttDocs').value;
+      const fs = document.getElementById('filterDnttStatus').value;
+
+      const list = state.dntts.filter(d => {
+        const c = getContract(d.contractId);
+        const mt = !q || [d.id, d.contractId, d.content, c?.vendorName].some(x => (x || '').toLowerCase().includes(q));
+        const miss = getDnttMissing(d);
+        const md = fd === 'ALL' || (fd === 'COMPLETE' ? miss.length === 0 : miss.length > 0);
+        const ms = fs === 'ALL' || d.status === fs;
+        return mt && md && ms;
+      });
+
+      const el = document.getElementById('dnttList');
+      if (!list.length) {
+        el.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2">
+          <p class="text-sm font-medium text-slate-700">${state.dntts.length ? 'Không có ĐNTT khớp bộ lọc' : 'Chưa có Đề nghị thanh toán (ĐNTT) nào'}</p>
+          <p class="text-xs text-slate-500">Tạo ĐNTT gắn với hợp đồng để tự kiểm tra đủ/thiếu chứng từ trước khi trình duyệt chi.</p>
+          <button id="btnEmptyNewDntt" class="mt-1 inline-flex items-center gap-1.5 bg-blue-600 text-white text-xs font-medium px-3.5 py-2 rounded-lg">+ Tạo ĐNTT đầu tiên</button>
+        </div>`;
+        const b = document.getElementById('btnEmptyNewDntt');
+        if (b) b.addEventListener('click', openNewDnttModal);
+        return;
+      }
+
+      el.innerHTML = list.map(d => {
+        const c = getContract(d.contractId);
+        const miss = getDnttMissing(d);
+        const st = DNTT_STATUS[d.status] || DNTT_STATUS.MOI_TAO;
+        const doneCount = REQUIRED_DOCS.length - miss.length;
+        const key = d.previewDataUrl ? registerHover(`dntt_${d.id}`, { title: `ĐNTT ${d.id}`, tag: d.contractId, img: d.previewDataUrl, amount: d.amount, date: d.dueDate, note: d.content }) : null;
+
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-mono text-xs font-bold text-slate-900">${esc(d.id)}</span>
+                <span class="font-mono text-[11px] px-1.5 py-0.5 bg-slate-100 rounded">${esc(d.contractId)}</span>
+                ${c ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${c.maQuy === 'BAO_TRI' ? 'badge-bt' : 'badge-vh'}">${c.maQuy === 'BAO_TRI' ? 'Bảo trì' : 'Vận hành'}</span>` : ''}
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${miss.length === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${miss.length === 0 ? 'ĐỦ 5/5 CHỨNG TỪ' : `THIẾU ${miss.length} CHỨNG TỪ (${doneCount}/5)`}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${st.cls}">${st.label}</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-900 mt-1">${fmtMoney(d.amount)} <span class="font-normal text-slate-500 text-xs">· Hạn: ${esc(d.dueDate || '—')}</span></p>
+              <p class="text-xs text-slate-600">${esc(d.content)} ${c ? `· <em>${esc(c.vendorName)}</em>` : ''}</p>
+              ${d.rejectReason ? `<p class="text-xs text-rose-600 mt-1">Lý do trả hồ sơ: ${esc(d.rejectReason)}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${key ? `<button data-hover-key="${key}" data-preview-key="${key}" class="note-pin inline-flex items-center gap-1 text-[11px] font-medium text-blue-700 bg-blue-50 border border-blue-200 px-2 py-1 rounded-lg"><i data-lucide="image" class="w-3 h-3"></i>Note ảnh</button>` : ''}
+              ${d.url ? `<a href="${safeUrl(d.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-lg"><i data-lucide="external-link" class="w-3 h-3"></i>Link</a>` : ''}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            ${REQUIRED_DOCS.map(t => {
+              const isMiss = miss.includes(t);
+              return `<span class="px-2 py-0.5 rounded border ${isMiss ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}">${isMiss ? '!' : '✓'} ${DOC_LABELS[t]}</span>`;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+            ${d.status === 'MOI_TAO' || d.status === 'THIEU_CHUNG_TU' ? `
+              <button data-dntt-submit="${esc(d.id)}" class="text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg">Đạt KT → Trình duyệt chi</button>
+              <button data-dntt-reject="${esc(d.id)}" class="text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg">Trả thiếu chứng từ</button>
+            ` : ''}
+            ${d.status === 'CHO_DUYET_CHI' ? `
+              <button data-dntt-pay="${esc(d.id)}" class="text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg">Lập lệnh thanh toán (UNC)</button>
+              <button data-dntt-reject="${esc(d.id)}" class="text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg">Trả lại</button>
+            ` : ''}
+            <button data-export-dntt-slip="${esc(d.id)}" class="text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg ml-auto inline-flex items-center gap-1"><i data-lucide="printer" class="w-3.5 h-3.5"></i>Xuất phiếu ĐNTT (HTML)</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // MODULE 3: PAYMENTS
+    function renderPayments() {
+      const q = (document.getElementById('searchPayment').value || '').toLowerCase().trim();
+      const ff = document.getElementById('filterPaymentFund').value;
+
+      const list = state.payments.filter(p => {
+        const c = getContract(p.contractId);
+        const mt = !q || [p.id, p.uncNo, p.contractId, p.dnttId, c?.vendorName].some(x => (x || '').toLowerCase().includes(q));
+        const mf = ff === 'ALL' || (c?.maQuy === ff);
+        return mt && mf;
+      });
+
+      const tbody = document.getElementById('paymentTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-xs text-slate-400">${state.payments.length ? 'Không có khoản thanh toán khớp bộ lọc.' : 'Chưa có khoản thanh toán nào. Hãy bấm "Ghi nhận thanh toán" hoặc lập từ tab ĐNTT.'}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => {
+        const c = getContract(p.contractId);
+        const key = p.previewDataUrl ? registerHover(`pay_${p.id}`, { title: `UNC / TT ${p.uncNo || p.id}`, tag: p.contractId, img: p.previewDataUrl, amount: p.amount, date: p.payDate, note: p.note || '' }) : null;
+        return `<tr class="hover:bg-slate-50/70">
+          <td class="py-3 px-4 font-mono">
+            <strong class="text-slate-900 block">${esc(p.id)}</strong>
+            <span class="text-[11px] text-slate-500">${esc(p.uncNo || '—')}</span>
+          </td>
+          <td class="py-3 px-3">
+            <span class="font-mono font-semibold text-slate-800">${esc(p.contractId)}</span>
+            <p class="text-[11px] text-slate-500 max-w-[180px] truncate">${esc(c?.vendorName || '')}</p>
+          </td>
+          <td class="py-3 px-3 font-mono text-slate-600">${esc(p.dnttId || '—')}</td>
+          <td class="py-3 px-3">${c ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${c.maQuy === 'BAO_TRI' ? 'badge-bt' : 'badge-vh'}">${c.maQuy === 'BAO_TRI' ? 'Bảo trì' : 'Vận hành'}</span>` : '—'}</td>
+          <td class="py-3 px-3 font-mono text-slate-600">${esc(p.payDate)}</td>
+          <td class="py-3 px-3 text-right font-bold text-slate-900 whitespace-nowrap">${fmtMoney(p.amount)}</td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1">
+              ${key ? `<button data-hover-key="${key}" data-preview-key="${key}" class="note-pin inline-flex items-center gap-1 text-[10.5px] font-medium text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded"><i data-lucide="image" class="w-3 h-3"></i>Note</button>` : ''}
+              ${p.url ? `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer" class="text-[10.5px] text-slate-700 bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded inline-flex items-center gap-0.5"><i data-lucide="external-link" class="w-3 h-3"></i>Link</a>` : ''}
+              ${!key && !p.url ? '<span class="text-slate-400 text-[11px]">—</span>' : ''}
+            </div>
+          </td>
+          <td class="py-3 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${p.status === 'DA_THANH_TOAN' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ duyệt'}</span>
+          </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            ${p.status !== 'DA_THANH_TOAN' ? `<button data-approve-pay="${esc(p.id)}" class="text-[11px] font-medium bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-lg">${state.role === 'CHECKER' ? 'Duyệt chi' : 'Chuyển người duyệt'}</button>` : `<span class="text-[11px] text-emerald-700">✓ Hoàn tất</span>`}
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    // OCR: IMAGE PREPROCESSING + REUSABLE WORKER + PDF SUPPORT
+    function renderOcrSelectors() {
+      const cSel = document.getElementById('ocrContractSelect');
+      const prev = cSel.value || state.selectedContractId;
+      cSel.innerHTML = state.contracts.length
+        ? state.contracts.map(c => `<option value="${esc(c.id)}">${esc(c.id)} — ${esc(c.vendorName)}</option>`).join('')
+        : `<option value="">-- Chưa có hợp đồng (tạo ở tab 1) --</option>`;
+      if (state.contracts.some(c => c.id === prev)) cSel.value = prev;
+
+      const dSel = document.getElementById('ocrDnttSelect');
+      dSel.innerHTML = `<option value="">-- Không chọn / Tạo mới --</option>` +
+        state.dntts.map(d => `<option value="${esc(d.id)}">${esc(d.id)} (${esc(d.contractId)} · ${fmtMoney(d.amount)})</option>`).join('');
+    }
+
+    function preprocessImage(dataUrl, mode) {
+      return new Promise(resolve => {
+        if (mode === 'none') { resolve(dataUrl); return; }
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1600;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          // Convert to grayscale + find min/max for contrast stretching
+          let min = 255, max = 0;
+          const gray = new Uint8Array(w * h);
+          for (let i = 0, j = 0; i < d.length; i += 4, j++) {
+            const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+            gray[j] = g;
+            if (g < min) min = g;
+            if (g > max) max = g;
+          }
+          const range = Math.max(1, max - min);
+          for (let i = 0, j = 0; i < d.length; i += 4, j++) {
+            let v = Math.round(((gray[j] - min) / range) * 255);
+            if (mode === 'binary') v = v > 155 ? 255 : 0;
+            else v = Math.min(255, Math.max(0, Math.round((v - 128) * 1.25 + 128)));
+            d[i] = d[i + 1] = d[i + 2] = v;
+          }
+          ctx.putImageData(imgData, 0, 0);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    // Fast Smart PDF Reader: Extracts digital text layer in ~0.2s (100% accurate), or renders image for OCR if scanned!
+    async function readPdfSmart(file) {
+      if (typeof pdfjsLib === 'undefined') throw new Error('PDF.js chưa sẵn sàng.');
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const maxTextPages = Math.min(pdf.numPages, 10);
+      let combinedText = '';
+      for (let p = 1; p <= maxTextPages; p++) {
+        const page = await pdf.getPage(p);
+        const tc = await page.getTextContent();
+        const pageStr = tc.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+        if (pageStr) combinedText += (combinedText ? '\n\n--- TRANG ' + p + ' ---\n' : '') + pageStr;
+      }
+      // Render page 1 preview thumbnail regardless so Hover Note always works!
+      const p1 = await pdf.getPage(1);
+      const vp = p1.getViewport({ scale: 1.8 });
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      await p1.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      const previewUrl = canvas.toDataURL('image/png');
+
+      // If PDF already has meaningful digital text (> 100 chars), skip slow OCR!
+      const isDigital = combinedText.replace(/\s+/g, '').length > 100;
+      return { previewUrl, digitalText: isDigital ? combinedText : '', numPages: pdf.numPages, isDigital };
+    }
+
+    function renderOcrQueue() {
+      const wrap = document.getElementById('ocrQueueWrap');
+      wrap.classList.toggle('hidden', ocrQueue.length === 0);
+      document.getElementById('ocrQueueCount').textContent = ocrQueue.length;
+      document.getElementById('ocrQueueList').innerHTML = ocrQueue.map((item, idx) => `
+        <button type="button" data-ocr-idx="${idx}" class="w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] border ${idx === activeOcrIndex ? 'bg-blue-50 border-blue-400 text-blue-900' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+          <span class="truncate font-medium">${esc(item.name)}</span>
+          <span class="shrink-0 font-mono text-[10px]">${item.status === 'done' ? `✓ ${item.confidence}% (${item.elapsed}s)` : (item.status === 'error' ? 'Lỗi' : 'Chờ')}</span>
+        </button>
+      `).join('');
+    }
+
+    function showOcrItem(idx) {
+      if (idx < 0 || idx >= ocrQueue.length) return;
+      activeOcrIndex = idx;
+      const item = ocrQueue[idx];
+      document.getElementById('ocrPreviewWrap').classList.remove('hidden');
+      document.getElementById('btnTogglePreviewMode').classList.remove('hidden');
+      document.getElementById('ocrPreviewImg').src = (showProcessedPreview && item.processedDataUrl) ? item.processedDataUrl : item.rawDataUrl;
+      if (item.text) {
+        document.getElementById('ocrRawText').value = item.text;
+        parseVietnameseDocText(item.text);
+      }
+      renderOcrQueue();
+    }
+
+    async function ensureOcrWorker(lang) {
+      if (typeof Tesseract === 'undefined') throw new Error('Không tải được Tesseract.js.');
+      const stEl = document.getElementById('ocrWorkerStatus');
+      if (ocrWorker && ocrWorkerLang === lang) return ocrWorker;
+      if (ocrWorker) {
+        await ocrWorker.terminate();
+        ocrWorker = null;
+      }
+      stEl.textContent = `Bộ đọc OCR: Đang tải (${lang})...`;
+      ocrWorker = await Tesseract.createWorker(lang, 1, {
+        logger: m => {
+          if (m.status) {
+            const p = Math.round((m.progress || 0) * 100);
+            document.getElementById('ocrStatusText').textContent = `${m.status}...`;
+            document.getElementById('ocrPercentText').textContent = `${p}%`;
+            document.getElementById('ocrProgressBar').style.width = `${Math.max(4, p)}%`;
+          }
+        }
+      });
+      ocrWorkerLang = lang;
+      stEl.textContent = `Bộ đọc OCR: Sẵn sàng (${lang})`;
+      stEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+      return ocrWorker;
+    }
+
+    function parseVietnameseDocText(text) {
+      const clean = text || '';
+      // Contract code match
+      const hd = clean.match(/HD[\-\/]\d{4}[\-\/]\d{2,4}/i);
+      if (hd) {
+        const hit = state.contracts.find(c => c.id.toUpperCase() === hd[0].replace(/\//g, '-').toUpperCase());
+        if (hit) document.getElementById('ocrContractSelect').value = hit.id;
+      }
+      // Tax code
+      const mst = clean.match(/(?:MST|M[aã]\s*s[oố]\s*thu[eế])[:\s]*([0-9]{10}(?:-[0-9]{3})?)/i) || clean.match(/\b(0[0-9]{9})\b/);
+      if (mst) document.getElementById('ocrTaxCode').value = mst[1];
+      // Doc No
+      const no = clean.match(/(?:S[oố]\s*h[oó]a\s*[đd][oơ]n|S[oố]\s*HĐ|S[oố]\s*UNC|S[oố]|Invoice\s*No)[:\s#]*([A-Z0-9\-\/]{3,18})/i);
+      if (no) document.getElementById('ocrDocNo').value = no[1];
+      // Date
+      const dt = clean.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](20\d{2})/) || clean.match(/ng[aà]y\s*(\d{1,2})\s*th[aá]ng\s*(\d{1,2})\s*n[aă]m\s*(20\d{2})/i);
+      if (dt) document.getElementById('ocrDocDate').value = `${dt[3]}-${dt[2].padStart(2, '0')}-${dt[1].padStart(2, '0')}`;
+      // Amount (find highest labeled total or VND figure)
+      const amtPatterns = [
+        /(?:T[oổ]ng\s*c[oộ]ng(?:\s*ti[eề]n\s*thanh\s*to[aá]n)?|T[oổ]ng\s*ti[eề]n|S[oố]\s*ti[eề]n|Th[aà]nh\s*ti[eề]n|Total)[:\sA-Za-zÀ-ỹ]*([0-9][0-9.,\s]{3,20})/gi
+      ];
+      let bestAmt = 0;
+      for (const rg of amtPatterns) {
+        let m;
+        while ((m = rg.exec(clean)) !== null) {
+          const digits = m[1].replace(/[^\d]/g, '');
+          const val = Number(digits);
+          if (val >= 1000 && val > bestAmt) bestAmt = val;
+        }
+      }
+      if (bestAmt > 0) document.getElementById('ocrAmount').value = bestAmt;
+      // Note
+      const noteM = clean.match(/(?:N[oộ]i\s*dung|Di[eễ]n\s*gi[aả]i|T[eê]n\s*h[aà]ng)[:\s]*([^\n]{4,100})/i);
+      if (noteM) document.getElementById('ocrNote').value = noteM[1].trim();
+      extractAndRenderContractBrief(clean);
+    }
+
+    let lastContractBrief = null;
+
+    function extractAndRenderContractBrief(rawText) {
+      const text = (rawText || '').replace(/\r/g, '');
+      if (text.trim().length < 25) {
+        lastContractBrief = null;
+        document.getElementById('contractBriefCard').classList.add('hidden');
+        return;
+      }
+
+      const hdNoM = text.match(/(?:S[oố]\s*(?:H[ĐD]|h[oợ]p\s*[đd][oồ]ng))[:\s\/#]*([A-Z0-9\-\/\.]{3,28})/i)
+        || text.match(/\b(HD[\-\/]\d{4}[\-\/]\d{1,4})\b/i);
+      const contractNo = hdNoM ? hdNoM[1].trim() : '';
+
+      let totalValue = 0;
+      const totalPatterns = [
+        /(?:T[oổ]ng\s*gi[aá]\s*tr[iị](?:\s*h[oợ]p\s*[đd][oồ]ng)?|Gi[aá]\s*tr[iị]\s*h[oợ]p\s*[đd][oồ]ng|T[oổ]ng\s*c[oộ]ng(?:\s*thanh\s*to[aá]n)?|T[oổ]ng\s*ti[eề]n)[:\sA-Za-zÀ-ỹ\(\)VAT%]*([0-9][0-9.,\s]{4,22})/gi
+      ];
+      for (const rg of totalPatterns) {
+        let m;
+        while ((m = rg.exec(text)) !== null) {
+          const val = Number(m[1].replace(/[^\d]/g, ''));
+          if (val >= 10000 && val > totalValue) totalValue = val;
+        }
+      }
+      if (!totalValue) {
+        const curAmt = Number(document.getElementById('ocrAmount').value) || 0;
+        if (curAmt > 0) totalValue = curAmt;
+      }
+
+      let advancePct = 0;
+      let advanceAmount = 0;
+      let advanceText = '';
+      const advLineM = text.match(/[^\n\.]{0,20}(?:t[aạ]m\s*[uứ]ng)[^\n\.]{0,140}/i);
+      if (advLineM) {
+        advanceText = advLineM[0].replace(/\s+/g, ' ').trim();
+        const pctM = advanceText.match(/(\d{1,2}(?:[.,]\d+)?)\s*%/);
+        if (pctM) advancePct = Number(pctM[1].replace(',', '.'));
+        const moneyM = advanceText.match(/([0-9][0-9.,]{5,20})\s*(?:VN[ĐD]|đ[oồ]ng|đ)/i);
+        if (moneyM) advanceAmount = Number(moneyM[1].replace(/[^\d]/g, ''));
+        else if (advancePct > 0 && totalValue > 0) advanceAmount = Math.round(totalValue * advancePct / 100);
+      }
+
+      let paymentTerms = '';
+      const termM = text.match(/[^\n\.]{0,10}(?:thanh\s*to[aá]n\s*trong\s*v[oò]ng|th[oờ]i\s*h[aạ]n\s*thanh\s*to[aá]n|thanh\s*to[aá]n\s*sau|thanh\s*to[aá]n\s*tr[uư][oớ]c\s*ng[aà]y)[^\n\.]{0,140}/i);
+      if (termM) paymentTerms = termM[0].replace(/\s+/g, ' ').trim();
+
+      const benBM = text.match(/(?:B[eê]n\s*B|[ĐD][oơ]n\s*v[iị]\s*cung\s*c[aấ]p|[ĐD][oơ]n\s*v[iị]\s*b[aá]n\s*h[aà]ng|Nh[aà]\s*cung\s*c[aấ]p)[:\s\-]*([^\n]{4,100})/i);
+      const vendorName = benBM ? benBM[1].replace(/\s+/g, ' ').trim() : '';
+
+      const mstM = text.match(/(?:MST|M[aã]\s*s[oố]\s*thu[eế])[:\s]*([0-9]{10}(?:-[0-9]{3})?)/i);
+      const taxCode = mstM ? mstM[1] : (document.getElementById('ocrTaxCode').value || '');
+      const stkM = text.match(/(?:S[oố]\s*t[aà]i\s*kho[aả]n|STK|T[aà]i\s*kho[aả]n\s*s[oố])[:\s]*([0-9\-\s]{8,22})/i);
+      const bankAccount = stkM ? stkM[1].replace(/\s+/g, '').trim() : '';
+      const bankM = text.match(/(?:t[aạ]i\s*Ng[aâ]n\s*h[aà]ng|Ng[aâ]n\s*h[aà]ng)[:\s]*([^\n,\.]{4,70})/i);
+      const bankName = bankM ? bankM[1].trim() : '';
+
+      const allDates = [];
+      const dr = /(\d{1,2})[\/\-](\d{1,2})[\/\-](20\d{2})/g;
+      let dm;
+      while ((dm = dr.exec(text)) !== null) {
+        allDates.push(`${dm[3]}-${dm[2].padStart(2, '0')}-${dm[1].padStart(2, '0')}`);
+      }
+      const startDate = allDates[0] || todayStr();
+      const endDate = allDates.length > 1 ? allDates[allDates.length - 1] : '';
+
+      const docDict = [
+        { k: /h[oó]a\s*[đd][oơ]n|GTGT|VAT/i, label: 'Hóa đơn GTGT' },
+        { k: /[đd][eề]\s*ngh[iị]\s*thanh\s*to[aá]n|ĐNTT|gi[aấ]y\s*[đd][eề]\s*ngh[iị]/i, label: 'Đề nghị thanh toán' },
+        { k: /nghi[eệ]m\s*thu|BBNT/i, label: 'Biên bản nghiệm thu' },
+        { k: /b[aả]o\s*l[aã]nh\s*t[aạ]m\s*[uứ]ng/i, label: 'Bảo lãnh tạm ứng' },
+        { k: /b[aả]o\s*l[aã]nh\s*th[uự]c\s*hi[eệ]n/i, label: 'Bảo lãnh thực hiện HĐ' },
+        { k: /x[aá]c\s*nh[aậ]n\s*kh[oố]i\s*l[uư][oợ]ng|b[aả]ng\s*k[eê]/i, label: 'Bảng xác nhận khối lượng' },
+        { k: /quy[eế]t\s*to[aá]n|thanh\s*l[yý]/i, label: 'Biên bản quyết toán/thanh lý' },
+        { k: /CO\s*[\/,]\s*CQ|xu[aấ]t\s*x[uứ]|ch[aấ]t\s*l[uư][oợ]ng/i, label: 'Chứng nhận CO/CQ' },
+        { k: /h[oợ]p\s*[đd][oồ]ng|ph[uụ]\s*l[uụ]c/i, label: 'Hợp đồng / Phụ lục' }
+      ];
+      const requiredDocsList = docDict.filter(d => d.k.test(text)).map(d => d.label);
+
+      const isBaoTri = /b[aả]o\s*tr[iì]|b[aả]o\s*d[uư][oỡ]ng|thang\s*m[aá]y|PCCC|s[uử]a\s*ch[uữ]a/i.test(text);
+      const maQuy = isBaoTri ? 'BAO_TRI' : 'VAN_HANH';
+
+      lastContractBrief = { contractNo, vendorName, taxCode, bankAccount, bankName, totalValue, advancePct, advanceAmount, advanceText, paymentTerms, startDate, endDate, requiredDocsList, maQuy };
+
+      const card = document.getElementById('contractBriefCard');
+      card.classList.remove('hidden');
+      document.getElementById('briefTotal').textContent = totalValue > 0 ? fmtMoney(totalValue) : 'Chưa phát hiện số tiền';
+      document.getElementById('briefAdvance').textContent = advanceAmount > 0
+        ? `${advancePct ? advancePct + '% · ' : ''}${fmtMoney(advanceAmount)}`
+        : (advanceText ? advanceText.slice(0, 70) : 'Không thấy ghi rõ');
+      document.getElementById('briefContractNo').textContent = contractNo || '—';
+      document.getElementById('briefDates').textContent = endDate ? `${startDate} → ${endDate}` : startDate;
+      document.getElementById('briefVendor').textContent = vendorName || '—';
+      document.getElementById('briefBank').textContent = [taxCode ? `MST: ${taxCode}` : '', bankAccount ? `TK: ${bankAccount}` : '', bankName].filter(Boolean).join(' · ') || '—';
+      document.getElementById('briefPayTerms').textContent = paymentTerms || 'Chưa phát hiện mốc hạn thanh toán cụ thể';
+
+      const fBadge = document.getElementById('briefFundBadge');
+      fBadge.textContent = isBaoTri ? 'Gợi ý: Quỹ bảo trì' : 'Gợi ý: Quỹ vận hành';
+      fBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold ${isBaoTri ? 'badge-bt' : 'badge-vh'}`;
+
+      document.getElementById('briefDocsList').innerHTML = requiredDocsList.length
+        ? requiredDocsList.map(x => `<span class="px-2 py-0.5 rounded-lg bg-white border border-blue-200 text-[11px] font-medium text-slate-800">✓ ${esc(x)}</span>`).join('')
+        : `<span class="text-[11px] text-slate-500">Chưa phát hiện danh mục hồ sơ cụ thể — kiểm tra lại văn bản gốc.</span>`;
+
+      document.getElementById('btnCreateAdvanceDntt').classList.toggle('hidden', !(advanceAmount > 0));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function runOcrBatch() {
+      if (!ocrQueue.length) {
+        toast('Hãy tải ít nhất 1 ảnh scan hoặc file PDF trước.', 'warning');
+        return;
+      }
+      const lang = document.getElementById('ocrLang').value;
+      const mode = document.getElementById('ocrPreprocess').value;
+      const progWrap = document.getElementById('ocrProgressWrap');
+      progWrap.classList.remove('hidden');
+
+      try {
+        const worker = await ensureOcrWorker(lang);
+        for (let i = 0; i < ocrQueue.length; i++) {
+          const item = ocrQueue[i];
+          if (item.status === 'done') continue;
+          activeOcrIndex = i;
+          renderOcrQueue();
+          const t0 = performance.now();
+          document.getElementById('ocrStatusText').textContent = `[${i + 1}/${ocrQueue.length}] Tiền xử lý: ${item.name}`;
+          item.processedDataUrl = await preprocessImage(item.rawDataUrl, mode);
+          document.getElementById('ocrPreviewImg').src = showProcessedPreview ? item.processedDataUrl : item.rawDataUrl;
+          document.getElementById('ocrPreviewWrap').classList.remove('hidden');
+
+          const res = await worker.recognize(item.processedDataUrl);
+          item.text = (res.data?.text || '').trim();
+          item.confidence = Math.round(res.data?.confidence || 0);
+          item.elapsed = ((performance.now() - t0) / 1000).toFixed(1);
+          item.status = 'done';
+
+          document.getElementById('ocrMetricsRow').classList.remove('hidden');
+          document.getElementById('ocrConfidence').textContent = `${item.confidence}%`;
+          document.getElementById('ocrElapsed').textContent = `${item.elapsed}s`;
+          document.getElementById('ocrRawText').value = item.text;
+          parseVietnameseDocText(item.text);
+          renderOcrQueue();
+        }
+        document.getElementById('ocrStatusText').textContent = 'Hoàn tất quét OCR!';
+        document.getElementById('ocrPercentText').textContent = '100%';
+        document.getElementById('ocrProgressBar').style.width = '100%';
+        toast('Đã quét OCR xong! Kiểm tra lại số liệu bên phải rồi bấm Lưu.', 'success');
+      } catch (err) {
+        document.getElementById('ocrStatusText').textContent = 'Không thể chạy OCR trực tuyến. Bạn có thể dán văn bản vào ô dưới để tự bóc tách.';
+        toast('OCR gặp lỗi kết nối mạng/thư viện.', 'error');
+      }
+    }
+
+    // STANDALONE HTML LEDGER EXPORTERS (HOVER IMAGES + LINKS)
+    function buildStandaloneLedgerHtml(title, subtitle, bodyHtml) {
+      return `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+<style>
+body{font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:24px;line-height:1.45}
+.wrap{max-width:1200px;margin:0 auto}
+.top{background:#0f172a;color:#fff;padding:18px 22px;border-radius:14px;margin-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.top h1{margin:0;font-size:17px}.top p{margin:4px 0 0;font-size:12px;color:#cbd5e1}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px 10px;border-bottom:1px solid #f1f5f9;text-align:left;vertical-align:middle}
+th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
+.mono{font-family:monospace}.num{text-align:right;font-weight:700;white-space:nowrap}
+.pill{padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:600}
+.vh{background:#ecfdf5;color:#047857}.bt{background:#fffbeb;color:#b45309}
+.link{display:inline-block;margin-left:4px;font-size:11px;color:#1d4ed8;text-decoration:none;border:1px solid #bfdbfe;padding:2px 7px;border-radius:6px;background:#eff6ff}
+.note-hover{position:relative;display:inline-flex;align-items:center;gap:4px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:3px 8px;border-radius:7px;cursor:zoom-in;font-size:11px;font-weight:600}
+.hover-card{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:340px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;box-shadow:0 18px 36px rgba(15,23,42,.24);z-index:100;pointer-events:none}
+.hover-card img{width:100%;max-height:240px;object-fit:contain;border-radius:8px;display:block;background:#f8fafc}
+.hover-card .cap{display:block;font-size:11px;color:#475569;margin-top:6px}
+.note-hover:hover .hover-card{display:block}
+@media print{body{background:#fff;padding:0}.hover-card{display:none!important}}
+</style></head><body><div class="wrap"><div class="top"><div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div><div style="font-size:11px;color:#cbd5e1">Xuất lúc: ${nowStamp()}</div></div>${bodyHtml}</div></body></html>`;
+    }
+
+    function exportContractLedgerHtml(onlyId = null) {
+      const list = onlyId ? state.contracts.filter(c => c.id === onlyId) : state.contracts;
+      if (!list.length) { toast('Chưa có hợp đồng để xuất bảng kê.', 'warning'); return; }
+      const body = list.map(c => {
+        const paid = paidForContract(c.id);
+        const rows = (c.docs || []).map(d => `
+          <tr>
+            <td>${esc(DOC_LABELS[d.type] || d.type)}</td>
+            <td class="mono">${esc(d.docNo || '—')}</td>
+            <td class="mono">${esc(d.date || '—')}</td>
+            <td class="num">${d.amount ? fmtMoney(d.amount) : '—'}</td>
+            <td>${esc(d.note || '')}</td>
+            <td>
+              ${d.previewDataUrl ? `<span class="note-hover">📎 Note ảnh<span class="hover-card"><strong>${esc(DOC_LABELS[d.type])} · ${esc(d.docNo || '')}</strong><img src="${d.previewDataUrl}"><span class="cap">${esc(d.note || '')}</span></span></span>` : ''}
+              ${d.url ? `<a class="link" href="${safeUrl(d.url)}" target="_blank">Link CT</a>` : ''}
+              ${!d.previewDataUrl && !d.url ? '—' : ''}
+            </td>
+          </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:12px">Chưa có chứng từ.</td></tr>`;
+        return `<div class="card">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+            <div><span class="mono" style="font-weight:700">${esc(c.id)}</span> · <span class="pill ${c.maQuy === 'BAO_TRI' ? 'bt' : 'vh'}">${c.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'}</span>
+              <h2 style="margin:6px 0 2px;font-size:15px">${esc(c.title)}</h2>
+              <div style="font-size:12px;color:#64748b">${esc(c.vendorName)} · Hiệu lực: ${esc(c.startDate)} → ${esc(c.endDate)} ${c.folderUrl ? `<a class="link" href="${safeUrl(c.folderUrl)}" target="_blank">Thư mục gốc</a>` : ''}</div>
+            </div>
+            <div style="font-size:12px;text-align:right">Giá trị HĐ: <strong>${fmtMoney(c.totalValue)}</strong><br>Đã chi: <strong style="color:#047857">${fmtMoney(paid)}</strong><br>Còn lại: <strong>${fmtMoney(Math.max(0, c.totalValue - paid))}</strong></div>
+          </div>
+          <table><thead><tr><th>Loại chứng từ</th><th>Số CT</th><th>Ngày</th><th class="num">Số tiền</th><th>Ghi chú</th><th>Ảnh scan / Link</th></tr></thead><tbody>${rows}</tbody></table>
+        </div>`;
+      }).join('');
+      const name = onlyId ? `BangKe_HopDong_${onlyId}.html` : 'BangKe_HopDong_ChungTu_NewtownDiamond.html';
+      downloadFile(name, buildStandaloneLedgerHtml('BẢNG KÊ HỢP ĐỒNG & CHỨNG TỪ KÈM ẢNH SCAN', 'Di chuột vào ô Note ảnh để xem bản scan trực tiếp hoặc bấm Link CT để mở file gốc.', body), 'text/html;charset=utf-8');
+      addLog(onlyId || 'ALL', 'Xuất Bảng kê HĐ', `Xuất file ${name}`);
+      toast(`Đã xuất ${name}!`, 'success');
+    }
+
+    function exportPaymentLedgerHtml() {
+      if (!state.payments.length) { toast('Chưa có thanh toán để xuất bảng kê.', 'warning'); return; }
+      const total = state.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+      const rows = state.payments.map(p => {
+        const c = getContract(p.contractId);
+        return `<tr>
+          <td class="mono"><strong>${esc(p.id)}</strong><br><span style="color:#64748b">${esc(p.uncNo || '')}</span></td>
+          <td class="mono">${esc(p.contractId)}<br><span style="font-family:Inter,sans-serif;color:#64748b">${esc(c?.vendorName || '')}</span></td>
+          <td class="mono">${esc(p.dnttId || '—')}</td>
+          <td>${c ? `<span class="pill ${c.maQuy === 'BAO_TRI' ? 'bt' : 'vh'}">${c.maQuy === 'BAO_TRI' ? 'Bảo trì' : 'Vận hành'}</span>` : '—'}</td>
+          <td class="mono">${esc(p.payDate)}</td>
+          <td class="num">${fmtMoney(p.amount)}</td>
+          <td>
+            ${p.previewDataUrl ? `<span class="note-hover">📎 Note UNC<span class="hover-card"><strong>${esc(p.uncNo || p.id)} · ${esc(p.contractId)}</strong><img src="${p.previewDataUrl}"><span class="cap">${fmtMoney(p.amount)} · ${esc(p.note || '')}</span></span></span>` : ''}
+            ${p.url ? `<a class="link" href="${safeUrl(p.url)}" target="_blank">Link UNC</a>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+      const body = `<div class="card"><table><thead><tr><th>Mã TT / UNC</th><th>Hợp đồng / NCC</th><th>Mã ĐNTT</th><th>Quỹ</th><th>Ngày chi</th><th class="num">Số tiền</th><th>Chứng từ / Note ảnh</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th colspan="5" style="text-align:right">TỔNG CỘNG THANH TOÁN:</th><th class="num" style="color:#047857">${fmtMoney(total)}</th><th></th></tr></tfoot></table></div>`;
+      downloadFile('BangKe_ThanhToan_HopDong.html', buildStandaloneLedgerHtml('BẢNG KÊ THANH TOÁN HỢP ĐỒNG', 'Tổng hợp lệnh chi theo hợp đồng, ĐNTT, nguồn quỹ kèm ảnh scan di chuột xem và link chứng từ.', body), 'text/html;charset=utf-8');
+      addLog('PAYMENTS', 'Xuất Bảng kê TT', `${state.payments.length} khoản chi · ${fmtMoney(total)}`);
+      toast('Đã xuất BangKe_ThanhToan_HopDong.html!', 'success');
+    }
+
+    function exportDnttSlipHtml(dnttId) {
+      const d = getDntt(dnttId);
+      if (!d) return;
+      const c = getContract(d.contractId);
+      const miss = getDnttMissing(d);
+      const body = `<div class="card">
+        <h2 style="margin:0 0 10px">PHIẾU ĐỀ NGHỊ THANH TOÁN: ${esc(d.id)}</h2>
+        <p style="font-size:13px"><strong>Hợp đồng:</strong> ${esc(d.contractId)} — ${esc(c?.vendorName || '')}<br>
+        <strong>Nguồn quỹ:</strong> ${c?.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'} · <strong>Số tài khoản nhận:</strong> ${esc(c?.bankAccount || '—')} ${esc(c?.bankName || '')}<br>
+        <strong>Số tiền đề nghị:</strong> <span style="font-size:16px;font-weight:700;color:#1d4ed8">${fmtMoney(d.amount)}</span><br>
+        <strong>Hạn thanh toán:</strong> ${esc(d.dueDate)} · <strong>Nội dung:</strong> ${esc(d.content)}</p>
+        <p style="font-size:12px"><strong>Tình trạng chứng từ:</strong> ${miss.length === 0 ? '✓ ĐỦ 5/5 CHỨNG TỪ' : `Thiếu ${miss.length} mục: ${miss.map(m => DOC_LABELS[m]).join(', ')}`}</p>
+        ${d.previewDataUrl ? `<div style="margin-top:12px"><span class="note-hover">📎 Di chuột xem ảnh đính kèm<span class="hover-card"><img src="${d.previewDataUrl}"></span></span></div>` : ''}
+        ${d.url ? `<p><a class="link" href="${safeUrl(d.url)}" target="_blank">Mở link hồ sơ ĐNTT</a></p>` : ''}
+      </div>`;
+      downloadFile(`Phieu_DNTT_${d.id}.html`, buildStandaloneLedgerHtml(`PHIẾU ĐNTT ${d.id}`, 'Newtown Diamond — Phòng Kế toán', body), 'text/html;charset=utf-8');
+      toast(`Đã xuất Phieu_DNTT_${d.id}.html!`, 'success');
+    }
+
+    // FINHUB VIEW
+    function renderFinhub() {
+      updateGasBadge();
+      const usedKB = getStorageUsedKB();
+      const maxKB = 5000;
+      const pctKB = Math.min(100, Math.round((usedKB / maxKB) * 100));
+      const uTxt = document.getElementById('storageUsageText');
+      const uBar = document.getElementById('storageUsageBar');
+      if (uTxt && uBar) {
+        uTxt.textContent = `${usedKB.toLocaleString('vi-VN')} KB / ~5.000 KB (${pctKB}%)`;
+        uBar.style.width = `${Math.max(1, pctKB)}%`;
+        uBar.className = `h-2 rounded-full transition-all ${pctKB > 80 ? 'bg-rose-600' : (pctKB > 55 ? 'bg-amber-500' : 'bg-emerald-600')}`;
+      }
+      const payload = {
+        schemaVersion: 'finhub-ap-suite-v2',
+        exportedAt: nowStamp(),
+        contracts: state.contracts,
+        dntts: state.dntts,
+        payments: state.payments,
+        auditLog: state.auditLog
+      };
+      // Truncate base64 in preview only for crisp display
+      const previewStr = JSON.stringify(payload, (k, v) => (k === 'previewDataUrl' && v) ? `[base64 image ${Math.round(v.length / 1024)}KB]` : v, 2);
+      document.getElementById('jsonPreview').textContent = previewStr;
+      document.getElementById('auditCount').textContent = `${state.auditLog.length} bản ghi`;
+      document.getElementById('auditTableBody').innerHTML = state.auditLog.length
+        ? state.auditLog.map(l => `<tr>
+            <td class="py-2 pr-3 font-mono text-slate-500 whitespace-nowrap">${esc(l.time)}</td>
+            <td class="py-2 pr-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${l.role === 'CHECKER' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}">${esc(l.role)}</span></td>
+            <td class="py-2 pr-3 font-mono font-medium">${esc(l.refCode)}</td>
+            <td class="py-2 pr-3 font-medium text-slate-900 whitespace-nowrap">${esc(l.action)}</td>
+            <td class="py-2 text-slate-600">${esc(l.detail)}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">Chưa có nhật ký thao tác.</td></tr>`;
+    }
+
+    // OPEN MODALS HELPERS
+    function openNewDnttModal(preselectCid = null) {
+      if (!state.contracts.length) {
+        toast('Hãy tạo ít nhất 1 hợp đồng trước khi tạo ĐNTT.', 'warning');
+        openModal('contractModal');
+        return;
+      }
+      const sel = document.getElementById('dnttContractSelect');
+      sel.innerHTML = state.contracts.map(c => `<option value="${esc(c.id)}">${esc(c.id)} — ${esc(c.vendorName)}</option>`).join('');
+      if (preselectCid) sel.value = preselectCid;
+      document.getElementById('dnttForm').elements.dueDate.value = todayStr();
+      updateDnttModalSummary();
+      openModal('dnttModal');
+    }
+
+    function updateDnttModalSummary() {
+      const c = getContract(document.getElementById('dnttContractSelect').value);
+      const box = document.getElementById('dnttContractSummary');
+      if (!c) { box.classList.add('hidden'); return; }
+      const remain = Math.max(0, c.totalValue - paidForContract(c.id));
+      box.classList.remove('hidden');
+      const pend = pendingDnttForContract(c.id);
+      box.innerHTML = `Quỹ: <strong>${c.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành'}</strong> · Đã chi: <strong>${fmtMoney(paidForContract(c.id))}</strong> · Đang ĐNTT: <strong>${fmtMoney(pend)}</strong> · Còn lại: <strong>${fmtMoney(Math.max(0, c.totalValue - paidForContract(c.id) - pend))}</strong>`;
+      refreshDnttBudgetAlert();
+    }
+
+    function openNewPaymentModal(preCid = null, preDid = null, preAmt = null) {
+      if (!state.contracts.length) {
+        toast('Hãy tạo ít nhất 1 hợp đồng trước khi ghi nhận thanh toán.', 'warning');
+        openModal('contractModal');
+        return;
+      }
+      const cSel = document.getElementById('payContractSelect');
+      cSel.innerHTML = state.contracts.map(c => `<option value="${esc(c.id)}">${esc(c.id)} — ${esc(c.vendorName)}</option>`).join('');
+      if (preCid) cSel.value = preCid;
+      refreshPaymentDnttSelect();
+      if (preDid) document.getElementById('payDnttSelect').value = preDid;
+      if (preAmt) document.getElementById('payAmountInput').value = preAmt;
+      document.getElementById('paymentForm').elements.payDate.value = todayStr();
+      openModal('paymentModal');
+    }
+
+    function refreshPaymentDnttSelect() {
+      const cid = document.getElementById('payContractSelect').value;
+      const dSel = document.getElementById('payDnttSelect');
+      const items = state.dntts.filter(d => d.contractId === cid && d.status !== 'DA_THANH_TOAN');
+      dSel.innerHTML = `<option value="">-- Thanh toán trực tiếp --</option>` + items.map(d => `<option value="${esc(d.id)}">${esc(d.id)} (${fmtMoney(d.amount)})</option>`).join('');
+    }
+
+    // HOVER POPOVER EVENTS
+    const popEl = document.getElementById('hoverScanPopover');
+    let activeHoverKey = null;
+    function movePop(e) {
+      const pad = 16;
+      const pw = popEl.offsetWidth || 340;
+      const ph = popEl.offsetHeight || 290;
+      let left = e.clientX + pad;
+      let top = e.clientY + pad;
+      if (left + pw > window.innerWidth - 8) left = Math.max(8, e.clientX - pw - pad);
+      if (top + ph > window.innerHeight - 8) top = Math.max(8, e.clientY - ph - pad);
+      popEl.style.left = left + 'px';
+      popEl.style.top = top + 'px';
+    }
+    document.addEventListener('mouseover', e => {
+      const t = e.target.closest('[data-hover-key]');
+      if (!t) return;
+      const key = t.dataset.hoverKey;
+      const info = hoverDataMap.get(key);
+      if (!info || !info.img) return;
+      activeHoverKey = key;
+      document.getElementById('popTitle').textContent = info.title || 'Bản scan';
+      document.getElementById('popTag').textContent = info.tag || '';
+      document.getElementById('popImg').src = info.img;
+      document.getElementById('popAmount').textContent = info.amount ? fmtMoney(info.amount) : '';
+      document.getElementById('popDate').textContent = info.date || '';
+      document.getElementById('popNote').textContent = info.note || '';
+      popEl.classList.add('visible');
+      movePop(e);
+    });
+    document.addEventListener('mousemove', e => { if (activeHoverKey && popEl.classList.contains('visible')) movePop(e); });
+    document.addEventListener('mouseout', e => {
+      const t = e.target.closest('[data-hover-key]');
+      if (t && !t.contains(e.relatedTarget)) { activeHoverKey = null; popEl.classList.remove('visible'); }
+    });
+
+    // GLOBAL CLICK DELEGATION
+    document.addEventListener('click', e => {
+      const tab = e.target.closest('.tab-btn');
+      if (tab) { switchTab(tab.dataset.tab); return; }
+      const goto = e.target.closest('[data-goto]');
+      if (goto) { switchTab(goto.dataset.goto); return; }
+      const om = e.target.closest('[data-open-modal]');
+      if (om) { openModal(om.dataset.openModal); return; }
+      const cm = e.target.closest('[data-close-modal]');
+      if (cm) { closeModal(cm.dataset.closeModal); return; }
+
+      const sc = e.target.closest('[data-select-contract]');
+      if (sc) { state.selectedContractId = sc.dataset.selectContract; renderContracts(); if (window.lucide) lucide.createIcons(); return; }
+
+      const addDoc = e.target.closest('[data-add-doc]');
+      if (addDoc) {
+        document.getElementById('addDocContractId').value = addDoc.dataset.addDoc;
+        document.getElementById('addDocForm').reset();
+        openModal('addDocModal');
+        return;
+      }
+
+      const delDoc = e.target.closest('[data-del-doc]');
+      if (delDoc) {
+        const [cid, did] = delDoc.dataset.delDoc.split('|');
+        const c = getContract(cid);
+        if (c) { c.docs = (c.docs || []).filter(d => d.id !== did); addLog(cid, 'Xóa chứng từ', did); renderAll(); toast('Đã xóa chứng từ.', 'info'); }
+        return;
+      }
+
+      const ocrFor = e.target.closest('[data-ocr-for]');
+      if (ocrFor) {
+        state.selectedContractId = ocrFor.dataset.ocrFor;
+        switchTab('ocr');
+        document.getElementById('ocrContractSelect').value = state.selectedContractId;
+        return;
+      }
+
+      const quickOcr = e.target.closest('[data-quick-ocr]');
+      if (quickOcr) {
+        const [cid, dtype] = quickOcr.dataset.quickOcr.split('|');
+        state.selectedContractId = cid;
+        switchTab('ocr');
+        document.getElementById('ocrContractSelect').value = cid;
+        document.getElementById('ocrDocType').value = dtype;
+        return;
+      }
+
+      const newDnttFor = e.target.closest('[data-new-dntt-for]');
+      if (newDnttFor) { openNewDnttModal(newDnttFor.dataset.newDnttFor); return; }
+
+      const expOne = e.target.closest('[data-export-one-contract]');
+      if (expOne) { exportContractLedgerHtml(expOne.dataset.exportOneContract); return; }
+
+      const dnttSub = e.target.closest('[data-dntt-submit]');
+      if (dnttSub) {
+        const d = getDntt(dnttSub.dataset.dnttSubmit);
+        if (d) { d.status = 'CHO_DUYET_CHI'; d.rejectReason = ''; addLog(d.id, 'Trình duyệt chi', `${d.contractId} · ${fmtMoney(d.amount)}`);
+        syncToSheets('ADD_DNTT', d); renderAll(); toast(`Đã trình duyệt ${d.id}!`, 'success'); }
+        return;
+      }
+      const dnttRej = e.target.closest('[data-dntt-reject]');
+      if (dnttRej) {
+        document.getElementById('rejectDnttId').value = dnttRej.dataset.dnttReject;
+        document.getElementById('rejectReason').value = '';
+        openModal('rejectModal');
+        return;
+      }
+      const dnttPay = e.target.closest('[data-dntt-pay]');
+      if (dnttPay) {
+        const d = getDntt(dnttPay.dataset.dnttPay);
+        if (d) openNewPaymentModal(d.contractId, d.id, d.amount);
+        return;
+      }
+      const expDntt = e.target.closest('[data-export-dntt-slip]');
+      if (expDntt) { exportDnttSlipHtml(expDntt.dataset.exportDnttSlip); return; }
+
+      const appPay = e.target.closest('[data-approve-pay]');
+      if (appPay) {
+        if (state.role !== 'CHECKER') { toast('Hãy chuyển vai trò sang Người duyệt (Phó phòng Kế toán) để duyệt chi!', 'warning'); return; }
+        const p = state.payments.find(x => x.id === appPay.dataset.approvePay);
+        if (p) {
+          p.status = 'DA_THANH_TOAN';
+          if (p.dnttId) { const d = getDntt(p.dnttId); if (d) d.status = 'DA_THANH_TOAN'; }
+          addLog(p.id, 'Duyệt giải ngân', `${p.contractId} · ${fmtMoney(p.amount)}`);
+          syncToSheets('ADD_PAYMENT', Object.assign({ maQuy: getContract(p.contractId)?.maQuy || 'VAN_HANH' }, p));
+          renderAll();
+          toast(`Đã duyệt giải ngân ${p.id}!`, 'success');
+        }
+        return;
+      }
+
+      const prevBtn = e.target.closest('[data-preview-key]');
+      if (prevBtn) {
+        const info = hoverDataMap.get(prevBtn.dataset.previewKey);
+        if (info && info.img) {
+          document.getElementById('previewModalTitle').textContent = info.title || 'Xem chứng từ';
+          document.getElementById('previewModalBody').innerHTML = `<img src="${info.img}" class="max-w-full max-h-[65vh] mx-auto rounded-lg">`;
+          openModal('previewModal');
+        }
+        return;
+      }
+
+      const ocrIdx = e.target.closest('[data-ocr-idx]');
+      if (ocrIdx) { showOcrItem(Number(ocrIdx.dataset.ocrIdx)); return; }
+    });
+
+    // WIRE STATIC BUTTONS & FORMS
+    document.getElementById('btnGlobalNewContract').addEventListener('click', () => openModal('contractModal'));
+    document.getElementById('btnOpenNewDntt').addEventListener('click', () => openNewDnttModal());
+    document.getElementById('btnOpenNewPayment').addEventListener('click', () => openNewPaymentModal());
+    document.getElementById('btnExportContractLedgerHtml').addEventListener('click', () => exportContractLedgerHtml(null));
+    document.getElementById('btnExportPaymentLedgerHtml').addEventListener('click', exportPaymentLedgerHtml);
+    document.getElementById('btnOpenWipeModal').addEventListener('click', () => openModal('wipeModal'));
+    document.getElementById('btnConfirmWipe').addEventListener('click', () => {
+      state = emptyState();
+      saveState();
+      closeModal('wipeModal');
+      renderAll();
+      toast('Đã xóa sạch toàn bộ dữ liệu.', 'info');
+    });
+
+    ['roleSelect', 'roleSelectMobile'].forEach(id => {
+      document.getElementById(id).addEventListener('change', e => {
+        state.role = e.target.value;
+        saveState();
+        renderAll();
+        toast(`Vai trò hiện tại: ${state.role === 'CHECKER' ? 'Người duyệt (Phó phòng)' : 'Người lập (KT Thanh toán)'}`, 'info');
+      });
+    });
+
+    ['searchContract', 'filterContractFund'].forEach(id => document.getElementById(id).addEventListener('input', renderContracts));
+    ['searchDntt', 'filterDnttDocs', 'filterDnttStatus'].forEach(id => document.getElementById(id).addEventListener('input', renderDntts));
+    ['searchPayment', 'filterPaymentFund'].forEach(id => document.getElementById(id).addEventListener('input', renderPayments));
+    document.getElementById('dnttContractSelect').addEventListener('change', updateDnttModalSummary);
+    document.getElementById('payContractSelect').addEventListener('change', refreshPaymentDnttSelect);
+
+    // Contract submit
+    document.getElementById('contractForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const id = String(fd.get('id')).trim();
+      if (getContract(id)) { toast(`Mã hợp đồng ${id} đã tồn tại.`, 'error'); return; }
+      state.contracts.unshift({
+        id,
+        maNCC: String(fd.get('maNCC')).trim(),
+        vendorName: String(fd.get('vendorName')).trim(),
+        title: String(fd.get('title')).trim(),
+        maQuy: fd.get('maQuy'),
+        totalValue: Number(fd.get('totalValue')) || 0,
+        taxCode: String(fd.get('taxCode') || '').trim(),
+        bankAccount: String(fd.get('bankAccount') || '').trim(),
+        bankName: String(fd.get('bankName') || '').trim(),
+        startDate: fd.get('startDate'),
+        endDate: fd.get('endDate'),
+        folderUrl: String(fd.get('folderUrl') || '').trim(),
+        docs: []
+      });
+      state.selectedContractId = id;
+      addLog(id, 'Tạo hợp đồng', `${fd.get('vendorName')} · ${fmtMoney(fd.get('totalValue'))}`);
+      syncToSheets('ADD_CONTRACT', getContract(id));
+      e.target.reset();
+      closeModal('contractModal');
+      switchTab('contracts');
+      toast(`Đã thêm hợp đồng ${id}!`, 'success');
+    });
+
+    // Add Doc submit
+    document.getElementById('addDocForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const cid = document.getElementById('addDocContractId').value;
+      const c = getContract(cid);
+      if (!c) return;
+      const fd = new FormData(e.target);
+      if (fd.get('type') === 'HOA_DON') {
+        const dup = findDuplicateInvoice(fd.get('docNo'), '', cid);
+        if (dup) {
+          addLog(cid, 'Chặn trùng hóa đơn', `Số HĐ GTGT ${fd.get('docNo')} trùng với ${dup.contractId} (${dup.doc.date || ''})`);
+          toast(`CHẶN TRÙNG HÓA ĐƠN: Số ${fd.get('docNo')} cùng MST đã tồn tại ở hợp đồng ${dup.contractId} (${fmtMoney(dup.doc.amount)})!`, 'error');
+          return;
+        }
+      }
+      const file = document.getElementById('addDocFileInput').files[0];
+      const saveDoc = (previewDataUrl, fileName) => {
+        const docId = `CT-${String(Date.now()).slice(-6)}`;
+        c.docs = c.docs || [];
+        c.docs.unshift({
+          id: docId,
+          type: fd.get('type'),
+          docNo: String(fd.get('docNo') || '').trim(),
+          date: fd.get('date') || todayStr(),
+          amount: Number(fd.get('amount')) || 0,
+          url: String(fd.get('url') || '').trim(),
+          note: String(fd.get('note') || '').trim(),
+          fileName: fileName || '',
+          previewDataUrl: previewDataUrl || null,
+          taxCode: c.taxCode || '',
+          source: 'MANUAL'
+        });
+        addLog(cid, 'Thêm chứng từ', `${DOC_LABELS[fd.get('type')]} · ${fd.get('docNo') || docId}`);
+        syncToSheets('ADD_DOC', { contractId: cid, ...(c.docs[0]) });
+        closeModal('addDocModal');
+        renderAll();
+        toast('Đã lưu chứng từ vào hợp đồng!', 'success');
+      };
+      if (file && file.type.startsWith('image/')) {
+        const r = new FileReader();
+        r.onload = async ev => saveDoc(await compressDataUrl(ev.target.result), file.name);
+        r.readAsDataURL(file);
+      } else {
+        saveDoc(null, file ? file.name : '');
+      }
+    });
+
+    // DNTT submit
+    document.getElementById('dnttForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const cid = fd.get('contractId');
+      const amt = Number(fd.get('amount')) || 0;
+      const doSaveDntt = (isOver = false, overAmt = 0) => {
+        const id = `DNTT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.dntts.length + 1).padStart(3, '0')}`;
+        state.dntts.unshift({
+          id,
+          contractId: cid,
+          amount: amt,
+          dueDate: fd.get('dueDate'),
+          content: String(fd.get('content')).trim() + (isOver ? ` [Vượt HĐ: ${fmtMoney(overAmt)}]` : ''),
+          url: String(fd.get('url') || '').trim(),
+          checkedDocs: fd.getAll('chk'),
+          status: 'MOI_TAO',
+          rejectReason: '',
+          previewDataUrl: null
+        });
+        addLog(id, isOver ? 'Tạo ĐNTT (Vượt HĐ)' : 'Tạo ĐNTT', `${cid} · ${fmtMoney(amt)}${isOver ? ` · Vượt ${fmtMoney(overAmt)}` : ''}`);
+        syncToSheets('ADD_DNTT', getDntt(id));
+        e.target.reset();
+        document.getElementById('dnttOverBudgetAlert').classList.add('hidden');
+        closeModal('dnttModal');
+        switchTab('dntt');
+        toast(isOver ? `Đã tạo ${id} (có ghi log cảnh báo vượt HĐ)!` : `Đã tạo ${id}!`, isOver ? 'warning' : 'success');
+      };
+      const chk = checkOverBudget(cid, amt);
+      if (chk.over) {
+        promptOverBudget(`Đề nghị thanh toán ${fmtMoney(amt)} cho hợp đồng ${cid} sẽ làm tổng lũy kế (${fmtMoney(chk.totalAfter)}) vượt giá trị hợp đồng (${fmtMoney(chk.totalValue)}) đúng ${fmtMoney(chk.overAmt)}. Bạn có chắc chắn vẫn muốn lưu?`, () => doSaveDntt(true, chk.overAmt));
+        return;
+      }
+      doSaveDntt(false, 0);
+    });
+
+    // Payment submit
+    document.getElementById('paymentForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const file = document.getElementById('payFileInput').files[0];
+      const savePay = (previewDataUrl, isOver = false, overAmt = 0) => {
+        const id = `TT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.payments.length + 1).padStart(3, '0')}`;
+        const dnttId = fd.get('dnttId') || '';
+        const status = state.role === 'CHECKER' ? 'DA_THANH_TOAN' : 'CHO_DUYET_CHI';
+        state.payments.unshift({
+          id,
+          contractId: fd.get('contractId'),
+          dnttId,
+          amount: Number(fd.get('amount')) || 0,
+          payDate: fd.get('payDate'),
+          uncNo: String(fd.get('uncNo') || '').trim(),
+          method: fd.get('method'),
+          url: String(fd.get('url') || '').trim(),
+          note: String(fd.get('note') || '').trim() + (isOver ? ` [Vượt HĐ: ${fmtMoney(overAmt)}]` : ''),
+          previewDataUrl: previewDataUrl || null,
+          status
+        });
+        if (dnttId) {
+          const d = getDntt(dnttId);
+          if (d) d.status = status;
+        }
+        addLog(id, isOver ? 'Thanh toán (Vượt HĐ)' : 'Ghi nhận thanh toán', `${fd.get('contractId')} · ${fmtMoney(fd.get('amount'))}${isOver ? ` · Vượt ${fmtMoney(overAmt)}` : ''}`);
+        syncToSheets('ADD_PAYMENT', { maQuy: getContract(fd.get('contractId'))?.maQuy || '', ...(state.payments[0]) });
+        e.target.reset();
+        closeModal('paymentModal');
+        switchTab('payments');
+        toast(`Đã lưu khoản thanh toán ${id}!`, 'success');
+      };
+      const chkPay = checkOverBudget(fd.get('contractId'), Number(fd.get('amount')) || 0, fd.get('dnttId') || '');
+      const proceedWithFile = (isOver, overAmt) => {
+        if (file && file.type.startsWith('image/')) {
+          const r = new FileReader();
+          r.onload = async ev => savePay(await compressDataUrl(ev.target.result), isOver, overAmt);
+          r.readAsDataURL(file);
+        } else {
+          savePay(null, isOver, overAmt);
+        }
+      };
+      if (chkPay.over) {
+        promptOverBudget(`Khoản thanh toán ${fmtMoney(fd.get('amount'))} cho hợp đồng ${fd.get('contractId')} làm tổng lũy kế (${fmtMoney(chkPay.totalAfter)}) vượt giá trị hợp đồng (${fmtMoney(chkPay.totalValue)}) đúng ${fmtMoney(chkPay.overAmt)}. Vẫn muốn tiếp tục?`, () => proceedWithFile(true, chkPay.overAmt));
+        return;
+      }
+      proceedWithFile(false, 0);
+    });
+
+    // Reject DNTT
+    document.getElementById('rejectForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const d = getDntt(document.getElementById('rejectDnttId').value);
+      const r = document.getElementById('rejectReason').value.trim();
+      if (d) {
+        d.status = 'THIEU_CHUNG_TU';
+        d.rejectReason = r;
+        addLog(d.id, 'Trả thiếu chứng từ', r);
+        syncToSheets('ADD_DNTT', d);
+      }
+      closeModal('rejectModal');
+      renderAll();
+      toast('Đã trả lại hồ sơ và lưu nhật ký.', 'warning');
+    });
+
+    // OCR File Upload (Images & PDF)
+    document.getElementById('ocrFileInput').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        try {
+          let dataUrl;
+          if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+            toast(`Đang đọc nhanh file PDF "${file.name}"...`, 'info');
+            const pdfRes = await readPdfSmart(file);
+            if (pdfRes.isDigital) {
+              ocrQueue.push({ id: `${Date.now()}_${Math.random()}`, name: file.name, rawDataUrl: pdfRes.previewUrl, processedDataUrl: null, status: 'done', text: pdfRes.digitalText, confidence: 100, elapsed: '0.2' });
+              document.getElementById('ocrProgressWrap').classList.remove('hidden');
+              document.getElementById('ocrStatusText').textContent = `Đọc trực tiếp lớp văn bản PDF (${pdfRes.numPages} trang) — Chuẩn xác tức thì!`;
+              document.getElementById('ocrPercentText').textContent = '100%';
+              document.getElementById('ocrProgressBar').style.width = '100%';
+              document.getElementById('ocrMetricsRow').classList.remove('hidden');
+              document.getElementById('ocrConfidence').textContent = '100% (PDF Text)';
+              document.getElementById('ocrElapsed').textContent = '0.2s';
+              toast(`Đã đọc tức thì ${pdfRes.numPages} trang PDF "${file.name}"!`, 'success');
+              continue;
+            }
+            dataUrl = pdfRes.previewUrl;
+          } else {
+            dataUrl = await new Promise(res => {
+              const r = new FileReader();
+              r.onload = ev => res(ev.target.result);
+              r.readAsDataURL(file);
+            });
+          }
+          ocrQueue.push({ id: `${Date.now()}_${Math.random()}`, name: file.name, rawDataUrl: dataUrl, processedDataUrl: null, status: 'pending', text: '', confidence: 0, elapsed: 0 });
+        } catch (err) {
+          toast(`Không đọc được file ${file.name}.`, 'error');
+        }
+      }
+      e.target.value = '';
+      if (ocrQueue.length) showOcrItem(ocrQueue.length - 1);
+    });
+
+    document.getElementById('btnClearOcrQueue').addEventListener('click', () => {
+      ocrQueue = [];
+      activeOcrIndex = -1;
+      document.getElementById('ocrPreviewWrap').classList.add('hidden');
+      document.getElementById('btnTogglePreviewMode').classList.add('hidden');
+      renderOcrQueue();
+    });
+    document.getElementById('btnTogglePreviewMode').addEventListener('click', () => {
+      showProcessedPreview = !showProcessedPreview;
+      if (activeOcrIndex >= 0 && ocrQueue[activeOcrIndex]) {
+        const it = ocrQueue[activeOcrIndex];
+        document.getElementById('ocrPreviewImg').src = (showProcessedPreview && it.processedDataUrl) ? it.processedDataUrl : it.rawDataUrl;
+      }
+    });
+    document.getElementById('btnRunOcr').addEventListener('click', runOcrBatch);
+    document.getElementById('btnParseRawText').addEventListener('click', () => {
+      parseVietnameseDocText(document.getElementById('ocrRawText').value);
+      toast('Đã bóc tách văn bản sang các ô thông tin.', 'success');
+    });
+    document.getElementById('btnClearOcrForm').addEventListener('click', () => {
+      document.getElementById('ocrSaveForm').reset();
+      document.getElementById('ocrRawText').value = '';
+    });
+
+    // Save OCR Result into Contract / DNTT / Payment
+    document.getElementById('ocrSaveForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const target = document.getElementById('ocrTargetType').value;
+      const cid = document.getElementById('ocrContractSelect').value;
+      const c = getContract(cid);
+      if (!c) { toast('Hãy chọn hoặc tạo hợp đồng trước khi lưu.', 'warning'); return; }
+      const item = activeOcrIndex >= 0 ? ocrQueue[activeOcrIndex] : null;
+      const img = item ? item.rawDataUrl : null;
+      const docType = document.getElementById('ocrDocType').value;
+      const docNo = document.getElementById('ocrDocNo').value.trim();
+      const docDate = document.getElementById('ocrDocDate').value || todayStr();
+      const amount = Number(document.getElementById('ocrAmount').value) || 0;
+      const url = document.getElementById('ocrDocUrl').value.trim();
+      const note = document.getElementById('ocrNote').value.trim();
+      const linkedDntt = document.getElementById('ocrDnttSelect').value;
+
+      const ocrMst = document.getElementById('ocrTaxCode').value.trim();
+      if (docType === 'HOA_DON') {
+        const dup = findDuplicateInvoice(docNo, ocrMst, cid);
+        if (dup) {
+          addLog(cid, 'Chặn trùng hóa đơn (OCR)', `Số HĐ GTGT ${docNo} + MST ${ocrMst || c.taxCode} trùng với ${dup.contractId}`);
+          toast(`CHẶN TRÙNG HÓA ĐƠN: Số ${docNo} (MST ${ocrMst || c.taxCode}) đã tồn tại ở hợp đồng ${dup.contractId}!`, 'error');
+          return;
+        }
+      }
+      if (target === 'CONTRACT_DOC') {
+        c.docs = c.docs || [];
+        c.docs.unshift({ id: `OCR-${String(Date.now()).slice(-6)}`, type: docType, docNo, date: docDate, amount, url, note, taxCode: ocrMst || c.taxCode || '', fileName: item?.name || 'scan.png', previewDataUrl: img, source: 'OCR' });
+        if (linkedDntt) {
+          const d = getDntt(linkedDntt);
+          if (d) d.checkedDocs = Array.from(new Set([...(d.checkedDocs || []), docType]));
+        }
+        state.selectedContractId = cid;
+        addLog(cid, 'Lưu CT từ OCR', `${DOC_LABELS[docType]} · ${fmtMoney(amount)}`);
+        syncToSheets('ADD_DOC', { contractId: cid, ...(c.docs[0]) });
+        switchTab('contracts');
+      } else if (target === 'NEW_DNTT') {
+        const id = `DNTT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.dntts.length + 1).padStart(3, '0')}`;
+        state.dntts.unshift({ id, contractId: cid, amount, dueDate: docDate, content: note || `ĐNTT từ OCR (${docNo || ''})`, url, checkedDocs: [docType], status: 'MOI_TAO', rejectReason: '', previewDataUrl: img });
+        addLog(id, 'Tạo ĐNTT từ OCR', `${cid} · ${fmtMoney(amount)}`);
+        syncToSheets('ADD_DNTT', state.dntts[0]);
+        switchTab('dntt');
+      } else {
+        const id = `TT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.payments.length + 1).padStart(3, '0')}`;
+        const status = state.role === 'CHECKER' ? 'DA_THANH_TOAN' : 'CHO_DUYET_CHI';
+        state.payments.unshift({ id, contractId: cid, dnttId: linkedDntt, amount, payDate: docDate, uncNo: docNo, method: 'CHUYEN_KHOAN', url, note: note || 'Thanh toán từ OCR', previewDataUrl: img, status });
+        if (linkedDntt) { const d = getDntt(linkedDntt); if (d) d.status = status; }
+        addLog(id, 'Tạo TT từ OCR', `${cid} · ${fmtMoney(amount)}`);
+        syncToSheets('ADD_PAYMENT', { maQuy: c.maQuy, ...(state.payments[0]) });
+        switchTab('payments');
+      }
+      toast('Đã lưu chứng từ OCR kèm ảnh Hover Note!', 'success');
+    });
+
+    // CSV & JSON Exports
+    document.getElementById('btnExportContractCsv').addEventListener('click', () => {
+      const rows = ['Mã HĐ,Mã NCC,Tên nhà cung cấp,Nguồn quỹ,Giá trị hợp đồng,Đã chi,Ngày hết hạn,Link thư mục'];
+      state.contracts.forEach(c => rows.push([c.id, c.maNCC, `"${c.vendorName}"`, c.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành', c.totalValue, paidForContract(c.id), c.endDate, `"${c.folderUrl || ''}"`].join(',')));
+      downloadFile('BangKe_HopDong.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
+      toast('Đã xuất BangKe_HopDong.csv', 'success');
+    });
+    document.getElementById('btnExportPaymentCsv').addEventListener('click', () => {
+      const rows = ['Mã thanh toán,Số UNC,Mã HĐ,Mã ĐNTT,Nguồn quỹ,Ngày chi,Số tiền,Trạng thái,Link chứng từ'];
+      state.payments.forEach(p => rows.push([p.id, p.uncNo, p.contractId, p.dnttId, getContract(p.contractId)?.maQuy === 'BAO_TRI' ? 'Quỹ bảo trì' : 'Quỹ vận hành', p.payDate, p.amount, p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ người duyệt', `"${p.url || ''}"`].join(',')));
+      downloadFile('BangKe_ThanhToan.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
+      toast('Đã xuất BangKe_ThanhToan.csv', 'success');
+    });
+    document.getElementById('btnExportAllJson').addEventListener('click', () => {
+      const payload = { schemaVersion: 'finhub-ap-suite-v2', exportedAt: nowStamp(), contracts: state.contracts, dntts: state.dntts, payments: state.payments, auditLog: state.auditLog };
+      downloadFile('finhub_ap_backup.json', JSON.stringify(payload), 'application/json');
+      toast('Đã xuất file JSON sao lưu (bao gồm cả ảnh scan)!', 'success');
+    });
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (p && Array.isArray(p.contracts)) {
+            state.contracts = p.contracts;
+            state.dntts = Array.isArray(p.dntts) ? p.dntts : [];
+            state.payments = Array.isArray(p.payments) ? p.payments : [];
+            state.auditLog = Array.isArray(p.auditLog) ? p.auditLog : [];
+            saveState();
+            renderAll();
+            toast('Đã khôi phục dữ liệu JSON thành công!', 'success');
+          } else toast('Định dạng JSON không hợp lệ.', 'error');
+        } catch (err) { toast('Lỗi đọc file JSON.', 'error'); }
+      };
+      r.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnCreateContractFromBrief').addEventListener('click', () => {
+      if (!lastContractBrief) return;
+      const b = lastContractBrief;
+      const item = activeOcrIndex >= 0 ? ocrQueue[activeOcrIndex] : null;
+      const newId = b.contractNo ? b.contractNo.replace(/\s+/g, '') : `HD-${todayStr().slice(0, 4)}-${String(state.contracts.length + 1).padStart(3, '0')}`;
+      if (getContract(newId)) {
+        toast(`Mã hợp đồng ${newId} đã tồn tại — hãy chỉnh mã trong form Hợp đồng.`, 'warning');
+        return;
+      }
+      state.contracts.unshift({
+        id: newId,
+        maNCC: `NCC-${String(state.contracts.length + 1).padStart(3, '0')}`,
+        vendorName: b.vendorName || 'Nhà cung cấp (từ OCR)',
+        title: document.getElementById('ocrNote').value.trim() || `Hợp đồng ${newId}`,
+        maQuy: b.maQuy,
+        totalValue: b.totalValue || 0,
+        taxCode: b.taxCode || '',
+        bankAccount: b.bankAccount || '',
+        bankName: b.bankName || '',
+        startDate: b.startDate || todayStr(),
+        endDate: b.endDate || todayStr(),
+        folderUrl: document.getElementById('ocrDocUrl').value.trim(),
+        advanceText: b.advanceText,
+        advanceAmount: b.advanceAmount,
+        paymentTerms: b.paymentTerms,
+        requiredDocsList: b.requiredDocsList,
+        docs: item ? [{
+          id: `HD-SCAN-${String(Date.now()).slice(-5)}`,
+          type: 'HOP_DONG',
+          docNo: newId,
+          date: b.startDate || todayStr(),
+          amount: b.totalValue || 0,
+          url: document.getElementById('ocrDocUrl').value.trim(),
+          note: 'File hợp đồng gốc đã quét OCR',
+          fileName: item.name,
+          previewDataUrl: item.rawDataUrl,
+          source: 'OCR'
+        }] : []
+      });
+      state.selectedContractId = newId;
+      addLog(newId, 'Tạo HĐ từ đọc nhanh', `Giá trị: ${fmtMoney(b.totalValue)} · ${b.requiredDocsList.length} loại hồ sơ`);
+      syncToSheets('ADD_CONTRACT', getContract(newId));
+      switchTab('contracts');
+      toast(`Đã tạo Hợp đồng ${newId} kèm điều khoản thanh toán!`, 'success');
+    });
+
+    document.getElementById('btnCreateAdvanceDntt').addEventListener('click', () => {
+      if (!lastContractBrief || !(lastContractBrief.advanceAmount > 0)) return;
+      const cid = document.getElementById('ocrContractSelect').value;
+      if (!cid || !getContract(cid)) {
+        toast('Hãy bấm "Tạo Hợp đồng mới từ bản tóm tắt" trước khi tạo ĐNTT tạm ứng.', 'warning');
+        return;
+      }
+      const id = `DNTT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.dntts.length + 1).padStart(3, '0')}`;
+      state.dntts.unshift({
+        id,
+        contractId: cid,
+        amount: lastContractBrief.advanceAmount,
+        dueDate: todayStr(),
+        content: `Tạm ứng theo HĐ ${cid}${lastContractBrief.advancePct ? ' (' + lastContractBrief.advancePct + '%)' : ''}`,
+        url: document.getElementById('ocrDocUrl').value.trim(),
+        checkedDocs: ['HOP_DONG'],
+        status: 'MOI_TAO',
+        rejectReason: '',
+        previewDataUrl: activeOcrIndex >= 0 ? ocrQueue[activeOcrIndex].rawDataUrl : null
+      });
+      addLog(id, 'Tạo ĐNTT tạm ứng', `${cid} · ${fmtMoney(lastContractBrief.advanceAmount)}`);
+      syncToSheets('ADD_DNTT', getDntt(id));
+      switchTab('dntt');
+      toast(`Đã tạo ${id} tạm ứng ${fmtMoney(lastContractBrief.advanceAmount)}!`, 'success');
+    });
+
+    document.getElementById('btnSaveGasUrl').addEventListener('click', async () => {
+      const url = document.getElementById('gasUrlInput').value.trim();
+      if (!url.startsWith('https://script.google.com/')) {
+        toast('URL phải bắt đầu bằng https://script.google.com/...', 'error');
+        return;
+      }
+      setGasUrl(url);
+      updateGasBadge();
+      await syncToSheets('PING', { note: 'Kiểm tra kết nối từ Finhub AP Suite' });
+      toast('Đã lưu URL và gửi yêu cầu kiểm tra. Hãy xác nhận bản ghi xuất hiện trong Google Sheet.', 'warning');
+    });
+    document.getElementById('btnClearGasUrl').addEventListener('click', () => {
+      setGasUrl('');
+      document.getElementById('gasUrlInput').value = '';
+      updateGasBadge();
+      toast('Đã ngắt kết nối Google Sheets.', 'info');
+    });
+
+    let sheetEditMode = true;
+    const btnSheetToggle = document.getElementById('btnSheetModeToggle');
+    if (btnSheetToggle) {
+      btnSheetToggle.addEventListener('click', () => {
+        sheetEditMode = !sheetEditMode;
+        const frame = document.getElementById('embeddedSheetFrame');
+        applySheetUi(sheetEditMode);
+        toast(sheetEditMode ? 'Đã chuyển sang chế độ Chỉnh sửa trực tiếp' : 'Đã chuyển sang chế độ Xem nhanh', 'info');
+      });
+    }
+
+    document.getElementById('dnttForm').elements.amount.addEventListener('input', refreshDnttBudgetAlert);
+    document.getElementById('payAmountInput').addEventListener('input', refreshPayBudgetAlert);
+    document.getElementById('payContractSelect').addEventListener('change', refreshPayBudgetAlert);
+    document.getElementById('payDnttSelect').addEventListener('change', refreshPayBudgetAlert);
+    document.getElementById('btnCancelOverBudget').addEventListener('click', () => {
+      pendingOverBudgetAction = null;
+      closeModal('overBudgetModal');
+    });
+    document.getElementById('btnConfirmOverBudget').addEventListener('click', () => {
+      const fn = pendingOverBudgetAction;
+      pendingOverBudgetAction = null;
+      closeModal('overBudgetModal');
+      if (typeof fn === 'function') fn();
+    });
+
+    document.getElementById('btnApplySheetLink').addEventListener('click', () => {
+      const id = extractSheetId(document.getElementById('customSheetInput').value);
+      if (!id) {
+        toast('Không nhận diện được Mã ID Google Sheet. Hãy dán đúng đường link Google Sheet.', 'error');
+        return;
+      }
+      setSavedSheetId(id);
+      applySheetUi(true);
+      renderWorkflowProgress();
+      toast('Đã tự động nhận diện & lưu Google Sheet cho các lần truy cập sau!', 'success');
+    });
+    document.getElementById('btnResetSheetLink').addEventListener('click', () => {
+      setSavedSheetId('');
+      document.getElementById('customSheetInput').value = '';
+      applySheetUi(true);
+      renderWorkflowProgress();
+      toast('Đã xóa liên kết Sheet hiện tại. Bạn có thể dán link Sheet mới.', 'info');
+    });
+    document.getElementById('btnSaveGasUrl').addEventListener('click', () => {
+      const tok = document.getElementById('gasTokenInput').value.trim();
+      setGasToken(tok);
+    });
+    window.addEventListener('DOMContentLoaded', () => {
+      const tokInp = document.getElementById('gasTokenInput');
+      if (tokInp) tokInp.value = getGasToken();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

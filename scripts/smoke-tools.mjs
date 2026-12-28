@@ -40,16 +40,16 @@ try {
   try {
     const response = await home.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     if (response?.status() !== 200) throw new Error("Homepage HTTP " + response?.status());
-    await home.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "16", { timeout: 15000 });
+    await home.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
     if (await home.locator(".task-finder, [data-task], #activeTaskHint").count()) throw new Error("Removed task finder section is still present");
     if (await home.locator("[data-category]").count() !== 5) throw new Error("Expected exactly five business categories");
     if (await home.locator("#recentList, #workSetList, #recentSection, #createWorkSetBtn, #favCount, #groupCount, .stats").count()) throw new Error("Removed bulky panels/stat cards are still present");
-    if (!(await home.locator(".library-count").innerText()).includes("16")) throw new Error("Compact tool count is missing");
+    if (!(await home.locator(".library-count").innerText()).includes("17")) throw new Error("Compact tool count is missing");
     if (!(await home.locator("#legalReviewPanel").count())) throw new Error("Missing legal review panel");
     await home.locator("#legalReviewPanel").evaluate(el => el.open = true);
-    if (await home.locator(".legal-review-item").count() !== 15) throw new Error("Expected legal coverage for all 15 tools");
+    if (await home.locator(".legal-review-item").count() !== 16) throw new Error("Expected legal coverage for all 15 tools");
     if (!(await home.locator("#legalMonitorLastRun").count())) throw new Error("Missing automatic legal monitor status");
     if (await home.locator("[data-legal-check], .legal-check").count()) throw new Error("Manual legal confirmation controls should be removed");
     if (!(await home.locator('#legalReviewList a[href*="vbpl.vn"]').count())) throw new Error("Legal monitor panel is missing official source links");
@@ -122,7 +122,7 @@ try {
       if (!(await home.locator(id).count())) throw new Error("GitHub import settings missing control: " + id);
     }
     if (homeErrors.length) throw new Error("Settings page runtime: " + homeErrors.join(" | "));
-    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "15-tool legal coverage inventory", "automatic daily legal monitor", "no manual legal confirmations", "official source links", "settings backup", "dark mode persistence", "GitHub import settings navigation and controls"] });
+    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "16-tool legal coverage inventory", "automatic daily legal monitor", "no manual legal confirmations", "official source links", "settings backup", "dark mode persistence", "GitHub import settings navigation and controls"] });
   } catch (e) {
     failed = true;
     results.push({ tool: "finhub-homepage", result: "FAIL", error: e.message, pageErrors: homeErrors });

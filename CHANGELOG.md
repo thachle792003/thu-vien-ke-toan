@@ -1,5 +1,12 @@
 # Lịch sử phiên bản FinHub
 
+## [1.6.2] — 2026-12-28
+- Tích hợp công cụ theo dõi hợp đồng, chứng từ, ĐNTT, thanh toán và OCR.
+- Bổ sung cảnh báo giới hạn Maker/Checker, thông báo đồng bộ không xác thực máy chủ và lọc URL HTTP(S).
+- Đăng ký dọn dữ liệu và cấu hình của công cụ khi kết thúc phiên FinHub.
+- Mở rộng danh mục rà soát pháp lý lên 16 công cụ; sửa auto-discovery bỏ qua file HTML rời ở thư mục tools/ gốc.
+
+
 ## [1.6.1] — 2026-12-28
 - Nâng cache Service Worker từ v1.6.0 lên v1.6.1 để trình duyệt tải lại `services/githubSync.js` và `settings.js` mới thay vì dùng JavaScript cũ.
 - Cập nhật thông báo lỗi GitHub API, hiển thị HTTP method, endpoint và nội dung phản hồi để xác định chính xác bước nạp bị lỗi.

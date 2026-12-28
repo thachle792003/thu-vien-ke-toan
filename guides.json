@@ -753,6 +753,80 @@
           ]
         }
       ]
+    },
+    {
+      "id": "theo-doi-chung-tu",
+      "overview": "Quản lý hợp đồng, hồ sơ chứng từ, đề nghị thanh toán, thanh toán theo hợp đồng và nhật ký thao tác. Có OCR ảnh/PDF, kiểm tra trùng số hóa đơn theo MST, xuất CSV/JSON và tùy chọn kết nối Google Sheets/Drive. Bản nguồn đang có tên/nhãn Newtown Diamond.",
+      "sections": [
+        {
+          "title": "1. Chuẩn bị và nhập hợp đồng",
+          "steps": [
+            "Mở tab Hợp đồng & CT, bấm Thêm hợp đồng và nhập mã hợp đồng, mã nhà cung cấp, tên nhà cung cấp, nội dung, nguồn quỹ và giá trị hợp đồng.",
+            "Bổ sung MST, tài khoản ngân hàng, ngày hiệu lực, ngày hết hạn, thư mục hồ sơ và điều khoản thanh toán nếu có.",
+            "Đính kèm hồ sơ hợp đồng/phụ lục và kiểm tra lại thông tin trước khi lưu."
+          ],
+          "notes": [
+            "Ứng dụng nguồn đang dùng nhãn Newtown Diamond; kiểm tra tên biểu mẫu, nguồn quỹ và quy ước mã trước khi áp dụng cho đơn vị khác.",
+            "Dữ liệu được lưu cục bộ trong trình duyệt trong phiên FinHub; xuất JSON sao lưu trước khi rời công cụ."
+          ]
+        },
+        {
+          "title": "2. Theo dõi chứng từ và đề nghị thanh toán",
+          "steps": [
+            "Tại tab ĐNTT, chọn hợp đồng, nhập số tiền, hạn thanh toán, nội dung và các chứng từ đã có.",
+            "Theo dõi trạng thái hồ sơ và danh sách chứng từ còn thiếu; bổ sung hồ sơ hoặc trả lại kèm lý do.",
+            "Kiểm tra cảnh báo khi tổng đề nghị và khoản đã chi vượt giá trị hợp đồng. Đây là cảnh báo hỗ trợ, không thay thế kiểm tra ngân sách và phê duyệt."
+          ]
+        },
+        {
+          "title": "3. Ghi nhận thanh toán",
+          "steps": [
+            "Chọn hợp đồng/ĐNTT liên quan, nhập số UNC, ngày chi, số tiền, phương thức và liên kết chứng từ.",
+            "Đối chiếu số tiền đã chi với giá trị hợp đồng và trạng thái ĐNTT trước khi lưu.",
+            "Xuất bảng kê CSV hoặc phiếu ĐNTT HTML khi cần lưu hồ sơ."
+          ],
+          "notes": [
+            "Vai trò Người lập/Người duyệt hiện chỉ là lựa chọn giao diện; bất kỳ người dùng nào có thể đổi vai trò. Không dùng nút Duyệt chi làm bằng chứng phê duyệt có phân quyền.",
+            "Không ghi nhận thanh toán thực tế chỉ dựa trên trạng thái trong ứng dụng; phải đối chiếu UNC/ngân hàng và chứng từ gốc."
+          ]
+        },
+        {
+          "title": "4. Quét OCR ảnh và PDF",
+          "steps": [
+            "Mở tab Quét OCR, chọn ảnh hoặc PDF. Công cụ đọc lớp văn bản PDF nếu có; PDF scan/ảnh được xử lý bằng OCR.",
+            "Chọn ngôn ngữ và chế độ tiền xử lý, chạy OCR, kiểm tra văn bản và các trường được bóc tách.",
+            "Đối chiếu số hợp đồng, MST, số hóa đơn/chứng từ, ngày và số tiền với bản gốc trước khi lưu vào hợp đồng, ĐNTT hoặc thanh toán."
+          ],
+          "notes": [
+            "OCR có thể nhận sai ký tự và số tiền; kết quả không phải chứng từ đã xác minh.",
+            "Thư viện OCR/PDF và dữ liệu ngôn ngữ được tải từ CDN; xử lý OCR diễn ra trong trình duyệt. Khi bật đồng bộ Apps Script, dữ liệu lưu và ảnh xem trước có thể được gửi đến endpoint đã cấu hình."
+          ]
+        },
+        {
+          "title": "5. Kết nối Google Sheets/Drive",
+          "steps": [
+            "Chỉ nhập Google Sheet ID và URL Google Apps Script do đơn vị quản lý, cấp quyền và kiểm tra.",
+            "Thử kết nối bằng bản ghi PING, sau đó kiểm tra trực tiếp Sheet/Drive xem dữ liệu và tệp đã được ghi nhận.",
+            "Kiểm tra quyền chia sẻ, tài khoản triển khai Apps Script, nơi lưu ảnh chứng từ và lịch sao lưu."
+          ],
+          "notes": [
+            "Ứng dụng dùng fetch no-cors nên trình duyệt không đọc được phản hồi máy chủ; thông báo gửi không xác nhận ghi thành công.",
+            "Không dán URL webhook hoặc mã bí mật không rõ nguồn gốc. Mã bí mật được lưu trong bộ nhớ trình duyệt trong phiên và sẽ bị FinHub dọn khi kết thúc phiên."
+          ]
+        },
+        {
+          "title": "6. Sao lưu và kết thúc phiên",
+          "steps": [
+            "Vào tab Đồng bộ & Nhật ký, bấm Xuất file sao lưu JSON để lưu hợp đồng, ĐNTT, thanh toán, nhật ký và ảnh scan.",
+            "Lưu file sao lưu ở nơi được đơn vị cho phép và kiểm soát quyền truy cập.",
+            "Khi rời công cụ hoặc mở công cụ khác trong FinHub, dữ liệu cục bộ và cấu hình kết nối của công cụ sẽ được xóa theo cơ chế phiên."
+          ],
+          "notes": [
+            "Không tải dữ liệu hợp đồng, tài khoản ngân hàng, MST hoặc ảnh chứng từ lên kho công khai.",
+            "Tệp JSON sao lưu chứa dữ liệu nhạy cảm và ảnh đính kèm; bảo vệ tệp như hồ sơ kế toán gốc."
+          ]
+        }
+      ]
     }
   ]
 }
