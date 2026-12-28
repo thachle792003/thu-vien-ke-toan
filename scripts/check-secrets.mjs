@@ -3,16 +3,16 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const patterns = [
-  ["GitHub fine-grained token", /\\bgithub_pat_[A-Za-z0-9_]{50,}\\b/g],
-  ["GitHub classic token", /\\bgh[pousr]_[A-Za-z0-9]{36,}\\b/g],
-  ["AWS access key ID", /\\bAKIA[0-9A-Z]{16}\\b/g],
-  ["Google API key", /\\bAIza[0-9A-Za-z_-]{35}\\b/g],
-  ["Slack token", /\\bxox[baprs]-[A-Za-z0-9-]{20,}\\b/g],
+  ["GitHub fine-grained token", /\bgithub_pat_[A-Za-z0-9_]{50,}\b/g],
+  ["GitHub classic token", /\bgh[pousr]_[A-Za-z0-9]{36,}\b/g],
+  ["AWS access key ID", /\bAKIA[0-9A-Z]{16}\b/g],
+  ["Google API key", /\bAIza[0-9A-Za-z_-]{35}\b/g],
+  ["Slack token", /\bxox[baprs]-[A-Za-z0-9-]{20,}\b/g],
   ["Private key block", /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g],
-  ["OpenAI API key", /\\bsk-(?:proj-)?[A-Za-z0-9_-]{40,}\\b/g]
+  ["OpenAI API key", /\bsk-(?:proj-)?[A-Za-z0-9_-]{40,}\b/g]
 ];
 
-const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\\0").filter(Boolean);
+const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean);
 const findings = [];
 let scanned = 0;
 for (const file of files) {
