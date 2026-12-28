@@ -91,7 +91,7 @@ function doPost(e) {
         result = workspaceLoad_(users, data.code, data.companyId);
         break;
       case 'WORKSPACE_SAVE':
-        result = workspaceSave_(users, data.code, data.companyId, data.workspace);
+        result = workspaceSave_(users, data.code, data.companyId, data.workspace, data.expectedRevision);
         break;
       default:
         result = { ok: false, message: 'Hành động không được hỗ trợ.' };
@@ -353,11 +353,12 @@ function workspaceLoad_(users, code, companyId) {
   var json = chunks.map(function(r) { return String(r[3]); }).join('');
   return { ok: true, companyId: company.companyId, revision: company.revision, workspace: JSON.parse(json) };
 }
-function workspaceSave_(users, code, companyId, workspaceData) {
+function workspaceSave_(users, code, companyId, workspaceData, expectedRevision) {
   activeCompanyUser_(users, code);
   var registry = ensureCompanyRegistry_(), company = findCompanyRow_(registry, code, companyId);
   if (!company) return { ok: false, message: 'Không tìm thấy công ty hoặc bạn không có quyền truy cập.' };
   if (company.status !== 'Hoạt động') return { ok: false, message: 'Công ty đã lưu trữ; không thể ghi dữ liệu.' };
+  if (String(expectedRevision || '') !== String(company.revision || '')) return { ok: false, conflict: true, message: 'Dữ liệu Google Sheet đã được cập nhật ở phiên khác. Hệ thống đã giữ nguyên dữ liệu trên thiết bị này và chưa ghi đè. Hãy tải lại dữ liệu mới nhất trước khi tiếp tục.' };
   if (!workspaceData || typeof workspaceData !== 'object' || Array.isArray(workspaceData)) return { ok: false, message: 'Dữ liệu workspace không hợp lệ.' };
   var json = JSON.stringify(workspaceData);
   if (json.length > WORKSPACE_MAX_CHARS) return { ok: false, message: 'Dữ liệu vượt giới hạn đồng bộ hiện tại. Hãy xuất JSON sao lưu và giảm dung lượng tệp đính kèm.' };
