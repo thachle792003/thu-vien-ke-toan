@@ -200,17 +200,70 @@ try {
     if (legacyWorkspace?.suppliers?.[0]?.id !== "legacy-ci") throw new Error("Session startup deleted legacy contract workspace data before migration.");
     if (sessionErrors.length) throw new Error("Session access runtime: " + sessionErrors.join(" | "));
     await sessionPage.close();
-    const guestSession = await browser.newPage();
+    const dataContext = await browser.newContext();
+    const seedPage = await dataContext.newPage();
+    await seedPage.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await seedPage.evaluate(async () => {
+      localStorage.setItem("finhub_ap_suite_clean_v2", JSON.stringify({suppliers:[{id:"guest-legacy"}],invoices:[],contracts:[],dntts:[],payments:[],auditLog:[]}));
+      localStorage.setItem("smartaudit_user_prefs", JSON.stringify({fixture:"preserve-me"}));
+      for (const name of ["smart_query_v1_db", "smartaudit"]) {
+        await new Promise((resolve, reject) => {
+          const request = indexedDB.open(name, 1);
+          request.onupgradeneeded = () => request.result.createObjectStore("fixture");
+          request.onerror = () => reject(request.error);
+          request.onsuccess = () => {
+            const db = request.result, tx = db.transaction("fixture", "readwrite");
+            tx.objectStore("fixture").put({value:"preserve-me"}, "sentinel");
+            tx.oncomplete = () => { db.close(); resolve(); };
+            tx.onerror = () => reject(tx.error);
+          };
+        });
+      }
+    });
+    await seedPage.close();
+
+    const guestSession = await dataContext.newPage();
     const guestSessionErrors = [];
     guestSession.on("pageerror", e => guestSessionErrors.push(e.message));
-    await guestSession.addInitScript(() => localStorage.setItem("finhub_ap_suite_clean_v2", JSON.stringify({suppliers:[{id:"guest-legacy"}],invoices:[],contracts:[],dntts:[],payments:[],auditLog:[]})));
     await guestSession.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
     await guestSession.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated") && !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
-    const guestLegacy = await guestSession.evaluate(() => JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"));
-    if (guestLegacy?.suppliers?.[0]?.id !== "guest-legacy") throw new Error("Guest session did not preserve legacy contract data.");
+    const guestDataDuring = await guestSession.evaluate(async () => ({
+      legacy: JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"),
+      prefs: JSON.parse(localStorage.getItem("smartaudit_user_prefs") || "null"),
+      databases: (await indexedDB.databases()).map(db => db.name)
+    }));
+    if (guestDataDuring.legacy?.suppliers?.[0]?.id !== "guest-legacy") throw new Error("Guest session did not preserve legacy contract data.");
+    if (guestDataDuring.prefs?.fixture !== "preserve-me") throw new Error("Opening a session deleted another tool's localStorage data.");
+    if (!guestDataDuring.databases.includes("smart_query_v1_db") || !guestDataDuring.databases.includes("smartaudit")) throw new Error("Opening a session deleted a tool's IndexedDB data.");
     if (guestSessionErrors.length) throw new Error("Guest session runtime: " + guestSessionErrors.join(" | "));
     await guestSession.close();
-    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["guest fallback without Apps Script", "configured server authentication", "guest session launch", "legacy contract data preservation", "compact homepage", "per-tool guides", "mascot desktop/mobile", "dark mode", "settings backup", "legal monitor panel"] });
+
+    const afterGuestClose = await dataContext.newPage();
+    await afterGuestClose.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+    const guestDataAfterClose = await afterGuestClose.evaluate(async () => ({
+      prefs: JSON.parse(localStorage.getItem("smartaudit_user_prefs") || "null"),
+      databases: (await indexedDB.databases()).map(db => db.name)
+    }));
+    if (guestDataAfterClose.prefs?.fixture !== "preserve-me" || !guestDataAfterClose.databases.includes("smart_query_v1_db") || !guestDataAfterClose.databases.includes("smartaudit")) {
+      throw new Error("Closing a guest session deleted persistent tool data.");
+    }
+    await afterGuestClose.close();
+
+    const auditSession = await dataContext.newPage();
+    await auditSession.goto("http://127.0.0.1:4173/session.html?id=smart-audit", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await auditSession.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated") && !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    await auditSession.close();
+    const afterAuditClose = await dataContext.newPage();
+    await afterAuditClose.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+    const auditDataAfterClose = await afterAuditClose.evaluate(async () => ({
+      prefs: JSON.parse(localStorage.getItem("smartaudit_user_prefs") || "null"),
+      databases: (await indexedDB.databases()).map(db => db.name)
+    }));
+    if (auditDataAfterClose.prefs?.fixture !== "preserve-me" || !auditDataAfterClose.databases.includes("smartaudit")) {
+      throw new Error("Closing the matching tool session deleted that tool's own persistent data.");
+    }
+    await dataContext.close();
+    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["guest fallback without Apps Script", "configured server authentication", "guest session launch", "legacy contract data preservation", "cross-tool localStorage and IndexedDB preservation", "current-tool data preserved after session close", "compact homepage", "per-tool guides", "mascot desktop/mobile", "dark mode", "settings backup", "legal monitor panel"] });
   } catch (e) {
     failed = true;
     results.push({ tool: "finhub-homepage", result: "FAIL", error: e.message, pageErrors: homeErrors });
