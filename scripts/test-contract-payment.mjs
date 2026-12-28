@@ -45,6 +45,11 @@ try {
   const appSource = fs.readFileSync(appPath, "utf8");
   assert.ok(!appSource.includes("mode: 'no-cors'"), "Sheets sync must not use opaque no-cors requests");
   assert.ok(appSource.includes("mode: 'cors'"), "Sheets sync must use a readable CORS response");
+  assert.ok(!appSource.includes("Newtown") && !appSource.includes("Ma_Quy"), "removed branding and fund fields must not remain in the tool");
+  const saveGasStart = appSource.indexOf("getElementById('btnSaveGasUrl').addEventListener");
+  const tokenSetAt = appSource.indexOf("setGasToken(document.getElementById('gasTokenInput')", saveGasStart);
+  const pingAt = appSource.indexOf("syncToSheets('PING'", saveGasStart);
+  assert.ok(tokenSetAt >= 0 && pingAt > tokenSetAt, "Google sync token must be stored before the connection check");
   assert.ok(Array.isArray(migrated.suppliers) && migrated.suppliers.length === 1, "legacy contract should migrate one supplier");
   assert.ok(Array.isArray(migrated.invoices) && migrated.invoices.length === 1, "legacy invoice should migrate to invoice register");
 
