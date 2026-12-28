@@ -60,6 +60,7 @@ try {
   await page.getByText(/CHẶN TRÙNG HÓA ĐƠN/).waitFor({ timeout: 5000 });
   let state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   assert.equal(state.invoices.length, 1, "duplicate invoice should not be created");
+  await page.locator('[data-close-modal="addDocModal"]').first().click();
 
   await page.locator('[data-add-appendix="HD-TEST"]').first().click();
   await page.locator('#appendixForm [name="number"]').fill("PL-01");
