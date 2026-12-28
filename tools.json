@@ -423,12 +423,24 @@
     ]
   },
   {
-    "name": "S Nh Nhanh 2 File Chung C U Tr C Finhub (1)",
-    "group": "SO",
-    "version": "",
+    "name": "SO SÁNH NHANH 2 FILE",
+    "displayName": "Đối chiếu 2 file cùng cấu trúc",
+    "group": "Đối soát & dữ liệu",
+    "category": "Đối soát & dữ liệu",
+    "version": "1.0",
     "ext": ".html",
-    "filename": "so_s_nh_nhanh_2_file_chung_c_u_tr_c_finhub (1).html",
-    "path": "./tools/so_s_nh_nhanh_2_file_chung_c_u_tr_c_finhub (1).html",
-    "id": "so-s-nh-nhanh-2-file-chung-c-u-tr-c-finhub-1"
+    "filename": "index.html",
+    "path": "./tools/so-sanh-2-file/index.html",
+    "desc": "So sánh hai file Excel/CSV có cấu trúc giống hoặc gần giống; phát hiện dòng thêm, xóa, thay đổi và tổng hợp chênh lệch theo cột.",
+    "icon": "SS",
+    "id": "so-sanh-2-file",
+    "legalReviewRequired": false,
+    "legalCoverageLevel": "unreviewed",
+    "legalBasisStatus": "Không áp dụng",
+    "legalReviewStatus": "Công cụ chỉ so sánh dữ liệu; không tự diễn giải hoặc áp dụng quy định pháp luật.",
+    "legalReferences": [],
+    "legalTopics": [],
+    "image": "./assets/tool-covers.svg#so-sanh-2-file",
+    "lastReviewedAt": null
   }
 ]
