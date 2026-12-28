@@ -181,6 +181,18 @@ try {
     await sessionPage.addInitScript(() => localStorage.setItem("finhub_ap_suite_clean_v2", JSON.stringify({suppliers:[{id:"legacy-ci"}],invoices:[],contracts:[],dntts:[],payments:[],auditLog:[]})));
     await sessionPage.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
     await sessionPage.waitForFunction(() => !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    await sessionPage.waitForSelector("#finhub-mo", { timeout: 10000 });
+    const sessionFrame = sessionPage.locator("#toolFrame");
+    if (!(await sessionFrame.getAttribute("src"))?.includes("tools/smart-query/index.html")) throw new Error("Session did not resolve the selected tool path.");
+    if (!(await sessionPage.locator("#toolName").innerText()).trim()) throw new Error("Session header did not show the selected tool name.");
+    if (!(await sessionPage.locator(".mascot-slot #finhub-mo").count())) throw new Error("Session mascot is not mounted in the shared sidebar.");
+    await sessionPage.setViewportSize({ width: 390, height: 844 });
+    if (!(await sessionPage.locator("#menuToggle").isVisible())) throw new Error("Session mobile navigation toggle is missing.");
+    await sessionPage.locator("#menuToggle").click();
+    if (!(await sessionPage.locator("#sidebar").evaluate(el => el.classList.contains("mobile-open")))) throw new Error("Session mobile navigation drawer did not open.");
+    await sessionPage.locator("#toolName").click();
+    if (await sessionPage.locator("#sidebar").evaluate(el => el.classList.contains("mobile-open"))) throw new Error("Session mobile navigation drawer did not close after outside click.");
+    if (!(await sessionFrame.isVisible())) throw new Error("Tool iframe is not visible in the session workspace.");
     const legacyWorkspace = await sessionPage.evaluate(() => JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"));
     if (legacyWorkspace?.suppliers?.[0]?.id !== "legacy-ci") throw new Error("Session startup deleted legacy contract workspace data before migration.");
     if (sessionErrors.length) throw new Error("Session access runtime: " + sessionErrors.join(" | "));
