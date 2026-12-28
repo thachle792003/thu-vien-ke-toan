@@ -36,6 +36,7 @@ function showLogin(error){
  btn.addEventListener('click',function(){
   var api=needUrl?dlg.box.querySelector('#fhApi').value.trim():url,code=dlg.box.querySelector('#fhCode').value.trim(),err=dlg.box.querySelector('#fhLoginError');
   if(!endpointValid(api)){err.textContent='URL không hợp lệ. Dùng URL Web App của Google Apps Script kết thúc bằng /exec.';return}
+  set(API_KEY,api);
   if(!code){err.textContent='Vui lòng nhập mã truy cập.';return}
   btn.disabled=true;btn.textContent='Đang xác thực…';err.textContent='';
   request(api,{action:'login',code:code}).then(function(d){
