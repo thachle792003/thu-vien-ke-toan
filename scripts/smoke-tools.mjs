@@ -352,7 +352,7 @@ try {
         await page.locator("#btnRunSelfTest").click();
         await page.waitForSelector("#selfTestBanner:not(.hidden)", { timeout: 10000 });
         const msg = await page.locator("#selfTestMsg").innerText();
-        if (!msg.includes("thành công")) throw new Error("Self-Test không trả kết quả thành công: " + msg);
+        if (!msg.includes("thành công 100%")) throw new Error("Self-Test không đạt 100%: " + msg);
       }
 
       if (tool.id === "beetract-inventory-converter") {
