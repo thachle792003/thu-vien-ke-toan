@@ -101,7 +101,7 @@ try {
   await page.locator("#btnOpenNewPayment").click();
   await page.locator("#payContractSelect").selectOption("HD-TEST");
   await page.locator("#payDnttSelect").selectOption(dntt.id);
-  await page.locator("#payAmountInput").fill("400");
+  await page.locator("#payAmountInput").fill("400000");
   await page.locator('#paymentForm [name="payDate"]').fill("2026-12-28");
   await page.locator('#paymentForm [name="uncNo"]').fill("UNC-TEST-001");
   await page.locator('#paymentForm button[type="submit"]').click();
@@ -118,7 +118,7 @@ try {
   await page.locator("#btnOpenNewPayment").click();
   await page.locator("#payContractSelect").selectOption("HD-TEST");
   await page.locator("#payDnttSelect").selectOption(dntt.id);
-  await page.locator("#payAmountInput").fill("600");
+  await page.locator("#payAmountInput").fill("600000");
   await page.locator('#paymentForm [name="payDate"]').fill("2026-12-28");
   await page.locator('#paymentForm [name="uncNo"]').fill("UNC-TEST-002");
   await page.locator('#paymentForm [name="url"]').fill("https://example.com/unc-002.pdf");
