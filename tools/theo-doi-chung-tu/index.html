@@ -2250,7 +2250,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
               <h2 style="margin:6px 0 2px;font-size:15px">${esc(c.title)}</h2>
               <div style="font-size:12px;color:#64748b">${esc(c.vendorName)} · Hiệu lực: ${esc(c.startDate)} → ${esc(c.endDate)} ${c.folderUrl ? `<a class="link" href="${safeUrl(c.folderUrl)}" target="_blank">Thư mục gốc</a>` : ''}</div>
             </div>
-            <div style="font-size:12px;text-align:right">Giá trị HĐ: <strong>${fmtMoney(c.totalValue)}</strong><br>Đã chi: <strong style="color:#047857">${fmtMoney(paid)}</strong><br>Còn lại: <strong>${fmtMoney(Math.max(0, effectiveContractValue(c) - paid))}</strong></div>
+            <div style="font-size:12px;text-align:right">Giá trị HĐ hiện hành: <strong>${fmtMoney(effectiveContractValue(c))}</strong><br>Đã chi: <strong style="color:#047857">${fmtMoney(paid)}</strong><br>Còn lại: <strong>${fmtMoney(Math.max(0, effectiveContractValue(c) - paid))}</strong></div>
           </div>
           <table><thead><tr><th>Loại chứng từ</th><th>Số CT</th><th>Ngày</th><th class="num">Số tiền</th><th>Ghi chú</th><th>Ảnh scan / Link</th></tr></thead><tbody>${rows}</tbody></table>
         </div>`;
@@ -2684,7 +2684,6 @@ totalValue: Number(fd.get('totalValue')) || 0,
       }
       c.appendices.unshift(appendix);
       addLog(cid, 'Thêm phụ lục hợp đồng', number + ' · ' + (appendix.status === 'DA_HIEU_LUC' ? 'Đã có hiệu lực' : 'Chưa có hiệu lực') + ' · Điều chỉnh ' + fmtMoney(adjustment));
-      syncToSheets('ADD_APPENDIX', appendix);
       saveState();
       e.target.reset();
       closeModal('appendixModal');
@@ -3001,7 +3000,7 @@ totalValue: Number(fd.get('totalValue')) || 0,
 
     // CSV & JSON Exports
     document.getElementById('btnExportContractCsv').addEventListener('click', () => {
-      const rows = ['Mã HĐ,Mã NCC,Tên nhà cung cấp,Giá trị hợp đồng,Đã chi,Ngày hết hạn,Link thư mục']; state.contracts.forEach(c => rows.push([c.id, c.maNCC, `"${c.vendorName}"`, c.totalValue, paidForContract(c.id), c.endDate, `"${c.folderUrl || ''}"`].join(',')));
+      const rows = ['Mã HĐ,Mã NCC,Tên nhà cung cấp,Giá trị hợp đồng gốc,Điều chỉnh phụ lục đã hiệu lực,Giá trị hợp đồng hiện hành,Đã chi,Ngày hết hạn,Link thư mục']; state.contracts.forEach(c => { const effective = effectiveContractValue(c); const adjustment = effective - (Number(c.totalValue) || 0); rows.push([c.id, c.maNCC, `"${c.vendorName}"`, c.totalValue, adjustment, effective, paidForContract(c.id), c.endDate, `"${c.folderUrl || ''}"`].join(',')); });
       downloadFile('BangKe_HopDong.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
       toast('Đã xuất BangKe_HopDong.csv', 'success');
     });
