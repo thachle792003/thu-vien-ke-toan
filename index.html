@@ -124,7 +124,7 @@ body::before{display:none}
   </aside>
   <main class="main">
     <section id="lobbyPage" class="lobby-page">
-      <header class="lobby-head"><div><h1 id="lobbyDate">Thứ Hai, 28/12/2026</h1><p>Sảnh chờ · FinHub</p></div><div class="period-clock"><span id="accountingPeriod">Kỳ kế toán T12/2026</span><time id="lobbyClock">22:20</time></div></header>
+      <header class="lobby-head"><button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Mở thanh điều hướng">☰</button><div><h1 id="lobbyDate">Thứ Hai, 28/12/2026</h1><p>Sảnh chờ · FinHub</p></div><div class="period-clock"><span id="accountingPeriod">Kỳ kế toán T12/2026</span><time id="lobbyClock">22:20</time></div></header>
       <div class="lobby-rates"><div class="rate-item"><span class="rate-symbol">$</span><span>USD</span><strong id="usdRate">25.450</strong><small id="usdNote">Tham khảo</small></div><div class="rate-item"><span class="rate-symbol">€</span><span>EUR</span><strong id="eurRate">26.800</strong><small id="eurNote">Tham khảo</small></div><div class="rate-item"><span class="rate-symbol">♧</span><span id="closeCountdown">Khóa sổ T12 · còn 3 ngày</span></div><div class="rate-item tax-milestone"><span class="tax-dot">%</span><span id="taxMilestone">Mốc thuế gần nhất</span></div></div>
       <div class="lobby-columns">
         <section class="lobby-knowledge"><article class="daily-tip"><h2><span class="tip-mark">▥</span>Mỗi ngày 1 điểm mới</h2><p id="dailyTipText">Đang tải kiến thức trong ngày...</p><small id="dailyTipTopic"></small></article>
@@ -172,11 +172,11 @@ body::before{display:none}
 <script>
 /* FinHub UI – GitHub Pages, không yêu cầu tài khoản đăng nhập. */
 const FAV_KEY='finhub_favorites_v1', THEME_KEY='finhub_dark_v1', PROFILE_KEY='finhub_profile_v1', RECENT_KEY='finhub_recent_v1', WORKSETS_KEY='finhub_worksets_v1', BACKUP_KEY='finhub_last_backup_v1', BACKUP_DISMISS_KEY='finhub_backup_dismiss_v1', LEGAL_REVIEW_KEY='finhub_legal_review_daily_v1';
-let tools=[], guides=[], legalMonitorData=null, favorites=read(FAV_KEY,[]), profile=read(PROFILE_KEY,{name:'Pin',image:''}), recentTools=read(RECENT_KEY,[]), workSets=read(WORKSETS_KEY,[]), editingWorkSetId=null, activeView='all', activeGroup='Tất cả', toastTimer;const CATEGORY_ORDER=['Đối soát & dữ liệu','Thuế & hóa đơn','Kế toán & kiểm toán','Tài chính & báo cáo','Chi phí & vận hành'];const expandedCategories=new Set();
+let tools=[], guides=[], legalMonitorData=null, favorites=read(FAV_KEY,[]), profile=read(PROFILE_KEY,{name:'Pin',image:''}), recentTools=read(RECENT_KEY,[]), workSets=read(WORKSETS_KEY,[]), editingWorkSetId=null, activeView='lobby', activeGroup='Tất cả', toastTimer;const CATEGORY_ORDER=['Đối soát & dữ liệu','Thuế & hóa đơn','Kế toán & kiểm toán','Tài chính & báo cáo','Chi phí & vận hành'];const expandedCategories=new Set();
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function notify(s){const t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2200)}
-function showApp(){applyProfile();loadTools();loadGuides();updateBackupReminder()} function toolKey(t){return t.id||t.path||t.filename||t.name}
+function showApp(){applyProfile();loadTools();loadGuides();updateBackupReminder();renderLobby()} function toolKey(t){return t.id||t.path||t.filename||t.name}
 function recordRecentTool(id){recentTools=[id,...recentTools.filter(x=>x!==id)].slice(0,5);write(RECENT_KEY,recentTools);renderRecentTools()}
 function openToolLink(id){if(!tools.some(t=>toolKey(t)===id))return;recordRecentTool(id);trackEvent('open_tool',{tool_id:id});location.href='./session.html?id='+encodeURIComponent(id)}
 function renderRecentTools(){const box=document.getElementById('recentList');if(!box)return;const list=recentTools.map(id=>tools.find(t=>toolKey(t)===id)).filter(Boolean);box.innerHTML=list.length?list.map(t=>'<button type="button" class="recent-item" data-recent="'+escapeAttr(toolKey(t))+'">'+escapeHtml(t.displayName||t.name)+'</button>').join(''):'<p class="recent-empty">Chưa có lịch sử mở công cụ.</p>';box.querySelectorAll('[data-recent]').forEach(b=>b.onclick=()=>openToolLink(b.dataset.recent))}
@@ -234,7 +234,24 @@ function openGuide(id){const t=tools.find(x=>toolKey(x)===id),g=guides.find(x=>x
 document.getElementById('closeGuide').onclick=()=>document.getElementById('guideOverlay').classList.add('hidden');document.getElementById('guideOverlay').addEventListener('click',e=>{if(e.target.id==='guideOverlay')e.currentTarget.classList.add('hidden')});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('guideOverlay').classList.add('hidden')});
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function escapeAttr(v){return escapeHtml(v).replace(/`/g,'&#96;')}
-document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{activeView=b.dataset.view;document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('sidebar').classList.remove('mobile-open');render()});
+function switchView(view){
+ const lobby=document.getElementById('lobbyPage'),library=document.getElementById('libraryPage'),category=document.getElementById('categoryPage');
+ activeView=view;
+ lobby.classList.toggle('hidden',view!=='lobby');library.classList.toggle('hidden',view!=='all');category.classList.toggle('hidden',!['law','english','other'].includes(view));
+ document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+ document.getElementById('sidebar').classList.remove('mobile-open');
+ if(view==='all'){document.getElementById('pageTitle').textContent='Thư viện công cụ';render()}
+ if(view==='law'||view==='english'||view==='other'){
+  const cfg={law:['Tra cứu luật','Khu vực tra cứu văn bản pháp luật và hướng dẫn nghiệp vụ sẽ được bổ sung ở giai đoạn tiếp theo.'],english:['Tiếng Anh kế toán','Từ vựng, thuật ngữ và bài học tiếng Anh chuyên ngành kế toán sẽ được bổ sung ở giai đoạn tiếp theo.'],other:['Tiện ích khác','Các tiện ích hỗ trợ công việc sẽ được bổ sung ở giai đoạn tiếp theo.']}[view];
+  document.getElementById('categoryTitle').textContent=cfg[0];document.getElementById('categoryDescription').textContent=cfg[1];
+ }
+}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+document.getElementById('lobbyHome').onclick=()=>switchView('lobby');
+document.getElementById('mobileMenuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');
+document.getElementById('settingsQuickBtn').onclick=()=>location.href='./settings.html';
+document.getElementById('exportSettingsMenuBtn').onclick=()=>{document.getElementById('avatarMenu').classList.add('hidden');document.getElementById('exportSettingsBtn').click()};
+document.getElementById('importSettingsMenuBtn').onclick=()=>{document.getElementById('avatarMenu').classList.add('hidden');document.getElementById('importSettingsBtn').click()};
 document.getElementById('searchInput').addEventListener('input',render);
 document.addEventListener('keydown',e=>{if((e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable)||(e.ctrlKey&&e.key.toLowerCase()==='k')){e.preventDefault();document.getElementById('searchInput').focus();document.getElementById('searchInput').select()}});document.getElementById('collapseBtn').onclick=()=>{const s=document.getElementById('sidebar');if(window.matchMedia('(max-width:680px)').matches){s.classList.toggle('mobile-open');document.getElementById('collapseBtn').title=s.classList.contains('mobile-open')?'Đóng thanh điều hướng':'Mở thanh điều hướng'}else{s.classList.toggle('collapsed');document.getElementById('collapseBtn').title=s.classList.contains('collapsed')?'Mở rộng thanh điều hướng':'Thu gọn thanh điều hướng'}};
 document.getElementById('avatarBtn').onclick=()=>document.getElementById('avatarMenu').classList.toggle('hidden');document.getElementById('settingsMenuBtn').onclick=()=>location.href='./settings.html';
@@ -248,6 +265,61 @@ document.addEventListener('click',e=>{if(!e.target.closest('.avatar-wrap'))docum
 function setTheme(dark){document.documentElement.classList.toggle('dark',dark);write(THEME_KEY,dark);document.getElementById('themeGlyph').textContent=dark?'☀':'☾';document.getElementById('themeLabel').textContent=dark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối'}
 document.getElementById('themeBtn').onclick=()=>setTheme(!document.documentElement.classList.contains('dark'));
 setTheme(read(THEME_KEY,false));
+
+const LOBBY_NOTES_KEY='finhub_lobby_notes_v1',LOBBY_RATE_CACHE_KEY='finhub_lobby_rates_v1';
+let lobbyConfig=null,dailyTips=null,lobbyNews=null;
+function fmtVnd(n){return Math.round(n).toLocaleString('vi-VN').replace(/,/g,'.')}
+function todayIso(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function renderLobbyDate(){
+ const d=new Date(),dateText=new Intl.DateTimeFormat('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
+ document.getElementById('lobbyDate').textContent=dateText.charAt(0).toUpperCase()+dateText.slice(1);
+ document.getElementById('accountingPeriod').textContent='Kỳ kế toán T'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+ document.getElementById('lobbyClock').textContent=new Intl.DateTimeFormat('vi-VN',{hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
+ const last=new Date(d.getFullYear(),d.getMonth()+1,0),remaining=Math.max(0,Math.ceil((last-d)/86400000));
+ document.getElementById('closeCountdown').textContent='Khóa sổ T'+String(d.getMonth()+1).padStart(2,'0')+' · còn '+remaining+' ngày';
+}
+async function loadLobbyData(){
+ const readJson=async path=>{const r=await fetch('./data/'+path,{cache:'no-store'});if(!r.ok)throw Error('Không tải được '+path);return r.json()};
+ try{[lobbyConfig,dailyTips,lobbyNews]=await Promise.all([readJson('lobby-config.json'),readJson('daily-tips.json'),readJson('news.json')])}catch(e){console.warn('FinHub lobby data:',e);lobbyConfig=lobbyConfig||{fallbackRates:{USD:25450,EUR:26800},taxMilestones:[],maintenance:[]};dailyTips=dailyTips||{tips:[]};lobbyNews=lobbyNews||{items:[]}}
+ renderDailyTip();renderLobbyNews();renderLobbyMilestones();renderLobbyMaintenance();renderLobbyRates();
+}
+function renderDailyTip(){
+ const tips=Array.isArray(dailyTips?.tips)?dailyTips.tips:[],el=document.getElementById('dailyTipText'),topic=document.getElementById('dailyTipTopic');
+ if(!tips.length){el.textContent='Chưa có nội dung kiến thức được cấu hình.';topic.textContent='';return}
+ const day=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000),tip=tips[((day%tips.length)+tips.length)%tips.length];
+ el.textContent=tip.text||'';topic.textContent=tip.topic||'';
+}
+function renderLobbyNews(){
+ const box=document.getElementById('lobbyNews'),items=(Array.isArray(lobbyNews?.items)?lobbyNews.items:[]).filter(x=>x&&x.title&&x.url).slice(0,4);
+ if(!items.length){box.innerHTML='<p class="lobby-empty">Chưa có bản tin. Có thể cập nhật tiêu đề và liên kết trong data/news.json.</p>';return}
+ box.innerHTML=items.map(x=>'<a class="news-item" href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+escapeHtml(x.title)+'</strong><small>'+escapeHtml(x.source||'Nguồn chưa ghi')+' · '+escapeHtml(x.time||x.date||'')+'</small></a>').join('');
+}
+function renderLobbyMilestones(){
+ const items=Array.isArray(lobbyConfig?.taxMilestones)?lobbyConfig.taxMilestones:[],today=todayIso(),active=items.filter(x=>(!x.start||x.start<=today)&&(!x.end||x.end>=today)).sort((a,b)=>(a.priority||99)-(b.priority||99)),future=items.filter(x=>x.start&&x.start>today).sort((a,b)=>a.start.localeCompare(b.start)),m=active[0]||future[0];
+ document.getElementById('taxMilestone').textContent=m?(m.title||'Mốc thuế')+(m.end?' · đến '+new Date(m.end+'T00:00:00').toLocaleDateString('vi-VN'):''):'Chưa cấu hình mốc thuế';
+}
+function renderLobbyMaintenance(){
+ const items=Array.isArray(lobbyConfig?.maintenance)?lobbyConfig.maintenance:[],today=todayIso(),m=items.find(x=>(!x.start||x.start<=today)&&(!x.end||x.end>=today));
+ const el=document.getElementById('maintenanceNote');el.classList.toggle('hidden',!m);el.textContent=m?'Nhắc bảo trì: '+m.text:'';
+}
+async function renderLobbyRates(){
+ const fallback=lobbyConfig?.fallbackRates||{USD:25450,EUR:26800},date=todayIso(),cached=read(LOBBY_RATE_CACHE_KEY,null);
+ const show=(usd,eur,note)=>{document.getElementById('usdRate').textContent=fmtVnd(usd);document.getElementById('eurRate').textContent=fmtVnd(eur);document.getElementById('usdNote').textContent=note;document.getElementById('eurNote').textContent=note};
+ if(cached?.date===date&&cached.usd&&cached.eur){show(cached.usd,cached.eur,'Tham khảo · cache ngày');return}
+ show(fallback.USD,fallback.EUR,'Dự phòng · tham khảo');
+ const api=lobbyConfig?.rateApi?.url||'https://open.er-api.com/v6/latest/USD';
+ try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000),r=await fetch(api,{signal:controller.signal,mode:'cors'});clearTimeout(timer);if(!r.ok)throw Error('Tỷ giá API lỗi');const j=await r.json(),usd=j?.rates?.VND,eurUsd=j?.rates?.EUR;if(!usd||!eurUsd)throw Error('Thiếu tỷ giá VND/EUR');const eur=usd/eurUsd;write(LOBBY_RATE_CACHE_KEY,{date,usd,eur});show(usd,eur,'API · tham khảo')}
+ catch(e){show(fallback.USD,fallback.EUR,'Dự phòng · tham khảo');}
+}
+function readLobbyNotes(){const all=read(LOBBY_NOTES_KEY,{});return Array.isArray(all?.[todayIso()])?all[todayIso()]:[]}
+function saveLobbyNotes(items){const all=read(LOBBY_NOTES_KEY,{});all[todayIso()]=items;const keys=Object.keys(all).sort().slice(-14);const kept={};keys.forEach(k=>kept[k]=all[k]);write(LOBBY_NOTES_KEY,kept)}
+function renderLobbyNotes(){
+ const box=document.getElementById('todayNotes'),items=readLobbyNotes();box.replaceChildren();
+ if(!items.length){const p=document.createElement('p');p.className='lobby-empty';p.textContent='Chưa có ghi chú cho hôm nay.';box.appendChild(p)}
+ items.forEach(item=>{const row=document.createElement('label');row.className='note-row'+(item.done?' done':'');const check=document.createElement('input');check.type='checkbox';check.checked=!!item.done;check.addEventListener('change',()=>{const next=readLobbyNotes().map(x=>x.id===item.id?{...x,done:check.checked}:x);saveLobbyNotes(next);renderLobbyNotes()});const text=document.createElement('span');text.textContent=item.text;const del=document.createElement('button');del.type='button';del.className='note-delete';del.textContent='×';del.setAttribute('aria-label','Xóa ghi chú');del.addEventListener('click',()=>{saveLobbyNotes(readLobbyNotes().filter(x=>x.id!==item.id));renderLobbyNotes()});row.append(check,text,del);box.appendChild(row)});
+}
+document.getElementById('noteForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('noteInput'),value=input.value.trim();if(!value)return;const items=readLobbyNotes();items.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:value,done:false});saveLobbyNotes(items);input.value='';renderLobbyNotes()});
+function renderLobby(){renderLobbyDate();renderLobbyNotes();loadLobbyData();setInterval(renderLobbyDate,30000);if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function trackEvent(n,p={}){if(typeof window.gtag==='function')gtag('event',n,{...p,transport_type:'beacon'})}function setupOptionalIntegrations(){const c=window.FINHUB_CONFIG||{};const id=String(c.ga4MeasurementId||'').trim();if(/^G-[A-Z0-9]+$/.test(id)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(sc);gtag('js',new Date());gtag('config',id,{anonymize_ip:true})}}function downloadJson(n,d){const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}document.getElementById('exportSettingsBtn').onclick=()=>{downloadJson('finhub-settings-backup.json',{format:'finhub-settings-backup',schemaVersion:1,exportedAt:new Date().toISOString(),settings:{favorites,theme:read(THEME_KEY,false),profile,recentTools,workSets}});write(BACKUP_KEY,Date.now());write(BACKUP_DISMISS_KEY,0);updateBackupReminder();notify('Đã xuất thiết lập FinHub')};document.getElementById('importSettingsBtn').onclick=()=>document.getElementById('importSettingsFile').click();document.getElementById('importSettingsFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>5e6)throw Error('Tệp sao lưu vượt 5 MB');const d=JSON.parse(await f.text());if(d.format!=='finhub-settings-backup'||d.schemaVersion!==1||!Array.isArray(d.settings?.favorites)||typeof d.settings.theme!=='boolean'||!d.settings.profile)throw Error('Tệp sao lưu không hợp lệ');if(!confirm('Thay thế mục ghim, giao diện và Profile hiện tại?'))return;favorites=d.settings.favorites.filter(id=>tools.some(t=>toolKey(t)===id));profile={name:String(d.settings.profile.name||'Pin').slice(0,40),image:typeof d.settings.profile.image==='string'&&d.settings.profile.image.startsWith('data:image/')?d.settings.profile.image:''};recentTools=Array.isArray(d.settings.recentTools)?d.settings.recentTools.filter(id=>tools.some(t=>toolKey(t)===id)).slice(0,5):recentTools;workSets=Array.isArray(d.settings.workSets)?d.settings.workSets.filter(w=>w&&typeof w.name==='string'&&Array.isArray(w.toolIds)).map(w=>({id:String(w.id),name:w.name.slice(0,40),toolIds:w.toolIds.filter(id=>tools.some(t=>toolKey(t)===id&&favorites.includes(id)))})).filter(w=>w.toolIds.length):workSets;write(FAV_KEY,favorites);write(PROFILE_KEY,profile);write(RECENT_KEY,recentTools);write(WORKSETS_KEY,workSets);setTheme(d.settings.theme);applyProfile();render();updateBackupReminder();notify('Đã nhập thiết lập')}catch(err){notify(err.message||'Không thể nhập tệp')}finally{e.target.value=''}});setupOptionalIntegrations();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
 showApp();
 </script>
