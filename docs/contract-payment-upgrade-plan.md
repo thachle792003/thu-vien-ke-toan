@@ -94,6 +94,8 @@ Chỉ đề xuất hợp nhất sau khi các kiểm thử dữ liệu, nghiệp 
 - Dòng chi tiết DNTT tự liên kết `invoiceId` khi số hóa đơn khớp duy nhất trong cùng hợp đồng; vẫn giữ `invoiceNo` để đọc dữ liệu cũ.
 - Bổ sung kiểm soát khi ghi nhận thanh toán: bắt buộc số UNC/phiếu chi và bằng chứng dạng link hoặc ảnh; chặn trùng số tham chiếu trong cùng hợp đồng. DNTT chỉ chuyển đã thanh toán khi tổng giao dịch thanh toán thực tế đủ số tiền DNTT.
 - Sửa tính tổng DNTT từ các dòng chi tiết để cảnh báo vượt giá trị hợp đồng hoạt động đúng với giao diện mới.
+- Chuẩn hóa bước nhập các trường tiền VND thành số nguyên 1 đồng; tránh lỗi trình duyệt từ chối số tiền hợp lệ do kết hợp `min=1` và `step=1000`.
+- Chỉ tự liên kết `invoiceId` khi số hóa đơn khớp duy nhất trong hợp đồng; nếu có nhiều ký hiệu trùng số, giữ số hóa đơn dạng text để người dùng rà soát, không tự gán nhầm.
 - Sửa luồng kiểm tra vượt ngân sách ở bước thanh toán một phần: cam kết còn lại của DNTT vẫn được tính đúng, không bị cộng thiếu.
 - Thay cơ chế gửi `no-cors` bằng yêu cầu CORS có đọc JSON và chỉ ghi nhận đồng bộ thành công khi máy chủ trả HTTP thành công cùng `{ok:true}` hoặc `{success:true}`. URL đã lưu không còn bị hiển thị như kết nối đã xác minh. Chưa có endpoint Apps Script/OAuth thực để kiểm thử tích hợp.
 - Nâng bản sao lưu JSON lên schema v3, bao gồm danh mục nhà cung cấp và hóa đơn; khi khôi phục dữ liệu cũ, hệ thống chạy bổ sung chuyển đổi NCC/hóa đơn.
@@ -104,3 +106,5 @@ Chỉ đề xuất hợp nhất sau khi các kiểm thử dữ liệu, nghiệp 
 - Dữ liệu file scan vẫn còn dùng localStorage/Data URL ở một số luồng; chưa chuyển kho file sang Drive và chưa loại bỏ rủi ro dung lượng/phiên FinHub.
 - Chưa có kiểm thử bằng dữ liệu thật, tài khoản Google thật, khôi phục từ bản sao lưu người dùng hoặc đánh giá bảo mật độc lập.
 - Không mở công cụ production qua FinHub launcher trước khi xuất bản sao lưu workspace; không sửa `session-manager.js` trong PR này.
+
+- Lượt CI đầy đủ gần nhất trước hai tinh chỉnh cuối: `Validate FinHub #151` đã thành công, gồm validate mã nguồn, test Workspace Backup, test nghiệp vụ hợp đồng/thanh toán và smoke test tất cả công cụ. Hai tinh chỉnh tiếp theo (dọn debug test và xử lý số hóa đơn trùng khác ký hiệu) đang chờ lượt CI xác nhận lại.
