@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
   const pathname=new URL(req.url,"http://127.0.0.1").pathname;
   if(pathname!=="/company-workspace.js"){res.writeHead(404).end();return;}
   res.writeHead(200,{"content-type":"text/javascript; charset=utf-8"});
-  fs.createReadStream(path.join(root,"tools/theo-doi-chung-tu/company-workspace.js")).pipe(res);
+  fs.createReadStream(path.join(root,"services/contractWorkspace.js")).pipe(res);
 });
 await new Promise(resolve=>server.listen(4175,"127.0.0.1",resolve));
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE);
