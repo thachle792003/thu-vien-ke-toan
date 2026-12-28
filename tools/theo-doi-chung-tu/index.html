@@ -2856,9 +2856,10 @@ totalValue: Number(fd.get('totalValue')) || 0,
       const itemRows = [...document.querySelectorAll('#dnttItems [data-dntt-item]')];
       const items = itemRows.map(row => {
         const invoiceNo = row.querySelector('[data-item-invoice]').value.trim();
-        const invoice = invoiceNo ? state.invoices.find(inv =>
+        const invoiceMatches = invoiceNo ? state.invoices.filter(inv =>
           inv.contractId === cid && normInvNo(inv.invoiceNumber) === normInvNo(invoiceNo)
-        ) : null;
+        ) : [];
+        const invoice = invoiceMatches.length === 1 ? invoiceMatches[0] : null;
         return {
           description: row.querySelector('[data-item-description]').value.trim(),
           invoiceNo, invoiceId: invoice?.id || '',
