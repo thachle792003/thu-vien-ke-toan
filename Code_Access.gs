@@ -124,7 +124,7 @@ function safeText_(value, max) {
 }
 
 function newAccessCode_() {
-  return Utilities.getUuid().replace(/-/g, '').substring(0, 16).toUpperCase();
+  return Utilities.getUuid().replace(/-/g, '').substring(0, 24).toUpperCase();
 }
 
 function findUser_(sheet, code) {
@@ -171,6 +171,7 @@ function toolOpen_(users, logs, code, toolId, toolName) {
     logAccess_(logs, normalizeCode_(code), user ? user.name : '', 'Mở công cụ: ' + tool, 'Bị chặn');
     return { ok: true, allowed: false, message: 'Tài khoản không còn quyền truy cập.' };
   }
+  users.getRange(user.row, 5).setValue(new Date());
   logAccess_(logs, user.code, user.name, 'Mở công cụ: ' + tool, 'Cho phép');
   return { ok: true, allowed: true, user: { code: user.code, name: user.name, role: user.role, status: user.status } };
 }
