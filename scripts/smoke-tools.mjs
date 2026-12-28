@@ -61,6 +61,18 @@ try {
     if (!(await home.locator("#finhub-mo").count())) throw new Error("Mèo Mỡ mascot missing after authentication");
     const mascotBox = await home.locator("#finhub-mo .mo-main").boundingBox();
     if (!mascotBox || mascotBox.width !== 64 || mascotBox.height !== 64) throw new Error("Mascot desktop size must be 64x64");
+    const collapseSvg = home.locator("#collapseBtn svg");
+    if (!(await collapseSvg.count()) || await collapseSvg.getAttribute("width") !== "18" || await collapseSvg.getAttribute("height") !== "18") throw new Error("Collapse menu must use an 18x18 SVG icon");
+    await home.locator("#searchInput").focus();
+    if (!(await home.locator("#finhub-mo .mo-svg").evaluate(el => el.classList.contains("tilt")))) throw new Error("Mascot did not tilt on search focus");
+    await home.locator("#searchInput").blur();
+    await home.setViewportSize({ width: 390, height: 844 });
+    const mobileMascot = await home.locator("#finhub-mo .mo-main").boundingBox();
+    if (!mobileMascot || mobileMascot.width !== 52 || mobileMascot.height !== 52) throw new Error("Mascot mobile size must be 52x52");
+    await home.emulateMedia({ reducedMotion: "reduce" });
+    if (await home.locator("#finhub-mo .mo-main").evaluate(el => getComputedStyle(el).animationName !== "none")) throw new Error("Mascot did not respect prefers-reduced-motion");
+    await home.emulateMedia({ reducedMotion: "no-preference" });
+    await home.setViewportSize({ width: 1280, height: 720 });
     await home.locator("#finhub-mo .mo-main").click();
     const mascotBubble = home.locator("#finhub-mo .mo-bubble");
     await home.waitForFunction(() => document.querySelector("#finhub-mo .mo-bubble")?.classList.contains("show"), { timeout: 2000 });
@@ -72,6 +84,9 @@ try {
     await home.locator("#fhAccessAdminBtn").click();
     if (!(await home.locator(".fh-admin-box").count())) throw new Error("Administrator access modal did not open");
     if (!(await home.locator(".fh-admin-table tbody tr").count())) throw new Error("Admin user/log tables are empty in test fixture");
+    await home.locator("#fhNewName").fill("Người dùng kiểm thử");
+    await home.locator("#fhAddUser").click();
+    await home.waitForFunction(() => document.querySelector("#fhAdminContent")?.innerText.includes("CI-NEW-USER-CODE"), { timeout: 10000 });
     await home.locator("#fhAdminClose").click();
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
