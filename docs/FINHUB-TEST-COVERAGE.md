@@ -14,7 +14,7 @@ Tài liệu này phân biệt rõ **kiểm tra khởi động** với **kiểm t
 | Multi-company | Registry riêng, tạo spreadsheet, save/load, archive/restore, cô lập theo access code, chuyển workspace trên UI | PASS với dữ liệu giả lập |
 | PWA | Precache shell, JSON cache không phụ thuộc query string, mở thư viện và tìm kiếm ngoại tuyến | PASS; chỉ cam kết cho sảnh/thư viện |
 | GitHub PAT | Mặc định sessionStorage khi chưa có token đã lưu; vẫn giữ lựa chọn localStorage cũ | PASS trong smoke test |
-| Secret scan | Quét mẫu credential phổ biến trên tệp văn bản Git theo dõi; không in giá trị bí mật | PASS nếu bước CI tương ứng đạt |
+| Secret scan | Quét mẫu credential phổ biến trên tệp văn bản Git theo dõi; không in giá trị bí mật | PASS — 79 tệp văn bản, không phát hiện mẫu credential độ tin cậy cao |
 
 ## Kiểm thử theo 17 công cụ
 
@@ -27,11 +27,11 @@ Tài liệu này phân biệt rõ **kiểm tra khởi động** với **kiểm t
 | PIN FINANCIAL INTELLIGENCE | PASS | PASS — tạo 6 doanh nghiệp giả lập, chuyển doanh nghiệp và kiểm tra kỳ không lẫn | Chưa kiểm tra đầy đủ nhập BCTC, công thức, cảnh báo và xuất báo cáo |
 | LẬP TỜ KHAI THUẾ TNCN | PASS | Chưa có | Chưa kiểm tra tính toán và xuất tờ khai với bộ dữ liệu chuẩn |
 | TỔNG HỢP TỜ KHAI GTGT & TNCN | PASS | Chưa có | Chưa kiểm tra đọc XML thực tế và đối chiếu tổng hợp |
-| OPERA VAT CONTROL | PASS | Chưa có | Chưa kiểm tra import workbook và đối chiếu FO/FB/SPA/Bảng kê |
+| OPERA VAT CONTROL | PASS | PASS — self-test dịch công thức, mở rộng vùng, ghi công thức ExcelJS và chuyển kiểu số an toàn | Chưa kiểm tra import workbook và đối chiếu FO/FB/SPA/Bảng kê |
 | POS 3-WAY RECONCILIATION | PASS | PASS — self-test tích hợp phải báo thành công 100% | Chưa kiểm tra toàn bộ ba workbook đầu vào và file kết quả |
 | FO CASH FLOW FORECAST | PASS | Chưa có | Chưa kiểm tra nhập dữ liệu và dự báo dòng tiền |
 | HOTEL COST & SALES AUTOMATION | PASS | Chưa có | Chưa kiểm tra mapping, tính cost và sales |
-| BEETRACT INVENTORY CONVERTER | PASS | Chưa có | Chưa kiểm tra chuyển đổi workbook đầu vào/đầu ra |
+| BEETRACT INVENTORY CONVERTER | PASS | PASS — nạp workbook demo, nhận diện 3 dòng tài sản và trạng thái dữ liệu mẫu | Chưa kiểm tra chuyển đổi workbook vận hành đầu vào/đầu ra |
 | TẠO PHIẾU LƯƠNG | PASS | Chưa có | Chưa kiểm tra đọc bảng lương và xuất phiếu |
 | PIN INVOICE AUTOMATION | PASS — trang khởi chạy | Chưa có | Chưa chạy Chrome Extension runtime, quyền Outlook hoặc tải hóa đơn thật |
 | HOADONXML | PASS — trang khởi chạy | Chưa có | Chưa chạy Chrome Extension runtime và xử lý XML thật |
@@ -46,7 +46,7 @@ Tài liệu này phân biệt rõ **kiểm tra khởi động** với **kiểm t
 - Hai trang PIN Invoice Automation và HoaDonXML là launcher; extension runtime, quyền Outlook và quyền trình duyệt chưa được xác minh trong CI.
 - PWA hiện bảo đảm sảnh/thư viện và dữ liệu danh mục ngoại tuyến; công cụ chưa mở lần nào hoặc phụ thuộc CDN ngoài có thể vẫn cần Internet.
 - Chưa có kiểm thử hiệu năng định lượng trên thiết bị người dùng, kiểm thử tải đồng thời, kiểm thử WCAG đầy đủ hoặc kiểm thử xâm nhập.
-- Secret scan là bộ lọc mẫu credential có độ tin cậy cao, không thay thế GitHub Secret Scanning, CodeQL, rà soát thủ công hoặc thu hồi khóa đã lộ.
+- Secret scan đã kiểm tra 79 tệp văn bản được Git theo dõi và không phát hiện mẫu credential độ tin cậy cao. Tệp nhị phân như XLSX/PDF không được quét nội dung; bộ lọc này không thay thế GitHub Secret Scanning, CodeQL, rà soát thủ công hoặc thu hồi khóa đã lộ.
 - Các workbook mẫu đang được liên kết từ `resources/opera-vat-control` và `resources/hotel-cost-sales` cần được chủ sở hữu xác nhận là dữ liệu giả lập/đã ẩn danh trước khi coi là an toàn cho repository công khai.
 
 ## Điều kiện mở rộng kiểm thử
