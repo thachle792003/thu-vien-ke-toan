@@ -48,9 +48,11 @@ self.addEventListener('fetch',event=>{
   const key=cacheKey(request.url);
   if(request.mode==='navigate'){
     event.respondWith(networkFirst(request,key).catch(async()=>{
-      const fallback=await caches.match(new URL('./index.html',self.registration.scope).href);
-      if(fallback)return fallback;
-      return new Response('FinHub đang ngoại tuyến và trang này chưa được lưu trong bộ nhớ đệm.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+      const cached=await caches.match(key);
+      if(cached)return cached;
+      const lobbyPath=new URL('./index.html',self.registration.scope).pathname;
+      if(url.pathname===lobbyPath)return (await caches.match(new URL('./index.html',self.registration.scope).href))||Response.error();
+      return new Response('Trang này chưa được lưu ngoại tuyến. Hãy mở trang khi có kết nối mạng trước.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
     }));
     return;
   }
