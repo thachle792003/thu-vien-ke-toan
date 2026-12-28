@@ -82,14 +82,14 @@ const workspace={suppliers:[{id:"SUP-1",name:"Nhà cung cấp A"}],contracts:[{i
 const saved=post({action:"WORKSPACE_SAVE",code,companyId:company.companyId,workspace});
 assert.equal(saved.ok,true,"workspace should save");
 const loaded=post({action:"WORKSPACE_LOAD",code,companyId:company.companyId});
-assert.deepEqual(loaded.workspace,workspace,"workspace should round-trip without changes");
+assert.equal(JSON.stringify(loaded.workspace),JSON.stringify(workspace),"workspace should round-trip without changes");
 const registry=db.get(props.get("SHEET_ID")).getSheetByName("Danh mục công ty");
 const createdAt=registry.getRange(2,7).getValues()[0][0];
 assert.equal(post({action:"COMPANY_ARCHIVE",code,companyId:company.companyId}).status,"Đã lưu trữ");
 assert.equal(post({action:"WORKSPACE_LOAD",code,companyId:company.companyId}).ok,false,"archived company must not load");
 assert.equal(post({action:"COMPANY_RESTORE",code,companyId:company.companyId}).status,"Hoạt động");
 assert.equal(registry.getRange(2,7).getValues()[0][0],createdAt,"archive/restore must preserve creation date");
-assert.deepEqual(post({action:"WORKSPACE_LOAD",code,companyId:company.companyId}).workspace,workspace,"restore must preserve sheet data");
+assert.equal(JSON.stringify(post({action:"WORKSPACE_LOAD",code,companyId:company.companyId}).workspace),JSON.stringify(workspace),"restore must preserve sheet data");
 const second=post({action:"admin_add",code,name:"Người dùng khác",role:"Người dùng"});
 assert.ok(second.accessCode);
 assert.equal(post({action:"COMPANY_LIST",code:second.accessCode}).companies.length,0,"another user must not see this company");
