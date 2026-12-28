@@ -123,4 +123,4 @@ Chỉ đề xuất hợp nhất sau khi các kiểm thử dữ liệu, nghiệp 
 - Bảng kê CSV hợp đồng/thanh toán đã tách loại DNTT, tạm ứng đã chi, thanh toán đã chi, cam kết chưa chi và số dư chưa cam kết.
 - Đã dọn nhãn Newtown, nguồn quỹ, Maker/Checker và mô tả no-cors còn sót; nhật ký cũ vẫn giữ dữ liệu lịch sử nhưng hiển thị thống nhất “Người thao tác”.
 - Sửa thứ tự lưu token Google trước khi gửi lệnh kiểm tra kết nối; ngắt kết nối sẽ xóa token đã lưu trên trình duyệt.
-- CI Validate FinHub #164, #165, #166 và #167 đã thành công; #168–#171 đang chạy để xác nhận các chỉnh sửa cuối cùng.
+- CI Validate FinHub #164–#172 đã thành công; lượt #172 xác nhận cả validate mã nguồn, test Workspace Backup, test nghiệp vụ hợp đồng/thanh toán và smoke test toàn bộ công cụ.
