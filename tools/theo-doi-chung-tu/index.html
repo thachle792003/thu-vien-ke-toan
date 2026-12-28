@@ -1536,7 +1536,7 @@ function vnStatus(code) {
     function effectiveContractValue(contract) {
       const base = Number(contract?.totalValue) || 0;
       const adjustments = (contract?.appendices || [])
-        .filter(a => a.status === 'DA_HIEU_LUC')
+        .filter(a => a.status === 'DA_HIEU_LUC' && (!a.effectiveDate || a.effectiveDate <= todayStr()))
         .reduce((sum, a) => sum + (Number(a.valueAdjustment) || 0), 0);
       return Math.max(0, base + adjustments);
     }
