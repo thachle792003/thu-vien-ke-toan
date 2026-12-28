@@ -1137,7 +1137,11 @@
       state.contracts.forEach((c, index) => {
         const tax = normalizeTaxCode(c.taxCode);
         const code = String(c.maNCC || '').trim();
-        let v = (tax && byTax.get(tax)) || (code && byCode.get(supplierCodeKey(code)));
+        let v = tax ? byTax.get(tax) : null;
+        if (!v && code) {
+          const codeMatch = byCode.get(supplierCodeKey(code));
+          if (codeMatch && (!tax || !normalizeTaxCode(codeMatch.taxCode) || normalizeTaxCode(codeMatch.taxCode) === tax)) v = codeMatch;
+        }
         if (!v) {
           let safeCode = code || ('NCC-LEGACY-' + String(index + 1).padStart(4, '0'));
           if (byCode.has(supplierCodeKey(safeCode))) {
