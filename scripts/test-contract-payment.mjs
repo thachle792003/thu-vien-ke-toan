@@ -63,6 +63,35 @@ try {
   assert.equal(state.invoices.length, 1, "duplicate invoice should not be created");
   await page.locator('[data-close-modal="addDocModal"]').first().click();
 
+  await page.locator('[data-tab="ocr"]').click();
+  await page.locator("#ocrTargetType").selectOption("CONTRACT_DOC");
+  await page.locator("#ocrContractSelect").selectOption("HD-TEST");
+  await page.locator("#ocrDocType").selectOption("HOA_DON");
+  await page.locator("#ocrDocNo").fill("0002");
+  await page.locator("#ocrInvoiceSymbol").fill("1C26TAA");
+  await page.locator("#ocrDocDate").fill("2026-12-02");
+  await page.locator("#ocrAmount").fill("500000");
+  await page.locator("#ocrTaxCode").fill("0101234567");
+  await page.locator("#ocrDocUrl").fill("https://example.com/ocr-invoice-0002.pdf");
+  await page.locator("#ocrNote").fill("Hóa đơn OCR kiểm thử");
+  await page.locator('#ocrSaveForm button[type="submit"]').click();
+  await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").invoices?.length === 2, key, { timeout: 5000 });
+  state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+  assert.ok(state.invoices.some(inv => inv.invoiceNumber === "0002" && inv.invoiceSymbol === "1C26TAA"), "OCR contract document must create invoice register entry");
+
+  await page.locator('[data-tab="ocr"]').click();
+  await page.locator("#ocrTargetType").selectOption("NEW_PAYMENT");
+  await page.locator("#ocrContractSelect").selectOption("HD-TEST");
+  await page.locator("#ocrDocType").selectOption("UNC");
+  await page.locator("#ocrDocNo").fill("UNC-OCR-NO-EVIDENCE");
+  await page.locator("#ocrDocDate").fill("2026-12-28");
+  await page.locator("#ocrAmount").fill("100000");
+  await page.locator("#ocrDocUrl").fill("");
+  await page.locator('#ocrSaveForm button[type="submit"]').click();
+  await page.getByText(/Cần có ảnh chứng từ hoặc link UNC/).waitFor({ timeout: 5000 });
+  state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+  assert.equal(state.payments.length, 0, "OCR payment without evidence must not be recorded");
+
   await page.locator('[data-add-appendix="HD-TEST"]').first().click();
   await page.locator('#appendixForm [name="number"]').fill("PL-01");
   await page.locator('#appendixForm [name="title"]').fill("Điều chỉnh giá trị");
@@ -97,12 +126,29 @@ try {
   const dntt = state.dntts[0];
   assert.equal(dntt.amount, 1000000, "DNTT total must equal sum of lines");
   assert.equal(dntt.items.length, 2, "DNTT should retain multiple detail lines");
-  assert.equal(dntt.items[0].invoiceId, state.invoices[0].id, "DNTT detail should link to its contract invoice");
+  const invoice0001 = state.invoices.find(inv => inv.invoiceNumber === "0001");
+  assert.ok(invoice0001, "legacy invoice 0001 should remain in invoice register");
+  assert.equal(dntt.items[0].invoiceId, invoice0001.id, "DNTT detail should link to its contract invoice");
+
+  const settlementDnttId = dntt.id;
+  await page.locator("#btnOpenNewDntt").click();
+  await page.locator("#dnttContractSelect").selectOption("HD-TEST");
+  await page.locator('#dnttForm [name="requestType"]').selectOption("TAM_UNG");
+  await page.locator('#dnttForm [name="dueDate"]').fill("2026-12-31");
+  const advanceLine = page.locator("#dnttItems [data-dntt-item]").first();
+  await advanceLine.locator("[data-item-description]").fill("Tạm ứng theo hợp đồng");
+  await advanceLine.locator("[data-item-amount]").fill("2000000");
+  await page.locator('#dnttForm [name="content"]').fill("Đề nghị tạm ứng đợt 1");
+  await page.locator('#dnttForm button[type="submit"]').click();
+  await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 2, key, { timeout: 5000 });
+  state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+  const advanceDntt = state.dntts.find(d => d.requestType === "TAM_UNG");
+  assert.ok(advanceDntt, "advance DNTT should be recorded as TAM_UNG");
 
   await page.locator('[data-tab="payments"]').click();
   await page.locator("#btnOpenNewPayment").click();
   await page.locator("#payContractSelect").selectOption("HD-TEST");
-  await page.locator("#payDnttSelect").selectOption(dntt.id);
+  await page.locator("#payDnttSelect").selectOption(settlementDnttId);
   await page.locator("#payAmountInput").fill("400000");
   await page.locator('#paymentForm [name="payDate"]').fill("2026-12-28");
   await page.locator('#paymentForm [name="uncNo"]').fill("UNC-TEST-001");
@@ -115,11 +161,11 @@ try {
   await page.locator('#paymentForm button[type="submit"]').click();
   await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").payments?.length === 1, key, { timeout: 5000 });
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
-  assert.equal(state.dntts[0].status, "CHO_DUYET_CHI", "partial payment must not close DNTT");
+  assert.equal(state.dntts.find(d => d.id === settlementDnttId).status, "CHO_DUYET_CHI", "partial payment must not close DNTT");
 
   await page.locator("#btnOpenNewPayment").click();
   await page.locator("#payContractSelect").selectOption("HD-TEST");
-  await page.locator("#payDnttSelect").selectOption(dntt.id);
+  await page.locator("#payDnttSelect").selectOption(settlementDnttId);
   await page.locator("#payAmountInput").fill("600000");
   await page.locator('#paymentForm [name="payDate"]').fill("2026-12-28");
   await page.locator('#paymentForm [name="uncNo"]').fill("UNC-TEST-002");
@@ -127,8 +173,28 @@ try {
   await page.locator('#paymentForm button[type="submit"]').click();
   await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").payments?.length === 2, key, { timeout: 5000 });
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
-  assert.equal(state.dntts[0].status, "DA_THANH_TOAN", "DNTT should close only after fully paid");
-  assert.equal(state.payments.reduce((sum, p) => sum + p.amount, 0), 1000000, "partial payments should total the DNTT amount");
+  assert.equal(state.dntts.find(d => d.id === settlementDnttId).status, "DA_THANH_TOAN", "DNTT should close only after fully paid");
+  assert.equal(state.payments.reduce((sum, p) => sum + p.amount, 0), 1000000, "partial payments should total the settlement DNTT amount");
+
+  await page.locator("#btnOpenNewPayment").click();
+  await page.locator("#payContractSelect").selectOption("HD-TEST");
+  await page.locator("#payDnttSelect").selectOption(advanceDntt.id);
+  await page.locator("#payAmountInput").fill("1000000");
+  await page.locator('#paymentForm [name="payDate"]').fill("2026-12-28");
+  await page.locator('#paymentForm [name="uncNo"]').fill("UNC-TEST-003");
+  await page.locator('#paymentForm [name="url"]').fill("https://example.com/unc-003.pdf");
+  await page.locator('#paymentForm button[type="submit"]').click();
+  await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").payments?.length === 3, key, { timeout: 5000 });
+  state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+  assert.equal(state.dntts.find(d => d.id === advanceDntt.id).status, "CHO_DUYET_CHI", "partially paid advance DNTT should remain open");
+  assert.equal(state.payments.reduce((sum, p) => sum + p.amount, 0), 2000000, "actual payments should retain advance and settlement transactions");
+
+  await page.locator('[data-tab="contracts"]').click();
+  const detailText = await page.locator("#contractDetail").innerText();
+  assert.match(detailText, /Tạm ứng đã chi/, "contract detail should show advance paid separately");
+  assert.match(detailText, /Thanh toán đã chi/, "contract detail should show settlement paid separately");
+  assert.match(detailText, /ĐNTT còn chờ chi/, "contract detail should show pending DNTT balance");
+  assert.match(detailText, /Còn lại chưa cam kết/, "contract detail should show uncommitted contract balance");
 
   await page.locator('[data-tab="finhub"]').click();
   const [download] = await Promise.all([
@@ -140,15 +206,15 @@ try {
   const backup = JSON.parse(fs.readFileSync(backupPath, "utf8"));
   assert.equal(backup.schemaVersion, "finhub-ap-suite-v3", "backup schema should be version 3");
   assert.equal(backup.suppliers.length, 1, "backup must include suppliers");
-  assert.equal(backup.invoices.length, 1, "backup must include invoices");
+  assert.equal(backup.invoices.length, 2, "backup must include invoices");
   await page.locator("#importJsonInput").setInputFiles(backupPath);
   await page.waitForFunction(k => {
     const restored = JSON.parse(localStorage.getItem(k) || "{}");
-    return restored.suppliers?.length === 1 && restored.invoices?.length === 1 && restored.payments?.length === 2;
+    return restored.suppliers?.length === 1 && restored.invoices?.length === 2 && restored.payments?.length === 3;
   }, key, { timeout: 5000 });
 
   assert.deepEqual(errors, [], "browser runtime should have no uncaught errors");
-  console.log("PASS: supplier/invoice migration, duplicate invoice guard, append-only appendix, multi-line DNTT invoice linking, evidence-required payments, partial payment status, JSON backup.");
+  console.log("PASS: legacy/OCR invoice register, duplicate invoice guard, append-only appendix, multi-line DNTT invoice linking, advance/settlement split, evidence-required manual/OCR payments, partial payment status, contract balance breakdown, JSON backup/restore.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
