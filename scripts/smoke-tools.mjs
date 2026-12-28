@@ -64,6 +64,9 @@ try {
     await home.setViewportSize({ width: 390, height: 844 });
     const mobileMascot = await home.locator("#finhub-mo .mo-main").boundingBox();
     if (!mobileMascot || mobileMascot.width < 75 || mobileMascot.width > 80 || mobileMascot.height < 88 || mobileMascot.height > 93) throw new Error("Mascot mobile size must remain compact and responsive");
+    await home.evaluate(() => { const row=document.createElement("div"); row.className="tool-entry"; row.dataset.mobileRegression=""; row.style.cssText="position:fixed;left:0;right:0;bottom:0;height:100px;z-index:1;pointer-events:none"; document.body.appendChild(row); });
+    await home.waitForFunction(() => { const cat=document.querySelector("#finhub-mo"); return cat && !cat.classList.contains("mo-obstructed") && getComputedStyle(cat).visibility !== "hidden"; }, { timeout: 3000 });
+    await home.locator("[data-mobile-regression]").evaluate(el => el.remove());
     await home.emulateMedia({ reducedMotion: "reduce" });
     if (await home.locator("#finhub-mo .mo-cat").evaluate(el => getComputedStyle(el).animationName !== "none")) throw new Error("Mascot did not respect prefers-reduced-motion");
     await home.emulateMedia({ reducedMotion: "no-preference" });
