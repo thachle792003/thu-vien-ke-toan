@@ -1318,7 +1318,7 @@
         { title: '1. Tiếp nhận HĐ', val: `${cCount} HĐ`, sub: cCount ? 'Đang theo dõi' : 'Chưa nhập HĐ', done: cCount > 0 },
         { title: '2. Hồ sơ ĐNTT (5/5)', val: `${dComplete}/${dTotal}`, sub: dTotal ? `${dTotal - dComplete} còn thiếu CT` : 'Chưa tạo ĐNTT', done: dTotal > 0 && dComplete === dTotal },
         { title: '3. Duyệt & Lệnh chi', val: `${pDone} xong`, sub: pPending ? `${pPending} chờ người duyệt` : 'Không tồn lệnh', done: pDone > 0 && pPending === 0 },
-        { title: '4. Đồng bộ Sheet', val: getSavedSheetId() ? 'Đã nối' : 'Chưa nối', sub: lastSync ? `Gần nhất: ${lastSync}` : 'Vào tab Bảng kê để gắn', done: !!getSavedSheetId() }
+        { title: '4. Đồng bộ Sheet', val: lastSync ? 'Đã xác nhận' : (getSavedSheetId() ? 'Đã mở Sheet' : 'Chưa cấu hình'), sub: lastSync ? `Xác nhận gần nhất: ${lastSync}` : 'Chưa có phản hồi ghi dữ liệu được xác minh', done: !!lastSync }
       ];
       el.innerHTML = steps.map(st => `
         <div class="p-3 rounded-xl border ${st.done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
@@ -1345,10 +1345,10 @@
       if (inp && !inp.value) inp.value = url;
       if (!b) return;
       if (url) {
-        b.textContent = 'Đã kết nối Google Sheet';
-        b.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+        b.textContent = 'Đã lưu URL · Chưa xác minh';
+        b.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200';
       } else {
-        b.textContent = 'Chưa kết nối';
+        b.textContent = 'Chưa cấu hình';
         b.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200';
       }
     }
@@ -1357,24 +1357,30 @@ function vnStatus(code) {
     }
     async function syncToSheets(action, payload) {
       const url = getGasUrl();
-      if (!url || !url.startsWith('https://')) return;
+      if (!url || !url.startsWith('https://script.google.com/')) return false;
       const safe = Object.assign({}, payload);
-if (safe.status) safe.status = vnStatus(safe.status);
+      if (safe.status) safe.status = vnStatus(safe.status);
       if (safe.method) safe.method = safe.method === 'TIEN_MAT' ? 'Tiền mặt (Phiếu chi)' : 'Chuyển khoản (E-Banking)';
-      payload = safe;
       try {
-        await fetch(url, {
+        const response = await fetch(url, {
           method: 'POST',
-          mode: 'no-cors',
+          mode: 'cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, token: getGasToken(), timestamp: nowStamp(), data: payload })
+          body: JSON.stringify({ action, token: getGasToken(), timestamp: nowStamp(), data: safe })
         });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const result = await response.json();
+        if (!(result && (result.ok === true || result.success === true))) {
+          throw new Error('Endpoint không trả về xác nhận ok/success.');
+        }
         setLastSyncInfo(nowStamp());
         applySheetUi(sheetEditMode);
         renderWorkflowProgress();
-        toast('Đã gửi yêu cầu đồng bộ. Hãy kiểm tra Google Sheet để xác nhận dữ liệu đã được ghi.', 'warning');
+        toast('Đồng bộ đã được endpoint xác nhận.', 'success');
+        return true;
       } catch (e) {
-        toast('Không gửi được sang Google Sheets — dữ liệu vẫn lưu cục bộ.', 'warning');
+        toast('Chưa xác minh được đồng bộ Google Sheets: ' + (e?.message || 'Lỗi kết nối') + '. Dữ liệu vẫn lưu cục bộ.', 'warning');
+        return false;
       }
     }
     let budgetChart = null;
@@ -3234,8 +3240,8 @@ totalValue: b.totalValue || 0,
       }
       setGasUrl(url);
       updateGasBadge();
-      await syncToSheets('PING', { note: 'Kiểm tra kết nối từ Finhub AP Suite' });
-      toast('Đã lưu URL và gửi yêu cầu kiểm tra. Hãy xác nhận bản ghi xuất hiện trong Google Sheet.', 'warning');
+      const verified = await syncToSheets('PING', { note: 'Kiểm tra kết nối từ Finhub AP Suite' });
+      if (!verified) toast('URL đã lưu nhưng kết nối chưa được xác minh. Kiểm tra quyền triển khai và phản hồi JSON của Apps Script.', 'warning');
     });
     document.getElementById('btnClearGasUrl').addEventListener('click', () => {
       setGasUrl('');
