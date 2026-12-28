@@ -10,6 +10,7 @@ on:
       - "scripts/**"
       - "assets/**"
       - "tools/**"
+      - "workspace/**"
       - ".github/workflows/validate-finhub.yml"
   pull_request:
     branches: [main]
@@ -32,6 +33,10 @@ jobs:
           /tmp/finhub-playwright/node_modules/.bin/playwright install --with-deps chromium
       - name: Validate manifest, guides, paths, covers and JavaScript
         run: node scripts/validate-finhub.mjs
+      - name: Browser test PIN Workspace Backup with synthetic data
+        env:
+          PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs
+        run: node scripts/test-workspace-backup.mjs
       - name: Browser smoke test all tools
         env:
           PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs
