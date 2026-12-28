@@ -56,7 +56,7 @@ try {
     if (await home.locator(".nav-btn").count() !== 4) throw new Error("Sidebar must contain exactly four primary navigation items");
     if (await home.locator("#searchInput:visible").count()) throw new Error("Search must not appear on the lobby");
     if (await home.locator(".home-panel,.shortcut-card,.lobby-shortcut").count()) throw new Error("Lobby must not contain duplicate shortcut cards");
-    if (!/\\d{4}/.test(await home.locator("#lobbyDate").innerText())) throw new Error("Lobby date is missing or has no year.");
+    if (!/\d{4}/.test(await home.locator("#lobbyDate").innerText())) throw new Error("Lobby date is missing or has no year.");
     if (!(await home.locator("#accountingPeriod").innerText()).includes("Kỳ kế toán")) throw new Error("Accounting period is missing");
     if (!(await home.locator("#dailyTipText").innerText()).trim()) throw new Error("Daily tip is empty");
     if (!(await home.locator("#usdRate").innerText()).trim() || !(await home.locator("#eurRate").innerText()).trim()) throw new Error("Fallback exchange rates are missing");
