@@ -236,10 +236,14 @@ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function escapeAttr(v){return escapeHtml(v).replace(/`/g,'&#96;')}
 function switchView(view){
  const lobby=document.getElementById('lobbyPage'),library=document.getElementById('libraryPage'),category=document.getElementById('categoryPage');
+ if(!['lobby','all','law','english','other'].includes(view))view='lobby';
  activeView=view;
  lobby.classList.toggle('hidden',view!=='lobby');library.classList.toggle('hidden',view!=='all');category.classList.toggle('hidden',!['law','english','other'].includes(view));
  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
  document.getElementById('sidebar').classList.remove('mobile-open');
+ const nextUrl=view==='lobby'?'./index.html':'./index.html?view='+encodeURIComponent(view);
+ const next=new URL(nextUrl,location.href);
+ if(location.pathname+location.search!==next.pathname+next.search)history.replaceState({view},'',nextUrl);
  if(view==='all'){document.getElementById('pageTitle').textContent='Thư viện công cụ';render()}
  if(view==='law'||view==='english'||view==='other'){
   const cfg={law:['Tra cứu luật','Khu vực tra cứu văn bản pháp luật và hướng dẫn nghiệp vụ sẽ được bổ sung ở giai đoạn tiếp theo.'],english:['Tiếng Anh kế toán','Từ vựng, thuật ngữ và bài học tiếng Anh chuyên ngành kế toán sẽ được bổ sung ở giai đoạn tiếp theo.'],other:['Tiện ích khác','Các tiện ích hỗ trợ công việc sẽ được bổ sung ở giai đoạn tiếp theo.']}[view];
@@ -328,6 +332,13 @@ document.getElementById('noteForm').addEventListener('submit',e=>{e.preventDefau
 function renderLobby(){renderLobbyDate();renderLobbyNotes();loadLobbyData();setInterval(renderLobbyDate,30000);if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
 function trackEvent(n,p={}){if(typeof window.gtag==='function')gtag('event',n,{...p,transport_type:'beacon'})}function setupOptionalIntegrations(){const c=window.FINHUB_CONFIG||{};const id=String(c.ga4MeasurementId||'').trim();if(/^G-[A-Z0-9]+$/.test(id)){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.appendChild(sc);gtag('js',new Date());gtag('config',id,{anonymize_ip:true})}}function downloadJson(n,d){const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}document.getElementById('exportSettingsBtn').onclick=()=>{downloadJson('finhub-settings-backup.json',{format:'finhub-settings-backup',schemaVersion:1,exportedAt:new Date().toISOString(),settings:{favorites,theme:read(THEME_KEY,false),profile,recentTools,workSets}});write(BACKUP_KEY,Date.now());write(BACKUP_DISMISS_KEY,0);updateBackupReminder();notify('Đã xuất thiết lập FinHub')};document.getElementById('importSettingsBtn').onclick=()=>document.getElementById('importSettingsFile').click();document.getElementById('importSettingsFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>5e6)throw Error('Tệp sao lưu vượt 5 MB');const d=JSON.parse(await f.text());if(d.format!=='finhub-settings-backup'||d.schemaVersion!==1||!Array.isArray(d.settings?.favorites)||typeof d.settings.theme!=='boolean'||!d.settings.profile)throw Error('Tệp sao lưu không hợp lệ');if(!confirm('Thay thế mục ghim, giao diện và Profile hiện tại?'))return;favorites=d.settings.favorites.filter(id=>tools.some(t=>toolKey(t)===id));profile={name:String(d.settings.profile.name||'Pin').slice(0,40),image:typeof d.settings.profile.image==='string'&&d.settings.profile.image.startsWith('data:image/')?d.settings.profile.image:''};recentTools=Array.isArray(d.settings.recentTools)?d.settings.recentTools.filter(id=>tools.some(t=>toolKey(t)===id)).slice(0,5):recentTools;workSets=Array.isArray(d.settings.workSets)?d.settings.workSets.filter(w=>w&&typeof w.name==='string'&&Array.isArray(w.toolIds)).map(w=>({id:String(w.id),name:w.name.slice(0,40),toolIds:w.toolIds.filter(id=>tools.some(t=>toolKey(t)===id&&favorites.includes(id)))})).filter(w=>w.toolIds.length):workSets;write(FAV_KEY,favorites);write(PROFILE_KEY,profile);write(RECENT_KEY,recentTools);write(WORKSETS_KEY,workSets);setTheme(d.settings.theme);applyProfile();render();updateBackupReminder();notify('Đã nhập thiết lập')}catch(err){notify(err.message||'Không thể nhập tệp')}finally{e.target.value=''}});setupOptionalIntegrations();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
 showApp();
+const finhubNavigation=performance.getEntriesByType('navigation')[0];
+if(finhubNavigation?.type==='reload'){
+ if(location.search||location.hash)history.replaceState({view:'lobby'},'', './index.html');
+}else{
+ const requestedView=new URLSearchParams(location.search).get('view');
+ if(['all','law','english','other'].includes(requestedView))switchView(requestedView);
+}
 </script>
 <script src="./mascot-mo.js"></script>
 </body>
