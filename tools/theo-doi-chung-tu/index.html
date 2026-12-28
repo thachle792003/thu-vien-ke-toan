@@ -1037,7 +1037,7 @@
 
     function emptyState() {
       return {
-        role: 'MAKER',
+        role: 'Người thao tác',
         selectedContractId: null,
         contracts: [],
         dntts: [],
@@ -1211,7 +1211,7 @@
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, token: getGasToken(), role: state.role === 'CHECKER' ? 'Người duyệt' : 'Người lập', timestamp: nowStamp(), data: payload })
+          body: JSON.stringify({ action, token: getGasToken(), timestamp: nowStamp(), data: payload })
         });
         setLastSyncInfo(nowStamp());
         applySheetUi(sheetEditMode);
@@ -1279,13 +1279,20 @@
       setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 3200);
     }
     function addLog(refCode, action, detail) {
-      state.auditLog.unshift({ time: nowStamp(), role: state.role, refCode, action, detail });
+      state.auditLog.unshift({ time: nowStamp(), role: 'Người thao tác', refCode, action, detail });
       saveState();
+    }
+    function paidForDntt(dnttId) {
+      return state.payments.filter(p => p.dnttId === dnttId && p.status === 'DA_THANH_TOAN')
+        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    }
+    function remainingForDntt(dntt) {
+      return Math.max(0, Number(dntt?.amount || 0) - paidForDntt(dntt?.id));
     }
     function pendingDnttForContract(cid, excludeDnttId = '') {
       return state.dntts
         .filter(d => d.contractId === cid && d.id !== excludeDnttId && (d.status === 'MOI_TAO' || d.status === 'CHO_DUYET_CHI'))
-        .reduce((s, d) => s + (Number(d.amount) || 0), 0);
+        .reduce((sum, d) => sum + remainingForDntt(d), 0);
     }
     function checkOverBudget(cid, newAmt, excludeDnttId = '') {
       const c = getContract(cid);
@@ -2258,7 +2265,10 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       if (preCid) cSel.value = preCid;
       refreshPaymentDnttSelect();
       if (preDid) document.getElementById('payDnttSelect').value = preDid;
-      if (preAmt) document.getElementById('payAmountInput').value = preAmt;
+      if (preDid) {
+        const linked = getDntt(preDid);
+        document.getElementById('payAmountInput').value = preAmt ?? (linked ? remainingForDntt(linked) : '');
+      } else if (preAmt !== null && preAmt !== undefined) document.getElementById('payAmountInput').value = preAmt;
       document.getElementById('paymentForm').elements.payDate.value = todayStr();
       openModal('paymentModal');
     }
@@ -2266,8 +2276,8 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
     function refreshPaymentDnttSelect() {
       const cid = document.getElementById('payContractSelect').value;
       const dSel = document.getElementById('payDnttSelect');
-      const items = state.dntts.filter(d => d.contractId === cid && d.status !== 'DA_THANH_TOAN');
-      dSel.innerHTML = `<option value="">-- Thanh toán trực tiếp --</option>` + items.map(d => `<option value="${esc(d.id)}">${esc(d.id)} (${fmtMoney(d.amount)})</option>`).join('');
+      const items = state.dntts.filter(d => d.contractId === cid && remainingForDntt(d) > 0);
+      dSel.innerHTML = `<option value="">-- Thanh toán trực tiếp --</option>` + items.map(d => `<option value="${esc(d.id)}">${esc(d.id)} (Còn ${fmtMoney(remainingForDntt(d))})</option>`).join('');
     }
 
     // HOVER POPOVER EVENTS
@@ -2587,7 +2597,18 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         switchTab('payments');
         toast(`Đã lưu khoản thanh toán ${id}!`, 'success');
       };
-      const chkPay = checkOverBudget(fd.get('contractId'), Number(fd.get('amount')) || 0, fd.get('dnttId') || '');
+      const selectedDnttId = fd.get('dnttId') || '';
+      const selectedDntt = selectedDnttId ? getDntt(selectedDnttId) : null;
+      const paymentAmount = Number(fd.get('amount')) || 0;
+      if (selectedDnttId && (!selectedDntt || selectedDntt.contractId !== fd.get('contractId'))) {
+        toast('DNTT không thuộc hợp đồng đang chọn. Vui lòng kiểm tra lại liên kết.', 'error'); return;
+      }
+      if (selectedDntt && paymentAmount > remainingForDntt(selectedDntt)) {
+        toast(`Số tiền chi vượt số còn phải thanh toán của DNTT (${fmtMoney(remainingForDntt(selectedDntt))}).`, 'error'); return;
+      }
+      const chkPay = selectedDntt
+        ? checkOverBudget(fd.get('contractId'), remainingForDntt(selectedDntt), selectedDnttId)
+        : checkOverBudget(fd.get('contractId'), paymentAmount);
       const proceedWithFile = (isOver, overAmt) => {
         if (file && file.type.startsWith('image/')) {
           const r = new FileReader();
