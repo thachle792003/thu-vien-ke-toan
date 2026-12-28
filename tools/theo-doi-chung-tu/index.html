@@ -1321,7 +1321,7 @@
       const steps = [
         { title: '1. Tiếp nhận HĐ', val: `${cCount} HĐ`, sub: cCount ? 'Đang theo dõi' : 'Chưa nhập HĐ', done: cCount > 0 },
         { title: '2. Hồ sơ ĐNTT (5/5)', val: `${dComplete}/${dTotal}`, sub: dTotal ? `${dTotal - dComplete} còn thiếu CT` : 'Chưa tạo ĐNTT', done: dTotal > 0 && dComplete === dTotal },
-        { title: '3. Duyệt & Lệnh chi', val: `${pDone} xong`, sub: pPending ? `${pPending} chờ người duyệt` : 'Không tồn lệnh', done: pDone > 0 && pPending === 0 },
+        { title: '3. Thanh toán & Lệnh chi', val: `${pDone} xong`, sub: pPending ? `${pPending} chờ chi` : 'Không tồn lệnh', done: pDone > 0 && pPending === 0 },
         { title: '4. Đồng bộ Sheet', val: lastSync ? 'Đã xác nhận' : (getSavedSheetId() ? 'Đã mở Sheet' : 'Chưa cấu hình'), sub: lastSync ? `Xác nhận gần nhất: ${lastSync}` : 'Chưa có phản hồi ghi dữ liệu được xác minh', done: !!lastSync }
       ];
       el.innerHTML = steps.map(st => `
