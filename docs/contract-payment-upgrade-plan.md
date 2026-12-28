@@ -124,3 +124,15 @@ Chỉ đề xuất hợp nhất sau khi các kiểm thử dữ liệu, nghiệp 
 - Đã dọn nhãn Newtown, nguồn quỹ, Maker/Checker và mô tả no-cors còn sót; nhật ký cũ vẫn giữ dữ liệu lịch sử nhưng hiển thị thống nhất “Người thao tác”.
 - Sửa thứ tự lưu token Google trước khi gửi lệnh kiểm tra kết nối; ngắt kết nối sẽ xóa token đã lưu trên trình duyệt.
 - CI Validate FinHub #164–#172 đã thành công; lượt #172 xác nhận cả validate mã nguồn, test Workspace Backup, test nghiệp vụ hợp đồng/thanh toán và smoke test toàn bộ công cụ.
+
+## Bổ sung kiến trúc nhiều công ty — 28/12/2026
+- Dùng chung Web App Apps Script của FinHub Access Control; client đọc endpoint và mã truy cập từ phiên đăng nhập FinHub hiện có, không yêu cầu người dùng nhập thêm một endpoint/token riêng cho từng công ty.
+- Mỗi mã truy cập sở hữu danh mục công ty riêng trong Sheet quản trị riêng tư. Mỗi công ty được tạo một Google Spreadsheet riêng trong Drive của tài khoản triển khai Apps Script; không tự động chia sẻ Sheet cho người khác.
+- Thanh chọn công ty đặt ở đầu công cụ. Chuyển công ty sẽ lưu trạng thái đang làm, nạp snapshot của công ty được chọn và đổi liên kết khung Google Sheet tương ứng.
+- Sheet công ty có tab **Dữ liệu đồng bộ**. Snapshot JSON được chia thành các phần nhỏ để tránh giới hạn kích thước một ô; chỉ công bố revision mới sau khi ghi đủ các phần. Dữ liệu cục bộ vẫn được giữ nếu đồng bộ thất bại.
+- Tạo công ty đầu tiên sẽ chuyển dữ liệu cục bộ cũ sang công ty mới. Tạo công ty tiếp theo bắt đầu bằng dữ liệu trống, không sao chép dữ liệu của công ty đang chọn.
+- Lưu trữ chỉ loại công ty khỏi danh sách đang theo dõi; không xóa Google Sheet hoặc dữ liệu. Có thể khôi phục từ danh sách công ty đã lưu trữ.
+- Quyền truy cập dữ liệu công ty được kiểm tra lại ở Apps Script theo mã truy cập sở hữu; người dùng khác không thể liệt kê hoặc đọc Sheet của công ty đó.
+- Giới hạn hiện tại: snapshot tối đa 8 MB mỗi lần đồng bộ; file ảnh nhúng Data URL có thể làm tăng dung lượng. Chưa triển khai tải file scan lên Google Drive riêng.
+- Chưa triển khai Apps Script vào tài khoản Google thực tế; cần kiểm thử CORS, quyền tạo Spreadsheet, ghi/nạp dữ liệu và đổi công ty trên endpoint thật trước khi vận hành.
+
