@@ -36,9 +36,10 @@ const page = await browser.newPage({ acceptDownloads: true });
 const errors = [];
 page.on("pageerror", e => errors.push(e.message));
 try {
-  await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), { key, seed });
   const response = await page.goto("http://127.0.0.1:4174/tools/theo-doi-chung-tu/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.equal(response?.status(), 200, "tool page should load");
+  await page.evaluate(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), { key, seed });
+  await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForFunction(k => {
     const state = JSON.parse(localStorage.getItem(k) || "{}");
     return Array.isArray(state.suppliers) && state.suppliers.length === 1 && Array.isArray(state.invoices) && state.invoices.length === 1;
