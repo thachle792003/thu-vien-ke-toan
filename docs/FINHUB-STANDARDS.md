@@ -31,6 +31,7 @@
 - Không tự động chạy hành động có thể thay đổi dữ liệu nguồn, gửi dữ liệu ra ngoài hoặc xóa dữ liệu khi chưa có xác nhận phù hợp.
 
 ## 5. Bảo toàn dữ liệu và bảo mật
+- Chạy quét mẫu credential có độ tin cậy cao trên các tệp văn bản được Git theo dõi trước khi merge.
 - Không đưa dữ liệu kế toán, nhân sự, khách sạn, thông tin nhà cung cấp, mật khẩu, token hoặc bí mật vào repository công khai.
 - Không ghi token/API key vào mã nguồn, URL, log hoặc thông báo lỗi.
 - Chỉ sao lưu/khôi phục đúng phạm vi được mô tả; không tuyên bố backup giao diện là backup dữ liệu nghiệp vụ.
