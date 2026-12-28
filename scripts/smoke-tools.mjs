@@ -189,6 +189,9 @@ try {
     const sessionFrame = sessionPage.locator("#toolFrame");
     if (!(await sessionFrame.getAttribute("src"))?.includes("tools/smart-query/index.html")) throw new Error("Session did not resolve the selected tool path.");
     if (!(await sessionPage.locator("#toolName").innerText()).trim()) throw new Error("Session header did not show the selected tool name.");
+    const shellMetrics = await sessionPage.evaluate(() => ({ sidebarWidth: getComputedStyle(document.querySelector("#sidebar")).width, background: getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(), accent: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() }));
+    if (shellMetrics.sidebarWidth !== "248px") throw new Error("Session sidebar width does not match FinHub lobby: " + shellMetrics.sidebarWidth);
+    if (shellMetrics.background !== "#f6f8fa" || shellMetrics.accent !== "var(--blue)") throw new Error("Session color tokens do not match the FinHub lobby design system.");
     if (!(await sessionPage.locator(".mascot-slot #finhub-mo").count())) throw new Error("Session mascot is not mounted in the shared sidebar.");
     await sessionPage.setViewportSize({ width: 390, height: 844 });
     if (!(await sessionPage.locator("#menuToggle").isVisible())) throw new Error("Session mobile navigation toggle is missing.");
