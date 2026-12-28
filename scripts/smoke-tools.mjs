@@ -359,6 +359,19 @@ try {
         }
       }
 
+      if (tool.id === "opera-vat-control") {
+        const selfTestPassed = await page.evaluate(() => typeof window.runSelfTests === "function" && window.runSelfTests() === true);
+        if (!selfTestPassed) throw new Error("OPERA VAT CONTROL formula and numeric-coercion self-tests did not pass.");
+      }
+
+      if (tool.id === "beetract-inventory-converter") {
+        await page.locator("#btnLoadDemo").click();
+        await page.waitForFunction(() => document.querySelector("#infoRowCount")?.textContent.trim() === "3", { timeout: 15000 });
+        const sampleStatus = await page.locator("#headerStatusBadge").innerText();
+        if (!sampleStatus.includes("Đang xem dữ liệu mẫu")) throw new Error("Beetract did not identify its synthetic demo dataset.");
+        if (await page.locator("#previewBody tr").count() !== 3) throw new Error("Beetract demo preview did not render all three synthetic asset rows.");
+      }
+
       if (tool.id === "pos-3way-reconciliation") {
         await page.locator("#btnRunSelfTest").click();
         await page.waitForSelector("#selfTestBanner:not(.hidden)", { timeout: 10000 });
