@@ -128,7 +128,7 @@ body::before{display:none}
       <div class="lobby-rates"><div class="rate-item"><span class="rate-symbol">$</span><span>USD</span><strong id="usdRate">25.450</strong><small id="usdNote">Tham khảo</small></div><div class="rate-item"><span class="rate-symbol">€</span><span>EUR</span><strong id="eurRate">26.800</strong><small id="eurNote">Tham khảo</small></div><div class="rate-item"><span class="rate-symbol">♧</span><span id="closeCountdown">Khóa sổ T12 · còn 3 ngày</span></div><div class="rate-item tax-milestone"><span class="tax-dot">%</span><span id="taxMilestone">Mốc thuế gần nhất</span></div></div>
       <div class="lobby-columns">
         <section class="lobby-knowledge"><article class="daily-tip"><h2><span class="tip-mark">▥</span>Mỗi ngày 1 điểm mới</h2><p id="dailyTipText">Đang tải kiến thức trong ngày...</p><small id="dailyTipTopic"></small></article>
-          <section class="news-section"><h2>Bản tin kế toán – thuế</h2><div id="lobbyNews" class="news-list"><p class="lobby-empty">Đang tải bản tin...</p></div></section>
+          <section class="news-section hidden" id="newsSection" aria-live="polite"><h2>Bản tin kế toán – thuế</h2><div id="lobbyNews" class="news-list"></div></section>
         </section>
         <aside class="lobby-tasks"><h2>Ghi chú hôm nay</h2><div id="todayNotes" class="today-notes"></div><form id="noteForm" class="note-form"><input id="noteInput" maxlength="180" placeholder="Thêm ghi chú..." autocomplete="off"><button type="submit" aria-label="Thêm ghi chú">+</button></form><div id="maintenanceNote" class="maintenance-note hidden"></div></aside>
       </div>
@@ -281,8 +281,8 @@ function renderLobbyDate(){
 }
 async function loadLobbyData(){
  const readJson=async path=>{const r=await fetch('./data/'+path,{cache:'no-store'});if(!r.ok)throw Error('Không tải được '+path);return r.json()};
- try{[lobbyConfig,dailyTips,lobbyNews]=await Promise.all([readJson('lobby-config.json'),readJson('daily-tips.json'),readJson('news.json')])}catch(e){console.warn('FinHub lobby data:',e);lobbyConfig=lobbyConfig||{fallbackRates:{USD:25450,EUR:26800},taxMilestones:[],maintenance:[]};dailyTips=dailyTips||{tips:[]};lobbyNews=lobbyNews||{items:[]}}
- renderDailyTip();renderLobbyNews();renderLobbyMilestones();renderLobbyMaintenance();renderLobbyRates();
+ try{[lobbyConfig,dailyTips]=await Promise.all([readJson('lobby-config.json'),readJson('daily-tips.json')])}catch(e){console.warn('FinHub lobby data:',e);lobbyConfig=lobbyConfig||{fallbackRates:{USD:25450,EUR:26800},taxMilestones:[],maintenance:[]};dailyTips=dailyTips||{tips:[]}}
+ renderDailyTip();renderLobbyMilestones();renderLobbyMaintenance();renderLobbyRates();loadAutomaticNews();
 }
 function renderDailyTip(){
  const tips=Array.isArray(dailyTips?.tips)?dailyTips.tips:[],el=document.getElementById('dailyTipText'),topic=document.getElementById('dailyTipTopic');
@@ -290,10 +290,15 @@ function renderDailyTip(){
  const day=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000),tip=tips[((day%tips.length)+tips.length)%tips.length];
  el.textContent=tip.text||'';topic.textContent=tip.topic||'';
 }
-function renderLobbyNews(){
- const box=document.getElementById('lobbyNews'),items=(Array.isArray(lobbyNews?.items)?lobbyNews.items:[]).filter(x=>x&&x.title&&x.url).slice(0,4);
- if(!items.length){box.innerHTML='<p class="lobby-empty">Chưa có bản tin. Có thể cập nhật tiêu đề và liên kết trong data/news.json.</p>';return}
- box.innerHTML=items.map(x=>'<a class="news-item" href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+escapeHtml(x.title)+'</strong><small>'+escapeHtml(x.source||'Nguồn chưa ghi')+' · '+escapeHtml(x.time||x.date||'')+'</small></a>').join('');
+async function loadAutomaticNews(){
+ const section=document.getElementById('newsSection'),box=document.getElementById('lobbyNews');
+ try{
+  const r=await fetch('./legal-monitor/latest.json',{cache:'no-store'});if(!r.ok)throw Error('Nguồn giám sát tin chưa khả dụng');
+  const data=await r.json(),items=(Array.isArray(data.searchResults)?data.searchResults:[]).filter(x=>x&&typeof x.title==='string'&&typeof x.url==='string'&&/^https:\/\//i.test(x.url)).slice(0,4);
+  if(!items.length){section.classList.add('hidden');return}
+  box.innerHTML=items.map(x=>{let host='Nguồn chính thức';try{host=new URL(x.url).hostname.replace(/^www\./,'')}catch{};const when=x.pubDate||x.date||'';return '<a class="news-item" href="'+escapeAttr(x.url)+'" target="_blank" rel="noopener noreferrer"><strong>'+escapeHtml(x.title)+'</strong><small>'+escapeHtml(host)+(when?' · '+escapeHtml(when):'')+'</small></a>'}).join('');
+  section.classList.remove('hidden');
+ }catch(e){section.classList.add('hidden');console.info('FinHub automatic news unavailable:',e.message)}
 }
 function renderLobbyMilestones(){
  const items=Array.isArray(lobbyConfig?.taxMilestones)?lobbyConfig.taxMilestones:[],today=todayIso(),active=items.filter(x=>(!x.start||x.start<=today)&&(!x.end||x.end>=today)).sort((a,b)=>(a.priority||99)-(b.priority||99)),future=items.filter(x=>x.start&&x.start>today).sort((a,b)=>a.start.localeCompare(b.start)),m=active[0]||future[0];
