@@ -106,6 +106,19 @@ try {
   assert.equal(state.contracts[0].appendices.length, 1, "appendix should be append-only");
   assert.equal(state.contracts[0].appendices[0].valueAdjustment, 1000000, "effective adjustment should be saved");
 
+  await page.locator('[data-add-appendix="HD-TEST"]').first().click();
+  await page.locator('#appendixForm [name="number"]').fill("PL-02");
+  await page.locator('#appendixForm [name="title"]').fill("Điều chỉnh có hiệu lực tương lai");
+  await page.locator('#appendixForm [name="date"]').fill("2026-12-27");
+  await page.locator('#appendixForm [name="effectiveDate"]').fill("2027-01-10");
+  await page.locator('#appendixForm [name="valueAdjustment"]').fill("500000");
+  await page.locator('#appendixForm [name="status"]').selectOption("DA_HIEU_LUC");
+  await page.locator('#appendixForm button[type="submit"]').click();
+  state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+  assert.equal(state.contracts[0].appendices.length, 2, "future appendix should be preserved in history");
+  assert.equal(state.contracts[0].totalValue, 10000000, "appendices must not overwrite original contract value");
+  assert.match(await page.locator("#contractDetail").innerText(), /11\.000\.000/, "future-effective appendix must not change current contract value early");
+
   await page.locator('[data-tab="dntt"]').click();
   await page.locator("#btnOpenNewDntt").click();
   await page.locator("#dnttContractSelect").selectOption("HD-TEST");
