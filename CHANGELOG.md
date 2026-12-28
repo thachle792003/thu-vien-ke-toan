@@ -1,5 +1,11 @@
 # Lịch sử phiên bản FinHub
 
+## [1.6.1] — 2026-12-28
+- Nâng cache Service Worker từ v1.6.0 lên v1.6.1 để trình duyệt tải lại `services/githubSync.js` và `settings.js` mới thay vì dùng JavaScript cũ.
+- Cập nhật thông báo lỗi GitHub API, hiển thị HTTP method, endpoint và nội dung phản hồi để xác định chính xác bước nạp bị lỗi.
+- Đồng bộ phiên bản giao diện, manifest metadata và kiểm tra phiên bản.
+
+
 ## [1.6.0] — 2026-12-27
 - Bổ sung trang Cài đặt GitHub: cấu hình repository/branch/thư mục đích và quản lý PAT trong localStorage hoặc sessionStorage.
 - Hỗ trợ kéo thả, chọn nhiều file/chọn thư mục; lọc định dạng, đường dẫn nguy hiểm và file trên 2 MB.
