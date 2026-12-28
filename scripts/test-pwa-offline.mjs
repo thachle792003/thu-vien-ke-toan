@@ -6,7 +6,8 @@ const root = process.cwd();
 const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
 const server = http.createServer((req, res) => {
   try {
-    const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
+    const rawPathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
+    const pathname = rawPathname === "/" ? "/index.html" : rawPathname;
     const target = path.resolve(root, "." + pathname);
     if (!target.startsWith(root + path.sep) && target !== root) { res.writeHead(403).end("Forbidden"); return; }
     if (!fs.existsSync(target) || !fs.statSync(target).isFile()) { res.writeHead(404).end("Not found"); return; }
