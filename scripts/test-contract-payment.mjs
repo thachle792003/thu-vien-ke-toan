@@ -82,18 +82,18 @@ try {
   const first = page.locator("#dnttItems [data-dntt-item]").nth(0);
   await first.locator("[data-item-description]").fill("Thanh toán hóa đơn 0001");
   await first.locator("[data-item-invoice]").fill("0001");
-  await first.locator("[data-item-amount]").fill("400");
+  await first.locator("[data-item-amount]").fill("400000");
   await page.locator("#btnAddDnttItem").click();
   const second = page.locator("#dnttItems [data-dntt-item]").nth(1);
   await second.locator("[data-item-description]").fill("Chi phí bổ sung");
   await second.locator("[data-item-invoice]").fill("");
-  await second.locator("[data-item-amount]").fill("600");
+  await second.locator("[data-item-amount]").fill("600000");
   await page.locator('#dnttForm [name="content"]').fill("Đề nghị thanh toán nhiều dòng");
   await page.locator('#dnttForm button[type="submit"]').click();
   await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 1, key, { timeout: 5000 });
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   const dntt = state.dntts[0];
-  assert.equal(dntt.amount, 1000, "DNTT total must equal sum of lines");
+  assert.equal(dntt.amount, 1000000, "DNTT total must equal sum of lines");
   assert.equal(dntt.items.length, 2, "DNTT should retain multiple detail lines");
   assert.equal(dntt.items[0].invoiceId, state.invoices[0].id, "DNTT detail should link to its contract invoice");
 
@@ -126,7 +126,7 @@ try {
   await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").payments?.length === 2, key, { timeout: 5000 });
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   assert.equal(state.dntts[0].status, "DA_THANH_TOAN", "DNTT should close only after fully paid");
-  assert.equal(state.payments.reduce((sum, p) => sum + p.amount, 0), 1000, "partial payments should total the DNTT amount");
+  assert.equal(state.payments.reduce((sum, p) => sum + p.amount, 0), 1000000, "partial payments should total the DNTT amount");
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),
