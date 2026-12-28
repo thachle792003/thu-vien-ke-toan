@@ -60,6 +60,7 @@ try {
     if (!(await home.locator("#finhub-mo .mo-head").evaluate(el => el.style.transform.includes("rotate(-3deg)")))) throw new Error("Mascot did not react to search focus");
     await home.locator("#searchInput").blur();
     await home.setViewportSize({ width: 390, height: 844 });
+    await home.waitForFunction(() => { const box=document.querySelector("#finhub-mo .mo-main")?.getBoundingClientRect(); return !!box && box.width >= 50 && box.width <= 53 && box.height >= 58 && box.height <= 62; }, { timeout: 3000 });
     const mobileMascot = await home.locator("#finhub-mo .mo-main").boundingBox();
     if (!mobileMascot || mobileMascot.width < 50 || mobileMascot.width > 53 || mobileMascot.height < 58 || mobileMascot.height > 62) throw new Error("Mascot mobile size must remain compact and responsive");
     const anchoredMobile = await home.evaluate(() => { const cat=document.querySelector("#finhub-mo").getBoundingClientRect(), search=document.querySelector("#searchInput").getBoundingClientRect(); return cat.right <= search.left && Math.abs((cat.top+cat.bottom)/2-(search.top+search.bottom)/2) < 5; });
