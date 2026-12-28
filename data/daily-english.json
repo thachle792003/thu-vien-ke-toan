@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "description": "Một câu tiếng Anh giao tiếp cơ bản mỗi ngày; nội dung xoay vòng theo ngày lịch Việt Nam.",
+  "phrases": [
+    {
+      "topic": "Chào hỏi",
+      "sentence": "Good morning. How are you?",
+      "meaning": "Chào buổi sáng. Bạn khỏe không?",
+      "usage": "Dùng khi gặp ai đó vào buổi sáng."
+    },
+    {
+      "topic": "Giới thiệu",
+      "sentence": "My name is Pin. Nice to meet you.",
+      "meaning": "Tôi tên là Pin. Rất vui được gặp bạn.",
+      "usage": "Dùng khi tự giới thiệu lần đầu."
+    },
+    {
+      "topic": "Hỏi thăm",
+      "sentence": "How was your day?",
+      "meaning": "Hôm nay của bạn thế nào?",
+      "usage": "Dùng để hỏi thăm đồng nghiệp hoặc bạn bè."
+    },
+    {
+      "topic": "Nhờ giúp đỡ",
+      "sentence": "Could you help me, please?",
+      "meaning": "Bạn có thể giúp tôi được không?",
+      "usage": "Cách nhờ giúp đỡ lịch sự."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "Could you say that again, please?",
+      "meaning": "Bạn có thể nói lại câu đó được không?",
+      "usage": "Dùng khi bạn chưa nghe rõ."
+    },
+    {
+      "topic": "Xác nhận",
+      "sentence": "I understand. Thank you.",
+      "meaning": "Tôi hiểu rồi. Cảm ơn bạn.",
+      "usage": "Dùng để xác nhận đã hiểu thông tin."
+    },
+    {
+      "topic": "Chưa hiểu",
+      "sentence": "Sorry, I don't understand.",
+      "meaning": "Xin lỗi, tôi chưa hiểu.",
+      "usage": "Dùng khi cần người khác giải thích thêm."
+    },
+    {
+      "topic": "Hỏi thông tin",
+      "sentence": "What time does it start?",
+      "meaning": "Mấy giờ việc đó bắt đầu?",
+      "usage": "Dùng để hỏi giờ bắt đầu cuộc hẹn hoặc sự kiện."
+    },
+    {
+      "topic": "Đặt lịch",
+      "sentence": "Are you available this afternoon?",
+      "meaning": "Chiều nay bạn có rảnh không?",
+      "usage": "Dùng khi muốn sắp xếp một cuộc hẹn."
+    },
+    {
+      "topic": "Trả lời lịch hẹn",
+      "sentence": "Yes, that works for me.",
+      "meaning": "Được, thời gian đó phù hợp với tôi.",
+      "usage": "Dùng để đồng ý với thời gian được đề xuất."
+    },
+    {
+      "topic": "Xin chờ",
+      "sentence": "Just a moment, please.",
+      "meaning": "Vui lòng chờ một chút.",
+      "usage": "Dùng khi cần thêm thời gian."
+    },
+    {
+      "topic": "Cảm ơn",
+      "sentence": "Thank you for your time.",
+      "meaning": "Cảm ơn bạn đã dành thời gian.",
+      "usage": "Dùng khi kết thúc cuộc trao đổi."
+    },
+    {
+      "topic": "Xin lỗi",
+      "sentence": "I'm sorry for the delay.",
+      "meaning": "Tôi xin lỗi vì sự chậm trễ.",
+      "usage": "Dùng khi phản hồi hoặc hoàn thành việc muộn."
+    },
+    {
+      "topic": "Trao đổi công việc",
+      "sentence": "I'll check and get back to you.",
+      "meaning": "Tôi sẽ kiểm tra và phản hồi bạn.",
+      "usage": "Dùng khi cần xác minh thông tin trước khi trả lời."
+    },
+    {
+      "topic": "Hỏi lại",
+      "sentence": "Do you mean this one?",
+      "meaning": "Ý bạn là cái này phải không?",
+      "usage": "Dùng để xác nhận đúng đối tượng hoặc tài liệu."
+    },
+    {
+      "topic": "Đề nghị",
+      "sentence": "Would you mind sending me the file?",
+      "meaning": "Bạn vui lòng gửi cho tôi tệp này được không?",
+      "usage": "Dùng khi nhờ gửi tài liệu."
+    },
+    {
+      "topic": "Báo tiến độ",
+      "sentence": "I'm working on it now.",
+      "meaning": "Hiện tại tôi đang xử lý việc đó.",
+      "usage": "Dùng khi cập nhật tiến độ công việc."
+    },
+    {
+      "topic": "Hoàn thành",
+      "sentence": "I've finished the task.",
+      "meaning": "Tôi đã hoàn thành công việc.",
+      "usage": "Dùng khi báo đã xong một nhiệm vụ."
+    },
+    {
+      "topic": "Kiểm tra",
+      "sentence": "Let me double-check that.",
+      "meaning": "Để tôi kiểm tra lại cho chắc.",
+      "usage": "Dùng khi muốn xác minh lần nữa."
+    },
+    {
+      "topic": "Hỏi ý kiến",
+      "sentence": "What do you think about this?",
+      "meaning": "Bạn nghĩ sao về việc này?",
+      "usage": "Dùng khi muốn nghe ý kiến của người khác."
+    },
+    {
+      "topic": "Đồng ý",
+      "sentence": "I agree with you.",
+      "meaning": "Tôi đồng ý với bạn.",
+      "usage": "Dùng khi thống nhất với một ý kiến."
+    },
+    {
+      "topic": "Đề xuất",
+      "sentence": "I have a suggestion.",
+      "meaning": "Tôi có một đề xuất.",
+      "usage": "Dùng trước khi nêu ý tưởng."
+    },
+    {
+      "topic": "Làm rõ",
+      "sentence": "Could you explain this part?",
+      "meaning": "Bạn có thể giải thích phần này không?",
+      "usage": "Dùng khi cần làm rõ một nội dung."
+    },
+    {
+      "topic": "Gửi email",
+      "sentence": "I'll send you an email today.",
+      "meaning": "Tôi sẽ gửi email cho bạn hôm nay.",
+      "usage": "Dùng khi xác nhận sẽ gửi thông tin qua email."
+    },
+    {
+      "topic": "Họp",
+      "sentence": "Shall we start the meeting?",
+      "meaning": "Chúng ta bắt đầu cuộc họp nhé?",
+      "usage": "Dùng để mở đầu cuộc họp."
+    },
+    {
+      "topic": "Kết thúc",
+      "sentence": "That's all for now.",
+      "meaning": "Hiện tại chỉ có vậy thôi.",
+      "usage": "Dùng khi tạm kết thúc phần trao đổi."
+    },
+    {
+      "topic": "Chỉ đường",
+      "sentence": "Could you show me the way?",
+      "meaning": "Bạn có thể chỉ đường cho tôi không?",
+      "usage": "Dùng khi cần hỏi đường."
+    },
+    {
+      "topic": "Gọi món",
+      "sentence": "I'd like a glass of water, please.",
+      "meaning": "Cho tôi một ly nước, làm ơn.",
+      "usage": "Dùng khi gọi đồ uống."
+    },
+    {
+      "topic": "Mua sắm",
+      "sentence": "How much does this cost?",
+      "meaning": "Món này giá bao nhiêu?",
+      "usage": "Dùng khi hỏi giá."
+    },
+    {
+      "topic": "Tạm biệt",
+      "sentence": "Have a nice day!",
+      "meaning": "Chúc bạn một ngày tốt lành!",
+      "usage": "Dùng khi kết thúc cuộc gặp hoặc cuộc trò chuyện."
+    }
+  ]
+}
