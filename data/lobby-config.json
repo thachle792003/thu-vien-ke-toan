@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28",
+  "fallbackRates": {
+    "USD": 25450,
+    "EUR": 26800,
+    "currency": "VND",
+    "note": "Tỷ giá tham khảo dự phòng; không dùng hạch toán."
+  },
+  "rateApi": {
+    "url": "https://open.er-api.com/v6/latest/USD",
+    "cacheByDay": true
+  },
+  "taxMilestones": [
+    {
+      "title": "Giảm 2% thuế GTGT",
+      "detail": "Theo dõi thời hạn chính sách đến hết 31/12/2026",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "priority": 1
+    },
+    {
+      "title": "Rà soát chính sách thuế GTGT 2027",
+      "detail": "Kiểm tra văn bản và thuế suất áp dụng cho từng nhóm hàng hóa, dịch vụ",
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "priority": 2
+    }
+  ],
+  "maintenance": [
+    {
+      "text": "Rà soát công cụ thuế GTGT 2027",
+      "start": "2026-12-28",
+      "end": "2027-03-31"
+    }
+  ]
+}
