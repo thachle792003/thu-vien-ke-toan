@@ -1767,8 +1767,12 @@ function vnStatus(code) {
       }
       state.selectedContractId = c.id;
       const paid = paidForContract(c.id);
+      const advancePaid = paidForContractRequestType(c.id, 'TAM_UNG');
+      const settlementPaid = paidForContractRequestType(c.id, 'THANH_TOAN');
+      const unlinkedPaid = paidForContractUnlinked(c.id);
+      const pending = pendingDnttForContract(c.id);
       const contractValue = effectiveContractValue(c);
-      const remain = Math.max(0, contractValue - paid);
+      const remain = Math.max(0, contractValue - paid - pending);
       const hasTypes = new Set((c.docs || []).map(d => d.type));
 
       detailEl.innerHTML = `
@@ -1795,9 +1799,12 @@ function vnStatus(code) {
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Giá trị HĐ</span><strong class="text-slate-900">${fmtMoney(contractValue)}</strong></div>
-            <div class="p-3 rounded-xl bg-emerald-50"><span class="text-emerald-700 block">Đã giải ngân</span><strong class="text-emerald-800">${fmtMoney(paid)}</strong></div>
-            <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Còn lại</span><strong class="text-slate-900">${fmtMoney(remain)}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Giá trị HĐ hiện hành</span><strong class="text-slate-900">${fmtMoney(contractValue)}</strong></div>
+            <div class="p-3 rounded-xl bg-amber-50"><span class="text-amber-700 block">Tạm ứng đã chi</span><strong class="text-amber-800">${fmtMoney(advancePaid)}</strong></div>
+            <div class="p-3 rounded-xl bg-blue-50"><span class="text-blue-700 block">Thanh toán đã chi</span><strong class="text-blue-800">${fmtMoney(settlementPaid)}</strong></div>
+            <div class="p-3 rounded-xl bg-emerald-50"><span class="text-emerald-700 block">Tổng giải ngân thực tế</span><strong class="text-emerald-800">${fmtMoney(paid)}</strong><span class="block text-[10px] text-slate-500">Chưa gắn ĐNTT: ${fmtMoney(unlinkedPaid)}</span></div>
+            <div class="p-3 rounded-xl bg-orange-50"><span class="text-orange-700 block">ĐNTT còn chờ chi</span><strong class="text-orange-800">${fmtMoney(pending)}</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50"><span class="text-slate-500 block">Còn lại chưa cam kết</span><strong class="text-slate-900">${fmtMoney(remain)}</strong></div>
             <div class="p-3 rounded-xl ${daysUntil(c.endDate) <= 60 ? 'bg-amber-50' : 'bg-slate-50'}"><span class="text-slate-500 block">Hết hạn</span><strong>${esc(c.endDate)}</strong></div>
           </div>
 
