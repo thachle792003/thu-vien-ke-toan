@@ -125,7 +125,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
     <div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900 space-y-1">
       <p class="font-semibold">Lưu ý kiểm soát và dữ liệu</p>
-      <p>Vai trò Người lập / Người duyệt chỉ là lựa chọn giao diện, không có xác thực tài khoản hoặc phân quyền máy chủ; không dùng thay quy trình phê duyệt độc lập. Kết nối Apps Script gửi dữ liệu (có thể gồm ảnh chứng từ) đến URL bạn cấu hình. Do kết nối dùng no-cors, thông báo gửi không xác nhận máy chủ đã ghi thành công. Hãy kiểm tra Sheet và xuất bản sao lưu trước khi kết thúc phiên.</p>
+      <p>Công cụ chưa có xác thực tài khoản hoặc phân quyền máy chủ; không dùng thay quy trình phê duyệt độc lập. Kết nối Google Sheets chỉ được đánh dấu xác nhận khi endpoint trả phản hồi JSON thành công. URL đã lưu nhưng chưa có phản hồi hợp lệ không được coi là đã đồng bộ. Hãy xuất bản sao lưu định kỳ và kiểm tra dữ liệu trên Sheet.</p>
     </div>
     <!-- TAB 0: DASHBOARD -->
     <section id="tab-dashboard" class="tab-panel space-y-5 animate-fade-in">
@@ -591,7 +591,7 @@
             <i data-lucide="sheet" class="w-5 h-5 text-emerald-600"></i>
             Bảng kê Google Sheet tích hợp trực tiếp
           </h2>
-          <p class="text-xs text-slate-600 mt-0.5">File: <strong class="font-mono text-slate-800">Finhub_Newtown_Diamond_BangKe_HopDong_ChungTu</strong> — gồm 6 trang liên kết (Tổng hợp quỹ, Hợp đồng, Chứng từ, ĐNTT, Thanh toán, Nhật ký).</p>
+          <p class="text-xs text-slate-600 mt-0.5">File: <strong class="font-mono text-slate-800">FinHub_HopDong_ThanhToan</strong> — gồm 6 trang liên kết (Nhà cung cấp, Hợp đồng, Hóa đơn, ĐNTT, Thanh toán, Nhật ký).</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btnSheetModeToggle" type="button" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium px-3 py-2 rounded-lg">
@@ -656,7 +656,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-semibold text-slate-900">Đồng bộ dữ liệu &amp; sao lưu Finhub</h2>
-            <p class="text-xs text-slate-500">Toàn bộ dữ liệu được lưu tự động trên trình duyệt với 4 khóa liên kết: <code class="bg-slate-100 px-1 rounded">Ma_NCC</code>, <code class="bg-slate-100 px-1 rounded">Ma_HD</code>, <code class="bg-slate-100 px-1 rounded">Ma_Quy</code>, <code class="bg-slate-100 px-1 rounded">Ma_DNTT</code></p>
+            <p class="text-xs text-slate-500">Toàn bộ dữ liệu được lưu tự động trên trình duyệt với 4 khóa liên kết: <code class="bg-slate-100 px-1 rounded">Nhà cung cấp</code>, <code class="bg-slate-100 px-1 rounded">Hợp đồng</code>, <code class="bg-slate-100 px-1 rounded">Hóa đơn</code>, <code class="bg-slate-100 px-1 rounded">DNTT</code>, <code class="bg-slate-100 px-1 rounded">Thanh toán</code></p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button id="btnExportAllJson" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3 py-2 rounded-lg">
@@ -2454,7 +2454,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       document.getElementById('auditTableBody').innerHTML = state.auditLog.length
         ? state.auditLog.map(l => `<tr>
             <td class="py-2 pr-3 font-mono text-slate-500 whitespace-nowrap">${esc(l.time)}</td>
-            <td class="py-2 pr-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-medium ${l.role === 'CHECKER' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700'}">${esc(l.role)}</span></td>
+            <td class="py-2 pr-3"><span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600">Người thao tác</span></td>
             <td class="py-2 pr-3 font-mono font-medium">${esc(l.refCode)}</td>
             <td class="py-2 pr-3 font-medium text-slate-900 whitespace-nowrap">${esc(l.action)}</td>
             <td class="py-2 text-slate-600">${esc(l.detail)}</td>
