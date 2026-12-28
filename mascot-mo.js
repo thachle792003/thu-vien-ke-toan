@@ -106,7 +106,7 @@ function init(){
  placeMascot();
  window.addEventListener('resize',schedulePlacement,{passive:true});
  window.addEventListener('scroll',schedulePlacement,{passive:true,capture:true});
- if(window.MutationObserver){var observer=new MutationObserver(schedulePlacement);observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});}
+ if(window.MutationObserver){var observer=new MutationObserver(function(records){if(records.some(function(record){return !root.contains(record.target)}))schedulePlacement()});observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});}
  if(window.ResizeObserver){var resizeObserver=new ResizeObserver(schedulePlacement);resizeObserver.observe(document.body);}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
