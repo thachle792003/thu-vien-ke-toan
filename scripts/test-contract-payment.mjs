@@ -61,7 +61,7 @@ try {
   let state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   assert.equal(state.invoices.length, 1, "duplicate invoice should not be created");
 
-  await page.locator('[data-add-appendix="HD-TEST"]').click();
+  await page.locator('[data-add-appendix="HD-TEST"]').first().click();
   await page.locator('#appendixForm [name="number"]').fill("PL-01");
   await page.locator('#appendixForm [name="title"]').fill("Điều chỉnh giá trị");
   await page.locator('#appendixForm [name="date"]').fill("2026-12-20");
