@@ -2524,10 +2524,41 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       const fd = new FormData(e.target);
       const id = String(fd.get('id')).trim();
       if (getContract(id)) { toast(`Mã hợp đồng ${id} đã tồn tại.`, 'error'); return; }
+      const enteredCode = String(fd.get('maNCC') || '').trim();
+      const enteredName = String(fd.get('vendorName') || '').trim();
+      const enteredTax = String(fd.get('taxCode') || '').trim();
+      const taxKey = normalizeTaxCode(enteredTax);
+      let supplier = (taxKey && state.suppliers.find(v => normalizeTaxCode(v.taxCode) === taxKey))
+        || state.suppliers.find(v => supplierCodeKey(v.code) === supplierCodeKey(enteredCode));
+      const codeOwner = state.suppliers.find(v => supplierCodeKey(v.code) === supplierCodeKey(enteredCode));
+      if (codeOwner && supplier && codeOwner.id !== supplier.id) {
+        toast('Mã NCC và MST đang trỏ đến hai nhà cung cấp khác nhau. Kiểm tra danh mục trước khi lưu hợp đồng.', 'error'); return;
+      }
+      if (codeOwner && !supplier && taxKey && normalizeTaxCode(codeOwner.taxCode) && normalizeTaxCode(codeOwner.taxCode) !== taxKey) {
+        toast('Mã NCC đã được sử dụng cho MST khác. Không thể tạo hợp đồng với thông tin này.', 'error'); return;
+      }
+      if (!supplier) {
+        supplier = {
+          id: 'SUP-' + enteredCode.replace(/[^a-zA-Z0-9_-]/g, '-'),
+          code: enteredCode, name: enteredName, taxCode: enteredTax,
+          bankAccount: String(fd.get('bankAccount') || '').trim(),
+          bankName: String(fd.get('bankName') || '').trim(),
+          source: 'contract'
+        };
+        if (state.suppliers.some(v => v.id === supplier.id || supplierCodeKey(v.code) === supplierCodeKey(supplier.code))) {
+          toast('Mã NCC hoặc mã định danh đã tồn tại. Kiểm tra danh mục nhà cung cấp.', 'error'); return;
+        }
+        state.suppliers.unshift(supplier);
+      } else {
+        if (!supplier.taxCode && enteredTax) supplier.taxCode = enteredTax;
+        if (!supplier.bankAccount && fd.get('bankAccount')) supplier.bankAccount = String(fd.get('bankAccount')).trim();
+        if (!supplier.bankName && fd.get('bankName')) supplier.bankName = String(fd.get('bankName')).trim();
+      }
       state.contracts.unshift({
         id,
-        maNCC: String(fd.get('maNCC')).trim(),
-        vendorName: String(fd.get('vendorName')).trim(),
+        supplierId: supplier.id,
+        maNCC: supplier.code,
+        vendorName: enteredName || supplier.name,
         title: String(fd.get('title')).trim(),
 totalValue: Number(fd.get('totalValue')) || 0,
         taxCode: String(fd.get('taxCode') || '').trim(),
