@@ -546,6 +546,10 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Ký hiệu hóa đơn (nếu là HĐ GTGT)</label>
+                <input id="ocrInvoiceSymbol" type="text" placeholder="VD: 1C26TAA" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-mono">
+              </div>
+              <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền (VND) *</label>
                 <input id="ocrAmount" type="number" min="0" step="1" required placeholder="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
               </div>
@@ -3097,8 +3101,10 @@ totalValue: Number(fd.get('totalValue')) || 0,
       const linkedDntt = document.getElementById('ocrDnttSelect').value;
 
       const ocrMst = document.getElementById('ocrTaxCode').value.trim();
+      const ocrInvoiceSymbol = document.getElementById('ocrInvoiceSymbol').value.trim();
       if (docType === 'HOA_DON') {
-        const dup = findDuplicateInvoice(docNo, ocrMst, cid);
+        if (!docNo || !normMst(ocrMst || c.taxCode)) { toast('Hóa đơn OCR phải có số hóa đơn và MST để kiểm tra trùng.', 'warning'); return; }
+        const dup = findDuplicateInvoice(docNo, ocrMst || c.taxCode, cid, ocrInvoiceSymbol);
         if (dup) {
           addLog(cid, 'Chặn trùng hóa đơn (OCR)', `Số HĐ GTGT ${docNo} + MST ${ocrMst || c.taxCode} trùng với ${dup.contractId}`);
           toast(`CHẶN TRÙNG HÓA ĐƠN: Số ${docNo} (MST ${ocrMst || c.taxCode}) đã tồn tại ở hợp đồng ${dup.contractId}!`, 'error');
@@ -3107,7 +3113,14 @@ totalValue: Number(fd.get('totalValue')) || 0,
       }
       if (target === 'CONTRACT_DOC') {
         c.docs = c.docs || [];
-        c.docs.unshift({ id: `OCR-${String(Date.now()).slice(-6)}`, type: docType, docNo, date: docDate, amount, url, note, taxCode: ocrMst || c.taxCode || '', fileName: item?.name || 'scan.png', previewDataUrl: img, source: 'OCR' });
+        const ocrDocId = `OCR-${String(Date.now()).slice(-6)}`;
+        const ocrDoc = { id: ocrDocId, type: docType, docNo, invoiceSymbol: ocrInvoiceSymbol, date: docDate, amount, url, note, taxCode: ocrMst || c.taxCode || '', fileName: item?.name || 'scan.png', previewDataUrl: img, source: 'OCR' };
+        c.docs.unshift(ocrDoc);
+        if (docType === 'HOA_DON') {
+          const invoiceId = 'INV-' + ocrDocId;
+          ocrDoc.invoiceId = invoiceId;
+          state.invoices.unshift({ id: invoiceId, contractId: cid, supplierId: c.supplierId || '', supplierTaxCode: ocrMst || c.taxCode || '', invoiceSymbol: ocrInvoiceSymbol, invoiceNumber: docNo, invoiceDate: docDate, amount, fileUrl: url, fileName: item?.name || 'scan.png', sourceDocId: ocrDocId, createdAt: new Date().toISOString() });
+        }
         if (linkedDntt) {
           const d = getDntt(linkedDntt);
           if (d) d.checkedDocs = Array.from(new Set([...(d.checkedDocs || []), docType]));
@@ -3119,11 +3132,25 @@ totalValue: Number(fd.get('totalValue')) || 0,
       } else if (target === 'NEW_DNTT') {
         const id = `DNTT-${todayStr().replace(/-/g, '').slice(0, 6)}-${String(state.dntts.length + 1).padStart(3, '0')}`;
         const itemDescription = note || `Khoản chi từ OCR ${docNo || ''}`;
-        state.dntts.unshift({ id, contractId: cid, requestType: 'THANH_TOAN', items: [{ description: itemDescription, invoiceNo: docType === 'HOA_DON' ? docNo : '', amount }], amount, dueDate: docDate, content: itemDescription, url, checkedDocs: [docType], status: 'MOI_TAO', rejectReason: '', previewDataUrl: img });
+        let invoiceId = '';
+        if (docType === 'HOA_DON') {
+          c.docs = c.docs || [];
+          const ocrDocId = `OCR-${String(Date.now()).slice(-6)}`;
+          invoiceId = 'INV-' + ocrDocId;
+          c.docs.unshift({ id: ocrDocId, type: 'HOA_DON', docNo, invoiceSymbol: ocrInvoiceSymbol, date: docDate, amount, url, note, taxCode: ocrMst || c.taxCode || '', fileName: item?.name || 'scan.png', previewDataUrl: img, source: 'OCR', invoiceId });
+          state.invoices.unshift({ id: invoiceId, contractId: cid, supplierId: c.supplierId || '', supplierTaxCode: ocrMst || c.taxCode || '', invoiceSymbol: ocrInvoiceSymbol, invoiceNumber: docNo, invoiceDate: docDate, amount, fileUrl: url, fileName: item?.name || 'scan.png', sourceDocId: ocrDocId, createdAt: new Date().toISOString() });
+        }
+        state.dntts.unshift({ id, contractId: cid, requestType: 'THANH_TOAN', items: [{ description: itemDescription, invoiceNo: docType === 'HOA_DON' ? docNo : '', invoiceId, amount }], amount, dueDate: docDate, content: itemDescription, url, checkedDocs: [docType], status: 'MOI_TAO', rejectReason: '', previewDataUrl: img });
         addLog(id, 'Tạo ĐNTT từ OCR', `${cid} · ${fmtMoney(amount)}`);
         syncToSheets('ADD_DNTT', state.dntts[0]);
         switchTab('dntt');
       } else {
+        if (docType !== 'UNC') { toast('Khi ghi nhận thanh toán từ OCR, hãy chọn loại chứng từ UNC / Phiếu chi.', 'warning'); return; }
+        if (!docNo) { toast('Cần có số UNC hoặc số phiếu chi trước khi ghi nhận thanh toán.', 'warning'); return; }
+        if (!url && !img) { toast('Cần có ảnh chứng từ hoặc link UNC/sao kê để xác nhận khoản chi thực tế.', 'warning'); return; }
+        if (!(amount > 0)) { toast('Số tiền thanh toán phải lớn hơn 0.', 'warning'); return; }
+        const duplicatePaymentRef = state.payments.find(p => p.contractId === cid && String(p.uncNo || '').trim().toUpperCase() === docNo.toUpperCase());
+        if (duplicatePaymentRef) { toast(`Số UNC/Phiếu chi đã được ghi nhận tại ${duplicatePaymentRef.id}.`, 'error'); return; }
         const linkedRequest = linkedDntt ? getDntt(linkedDntt) : null;
         if (linkedDntt && (!linkedRequest || linkedRequest.contractId !== cid)) {
           toast('DNTT được chọn không thuộc hợp đồng đang xử lý.', 'error'); return;
