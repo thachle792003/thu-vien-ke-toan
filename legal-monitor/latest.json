@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "runAt": "2026-12-28T13:55:22.502Z",
+  "runAt": "2026-12-28T14:18:36.908Z",
   "timezone": "UTC (07:00 Asia/Ho_Chi_Minh theo lịch GitHub Actions)",
   "status": "ok",
   "baseline": false,
@@ -33,7 +33,7 @@
       ],
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
       "status": "content_unchanged",
-      "checkedAt": "2026-12-28T13:55:22.502Z",
+      "checkedAt": "2026-12-28T14:18:36.908Z",
       "hash": "72b53370ddb11951a0676756f037344affa3cdc1e7b366b0897bbd9362b961b9"
     },
     {
@@ -44,7 +44,7 @@
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
       "status": "discovery_only",
-      "checkedAt": "2026-12-28T13:55:22.502Z",
+      "checkedAt": "2026-12-28T14:18:36.908Z",
       "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     },
     {
@@ -55,7 +55,7 @@
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
       "status": "discovery_only",
-      "checkedAt": "2026-12-28T13:55:22.502Z",
+      "checkedAt": "2026-12-28T14:18:36.908Z",
       "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     }
   ],
