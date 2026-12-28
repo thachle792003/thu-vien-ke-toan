@@ -42,7 +42,7 @@ html.dark{color-scheme:dark;--bg:#242522;--panel:#2D2E2A;--panel2:#34352F;--text
 const sidebar=document.getElementById('sidebar');
 document.getElementById('menuToggle').addEventListener('click',()=>sidebar.classList.toggle('mobile-open'));
 document.addEventListener('click',e=>{if(window.matchMedia('(max-width:680px)').matches&&sidebar.classList.contains('mobile-open')&&!sidebar.contains(e.target)&&e.target.id!=='menuToggle')sidebar.classList.remove('mobile-open')});
-try{if(JSON.parse(localStorage.getItem('finhub-theme')||'false'))document.documentElement.classList.add('dark')}catch(_){}
+try{if(JSON.parse(localStorage.getItem('finhub_dark_v1')||'false'))document.documentElement.classList.add('dark')}catch(_){}
 </script>
 <script src="./session-manager.js"></script>
 </body>
