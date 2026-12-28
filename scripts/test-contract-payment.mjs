@@ -92,6 +92,23 @@ try {
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   assert.equal(state.payments.length, 0, "OCR payment without evidence must not be recorded");
 
+  await page.locator("#ocrTargetType").selectOption("NEW_DNTT");
+  await page.locator("#ocrDocType").selectOption("HOA_DON");
+  await page.locator("#ocrDocNo").fill("0003");
+  await page.locator("#ocrInvoiceSymbol").fill("1C26TAA");
+  await page.locator("#ocrDocDate").fill("2026-12-03");
+  await page.locator("#ocrAmount").fill("300000");
+  await page.locator("#ocrTaxCode").fill("0101234567");
+  await page.locator("#ocrDocUrl").fill("https://example.com/ocr-invoice-0003.pdf");
+  await page.locator("#ocrNote").fill("DNTT OCR hóa đơn 0003");
+  await page.locator('#ocrSaveForm button[type="submit"]').click();
+  await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 1, key, { timeout: 5000 });
+  state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+  const ocrInvoice0003 = state.invoices.find(inv => inv.invoiceNumber === "0003");
+  const ocrDntt = state.dntts.find(d => d.items?.some(item => item.invoiceNo === "0003"));
+  assert.ok(ocrInvoice0003 && ocrDntt, "OCR new DNTT should create invoice and DNTT records");
+  assert.equal(ocrDntt.items[0].invoiceId, ocrInvoice0003.id, "OCR DNTT line should link to created invoice");
+
   await page.locator('[data-tab="contracts"]').click();
   await page.locator('[data-add-appendix="HD-TEST"]').first().click();
   await page.locator('#appendixForm [name="number"]').fill("PL-01");
@@ -135,9 +152,10 @@ try {
   await second.locator("[data-item-amount]").fill("600000");
   await page.locator('#dnttForm [name="content"]').fill("Đề nghị thanh toán nhiều dòng");
   await page.locator('#dnttForm button[type="submit"]').click();
-  await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 1, key, { timeout: 5000 });
+  await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 2, key, { timeout: 5000 });
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
-  const dntt = state.dntts[0];
+  const dntt = state.dntts.find(d => d.items?.length === 2);
+  assert.ok(dntt, "manual multi-line DNTT should be created");
   assert.equal(dntt.amount, 1000000, "DNTT total must equal sum of lines");
   assert.equal(dntt.items.length, 2, "DNTT should retain multiple detail lines");
   const invoice0001 = state.invoices.find(inv => inv.invoiceNumber === "0001");
@@ -154,7 +172,7 @@ try {
   await advanceLine.locator("[data-item-amount]").fill("2000000");
   await page.locator('#dnttForm [name="content"]').fill("Đề nghị tạm ứng đợt 1");
   await page.locator('#dnttForm button[type="submit"]').click();
-  await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 2, key, { timeout: 5000 });
+  await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 3, key, { timeout: 5000 });
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   const advanceDntt = state.dntts.find(d => d.requestType === "TAM_UNG");
   assert.ok(advanceDntt, "advance DNTT should be recorded as TAM_UNG");
@@ -220,15 +238,15 @@ try {
   const backup = JSON.parse(fs.readFileSync(backupPath, "utf8"));
   assert.equal(backup.schemaVersion, "finhub-ap-suite-v3", "backup schema should be version 3");
   assert.equal(backup.suppliers.length, 1, "backup must include suppliers");
-  assert.equal(backup.invoices.length, 2, "backup must include invoices");
+  assert.equal(backup.invoices.length, 3, "backup must include invoices");
   await page.locator("#importJsonInput").setInputFiles(backupPath);
   await page.waitForFunction(k => {
     const restored = JSON.parse(localStorage.getItem(k) || "{}");
-    return restored.suppliers?.length === 1 && restored.invoices?.length === 2 && restored.payments?.length === 3;
+    return restored.suppliers?.length === 1 && restored.invoices?.length === 3 && restored.payments?.length === 3 && restored.dntts?.length === 3;
   }, key, { timeout: 5000 });
 
   assert.deepEqual(errors, [], "browser runtime should have no uncaught errors");
-  console.log("PASS: legacy/OCR invoice register, duplicate invoice guard, append-only appendix, multi-line DNTT invoice linking, advance/settlement split, evidence-required manual/OCR payments, partial payment status, contract balance breakdown, JSON backup/restore.");
+  console.log("PASS: legacy/OCR invoice register and OCR-created DNTT linking, duplicate invoice guard, effective-date appendices, multi-line DNTT, advance/settlement split, evidence-required manual/OCR payments, partial payment status, contract balance breakdown, JSON backup/restore.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
