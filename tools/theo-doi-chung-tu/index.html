@@ -547,7 +547,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền (VND) *</label>
-                <input id="ocrAmount" type="number" min="0" step="1000" required placeholder="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
+                <input id="ocrAmount" type="number" min="0" step="1" required placeholder="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-700 mb-1">MST Nhà cung cấp</label>
@@ -743,7 +743,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
 <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Giá trị HĐ (VND) *</label>
-            <input name="totalValue" type="number" min="0" step="1000" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+            <input name="totalValue" type="number" min="0" step="1" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">MST</label>
@@ -794,7 +794,7 @@
           <div><label class="block text-xs font-medium text-slate-700 mb-1">Ngày ký *</label><input name="date" type="date" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></div>
           <div><label class="block text-xs font-medium text-slate-700 mb-1">Ngày hiệu lực</label><input name="effectiveDate" type="date" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"></div>
         </div>
-        <div><label class="block text-xs font-medium text-slate-700 mb-1">Mức điều chỉnh giá trị (VND)</label><input name="valueAdjustment" type="number" step="1000" value="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"><p class="text-[10px] text-slate-500 mt-1">Nhập số dương để tăng, số âm để giảm. Nhập 0 nếu không điều chỉnh giá trị.</p></div>
+        <div><label class="block text-xs font-medium text-slate-700 mb-1">Mức điều chỉnh giá trị (VND)</label><input name="valueAdjustment" type="number" step="1" value="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"><p class="text-[10px] text-slate-500 mt-1">Nhập số dương để tăng, số âm để giảm. Nhập 0 nếu không điều chỉnh giá trị.</p></div>
         <div><label class="block text-xs font-medium text-slate-700 mb-1">Tình trạng hiệu lực *</label><select name="status" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2"><option value="CHUA_HIEU_LUC">Chưa có hiệu lực</option><option value="DA_HIEU_LUC">Đã có hiệu lực</option></select></div>
         <div><label class="block text-xs font-medium text-slate-700 mb-1">Link file phụ lục</label><input name="fileUrl" type="url" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2" placeholder="https://..."></div>
         <div class="flex justify-end gap-2 pt-2"><button type="button" data-close-modal="appendixModal" class="px-3 py-2 text-sm rounded-lg bg-slate-100">Hủy</button><button type="submit" class="px-3 py-2 text-sm rounded-lg bg-violet-600 text-white">Lưu phụ lục</button></div>
@@ -838,7 +838,7 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền (VND)</label>
-            <input name="amount" type="number" min="0" step="1000" value="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+            <input name="amount" type="number" min="0" step="1" value="0" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
           </div>
         </div>
         <div>
@@ -897,7 +897,7 @@
             <div data-dntt-item class="grid grid-cols-12 gap-2 rounded-lg border border-slate-200 p-2">
               <input data-item-description class="col-span-5 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Nội dung khoản chi" required>
               <input data-item-invoice class="col-span-4 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Số hóa đơn (nếu có)">
-              <input data-item-amount type="number" min="1" step="1000" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required>
+              <input data-item-amount type="number" min="1" step="1" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required>
               <button type="button" data-remove-dntt-item class="col-span-12 text-[11px] text-rose-600 text-right">Xóa dòng</button>
             </div>
           </div>
@@ -956,7 +956,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Số tiền chi (VND) *</label>
-            <input name="amount" id="payAmountInput" type="number" min="1" step="1000" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
+            <input name="amount" id="payAmountInput" type="number" min="1" step="1" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 font-semibold">
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Ngày thanh toán *</label>
@@ -2887,7 +2887,7 @@ totalValue: Number(fd.get('totalValue')) || 0,
         addLog(id, isOver ? 'Tạo ĐNTT (Vượt HĐ)' : 'Tạo ĐNTT', `${cid} · ${fmtMoney(amt)}${isOver ? ` · Vượt ${fmtMoney(overAmt)}` : ''}`);
         syncToSheets('ADD_DNTT', getDntt(id));
         e.target.reset();
-        document.getElementById('dnttItems').innerHTML = '<div data-dntt-item class="grid grid-cols-12 gap-2 rounded-lg border border-slate-200 p-2"><input data-item-description class="col-span-5 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Nội dung khoản chi" required><input data-item-invoice class="col-span-4 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Số hóa đơn (nếu có)"><input data-item-amount type="number" min="1" step="1000" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required><button type="button" data-remove-dntt-item class="col-span-12 text-[11px] text-rose-600 text-right">Xóa dòng</button></div>';
+        document.getElementById('dnttItems').innerHTML = '<div data-dntt-item class="grid grid-cols-12 gap-2 rounded-lg border border-slate-200 p-2"><input data-item-description class="col-span-5 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Nội dung khoản chi" required><input data-item-invoice class="col-span-4 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Số hóa đơn (nếu có)"><input data-item-amount type="number" min="1" step="1" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required><button type="button" data-remove-dntt-item class="col-span-12 text-[11px] text-rose-600 text-right">Xóa dòng</button></div>';
         document.getElementById('dnttAmountTotal').value = '0';
         document.getElementById('dnttItemsTotal').textContent = fmtMoney(0);
         document.getElementById('dnttOverBudgetAlert').classList.add('hidden');
@@ -3277,7 +3277,7 @@ totalValue: b.totalValue || 0,
       const row = document.createElement('div');
       row.setAttribute('data-dntt-item', '');
       row.className = 'grid grid-cols-12 gap-2 rounded-lg border border-slate-200 p-2';
-      row.innerHTML = '<input data-item-description class="col-span-5 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Nội dung khoản chi" required><input data-item-invoice class="col-span-4 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Số hóa đơn (nếu có)"><input data-item-amount type="number" min="1" step="1000" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required><button type="button" data-remove-dntt-item class="col-span-12 text-[11px] text-rose-600 text-right">Xóa dòng</button>';
+      row.innerHTML = '<input data-item-description class="col-span-5 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Nội dung khoản chi" required><input data-item-invoice class="col-span-4 text-xs border border-slate-200 rounded-md px-2 py-2" placeholder="Số hóa đơn (nếu có)"><input data-item-amount type="number" min="1" step="1" class="col-span-3 text-xs border border-slate-200 rounded-md px-2 py-2 text-right" placeholder="Số tiền" required><button type="button" data-remove-dntt-item class="col-span-12 text-[11px] text-rose-600 text-right">Xóa dòng</button>';
       document.getElementById('dnttItems').appendChild(row);
     });
     document.getElementById('dnttItems').addEventListener('click', e => {
