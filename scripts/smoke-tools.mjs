@@ -309,6 +309,45 @@ try {
         if (await page.locator("script").evaluateAll(xs => xs.some(x => x.textContent.includes(".innerHTML")))) throw new Error("Launcher contains dynamic innerHTML");
       }
 
+      if (tool.id === "ai-file-preprocessor") {
+        const sampleText = "FINHUB CI SYNTHETIC DOCUMENT\\nMST: 0101234567\\nDoanh thu: 1250000";
+        await page.locator("#picker").setInputFiles({ name: "finhub-ci.txt", mimeType: "text/plain", buffer: Buffer.from(sampleText, "utf8") });
+        await page.locator("#run").click();
+        await page.waitForFunction(needle => document.querySelector("#output")?.value.includes(needle), "FINHUB CI SYNTHETIC DOCUMENT", { timeout: 10000 });
+        const markdown = await page.locator("#output").inputValue();
+        if (!markdown.includes("0101234567") || !markdown.includes("1250000")) throw new Error("AI File Preprocessor did not preserve synthetic TXT content.");
+        if (await page.locator("#download").isDisabled()) throw new Error("AI File Preprocessor did not enable Markdown export.");
+        await page.locator("#clear").click();
+        if ((await page.locator("#output").inputValue()) !== "") throw new Error("AI File Preprocessor clear action did not reset the output.");
+      }
+
+      if (tool.id === "so-sanh-2-file") {
+        await page.locator("#btnPasteModal").click();
+        await page.locator("#pasteA").fill("Mã,Tên,Số tiền\\nA01,Alpha,100\\nA02,Beta,200");
+        await page.locator("#pasteB").fill("Mã,Tên,Số tiền\\nA01,Alpha,150\\nA03,Gamma,300");
+        await page.locator("#btnApplyPaste").click();
+        await page.waitForFunction(() => document.querySelector("#kpiTotal")?.textContent.trim() === "3", { timeout: 10000 });
+        const metrics = await page.evaluate(() => Object.fromEntries(["kpiChanged","kpiAdded","kpiRemoved","kpiUnchanged"].map(id => [id, document.getElementById(id)?.textContent.trim()])));
+        if (metrics.kpiChanged !== "1" || metrics.kpiAdded !== "1" || metrics.kpiRemoved !== "1" || metrics.kpiUnchanged !== "0") {
+          throw new Error("Two-file comparison produced unexpected synthetic reconciliation metrics: " + JSON.stringify(metrics));
+        }
+        if (await page.locator("#btnExportXlsx").isDisabled() || await page.locator("#btnExportCsv").isDisabled()) throw new Error("Two-file comparison did not enable export after processing.");
+      }
+
+      if (tool.id === "pin-financial-intelligence") {
+        await page.locator('.nav-btn[data-view="entities"]').click();
+        await page.locator('button[onclick*="seedSyntheticEntities"]').click();
+        await page.waitForFunction(() => document.querySelectorAll("#globalEntitySelect option").length === 6, { timeout: 15000 });
+        const entityIds = await page.locator("#globalEntitySelect option").evaluateAll(options => options.map(option => option.value));
+        if (entityIds.some(id => !id)) throw new Error("Financial Intelligence synthetic entities contain an empty ID.");
+        await page.locator("#globalEntitySelect").selectOption(entityIds[1]);
+        await page.waitForFunction(expected => document.querySelector("#globalPeriodSelect")?.value === expected + "-2026", entityIds[1], { timeout: 10000 });
+        const isolation = await page.evaluate(() => ({ entities: PINApp._state.entities.length, periods: PINApp._state.periods.length, selectedEntity: PINApp._state.selectedEntityId, selectedPeriod: PINApp._state.selectedPeriodId }));
+        if (isolation.entities !== 6 || isolation.periods !== 6 || isolation.selectedEntity !== entityIds[1] || isolation.selectedPeriod !== entityIds[1] + "-2026") {
+          throw new Error("Financial Intelligence entity/period isolation failed: " + JSON.stringify(isolation));
+        }
+      }
+
       if (tool.id === "pos-3way-reconciliation") {
         await page.locator("#btnRunSelfTest").click();
         await page.waitForSelector("#selfTestBanner:not(.hidden)", { timeout: 10000 });
