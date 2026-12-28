@@ -1373,6 +1373,7 @@ function vnStatus(code) {
       return ({ MOI_TAO: 'Mới tạo / Chờ KT', THIEU_CHUNG_TU: 'Trả thiếu chứng từ', CHO_DUYET_CHI: 'Chờ chi', DA_THANH_TOAN: 'Đã giải ngân' })[code] || code;
     }
     async function syncToSheets(action, payload) {
+      if (window.FinHubCompanyWorkspace) return false;
       const url = getGasUrl();
       if (!url || !url.startsWith('https://script.google.com/')) return false;
       const safe = Object.assign({}, payload);
