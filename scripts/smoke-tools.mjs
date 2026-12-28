@@ -49,13 +49,10 @@ const mockAccess = async (page, seed = true) => {
 
 try {
   const firstVisit = await browser.newPage();
-  await mockAccess(firstVisit, false);
   await firstVisit.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await firstVisit.waitForSelector("#fhApi", { timeout: 10000 });
-  await firstVisit.locator("#fhApi").fill("https://script.google.com/macros/s/FINHUB_TEST_DEPLOYMENT/exec");
-  await firstVisit.locator("#fhCode").fill("CI-ADMIN");
-  await firstVisit.locator("#fhLoginBtn").click();
   await firstVisit.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated"), { timeout: 10000 });
+  await firstVisit.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 10000 });
+  if (await firstVisit.locator("#fhApi, #fhCode, .fh-access-overlay").count()) throw new Error("FinHub must open as a guest when access tracking is not configured.");
   await firstVisit.close();
 
   const home = await browser.newPage({ acceptDownloads: true });
@@ -203,7 +200,17 @@ try {
     if (legacyWorkspace?.suppliers?.[0]?.id !== "legacy-ci") throw new Error("Session startup deleted legacy contract workspace data before migration.");
     if (sessionErrors.length) throw new Error("Session access runtime: " + sessionErrors.join(" | "));
     await sessionPage.close();
-    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["compact count", "removed recent/workset panels", "slash/Ctrl+K", "tool-to-guide", "16-tool legal coverage inventory", "automatic daily legal monitor", "no manual legal confirmations", "official source links", "settings backup", "dark mode persistence", "GitHub import settings navigation and controls"] });
+    const guestSession = await browser.newPage();
+    const guestSessionErrors = [];
+    guestSession.on("pageerror", e => guestSessionErrors.push(e.message));
+    await guestSession.addInitScript(() => localStorage.setItem("finhub_ap_suite_clean_v2", JSON.stringify({suppliers:[{id:"guest-legacy"}],invoices:[],contracts:[],dntts:[],payments:[],auditLog:[]})));
+    await guestSession.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await guestSession.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated") && !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    const guestLegacy = await guestSession.evaluate(() => JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"));
+    if (guestLegacy?.suppliers?.[0]?.id !== "guest-legacy") throw new Error("Guest session did not preserve legacy contract data.");
+    if (guestSessionErrors.length) throw new Error("Guest session runtime: " + guestSessionErrors.join(" | "));
+    await guestSession.close();
+    results.push({ tool: "finhub-homepage", result: "PASS", checks: ["guest fallback without Apps Script", "configured server authentication", "guest session launch", "legacy contract data preservation", "compact homepage", "per-tool guides", "mascot desktop/mobile", "dark mode", "settings backup", "legal monitor panel"] });
   } catch (e) {
     failed = true;
     results.push({ tool: "finhub-homepage", result: "FAIL", error: e.message, pageErrors: homeErrors });
