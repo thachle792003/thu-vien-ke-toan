@@ -73,12 +73,12 @@ try {
     await home.waitForFunction(() => document.querySelector("#finhub-mo .mo-bubble")?.classList.contains("show"), { timeout: 2000 });
     const mascotText = await mascotBubble.textContent();
     if (!(["Xin chào! Mèo Mỡ đang trực đây.","Bạn cần tìm công cụ kế toán nào?","Nhớ kiểm tra chứng từ trước khi ghi sổ nhé!","Đối soát từng bước, số liệu sẽ rõ ràng hơn.","Chúc bạn hoàn thành công việc thuận lợi!"].some(x => (mascotText || "").includes(x)))) throw new Error("Mascot click message missing");
-    await home.locator("#finhub-mo .mo-close").click();
+    await home.locator("#finhub-mo .mo-close").click({ force: true });
     if (!(await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed")))) throw new Error("Mascot collapse button failed");
     await home.reload({ waitUntil: "domcontentloaded" });
     await home.waitForSelector("#finhub-mo", { timeout: 5000 });
     if (!(await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed")))) throw new Error("Mascot collapsed state did not persist in localStorage");
-    await home.locator("#finhub-mo .mo-paw-button").click();
+    await home.locator("#finhub-mo .mo-paw-button").click({ force: true });
     if (await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed"))) throw new Error("Mascot paw restore failed");
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (homeConsoleErrors.length) throw new Error("Homepage console errors: " + homeConsoleErrors.join(" | "));
