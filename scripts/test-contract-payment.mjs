@@ -92,6 +92,7 @@ try {
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   assert.equal(state.payments.length, 0, "OCR payment without evidence must not be recorded");
 
+  await page.locator('[data-tab="contracts"]').click();
   await page.locator('[data-add-appendix="HD-TEST"]').first().click();
   await page.locator('#appendixForm [name="number"]').fill("PL-01");
   await page.locator('#appendixForm [name="title"]').fill("Điều chỉnh giá trị");
