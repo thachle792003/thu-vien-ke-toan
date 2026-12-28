@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIN WORKSPACE BACKUP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font:14px/1.5 system-ui,Segoe UI,sans-serif}.wrap{max-width:920px;margin:28px auto;padding:0 16px}.panel{background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:18px;margin:14px 0}.muted{color:#64748b}.small{font-size:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:8px;background:#2459c4;color:white;padding:9px 13px;font-weight:650;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e9eef8;color:#203b70}.warning{border-left:4px solid #d69e24;background:#fffaf0}.db{border:1px solid #dbe3ee;border-radius:9px;padding:11px;margin:8px 0}.db h3{margin:0 0 5px;font-size:14px;word-break:break-word}.pill{font-size:12px;border-radius:99px;padding:3px 9px;background:#e8f6ee;color:#176b3a}.check{display:flex;gap:9px;align-items:flex-start;margin:12px 0}.log{white-space:pre-wrap;background:#101828;color:#d6e2f2;padding:12px;border-radius:8px;max-height:200px;overflow:auto;font:12px/1.5 monospace}
+</style></head><body><main class="wrap">
+<div class="row"><div><div class="small" style="color:#2459c4;font-weight:800;letter-spacing:.12em">PIN AI · FINHUB</div><h1 style="margin:4px 0">PIN WORKSPACE BACKUP</h1><div class="muted">Sao lưu chỉ đọc dữ liệu trình duyệt trước khi triển khai PIN WORKSPACE.</div></div><span class="pill">READ ONLY</span></div>
+<section class="panel warning"><b>Quan trọng: sao lưu trước khi mở công cụ FinHub khác.</b><p style="margin:6px 0 0">Mở trang này trực tiếp trên cùng origin <b>thachle792003.github.io</b>, không chạy qua launcher hoặc session.html. Session manager hiện tại có thể xóa dữ liệu khi khởi chạy công cụ. Trang này không khôi phục dữ liệu đã bị xóa trước đó.</p></section>
+<section class="panel"><div class="row"><div><b>1. Kiểm tra IndexedDB</b><div class="muted small">Chỉ liệt kê metadata database; chưa đọc hoặc sửa bản ghi.</div></div><button class="btn" id="scan">Quét dữ liệu</button></div><div id="status" class="muted" style="margin-top:12px">Chưa quét.</div><div id="dbs"></div></section>
+<section class="panel"><b>2. Sao lưu Local Storage và Session Storage</b><div class="muted small">Local Storage: toàn bộ khóa trên origin hiện tại. Session Storage: chỉ tab backup này, không đọc được session của tab khác.</div><label class="check"><input type="checkbox" id="secrets"><span><b>Đưa cả khóa có khả năng chứa thông tin xác thực vào backup</b><br><span class="muted small">Mặc định che giá trị khóa có tên gợi ý token, secret, password, API key, PAT hoặc credential. Chỉ bật khi thực sự cần và lưu file an toàn.</span></span></label><button class="btn" id="storage">Xuất Storage JSON</button></section>
+<section class="panel"><b>3. Sao lưu IndexedDB</b><div class="muted small">Xuất từng database thành file JSON riêng. Bao gồm object store, khóa và bản ghi; Blob/File được mã hóa Base64. Database lớn có thể cần nhiều RAM.</div><div id="actions" class="muted" style="margin-top:10px">Hãy quét dữ liệu trước.</div></section>
+<section class="panel"><div class="row"><b>4. Nhật ký</b><button class="btn secondary" id="copy">Sao chép nhật ký</button></div><pre id="log" class="log">Sẵn sàng. Chưa có thao tác nào được thực hiện.</pre></section>
+<p class="muted small">Bản thử nghiệm độc lập. Không tích hợp tools.json để tránh session-manager tự dọn dữ liệu khi khởi chạy. Không có chức năng khôi phục, không đọc Chrome Extension storage và không gửi dữ liệu ra ngoài.</p>
+</main>
+<script>
+'use strict';
+var $=function(id){return document.getElementById(id)}, dbs=[], busy=false, lines=[];
+var secret=/token|secret|password|passwd|authorization|api.?key|access.?key|credential|(^|[_-])pat([_-]|$)|client.?secret/i;
+function log(s){lines.push(new Date().toLocaleTimeString('vi-VN')+' '+s);$('log').textContent=lines.join('\n');$('log').scrollTop=$('log').scrollHeight}
+function lock(v){busy=v;$('scan').disabled=v;$('storage').disabled=v}
+function b64(buf){var a=new Uint8Array(buf),s='',n=32768;for(var i=0;i<a.length;i+=n)s+=String.fromCharCode.apply(null,a.subarray(i,Math.min(i+n,a.length)));return btoa(s)}
+async function pack(v,seen,counter){
+ seen=seen||new WeakMap();counter=counter||{n:0};
+ if(v===null||typeof v==='string'||typeof v==='boolean')return v;
+ if(typeof v==='number')return Number.isFinite(v)?v:{$type:'Number',value:String(v)};
+ if(typeof v==='undefined')return {$type:'Undefined'};
+ if(typeof v==='bigint')return {$type:'BigInt',value:v.toString()};
+ if(typeof v==='function'||typeof v==='symbol')return {$type:'Unsupported',value:typeof v};
+ if(typeof v!=='object')return String(v);
+ if(seen.has(v))return {$ref:seen.get(v)};
+ var id=++counter.n;seen.set(v,id);
+ if(v instanceof Date)return {$id:id,$type:'Date',value:v.toISOString()};
+ if(v instanceof RegExp)return {$id:id,$type:'RegExp',source:v.source,flags:v.flags};
+ if(v instanceof Error)return {$id:id,$type:'Error',name:v.name,message:v.message,stack:v.stack||''};
+ if(v instanceof Blob){var ab=await v.arrayBuffer(),o={$id:id,$type:typeof File!=='undefined'&&v instanceof File?'File':'Blob',mime:v.type,size:v.size,base64:b64(ab)};if(typeof File!=='undefined'&&v instanceof File){o.name=v.name;o.lastModified=v.lastModified}return o}
+ if(v instanceof ArrayBuffer)return {$id:id,$type:'ArrayBuffer',base64:b64(v)};
+ if(ArrayBuffer.isView(v))return {$id:id,$type:v.constructor.name,base64:b64(v.buffer.slice(v.byteOffset,v.byteOffset+v.byteLength))};
+ if(v instanceof Map){var entries=[];for(var pair of v.entries())entries.push([await pack(pair[0],seen,counter),await pack(pair[1],seen,counter)]);return {$id:id,$type:'Map',entries:entries}}
+ if(v instanceof Set){var vals=[];for(var item of v)vals.push(await pack(item,seen,counter));return {$id:id,$type:'Set',values:vals}}
+ if(Array.isArray(v)){var arr=[];for(var x of v)arr.push(await pack(x,seen,counter));return {$id:id,$type:'Array',items:arr}}
+ if(typeof CryptoKey!=='undefined'&&v instanceof CryptoKey)return {$id:id,$type:'CryptoKey',extractable:v.extractable,algorithm:v.algorithm,usages:v.usages,warning:'Không xuất được material khóa bí mật'};
+ var props={};for(var k of Object.keys(v)){try{props[k]=await pack(v[k],seen,counter)}catch(e){props[k]={$type:'SerializationError',message:String(e)}}}
+ return {$id:id,$type:'Object',properties:props}
+}
+async function sha(s){if(!crypto.subtle)return 'unavailable';var h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function save(name,obj){var blob=new Blob([JSON.stringify(obj)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000);return blob.size}
+function safe(s){return String(s).replace(/[^a-z0-9._-]+/gi,'_').slice(0,90)}
+async function scan(){if(busy)return;lock(true);$('dbs').innerHTML='';try{if(!indexedDB.databases){dbs=[];$('status').textContent='Trình duyệt không hỗ trợ liệt kê IndexedDB an toàn. Bỏ qua IndexedDB; chỉ có thể sao lưu Storage. Không tự mở tên database phỏng đoán.';log('indexedDB.databases() không được hỗ trợ; bỏ qua IndexedDB để tránh tạo database rỗng.');return}
+ var found=await indexedDB.databases();dbs=found.filter(function(x){return x.name}).map(function(x){return {name:x.name,version:x.version||null}}).sort(function(a,b){return a.name.localeCompare(b.name)});
+ $('status').textContent='Tìm thấy '+dbs.length+' IndexedDB database trên '+location.origin+'.';
+ if(!dbs.length)$('dbs').textContent='Không tìm thấy IndexedDB.';
+ dbs.forEach(function(info){var box=document.createElement('div');box.className='db';var title=document.createElement('h3');title.textContent=info.name;var row=document.createElement('div');row.className='row';var meta=document.createElement('span');meta.className='muted small';meta.textContent='Version: '+(info.version||'không rõ')+' · Read-only';var btn=document.createElement('button');btn.className='btn secondary';btn.textContent='Xuất database này';btn.addEventListener('click',function(){exportDb(info)});row.append(meta,btn);box.append(title,row);$('dbs').append(box)});
+ $('actions').textContent='Đã phát hiện '+dbs.length+' database. Dùng nút Xuất database này bên cạnh từng database.';log('Quét hoàn tất: '+dbs.length+' database.')
+ }catch(e){$('status').textContent='Lỗi quét: '+e.message;log('Lỗi quét IndexedDB: '+e.stack)}finally{lock(false)}}
+function readDb(info){return new Promise(function(resolve,reject){var req;try{req=info.version?indexedDB.open(info.name,info.version):indexedDB.open(info.name)}catch(e){reject(e);return}
+ req.onupgradeneeded=function(){try{req.transaction.abort()}catch(e){}reject(new Error('Database đã biến mất; đã hủy để tránh tạo database mới.'))};
+ req.onerror=function(){reject(req.error||new Error('Không mở được database'))};
+ req.onsuccess=function(){var db=req.result;try{var names=Array.from(db.objectStoreNames),out={name:db.name,version:db.version,stores:[]};if(!names.length){db.close();resolve(out);return}
+ var tx=db.transaction(names,'readonly'),left=names.length;
+ names.forEach(function(name){var st=tx.objectStore(name),records=[],cur=st.openCursor();cur.onsuccess=function(){var c=cur.result;if(c){records.push({key:c.primaryKey,value:c.value});c.continue()}else{out.stores.push({name:name,keyPath:st.keyPath,autoIncrement:st.autoIncrement,count:records.length,records:records});if(--left===0){db.close();resolve(out)}}};cur.onerror=function(){try{tx.abort()}catch(e){}db.close();reject(cur.error||new Error('Lỗi đọc store '+name))}});
+ tx.onerror=function(){db.close();reject(tx.error||new Error('Read transaction failed'))};tx.onabort=function(){db.close();reject(tx.error||new Error('Read transaction aborted'))}
+ }catch(e){db.close();reject(e)}}
+ })}
+async function exportDb(info){if(busy)return;lock(true);log('Bắt đầu đọc '+info.name);try{var raw=await readDb(info),count=0;
+ for(var st of raw.stores){var packed=[];for(var rec of st.records){packed.push({key:await pack(rec.key),value:await pack(rec.value)});count++}st.records=packed}
+ var payload={format:'PIN_WORKSPACE_BACKUP_IDB_V1',createdAt:new Date().toISOString(),origin:location.origin,database:{name:raw.name,version:raw.version,stores:raw.stores.map(function(s){return {name:s.name,keyPath:s.keyPath,autoIncrement:s.autoIncrement,count:s.count}})},data:raw.stores};
+ var checksum=await sha(JSON.stringify(payload)),out=Object.assign({},payload,{verification:{algorithm:'SHA-256',checksum:checksum,recordCount:count,readOnly:true}});
+ var size=save('PIN_WORKSPACE_'+safe(info.name)+'_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',out);log('Đã xuất '+info.name+': '+count+' bản ghi; '+size.toLocaleString('vi-VN')+' bytes; SHA-256 '+checksum)
+ }catch(e){log('Lỗi xuất '+info.name+': '+(e.stack||e));alert('Không xuất được '+info.name+': '+e.message)}finally{lock(false)}}
+async function exportStorage(){if(busy)return;lock(true);try{var include=$('secrets').checked;
+ function collect(st){var out=[];for(var i=0;i<st.length;i++){var key=st.key(i),redact=secret.test(key);out.push({key:key,value:redact&&!include?null:st.getItem(key),redacted:redact&&!include})}return out}
+ var payload={format:'PIN_WORKSPACE_BACKUP_STORAGE_V1',createdAt:new Date().toISOString(),origin:location.origin,scope:{localStorage:'all keys on current origin',sessionStorage:'current backup tab only'},redaction:{sensitiveKeysIncluded:include,pattern:secret.toString()},localStorage:collect(localStorage),sessionStorage:collect(sessionStorage)};
+ var checksum=await sha(JSON.stringify(payload)),out=Object.assign({},payload,{verification:{algorithm:'SHA-256',checksum:checksum,localStorageKeys:payload.localStorage.length,sessionStorageKeys:payload.sessionStorage.length,redactedKeys:payload.localStorage.concat(payload.sessionStorage).filter(function(x){return x.redacted}).map(function(x){return x.key})}});
+ var size=save('PIN_WORKSPACE_STORAGE_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',out);log('Đã xuất Storage: '+payload.localStorage.length+' Local keys, '+payload.sessionStorage.length+' Session keys; '+size.toLocaleString('vi-VN')+' bytes; đã che '+out.verification.redactedKeys.length+' khóa.')
+ }catch(e){log('Lỗi xuất Storage: '+e.stack);alert('Không xuất được Storage: '+e.message)}finally{lock(false)}}
+$('scan').addEventListener('click',scan);$('storage').addEventListener('click',exportStorage);
+$('copy').addEventListener('click',function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(lines.join('\n')).then(function(){log('Đã sao chép nhật ký')}).catch(function(){alert('Không thể sao chép tự động')})});
+log('Trang backup đã tải. Không có thao tác ghi/xóa database nào được thực hiện.');
+</script></body></html>
