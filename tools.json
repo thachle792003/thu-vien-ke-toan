@@ -440,6 +440,7 @@
     "legalReviewStatus": "Công cụ chỉ so sánh dữ liệu; không tự diễn giải hoặc áp dụng quy định pháp luật.",
     "legalReferences": [],
     "legalTopics": [],
-    "image": "./assets/tool-covers.svg#so-sanh-2-file"
+    "image": "./assets/tool-covers.svg#so-sanh-2-file",
+    "lastReviewedAt": null
   }
 ]
