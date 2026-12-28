@@ -23,7 +23,7 @@ function setupAccountUI(user){
   var b=document.createElement('button');b.id='fhAccessAdminBtn';b.type='button';b.className='fh-access-btn';b.textContent='Quản trị';b.title='Quản trị người truy cập';b.style.padding='6px 8px';b.addEventListener('click',openAdmin);wrap.insertBefore(b,wrap.firstChild);
  }
  var menu=document.getElementById('avatarMenu');
- if(menu&&!menu.querySelector('[data-fh-logout]')){var out=document.createElement('button');out.className='menu-item';out.type='button';out.setAttribute('data-fh-logout','1');out.textContent='⇥ Đăng xuất';out.addEventListener('click',logout);menu.appendChild(out)}
+ if(user.role!=='Khách'&&menu&&!menu.querySelector('[data-fh-logout]')){var out=document.createElement('button');out.className='menu-item';out.type='button';out.setAttribute('data-fh-logout','1');out.textContent='⇥ Đăng xuất';out.addEventListener('click',logout);menu.appendChild(out)}
 }
 function logout(){var url=get(API_KEY);clearCode();if(SESSION){location.replace('./index.html');return}location.reload()}
 function showLogin(error){
@@ -48,13 +48,15 @@ function showLogin(error){
 }
 function showBusy(){var d=overlay('Đang kiểm tra quyền truy cập','FinHub đang xác minh mã truy cập với máy chủ.','<div style="font-size:13px;color:#64748b">Vui lòng chờ trong giây lát…</div>');return d}
 function apiAndCode(){return{api:get(API_KEY),code:get(CODE_KEY)}}
+function guestUser(){return{code:'',name:'Khách',role:'Khách',status:'Chưa bật quản lý truy cập'}}
+function loadSessionManager(){var s=document.createElement('script');s.src='./session-manager.js';s.async=false;document.body.appendChild(s)}
 function bootIndex(){
- var saved=apiAndCode();if(!endpointValid(saved.api)||!saved.code){showLogin('');return}
+ var saved=apiAndCode();if(!endpointValid(saved.api)){clearCode();reveal(guestUser());return}if(!saved.code){showLogin('');return}
  var busy=showBusy();
  request(saved.api,{action:'login',code:saved.code}).then(function(d){if(!d.ok||!d.allowed)throw new Error(d.message||'Mã truy cập đã bị từ chối.');set(NAME_KEY,d.user.name||'');set(ROLE_KEY,d.user.role||'Người dùng');busy.close();reveal(d.user)}).catch(function(e){busy.close();clearCode();showLogin(e.message||'Không xác thực được.');});
 }
 function bootSession(){
- var c=apiAndCode();if(!endpointValid(c.api)||!c.code){location.replace('./index.html');return}
+ var c=apiAndCode();if(!endpointValid(c.api)){clearCode();reveal(guestUser());loadSessionManager();return}if(!c.code){location.replace('./index.html');return}
  var toolId=new URLSearchParams(location.search).get('id')||'';
  fetch('./tools.json?access='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}).then(function(list){
   var tool=Array.isArray(list)?list.find(function(t){return t.id===toolId}):null;
@@ -62,7 +64,7 @@ function bootSession(){
   return request(c.api,{action:'tool_open',code:c.code,toolId:toolId,toolName:toolName});
  }).then(function(d){
   if(!d.ok||!d.allowed)throw new Error(d.message||'Tài khoản không còn quyền truy cập.');
-  reveal(d.user);var s=document.createElement('script');s.src='./session-manager.js';s.async=false;document.body.appendChild(s);
+  reveal(d.user);loadSessionManager();
  }).catch(function(){clearCode();location.replace('./index.html?access=required')});
 }
 function openAdmin(){
