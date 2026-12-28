@@ -11,11 +11,17 @@ function placeMascot(){
  if(!root||root.classList.contains('collapsed'))return;
  var vw=window.innerWidth,vh=window.innerHeight,mobile=vw<=600,scale=mobile?0.84:1;
  var w=92*scale,h=108*scale,edge=mobile?9:18,bottom=mobile?10:16;
- var selectors='button,a,input,textarea,select,table,thead,tbody,tr,td,th,[role="grid"],[role="table"],[role="dialog"],[contenteditable="true"],.tool-entry,.tool-card,[data-mascot-obstacle]';
- var nodes=document.querySelectorAll(selectors),choices=[
-  {side:'right',x:vw-edge-w,y:vh-bottom-h},
-  {side:'left',x:edge,y:vh-bottom-h}
- ];
+ // Chỉ xem các phần tử tương tác/vùng dữ liệu được đánh dấu là vật cản.
+ // Không dùng khung .tool-entry/.tool-card hoặc toàn bộ hàng bảng vì chúng thường rộng hết màn hình điện thoại.
+ var selectors='button,a,input,textarea,select,td,th,[role="grid"],[role="table"],[role="dialog"],[contenteditable="true"],[data-mascot-obstacle]';
+ var nodes=document.querySelectorAll(selectors),choices=[];
+ var sides=['right','left'];
+ var lifts=mobile?[0,Math.round(h+14),Math.round((h+14)*2)]:[0];
+ sides.forEach(function(side){
+  lifts.forEach(function(lift){
+   choices.push({side:side,lift:lift,x:side==='right'?vw-edge-w:edge,y:vh-bottom-h-lift});
+  });
+ });
  choices.forEach(function(c){
   c.score=0;
   nodes.forEach(function(el){
@@ -27,12 +33,13 @@ function placeMascot(){
    if(ix&&iy)c.score+=ix*iy;
   });
  });
- choices.sort(function(a,b){return a.score-b.score});
+ choices.sort(function(a,b){return a.score-b.score||a.lift-b.lift});
  var best=choices[0];
  if(best.score>0){root.classList.add('mo-obstructed');return;}
  root.classList.remove('mo-obstructed');
  root.style.left=best.side==='left'?edge+'px':'auto';
  root.style.right=best.side==='right'?edge+'px':'auto';
+ root.style.bottom=(bottom+best.lift)+'px';
  root.style.transformOrigin=best.side==='left'?'bottom left':'bottom right';
  root.dataset.position=best.side;
 }
