@@ -34,8 +34,7 @@ const seed = {
 };
 const page = await browser.newPage({ acceptDownloads: true });
 const errors = [];
-page.on("pageerror", e => { errors.push(e.message); console.error("BROWSER PAGEERROR:", e.message); });
-page.on("console", msg => { if (msg.type() === "error") console.error("BROWSER CONSOLE:", msg.text()); });
+page.on("pageerror", e => errors.push(e.message));
 try {
   const response = await page.goto("http://127.0.0.1:4174/tools/theo-doi-chung-tu/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.equal(response?.status(), 200, "tool page should load");
@@ -43,7 +42,9 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1500);
   const migrated = await page.evaluate(k => JSON.parse(localStorage.getItem(k) || "{}"), key);
-  console.log("DEBUG INITIAL STATE:", JSON.stringify({ suppliers: migrated.suppliers?.length, invoices: migrated.invoices?.length, contracts: migrated.contracts?.length, docs: migrated.contracts?.[0]?.docs?.length, errors }));
+  const appSource = fs.readFileSync(appPath, "utf8");
+  assert.ok(!appSource.includes("mode: 'no-cors'"), "Sheets sync must not use opaque no-cors requests");
+  assert.ok(appSource.includes("mode: 'cors'"), "Sheets sync must use a readable CORS response");
   assert.ok(Array.isArray(migrated.suppliers) && migrated.suppliers.length === 1, "legacy contract should migrate one supplier");
   assert.ok(Array.isArray(migrated.invoices) && migrated.invoices.length === 1, "legacy invoice should migrate to invoice register");
 
@@ -91,14 +92,6 @@ try {
   await second.locator("[data-item-amount]").fill("600000");
   await page.locator('#dnttForm [name="content"]').fill("Đề nghị thanh toán nhiều dòng");
   await page.locator('#dnttForm button[type="submit"]').click();
-  await page.waitForTimeout(300);
-  const dnttDebug = await page.evaluate(() => ({
-    valid: document.getElementById("dnttForm")?.checkValidity(),
-    invalid: [...(document.getElementById("dnttForm")?.querySelectorAll(":invalid") || [])].map(el => ({ name: el.name, value: el.value, placeholder: el.placeholder })),
-    overBudgetVisible: !document.getElementById("overBudgetModal")?.classList.contains("hidden"),
-    toast: document.querySelector("#toast")?.innerText || ""
-  }));
-  console.log("DEBUG DNTT SUBMIT:", JSON.stringify(dnttDebug));
   await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) || "{}").dntts?.length === 1, key, { timeout: 5000 });
   state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
   const dntt = state.dntts[0];
@@ -145,6 +138,7 @@ try {
   assert.ok(download.suggestedFilename().endsWith(".json"), "backup export should produce JSON");
   const backupPath = await download.path();
   const backup = JSON.parse(fs.readFileSync(backupPath, "utf8"));
+  assert.equal(backup.schemaVersion, "finhub-ap-suite-v3", "backup schema should be version 3");
   assert.equal(backup.suppliers.length, 1, "backup must include suppliers");
   assert.equal(backup.invoices.length, 1, "backup must include invoices");
   await page.locator("#importJsonInput").setInputFiles(backupPath);
