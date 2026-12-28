@@ -69,7 +69,8 @@ function post(data){
   return JSON.parse(raw.content);
 }
 const code=setup.initialAdminCode;
-assert.equal(post({action:"login",code}).allowed,true,"admin login should work");
+const loginResult=post({action:"login",code});
+assert.equal(loginResult.allowed,true,"admin login should work: "+JSON.stringify(loginResult));
 const created=post({action:"COMPANY_CREATE",code,companyName:"Công ty Kiểm thử"});
 assert.equal(created.ok,true,"company should be created");
 const company=created.company;
