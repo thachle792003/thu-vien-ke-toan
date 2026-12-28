@@ -1344,7 +1344,10 @@
       const did = document.getElementById('payDnttSelect').value;
       const amt = Number(document.getElementById('payAmountInput').value) || 0;
       const el = document.getElementById('payOverBudgetAlert');
-      const res = checkOverBudget(cid, amt, did);
+      const linkedDntt = did ? getDntt(did) : null;
+      const res = linkedDntt
+        ? checkOverBudget(cid, remainingForDntt(linkedDntt), did)
+        : checkOverBudget(cid, amt);
       if (amt > 0 && res.over) {
         el.classList.remove('hidden');
         el.textContent = `Cảnh báo: Tổng lũy kế thanh toán (${fmtMoney(res.totalAfter)}) vượt giá trị hợp đồng (${fmtMoney(res.totalValue)}) là ${fmtMoney(res.overAmt)}!`;
@@ -2387,7 +2390,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
       const dnttPay = e.target.closest('[data-dntt-pay]');
       if (dnttPay) {
         const d = getDntt(dnttPay.dataset.dnttPay);
-        if (d) openNewPaymentModal(d.contractId, d.id, d.amount);
+        if (d) openNewPaymentModal(d.contractId, d.id, remainingForDntt(d));
         return;
       }
       const expDntt = e.target.closest('[data-export-dntt-slip]');
@@ -2586,7 +2589,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         if (dnttId) {
           const d = getDntt(dnttId);
           if (d) {
-            const paidForRequest = state.payments.filter(x => x.dnttId === dnttId).reduce((sum, x) => sum + Number(x.amount || 0), 0) + Number(fd.get('amount') || 0);
+            const paidForRequest = state.payments.filter(x => x.dnttId === dnttId).reduce((sum, x) => sum + Number(x.amount || 0), 0);
             d.status = paidForRequest >= Number(d.amount || 0) ? 'DA_THANH_TOAN' : 'CHO_DUYET_CHI';
           }
         }
@@ -2761,7 +2764,7 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
         if (linkedDntt) {
           const d = getDntt(linkedDntt);
           if (d) {
-            const paidForRequest = state.payments.filter(x => x.dnttId === linkedDntt).reduce((sum, x) => sum + Number(x.amount || 0), 0) + amount;
+            const paidForRequest = state.payments.filter(x => x.dnttId === linkedDntt).reduce((sum, x) => sum + Number(x.amount || 0), 0);
             d.status = paidForRequest >= Number(d.amount || 0) ? 'DA_THANH_TOAN' : 'CHO_DUYET_CHI';
           }
         }
