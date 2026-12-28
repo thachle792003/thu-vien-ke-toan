@@ -9,39 +9,19 @@ function say(message,duration){if(!bubble)return;bubble.textContent=message;bubb
 var placementFrame=0;
 function placeMascot(){
  if(!root||root.classList.contains('collapsed'))return;
- var vw=window.innerWidth,vh=window.innerHeight,mobile=vw<=600,scale=mobile?0.84:1;
- var w=92*scale,h=108*scale,edge=mobile?9:18,bottom=mobile?10:16;
- // Chỉ xem các phần tử tương tác/vùng dữ liệu được đánh dấu là vật cản.
- // Không dùng khung .tool-entry/.tool-card hoặc toàn bộ hàng bảng vì chúng thường rộng hết màn hình điện thoại.
- var selectors='button,a,input,textarea,select,td,th,[role="grid"],[role="table"],[role="dialog"],[contenteditable="true"],[data-mascot-obstacle]';
- var nodes=document.querySelectorAll(selectors),choices=[];
- var sides=['right','left'];
- var lifts=mobile?[0,Math.round(h+14),Math.round((h+14)*2)]:[0];
- sides.forEach(function(side){
-  lifts.forEach(function(lift){
-   choices.push({side:side,lift:lift,x:side==='right'?vw-edge-w:edge,y:vh-bottom-h-lift});
-  });
- });
- choices.forEach(function(c){
-  c.score=0;
-  nodes.forEach(function(el){
-   if(root.contains(el)||el.closest('#finhub-mo'))return;
-   var st=getComputedStyle(el);if(st.display==='none'||st.visibility==='hidden'||Number(st.opacity)===0)return;
-   var r=el.getBoundingClientRect();if(!r.width||!r.height||r.width*r.height>vw*vh*0.42)return;
-   var ix=Math.max(0,Math.min(c.x+w,r.right)-Math.max(c.x,r.left));
-   var iy=Math.max(0,Math.min(c.y+h,r.bottom)-Math.max(c.y,r.top));
-   if(ix&&iy)c.score+=ix*iy;
-  });
- });
- choices.sort(function(a,b){return a.score-b.score||a.lift-b.lift});
- var best=choices[0];
- if(best.score>0){root.classList.add('mo-obstructed');return;}
+ var search=document.getElementById('searchInput');
+ if(!search)return;
+ var r=search.getBoundingClientRect(),mobile=window.innerWidth<=600;
+ var scale=mobile?0.56:0.70,w=92*scale,h=108*scale,gap=mobile?5:8;
+ // Neo Mèo Mỡ ngay bên trái thanh tìm kiếm, căn giữa theo chiều cao của ô tìm kiếm.
  root.classList.remove('mo-obstructed');
- root.style.left=best.side==='left'?edge+'px':'auto';
- root.style.right=best.side==='right'?edge+'px':'auto';
- root.style.bottom=(bottom+best.lift)+'px';
- root.style.transformOrigin=best.side==='left'?'bottom left':'bottom right';
- root.dataset.position=best.side;
+ root.style.left=Math.max(4,r.left-w-gap)+'px';
+ root.style.right='auto';
+ root.style.top=Math.max(2,r.top+(r.height-h)/2)+'px';
+ root.style.bottom='auto';
+ root.style.transform='scale('+scale+')';
+ root.style.transformOrigin='top left';
+ root.dataset.position='search-left';
 }
 function schedulePlacement(){
  if(placementFrame)return;
@@ -50,7 +30,7 @@ function schedulePlacement(){
 function init(){
  if(root||!document.body)return;
  var css=String.raw`
-#finhub-mo{position:fixed;right:18px;bottom:16px;z-index:40;width:92px;height:108px;font-family:Arial,sans-serif;pointer-events:none;isolation:isolate;animation:mo-roam 4.6s ease-in-out infinite}
+#finhub-mo{position:fixed;left:0;top:0;z-index:40;width:92px;height:108px;font-family:Arial,sans-serif;pointer-events:none;isolation:isolate;animation:none;will-change:left,top}
 #finhub-mo *{box-sizing:border-box}
 #finhub-mo.mo-obstructed{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #finhub-mo .mo-main{position:absolute;inset:0;width:92px;height:108px;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 8px 7px rgba(25,28,35,.18));transform-origin:50% 82%;transition:transform .2s ease}
@@ -105,7 +85,7 @@ function init(){
 #finhub-mo .mo-glasses i{border-color:rgba(210,181,119,.95);box-shadow:inset 1px 1px 2px rgba(255,255,255,.25),0 1px 2px rgba(0,0,0,.4)}
 #finhub-mo .mo-glasses:after{border-color:rgba(210,181,119,.95)}
 #finhub-mo .mo-whisker{background:rgba(205,207,214,.62)}
-@media(max-width:600px){#finhub-mo{right:9px;bottom:10px;transform:scale(.84);transform-origin:bottom right}#finhub-mo .mo-bubble{bottom:105px;max-width:205px}}
+@media(max-width:600px){#finhub-mo .mo-bubble{bottom:105px;max-width:205px}}
 @media(prefers-reduced-motion:reduce){#finhub-mo *,#finhub-mo *:before{animation:none!important;transition:none!important}}
 `;
  document.head.appendChild(node('style',null,css));
