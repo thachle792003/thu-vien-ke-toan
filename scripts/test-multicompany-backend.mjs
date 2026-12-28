@@ -100,7 +100,7 @@ assert.equal(post({action:"COMPANY_ARCHIVE",code,companyId:company.companyId}).s
 assert.equal(post({action:"WORKSPACE_LOAD",code,companyId:company.companyId}).ok,false,"archived company must not load");
 assert.equal(post({action:"COMPANY_RESTORE",code,companyId:company.companyId}).status,"Hoạt động");
 assert.equal(registry.getRange(2,7).getValues()[0][0],createdAt,"archive/restore must preserve creation date");
-assert.equal(JSON.stringify(post({action:"WORKSPACE_LOAD",code,companyId:company.companyId}).workspace),JSON.stringify(workspace),"restore must preserve sheet data");
+assert.equal(JSON.stringify(post({action:"WORKSPACE_LOAD",code,companyId:company.companyId}).workspace),JSON.stringify(latest.workspace),"restore must preserve the latest saved sheet data");
 const second=post({action:"admin_add",code,name:"Người dùng khác",role:"Người dùng"});
 assert.ok(second.accessCode);
 assert.equal(post({action:"COMPANY_LIST",code:second.accessCode}).companies.length,0,"another user must not see this company");
