@@ -32,7 +32,7 @@ const catalog = JSON.parse(fs.readFileSync("tools.json", "utf8"));
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const results = [];
 let failed = false;
-const mockAccess = async page => {
+const mockAccess = async (page, seed = true) => {
   await page.route("https://script.google.com/macros/s/FINHUB_TEST_DEPLOYMENT/exec", async route => {
     const payload = JSON.parse(route.request().postData() || "{}");
     const user = { code: "CI-ADMIN", name: "FinHub CI", role: "Quản trị", status: "Hoạt động" };
@@ -41,16 +41,28 @@ const mockAccess = async page => {
     if (payload.action === "admin_add") data = { ok: true, accessCode: "CI-NEW-USER-CODE" };
     await route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(data) });
   });
-  await page.addInitScript(() => {
+  if (seed) await page.addInitScript(() => {
     localStorage.setItem("finhub_access_api_v1", "https://script.google.com/macros/s/FINHUB_TEST_DEPLOYMENT/exec");
     localStorage.setItem("finhub_access_code_v1", "CI-ADMIN");
   });
 };
 
 try {
+  const firstVisit = await browser.newPage();
+  await mockAccess(firstVisit, false);
+  await firstVisit.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+  await firstVisit.waitForSelector("#fhApi", { timeout: 10000 });
+  await firstVisit.locator("#fhApi").fill("https://script.google.com/macros/s/FINHUB_TEST_DEPLOYMENT/exec");
+  await firstVisit.locator("#fhCode").fill("CI-ADMIN");
+  await firstVisit.locator("#fhLoginBtn").click();
+  await firstVisit.waitForFunction(() => document.documentElement.classList.contains("fh-authenticated"), { timeout: 10000 });
+  await firstVisit.close();
+
   const home = await browser.newPage({ acceptDownloads: true });
   await mockAccess(home);
   const homeErrors = [];
+  const homeConsoleErrors = [];
+  home.on("console", msg => { if (msg.type() === "error") homeConsoleErrors.push(msg.text()); });
   home.on("pageerror", e => homeErrors.push(e.message));
   try {
     const response = await home.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
@@ -89,6 +101,7 @@ try {
     await home.waitForFunction(() => document.querySelector("#fhAdminContent")?.innerText.includes("CI-NEW-USER-CODE"), { timeout: 10000 });
     await home.locator("#fhAdminClose").click();
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
+    if (homeConsoleErrors.length) throw new Error("Homepage console errors: " + homeConsoleErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
     if (await home.locator(".task-finder, [data-task], #activeTaskHint").count()) throw new Error("Removed task finder section is still present");
     if (await home.locator("[data-category]").count() !== 5) throw new Error("Expected exactly five business categories");
