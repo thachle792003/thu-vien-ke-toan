@@ -291,7 +291,7 @@
             <option value="ALL">Mọi trạng thái</option>
             <option value="MOI_TAO">Mới tạo / Chờ KT</option>
             <option value="THIEU_CHUNG_TU">Trả thiếu CT</option>
-            <option value="CHO_DUYET_CHI">Chờ người duyệt</option>
+            <option value="CHO_DUYET_CHI">Chờ chi</option>
             <option value="DA_THANH_TOAN">Đã thanh toán</option>
           </select>
         </div>
@@ -1120,7 +1120,7 @@
     const DNTT_STATUS = {
       MOI_TAO: { label: 'Mới tạo / Chờ KT', cls: 'bg-slate-100 text-slate-700 border-slate-200' },
       THIEU_CHUNG_TU: { label: 'Trả thiếu CT', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
-      CHO_DUYET_CHI: { label: 'Chờ người duyệt', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+      CHO_DUYET_CHI: { label: 'Chờ chi', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
       DA_THANH_TOAN: { label: 'Đã giải ngân', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
     };
 
@@ -1357,7 +1357,7 @@
       }
     }
 function vnStatus(code) {
-      return ({ MOI_TAO: 'Mới tạo / Chờ KT', THIEU_CHUNG_TU: 'Trả thiếu chứng từ', CHO_DUYET_CHI: 'Chờ người duyệt', DA_THANH_TOAN: 'Đã giải ngân' })[code] || code;
+      return ({ MOI_TAO: 'Mới tạo / Chờ KT', THIEU_CHUNG_TU: 'Trả thiếu chứng từ', CHO_DUYET_CHI: 'Chờ chi', DA_THANH_TOAN: 'Đã giải ngân' })[code] || code;
     }
     async function syncToSheets(action, payload) {
       const url = getGasUrl();
@@ -3182,7 +3182,7 @@ totalValue: Number(fd.get('totalValue')) || 0,
       toast('Đã xuất BangKe_HopDong.csv', 'success');
     });
     document.getElementById('btnExportPaymentCsv').addEventListener('click', () => {
-      const rows = ['Mã thanh toán,Số UNC,Mã HĐ,Mã ĐNTT,Loại ĐNTT,Ngày chi,Số tiền,Trạng thái,Link chứng từ']; state.payments.forEach(p => { const requestType = getDntt(p.dnttId)?.requestType; rows.push([p.id, p.uncNo, p.contractId, p.dnttId, requestType === 'TAM_UNG' ? 'Tạm ứng' : requestType === 'THANH_TOAN' ? 'Thanh toán' : 'Chưa gắn ĐNTT', p.payDate, p.amount, p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ người duyệt', `"${p.url || ''}"`].join(',')); });
+      const rows = ['Mã thanh toán,Số UNC,Mã HĐ,Mã ĐNTT,Loại ĐNTT,Ngày chi,Số tiền,Trạng thái,Link chứng từ']; state.payments.forEach(p => { const requestType = getDntt(p.dnttId)?.requestType; rows.push([p.id, p.uncNo, p.contractId, p.dnttId, requestType === 'TAM_UNG' ? 'Tạm ứng' : requestType === 'THANH_TOAN' ? 'Thanh toán' : 'Chưa gắn ĐNTT', p.payDate, p.amount, p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ chi', `"${p.url || ''}"`].join(',')); });
       downloadFile('BangKe_ThanhToan.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
       toast('Đã xuất BangKe_ThanhToan.csv', 'success');
     });
