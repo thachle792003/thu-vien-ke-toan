@@ -1,0 +1,3 @@
+/* Shared FinHub shell typography. Visual layout and theme tokens remain page-specific. */
+:root{--finhub-font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{font-family:var(--finhub-font-family)}
