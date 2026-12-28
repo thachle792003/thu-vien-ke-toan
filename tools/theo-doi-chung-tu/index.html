@@ -3182,7 +3182,7 @@ totalValue: Number(fd.get('totalValue')) || 0,
       toast('Đã xuất BangKe_HopDong.csv', 'success');
     });
     document.getElementById('btnExportPaymentCsv').addEventListener('click', () => {
-      const rows = ['Mã thanh toán,Số UNC,Mã HĐ,Mã ĐNTT,Ngày chi,Số tiền,Trạng thái,Link chứng từ']; state.payments.forEach(p => rows.push([p.id, p.uncNo, p.contractId, p.dnttId, p.payDate, p.amount, p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ người duyệt', `"${p.url || ''}"`].join(',')));
+      const rows = ['Mã thanh toán,Số UNC,Mã HĐ,Mã ĐNTT,Loại ĐNTT,Ngày chi,Số tiền,Trạng thái,Link chứng từ']; state.payments.forEach(p => { const requestType = getDntt(p.dnttId)?.requestType; rows.push([p.id, p.uncNo, p.contractId, p.dnttId, requestType === 'TAM_UNG' ? 'Tạm ứng' : requestType === 'THANH_TOAN' ? 'Thanh toán' : 'Chưa gắn ĐNTT', p.payDate, p.amount, p.status === 'DA_THANH_TOAN' ? 'Đã giải ngân' : 'Chờ người duyệt', `"${p.url || ''}"`].join(',')); });
       downloadFile('BangKe_ThanhToan.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
       toast('Đã xuất BangKe_ThanhToan.csv', 'success');
     });
