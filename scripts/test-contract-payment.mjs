@@ -134,6 +134,11 @@ try {
   const backup = JSON.parse(fs.readFileSync(backupPath, "utf8"));
   assert.equal(backup.suppliers.length, 1, "backup must include suppliers");
   assert.equal(backup.invoices.length, 1, "backup must include invoices");
+  await page.locator("#importJsonInput").setInputFiles(backupPath);
+  await page.waitForFunction(k => {
+    const restored = JSON.parse(localStorage.getItem(k) || "{}");
+    return restored.suppliers?.length === 1 && restored.invoices?.length === 1 && restored.payments?.length === 2;
+  }, key, { timeout: 5000 });
 
   assert.deepEqual(errors, [], "browser runtime should have no uncaught errors");
   console.log("PASS: supplier/invoice migration, duplicate invoice guard, append-only appendix, multi-line DNTT invoice linking, evidence-required payments, partial payment status, JSON backup.");
