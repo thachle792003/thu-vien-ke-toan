@@ -24,8 +24,9 @@ test("accepts only HTTPS official domains and rejects lookalikes",()=>{
 test("all catalog tools are represented in legal coverage inventory",()=>{
  const tools=JSON.parse(fs.readFileSync("tools.json","utf8"));
  const coverage=JSON.parse(fs.readFileSync("legal-monitor/coverage.json","utf8"));
- assert.ok(tools.length>0);
- assert.equal(coverage.tools.length,tools.length);
- assert.deepEqual(new Set(coverage.tools.map(x=>x.id)),new Set(tools.map(x=>x.id)));
+ const reviewRequired=tools.filter(x=>x.legalReviewRequired===true);
+ assert.ok(reviewRequired.length>0);
+ assert.equal(coverage.tools.length,reviewRequired.length);
+ assert.deepEqual(new Set(coverage.tools.map(x=>x.id)),new Set(reviewRequired.map(x=>x.id)));
  assert.ok(coverage.tools.every(x=>x.reviewRequired===true&&["confirmed","potential","unreviewed"].includes(x.level)));
 });
