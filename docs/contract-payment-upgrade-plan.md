@@ -86,3 +86,21 @@
 
 ## Tiêu chí phát hành
 Chỉ đề xuất hợp nhất sau khi các kiểm thử dữ liệu, nghiệp vụ và lưu trữ đạt; không tự động xuất bản lên `main` hoặc GitHub Pages.
+
+## Cập nhật triển khai và kiểm thử — 28/12/2026
+- Đã bổ sung danh mục hóa đơn độc lập trong dữ liệu `state.invoices`; tự chuyển đổi các hóa đơn GTGT đã lưu trong hồ sơ hợp đồng cũ mà không xóa chứng từ gốc.
+- Danh mục hóa đơn hiển thị nhà cung cấp/MST, hợp đồng, ký hiệu, số hóa đơn, ngày, giá trị và liên kết hồ sơ.
+- Bổ sung trường ký hiệu hóa đơn; kiểm tra trùng theo MST + số hóa đơn + ký hiệu, đồng thời coi dữ liệu lịch sử thiếu ký hiệu là trường hợp cần chặn trùng thận trọng.
+- Dòng chi tiết DNTT tự liên kết `invoiceId` khi số hóa đơn khớp duy nhất trong cùng hợp đồng; vẫn giữ `invoiceNo` để đọc dữ liệu cũ.
+- Bổ sung kiểm soát khi ghi nhận thanh toán: bắt buộc số UNC/phiếu chi và bằng chứng dạng link hoặc ảnh; chặn trùng số tham chiếu trong cùng hợp đồng. DNTT chỉ chuyển đã thanh toán khi tổng giao dịch thanh toán thực tế đủ số tiền DNTT.
+- Sửa tính tổng DNTT từ các dòng chi tiết để cảnh báo vượt giá trị hợp đồng hoạt động đúng với giao diện mới.
+- Sửa luồng kiểm tra vượt ngân sách ở bước thanh toán một phần: cam kết còn lại của DNTT vẫn được tính đúng, không bị cộng thiếu.
+- Thay cơ chế gửi `no-cors` bằng yêu cầu CORS có đọc JSON và chỉ ghi nhận đồng bộ thành công khi máy chủ trả HTTP thành công cùng `{ok:true}` hoặc `{success:true}`. URL đã lưu không còn bị hiển thị như kết nối đã xác minh. Chưa có endpoint Apps Script/OAuth thực để kiểm thử tích hợp.
+- Nâng bản sao lưu JSON lên schema v3, bao gồm danh mục nhà cung cấp và hóa đơn; khi khôi phục dữ liệu cũ, hệ thống chạy bổ sung chuyển đổi NCC/hóa đơn.
+- Bổ sung `scripts/test-contract-payment.mjs` và bước Playwright riêng trong GitHub Actions để kiểm thử chuyển đổi dữ liệu cũ, chặn trùng hóa đơn, phụ lục append-only, DNTT nhiều dòng, liên kết hóa đơn, yêu cầu bằng chứng thanh toán, thanh toán từng phần và sao lưu JSON.
+
+## Giới hạn còn lại trước khi có thể xác nhận sẵn sàng vận hành
+- Chưa có Google OAuth Client ID, cấu hình Google Drive API/Sheets API hoặc Apps Script endpoint trả JSON hợp lệ; upload file Drive và đồng bộ Sheets thực tế chưa thể kiểm thử.
+- Dữ liệu file scan vẫn còn dùng localStorage/Data URL ở một số luồng; chưa chuyển kho file sang Drive và chưa loại bỏ rủi ro dung lượng/phiên FinHub.
+- Chưa có kiểm thử bằng dữ liệu thật, tài khoản Google thật, khôi phục từ bản sao lưu người dùng hoặc đánh giá bảo mật độc lập.
+- Không mở công cụ production qua FinHub launcher trước khi xuất bản sao lưu workspace; không sửa `session-manager.js` trong PR này.
