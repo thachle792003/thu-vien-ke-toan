@@ -1451,7 +1451,7 @@ function vnStatus(code) {
     }
     function pendingDnttForContract(cid, excludeDnttId = '') {
       return state.dntts
-        .filter(d => d.contractId === cid && d.id !== excludeDnttId && (d.status === 'MOI_TAO' || d.status === 'CHO_DUYET_CHI'))
+        .filter(d => d.contractId === cid && d.id !== excludeDnttId && ['MOI_TAO', 'THIEU_CHUNG_TU', 'CHO_DUYET_CHI'].includes(d.status))
         .reduce((sum, d) => sum + remainingForDntt(d), 0);
     }
     function checkOverBudget(cid, newAmt, excludeDnttId = '') {
@@ -1518,6 +1518,16 @@ function vnStatus(code) {
       return state.payments
         .filter(p => p.contractId === cid && p.status === 'DA_THANH_TOAN')
         .reduce((s, p) => s + (Number(p.amount) || 0), 0);
+    }
+    function paidForContractRequestType(cid, requestType) {
+      return state.payments
+        .filter(p => p.contractId === cid && p.status === 'DA_THANH_TOAN' && getDntt(p.dnttId)?.requestType === requestType)
+        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    }
+    function paidForContractUnlinked(cid) {
+      return state.payments
+        .filter(p => p.contractId === cid && p.status === 'DA_THANH_TOAN' && (!p.dnttId || !getDntt(p.dnttId)))
+        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
     }
     function effectiveContractValue(contract) {
       const base = Number(contract?.totalValue) || 0;
@@ -1637,6 +1647,10 @@ function vnStatus(code) {
     function renderDashboard() {
       const totalVal = state.contracts.reduce((s, c) => s + effectiveContractValue(c), 0);
       const totalPaid = state.payments.filter(p => p.status === 'DA_THANH_TOAN').reduce((s, p) => s + Number(p.amount || 0), 0);
+      const totalAdvancePaid = state.contracts.reduce((sum, c) => sum + paidForContractRequestType(c.id, 'TAM_UNG'), 0);
+      const totalSettlementPaid = state.contracts.reduce((sum, c) => sum + paidForContractRequestType(c.id, 'THANH_TOAN'), 0);
+      const totalUnlinkedPaid = state.contracts.reduce((sum, c) => sum + paidForContractUnlinked(c.id), 0);
+      const totalPendingDntt = state.contracts.reduce((sum, c) => sum + pendingDnttForContract(c.id), 0);
       const completeDntt = state.dntts.filter(d => getDnttMissing(d).length === 0).length;
       const expiring = state.contracts.filter(c => daysUntil(c.endDate) <= 60);
 
@@ -1647,9 +1661,10 @@ function vnStatus(code) {
           <p class="text-[11px] text-slate-500 mt-1">${state.contracts.length} hợp đồng đang theo dõi</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4">
-          <div class="flex justify-between text-xs text-slate-500 mb-1.5"><span>Đã thanh toán (Duyệt)</span><i data-lucide="badge-check" class="w-4 h-4 text-emerald-500"></i></div>
+          <div class="flex justify-between text-xs text-slate-500 mb-1.5"><span>Đã giải ngân thực tế</span><i data-lucide="badge-check" class="w-4 h-4 text-emerald-500"></i></div>
           <p class="text-xl font-bold text-emerald-700">${fmtShort(totalPaid)}</p>
-          <p class="text-[11px] text-slate-500 mt-1">${totalVal > 0 ? Math.round((totalPaid / totalVal) * 100) : 0}% tổng giá trị HĐ</p>
+          <p class="text-[11px] text-slate-500 mt-1">Tạm ứng: ${fmtShort(totalAdvancePaid)} · Thanh toán: ${fmtShort(totalSettlementPaid)}</p>
+          <p class="text-[10px] text-slate-400">Chưa gắn ĐNTT: ${fmtShort(totalUnlinkedPaid)} · ĐNTT chờ chi: ${fmtShort(totalPendingDntt)}</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4">
           <div class="flex justify-between text-xs text-slate-500 mb-1.5"><span>ĐNTT đủ chứng từ</span><i data-lucide="file-check-2" class="w-4 h-4 text-blue-500"></i></div>
@@ -1719,8 +1734,10 @@ function vnStatus(code) {
       } else {
         listEl.innerHTML = list.map(c => {
           const paid = paidForContract(c.id);
+          const pending = pendingDnttForContract(c.id);
+          const committed = paid + pending;
           const contractValue = effectiveContractValue(c);
-          const pct = contractValue > 0 ? Math.min(100, Math.round((paid / contractValue) * 100)) : 0;
+          const pct = contractValue > 0 ? Math.min(100, Math.round((committed / contractValue) * 100)) : 0;
           const active = c.id === state.selectedContractId;
           const hasSet = new Set((c.docs || []).map(d => d.type));
           const missingCount = REQUIRED_DOCS.filter(t => !hasSet.has(t)).length;
@@ -1735,7 +1752,7 @@ function vnStatus(code) {
             <p class="text-sm font-medium text-slate-800 mt-1">${esc(c.title)}</p>
             <p class="text-xs text-slate-500">${esc(c.vendorName)}</p>
             <div class="mt-2.5">
-              <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-500">Đã chi ${fmtShort(paid)} / ${fmtShort(contractValue)}</span><strong>${pct}%</strong></div>
+              <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-500">Đã chi ${fmtShort(paid)} · Chờ chi ${fmtShort(pending)}</span><strong>${pct}% cam kết</strong></div>
               <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-emerald-600 h-1.5 rounded-full" style="width:${pct}%"></div></div>
             </div>
           </button>`;
