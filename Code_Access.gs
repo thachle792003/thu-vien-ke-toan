@@ -346,6 +346,9 @@ function workspaceLoad_(users, code, companyId) {
   if (!chunks.length) throw new Error('Không tìm thấy phiên bản dữ liệu đã lưu.');
   var total = Number(chunks[0][2]);
   if (chunks.length !== total) throw new Error('Bản dữ liệu trên Google Sheet chưa đầy đủ; dữ liệu cục bộ được giữ nguyên.');
+  for (var i = 0; i < chunks.length; i++) {
+    if (Number(chunks[i][1]) !== i + 1 || Number(chunks[i][2]) !== total) throw new Error('Thứ tự phần dữ liệu không hợp lệ; dữ liệu cục bộ được giữ nguyên.');
+  }
   var json = chunks.map(function(r) { return String(r[3]); }).join('');
   return { ok: true, companyId: company.companyId, revision: company.revision, workspace: JSON.parse(json) };
 }
