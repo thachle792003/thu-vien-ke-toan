@@ -9,6 +9,9 @@
 - Đã thêm kiểm tra trùng mã NCC và MST khi tạo mới; MST được chuẩn hóa về chữ số để tránh trùng do dấu cách/ký tự phân cách.
 - Dữ liệu hợp đồng cũ được chuyển đổi bổ sung thành hồ sơ NCC và liên kết bằng `supplierId`; giữ nguyên mã hợp đồng, nội dung và các trường lịch sử.
 - Khi tạo hợp đồng mới, hệ thống liên kết NCC theo MST trước, sau đó theo mã NCC; nếu thông tin mã và MST xung đột thì chặn lưu để người dùng rà soát.
+- Đã kiểm tra cú pháp JavaScript của trang sau thay đổi.
+- Đã chạy kiểm thử mô phỏng hàm chuyển đổi dữ liệu cũ: hợp đồng cùng MST được gom về một NCC; cùng mã NCC nhưng khác MST được tách thành hồ sơ riêng; khác mã nhưng cùng MST được liên kết chung.
+- Chưa có lượt GitHub Actions mới được ghi nhận cho các commit triển khai NCC; chưa có kiểm thử giao diện trên trình duyệt với dữ liệu thật.
 - Phần danh mục NCC mới chưa được kiểm thử trên dữ liệu thực; chưa coi đây là bản sẵn sàng vận hành.
 
 ## Quy trình nghiệp vụ được duyệt
