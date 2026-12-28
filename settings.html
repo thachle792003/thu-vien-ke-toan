@@ -13,10 +13,10 @@ html.dark{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--panel2:#0d1117;--text
 <div class="row"><label class="field"><span>Base Branch</span><input id="ghBaseBranch" value="main"></label><label class="field"><span>Thư mục đích</span><input id="ghDestination" value="incoming-tools/"></label></div>
 <label class="field"><span>Chế độ đẩy</span><select id="ghMode"><option value="branch" selected>Tạo nhánh mới (khuyến nghị)</option><option value="direct">Đẩy trực tiếp vào nhánh đích</option></select></label>
 <label class="field"><span>GitHub Personal Access Token</span><input id="ghToken" type="password" autocomplete="new-password" placeholder="github_pat_…"></label>
-<label class="check"><input id="ghSessionOnly" type="checkbox"><span>Chỉ lưu trong phiên này (sessionStorage). Bỏ chọn để lưu trên trình duyệt (localStorage).</span></label>
+<label class="check"><input id="ghSessionOnly" type="checkbox" checked><span>Chỉ lưu trong phiên này (khuyến nghị). Bỏ chọn để lưu lâu dài trên trình duyệt.</span></label>
 <div class="actions"><button id="ghCheck" class="primary" type="button">Kiểm tra kết nối</button><button id="ghDeleteToken" class="secondary" type="button">Xóa token</button></div><div id="ghConnectionStatus" class="status" role="status">Chưa kiểm tra kết nối.</div>
 <label class="check"><input id="ghAutoPr" type="checkbox" checked><span>Tự động mở Pull Request khi tạo nhánh mới.</span></label>
-<p class="note">Dùng Fine-grained PAT giới hạn đúng repository. Cấp Contents: Read and write; nếu tạo PR, cấp thêm Pull requests: Read and write. GitHub Pages không có backend để giữ token; token được lưu trong trình duyệt theo lựa chọn của bạn.</p>
+<p class="note">Dùng Fine-grained PAT giới hạn đúng repository. Cấp Contents: Read and write; nếu tạo PR, cấp thêm Pull requests: Read and write. GitHub Pages không có backend để giữ token. Mặc định token chỉ tồn tại trong phiên trình duyệt; nếu bỏ chọn, token sẽ được lưu lâu dài trong localStorage và có thể bị đọc bởi mã JavaScript cùng nguồn. Chỉ chọn lưu lâu dài trên thiết bị cá nhân đáng tin cậy.</p>
 </section>
 <section class="card"><h2>2. Nạp file &amp; thư mục</h2>
 <div id="ghDropZone" class="drop"><strong>Kéo thả file hoặc thư mục công cụ vào đây</strong><p>HTML, CSS, JS, TS, JSX, TSX, JSON, MD, TXT, CSV, XML, SVG · tối đa 2 MB/file</p><div class="actions" style="justify-content:center"><button id="ghChooseFiles" class="secondary" type="button">Chọn file</button><button id="ghChooseFolder" class="secondary" type="button">Chọn thư mục</button></div></div>
