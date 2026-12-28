@@ -1250,7 +1250,7 @@
     migrateInvoicesFromDocs();
     const SHEET_ID_KEY = 'finhub_custom_sheet_id_v1';
     const GAS_TOKEN_KEY = 'finhub_gas_secret_token_v1';
-    const LAST_SYNC_KEY = 'finhub_last_sync_info_v1';
+    const LAST_SYNC_KEY = 'finhub_last_verified_sync_info_v2';
 
     function extractSheetId(input) {
       const s = String(input || '').trim();
@@ -1475,7 +1475,7 @@ function vnStatus(code) {
         const invNo = normInvNo(inv.invoiceNumber);
         const invMst = normMst(inv.supplierTaxCode || getContract(inv.contractId)?.taxCode || '');
         const invSymbol = normInvNo(inv.invoiceSymbol);
-        const sameSymbol = nSymbol ? invSymbol === nSymbol : !invSymbol;
+        const sameSymbol = !nSymbol || !invSymbol || invSymbol === nSymbol;
         if (invNo === nNo && sameSymbol && invMst === nMst) {
           return { contractId: inv.contractId, vendorName: getContract(inv.contractId)?.vendorName || '', doc: inv };
         }
@@ -1506,7 +1506,7 @@ function vnStatus(code) {
       const el = document.getElementById('payOverBudgetAlert');
       const linkedDntt = did ? getDntt(did) : null;
       const res = linkedDntt
-        ? checkOverBudget(cid, amt, did)
+        ? checkOverBudget(cid, remainingForDntt(linkedDntt), did)
         : checkOverBudget(cid, amt);
       if (amt > 0 && res.over) {
         el.classList.remove('hidden');
@@ -3135,7 +3135,7 @@ totalValue: Number(fd.get('totalValue')) || 0,
       toast('Đã xuất BangKe_ThanhToan.csv', 'success');
     });
     document.getElementById('btnExportAllJson').addEventListener('click', () => {
-      const payload = { schemaVersion: 'finhub-ap-suite-v2', exportedAt: nowStamp(), contracts: state.contracts, dntts: state.dntts, payments: state.payments, auditLog: state.auditLog };
+      const payload = { schemaVersion: 'finhub-ap-suite-v3', exportedAt: nowStamp(), suppliers: state.suppliers, invoices: state.invoices, contracts: state.contracts, dntts: state.dntts, payments: state.payments, auditLog: state.auditLog };
       downloadFile('finhub_ap_backup.json', JSON.stringify(payload), 'application/json');
       toast('Đã xuất file JSON sao lưu (bao gồm cả ảnh scan)!', 'success');
     });
@@ -3147,10 +3147,14 @@ totalValue: Number(fd.get('totalValue')) || 0,
         try {
           const p = JSON.parse(ev.target.result);
           if (p && Array.isArray(p.contracts)) {
+            state.suppliers = Array.isArray(p.suppliers) ? p.suppliers : [];
+            state.invoices = Array.isArray(p.invoices) ? p.invoices : [];
             state.contracts = p.contracts;
             state.dntts = Array.isArray(p.dntts) ? p.dntts : [];
             state.payments = Array.isArray(p.payments) ? p.payments : [];
             state.auditLog = Array.isArray(p.auditLog) ? p.auditLog : [];
+            migrateSuppliersFromContracts();
+            migrateInvoicesFromDocs();
             saveState();
             renderAll();
             toast('Đã khôi phục dữ liệu JSON thành công!', 'success');
