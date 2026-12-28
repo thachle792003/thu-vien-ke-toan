@@ -51,6 +51,8 @@ try {
   try {
     const response = await home.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
     if (response?.status() !== 200) throw new Error("Homepage HTTP " + response?.status());
+    const homeFont = await home.evaluate(() => getComputedStyle(document.body).fontFamily);
+    if (!homeFont.includes("Be Vietnam Pro")) throw new Error("Homepage shell is not using the shared FinHub font.");
     await home.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), expectedToolCount, { timeout: 15000 });
     await home.waitForSelector("#lobbyPage:not(.hidden)", { timeout: 5000 });
     if (await home.locator(".nav-btn").count() !== 4) throw new Error("Sidebar must contain exactly four primary navigation items");
@@ -191,6 +193,8 @@ try {
     await home.locator("#themeBtn").click();
     await home.locator("#settingsMenuBtn").click();
     await home.waitForURL("**/settings.html", { timeout: 10000 });
+    const settingsFont = await home.evaluate(() => getComputedStyle(document.body).fontFamily);
+    if (!settingsFont.includes("Be Vietnam Pro")) throw new Error("Settings page is not using the shared FinHub font.");
     for (const id of ["#ghRepo", "#ghBaseBranch", "#ghDestination", "#ghToken", "#ghSessionOnly", "#ghCheck", "#ghDeleteToken", "#ghFilesInput", "#ghFolderInput", "#ghUpload", "#ghFileRows"]) {
       if (!(await home.locator(id).count())) throw new Error("GitHub import settings missing control: " + id);
     }
@@ -200,6 +204,8 @@ try {
     sessionPage.on("pageerror", e => sessionErrors.push(e.message));
     await sessionPage.addInitScript(() => localStorage.setItem("finhub_ap_suite_clean_v2", JSON.stringify({suppliers:[{id:"legacy-ci"}],invoices:[],contracts:[],dntts:[],payments:[],auditLog:[]})));
     await sessionPage.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
+    const sessionFont = await sessionPage.evaluate(() => getComputedStyle(document.body).fontFamily);
+    if (!sessionFont.includes("Be Vietnam Pro")) throw new Error("Tool session is not using the shared FinHub font.");
     await sessionPage.waitForFunction(() => !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
     await sessionPage.waitForSelector("#finhub-mo", { timeout: 10000 });
     const sessionFrame = sessionPage.locator("#toolFrame");
