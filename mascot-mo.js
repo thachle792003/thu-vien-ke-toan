@@ -17,7 +17,7 @@ function placeMascot(){
  root.classList.remove('mo-obstructed');
  root.style.left=Math.max(4,r.left-w-gap)+'px';
  root.style.right='auto';
- root.style.top=Math.max(2,r.top+(r.height-h)/2)+'px';
+ root.style.top=(r.top+(r.height-h)/2)+'px';
  root.style.bottom='auto';
  root.style.transform='scale('+scale+')';
  root.style.transformOrigin='top left';
