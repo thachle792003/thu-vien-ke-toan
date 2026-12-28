@@ -85,10 +85,15 @@ assert.equal(saved.ok,true,"workspace should save");
 assert.equal(saved.chunks,2,"large workspace should be split into multiple safe cell chunks");
 const loaded=post({action:"WORKSPACE_LOAD",code,companyId:company.companyId});
 assert.equal(JSON.stringify(loaded.workspace),JSON.stringify(workspace),"workspace should round-trip without changes");
+let expectedRevision=saved.revision;
 for(let i=1;i<=7;i++){
   const next={...workspace,contracts:[{id:"HD-"+i,totalValue:125000+i}]};
-  assert.equal(post({action:"WORKSPACE_SAVE",code,companyId:company.companyId,workspace:next}).ok,true);
+  const result=post({action:"WORKSPACE_SAVE",code,companyId:company.companyId,workspace:next,expectedRevision});
+  assert.equal(result.ok,true,"new revision should save");
+  expectedRevision=result.revision;
 }
+const stale=post({action:"WORKSPACE_SAVE",code,companyId:company.companyId,workspace,expectedRevision:saved.revision});
+assert.equal(stale.conflict,true,"stale clients must not overwrite a newer workspace");
 const sheet=db.get(company.spreadsheetId).getSheetByName("Dữ liệu đồng bộ");
 const savedRevisions=sheet.getRange(2,1,sheet.getLastRow()-1,sheet.getLastColumn()).getValues().map(r=>String(r[0]));
 assert.equal(new Set(savedRevisions).size,5,"only five newest workspace revisions should be retained");
