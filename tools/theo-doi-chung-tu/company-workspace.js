@@ -75,6 +75,7 @@
     };
   }
   async function loadRemoteCompany(id) {
+    activeId = id;
     cfg.setStorageKey(storageKey(id));
     let local = cfg.loadLocal(storageKey(id));
     cfg.setState(local);
@@ -227,6 +228,7 @@
       companies = result.companies || [];
       const saved = localStorage.getItem(ACTIVE_KEY) || '';
       const active = companies.filter(c => c.status === 'Hoạt động');
+      initialized = true;
       renderSelector();
       if (saved && active.some(c => c.companyId === saved)) {
         await loadRemoteCompany(saved);
