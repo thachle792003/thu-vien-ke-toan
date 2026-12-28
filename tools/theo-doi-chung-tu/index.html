@@ -26,8 +26,7 @@
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    .badge-vh { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .badge-bt { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.badge-bt { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
     .note-pin { cursor: zoom-in; transition: all 0.14s ease; }
     .note-pin:hover { background: #eff6ff; border-color: #60a5fa; }
     #hoverScanPopover {
@@ -390,7 +389,7 @@
                   <p id="briefSourceTag" class="text-[10.5px] text-blue-700">Phát hiện điều khoản thanh toán, tạm ứng &amp; hồ sơ cần thiết</p>
                 </div>
               </div>
-              <span id="briefFundBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold badge-vh">Gợi ý: Quỹ vận hành</span>
+              
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -1489,7 +1488,7 @@ if (safe.status) safe.status = vnStatus(safe.status);
             <p class="text-xs text-slate-500">${esc(c.vendorName)}</p>
             <div class="mt-2.5">
               <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-500">Đã chi ${fmtShort(paid)} / ${fmtShort(c.totalValue)}</span><strong>${pct}%</strong></div>
-              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="${c.maQuy === 'BAO_TRI' ? 'bg-amber-500' : 'bg-emerald-600'} h-1.5 rounded-full" style="width:${pct}%"></div></div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5"><div class="bg-emerald-600 h-1.5 rounded-full" style="width:${pct}%"></div></div>
             </div>
           </button>`;
         }).join('');
@@ -1973,10 +1972,6 @@ if (safe.status) safe.status = vnStatus(safe.status);
       document.getElementById('briefBank').textContent = [taxCode ? `MST: ${taxCode}` : '', bankAccount ? `TK: ${bankAccount}` : '', bankName].filter(Boolean).join(' · ') || '—';
       document.getElementById('briefPayTerms').textContent = paymentTerms || 'Chưa phát hiện mốc hạn thanh toán cụ thể';
 
-      const fBadge = document.getElementById('briefFundBadge');
-      fBadge.textContent = isBaoTri ? 'Gợi ý: Quỹ bảo trì' : 'Gợi ý: Quỹ vận hành';
-      fBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold ${isBaoTri ? 'badge-bt' : 'badge-vh'}`;
-
       document.getElementById('briefDocsList').innerHTML = requiredDocsList.length
         ? requiredDocsList.map(x => `<span class="px-2 py-0.5 rounded-lg bg-white border border-blue-200 text-[11px] font-medium text-slate-800">✓ ${esc(x)}</span>`).join('')
         : `<span class="text-[11px] text-slate-500">Chưa phát hiện danh mục hồ sơ cụ thể — kiểm tra lại văn bản gốc.</span>`;
@@ -2100,7 +2095,6 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
           <td class="mono"><strong>${esc(p.id)}</strong><br><span style="color:#64748b">${esc(p.uncNo || '')}</span></td>
           <td class="mono">${esc(p.contractId)}<br><span style="font-family:Inter,sans-serif;color:#64748b">${esc(c?.vendorName || '')}</span></td>
           <td class="mono">${esc(p.dnttId || '—')}</td>
-          <td>${c ? `` : '—'}</td>
           <td class="mono">${esc(p.payDate)}</td>
           <td class="num">${fmtMoney(p.amount)}</td>
           <td>
@@ -2109,8 +2103,8 @@ th{background:#f8fafc;color:#475569;font-size:11px;text-transform:uppercase}
           </td>
         </tr>`;
       }).join('');
-      const body = `<div class="card"><table><thead><tr><th>Mã TT / UNC</th><th>Hợp đồng / NCC</th><th>Mã ĐNTT</th><th>Quỹ</th><th>Ngày chi</th><th class="num">Số tiền</th><th>Chứng từ / Note ảnh</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th colspan="5" style="text-align:right">TỔNG CỘNG THANH TOÁN:</th><th class="num" style="color:#047857">${fmtMoney(total)}</th><th></th></tr></tfoot></table></div>`;
-      downloadFile('BangKe_ThanhToan_HopDong.html', buildStandaloneLedgerHtml('BẢNG KÊ THANH TOÁN HỢP ĐỒNG', 'Tổng hợp lệnh chi theo hợp đồng, ĐNTT, nguồn quỹ kèm ảnh scan di chuột xem và link chứng từ.', body), 'text/html;charset=utf-8');
+      const body = `<div class="card"><table><thead><tr><th>Mã TT / UNC</th><th>Hợp đồng / NCC</th><th>Mã ĐNTT</th><th>Ngày chi</th><th class="num">Số tiền</th><th>Chứng từ / Note ảnh</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th colspan="4" style="text-align:right">TỔNG CỘNG THANH TOÁN:</th><th class="num" style="color:#047857">${fmtMoney(total)}</th><th></th></tr></tfoot></table></div>`;
+      downloadFile('BangKe_ThanhToan_HopDong.html', buildStandaloneLedgerHtml('BẢNG KÊ THANH TOÁN HỢP ĐỒNG', 'Tổng hợp lệnh chi theo hợp đồng, ĐNTT, kèm ảnh scan di chuột xem và link chứng từ.', body), 'text/html;charset=utf-8');
       addLog('PAYMENTS', 'Xuất Bảng kê TT', `${state.payments.length} khoản chi · ${fmtMoney(total)}`);
       toast('Đã xuất BangKe_ThanhToan_HopDong.html!', 'success');
     }
