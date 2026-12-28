@@ -224,6 +224,10 @@
   async function init(options) {
     cfg = options;
     ensureModal();
+    const legacySheetConfig = document.getElementById('customSheetInput');
+    if (legacySheetConfig && legacySheetConfig.parentElement && legacySheetConfig.parentElement.parentElement) legacySheetConfig.parentElement.parentElement.classList.add('hidden');
+    const legacyGasConfig = document.getElementById('gasUrlInput');
+    if (legacyGasConfig && legacyGasConfig.parentElement && legacyGasConfig.parentElement.parentElement) legacyGasConfig.parentElement.parentElement.classList.add('hidden');
     const select = document.getElementById('companyWorkspaceSelect');
     if (select) select.addEventListener('change', () => handleSelection(select.value));
     const archive = document.getElementById('btnArchiveCompany');
