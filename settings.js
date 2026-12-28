@@ -49,6 +49,7 @@ async function upload(){
  $('ghCopyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText(prompt);status('Đã sao chép lệnh nhắc AI.')}catch{status('Không thể sao chép tự động.',true)}};
  }catch(e){progress(e.message||'Nạp file thất bại.');status(e.message||'Nạp file thất bại.',true)}finally{busy=false;render()}
 }
+// First use defaults to sessionStorage; an existing localStorage token preserves the user's prior explicit persistent choice.
 function openSettings(){const c=config();$('ghRepo').value=c.repo||'thachle792003/thu-vien-ke-toan';$('ghBaseBranch').value=c.baseBranch||'main';$('ghDestination').value=c.destination||'incoming-tools/';$('ghMode').value=c.mode||'branch';$('ghAutoPr').checked=c.autoPr!==false;$('ghToken').value=localStorage.getItem(TOKEN_KEY)||sessionStorage.getItem(TOKEN_KEY)||'';$('ghSessionOnly').checked=!!sessionStorage.getItem(TOKEN_KEY)||!localStorage.getItem(TOKEN_KEY);render()}
 function closeSettings(){if(!busy)location.href='./index.html'}
 $('ghCheck').onclick=check;$('ghDeleteToken').onclick=()=>{localStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(TOKEN_KEY);$('ghToken').value='';status('Đã xóa token khỏi localStorage và sessionStorage.')};
