@@ -1,0 +1,56 @@
+import fs from "node:fs";
+import path from "node:path";
+import http from "node:http";
+
+const root = process.cwd();
+const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
+const server = http.createServer((req, res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
+    const target = path.resolve(root, "." + pathname);
+    if (!target.startsWith(root + path.sep) && target !== root) { res.writeHead(403).end("Forbidden"); return; }
+    if (!fs.existsSync(target) || !fs.statSync(target).isFile()) { res.writeHead(404).end("Not found"); return; }
+    res.writeHead(200, { "content-type": mime[path.extname(target).toLowerCase()] || "application/octet-stream" });
+    fs.createReadStream(target).pipe(res);
+  } catch (error) { res.writeHead(400).end(String(error)); }
+});
+await new Promise(resolve => server.listen(4175, "127.0.0.1", resolve));
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
+const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+const context = await browser.newContext({ serviceWorkers: "allow" });
+const page = await context.newPage();
+const errors = [];
+page.on("pageerror", error => errors.push(error.message));
+const base = "http://127.0.0.1:4175";
+try {
+  await page.goto(base + "/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller, { timeout: 10000 });
+  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
+
+  const cacheCheck = await page.evaluate(async () => {
+    const cache = await caches.open("finhub-shell-v1.6.2-r2");
+    const paths = (await cache.keys()).map(request => new URL(request.url).pathname);
+    return {
+      tools: paths.some(path => path.endsWith("/tools.json")),
+      guides: paths.some(path => path.endsWith("/guides.json")),
+      english: paths.some(path => path.endsWith("/data/daily-english.json")),
+      legal: paths.some(path => path.endsWith("/legal-monitor/latest.json"))
+    };
+  });
+  if (Object.values(cacheCheck).some(value => !value)) throw new Error("PWA precache is missing required shell data: " + JSON.stringify(cacheCheck));
+
+  await context.setOffline(true);
+  await page.goto(base + "/index.html?view=all", { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
+  await page.locator("#searchInput").fill("opera-vat-control");
+  if (await page.locator(".tool-entry").count() !== 1) throw new Error("Offline tool catalog search failed.");
+  if (errors.length) throw new Error("PWA offline page runtime: " + errors.join(" | "));
+  console.log("PASS: service worker precache, query-insensitive JSON cache fallback, and offline tool catalog search (17 tools).");
+} finally {
+  await context.setOffline(false).catch(() => {});
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
