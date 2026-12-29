@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiếng Anh Kế toán — FinHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --sidebar: #F3F1EC;
+      --soft: #F2EFE9;
+      --text: #2C2825;
+      --muted: #7A7268;
+      --line: #E6E2DA;
+      --accent: #2E6A58;
+      --accent-hover: #245647;
+      --accent-soft: #E5F0EC;
+      --blue: #3A5E82;
+      --blue-soft: #E7EEF5;
+      --warn: #9A5B13;
+      --warn-soft: #FBF1E3;
+      --danger: #A63A3A;
+      --danger-soft: #F9EBEB;
+    }
+    [data-theme="dark"] {
+      --bg: #181A18;
+      --surface: #202320;
+      --sidebar: #1C1F1C;
+      --soft: #272B27;
+      --text: #ECE9E2;
+      --muted: #9E988E;
+      --line: #323732;
+      --accent: #68B89E;
+      --accent-hover: #7EC5AD;
+      --accent-soft: rgba(104, 184, 158, 0.14);
+      --blue: #8AB3DB;
+      --blue-soft: rgba(138, 179, 219, 0.14);
+      --warn: #E5A95E;
+      --warn-soft: rgba(229, 169, 94, 0.14);
+      --danger: #E07D7D;
+      --danger-soft: rgba(224, 125, 125, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app { max-width: 1360px; margin: 0 auto; padding: 16px 20px 56px; }
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+    }
+    .title-wrap { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .title-wrap h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .title-wrap p { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .badge-stat {
+      font-size: 11.5px; color: var(--accent); background: var(--accent-soft);
+      padding: 5px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap;
+    }
+    .btn {
+      font-family: inherit; font-size: 12.5px; font-weight: 500;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      padding: 6px 11px; border-radius: 9px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: var(--soft); border-color: var(--muted); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .btn-primary { color: #0F1714; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-soft { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+    .btn-soft:hover { border-color: var(--accent); }
+    .btn-sm { font-size: 11.5px; padding: 5px 9px; border-radius: 8px; }
+    .btn-del { color: var(--danger); border-color: transparent; background: transparent; }
+    .btn-del:hover { background: var(--danger-soft); border-color: transparent; }
+
+    /* Shell */
+    .shell {
+      display: grid; grid-template-columns: 228px minmax(0, 1fr);
+      gap: 20px; align-items: start; margin-top: 16px;
+    }
+    .rail {
+      position: sticky; top: 14px; background: var(--sidebar);
+      border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px 9px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .rail-label {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); padding: 2px 10px 6px;
+    }
+    .nav-btn {
+      width: 100%; border: 1px solid transparent; border-radius: 11px;
+      padding: 8px 9px; background: transparent; color: var(--text);
+      display: flex; align-items: center; gap: 9px; text-align: left;
+      cursor: pointer; font-family: inherit; transition: background 0.14s ease;
+    }
+    .nav-btn:hover { background: rgba(127,127,127,0.08); }
+    .nav-btn.active {
+      background: var(--surface); border-color: var(--line);
+      box-shadow: inset 3px 0 0 var(--accent), 0 2px 6px rgba(0,0,0,0.04); font-weight: 600;
+    }
+    .nav-ico {
+      width: 30px; height: 30px; border-radius: 9px; background: var(--surface);
+      border: 1px solid var(--line); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .nav-btn.active .nav-ico { background: var(--accent-soft); border-color: transparent; }
+    .nav-ico svg { width: 16px; height: 16px; }
+    .nav-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .nav-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-sub { font-size: 11px; color: var(--muted); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rail-count {
+      margin-left: auto; font-size: 11px; font-weight: 600;
+      padding: 1px 7px; border-radius: 999px; background: var(--soft); color: var(--muted);
+    }
+
+    /* Banner */
+    .banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: 1px solid var(--line);
+      border-left: 4px solid var(--accent); border-radius: 13px;
+      padding: 11px 16px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .banner h2 { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+    .banner p { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .guide-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 15px; margin: -6px 0 14px; font-size: 12.5px; color: var(--muted);
+    }
+    .guide-box strong { color: var(--text); }
+
+    /* Controls & Chips */
+    .controls {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 13px; padding: 14px; margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%; font-family: inherit; font-size: 13.5px;
+      padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); outline: none; margin-bottom: 10px;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--muted); }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    /* Vocab cards */
+    .vocab-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px;
+    }
+    .v-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 6px;
+      transition: border-color 0.14s ease;
+    }
+    .v-card:hover { border-color: var(--muted); }
+    .v-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .badge { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+    .b-cat { background: var(--blue-soft); color: var(--blue); }
+    .b-acc { background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
+    .b-custom { background: var(--warn-soft); color: var(--warn); }
+    .star-btn {
+      border: none; background: transparent; font-size: 16px; cursor: pointer; color: var(--muted); padding: 0 3px;
+    }
+    .star-btn.on { color: #D4941E; }
+    .v-en { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .v-vi { font-size: 13.5px; font-weight: 500; color: var(--accent); }
+    .v-ex { font-size: 12px; color: var(--muted); background: var(--soft); padding: 7px 9px; border-radius: 8px; line-height: 1.45; }
+    .v-actions {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line);
+      display: flex; gap: 6px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+
+    /* Flashcards */
+    .fc-wrap { max-width: 620px; margin: 0 auto; text-align: center; }
+    .fc-topbar {
+      display: flex; gap: 8px; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .fc-progress { height: 6px; background: var(--soft); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .fc-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.2s ease; }
+    .fc-card {
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+      min-height: 260px; padding: 32px 26px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer; user-select: none; box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .fc-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .fc-card.flipped { background: var(--accent-soft); border-color: var(--accent); }
+    .fc-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .fc-main { font-size: 26px; font-weight: 700; line-height: 1.3; }
+    .fc-sub { font-size: 13.5px; color: var(--muted); max-width: 480px; }
+    .fc-controls { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+
+    /* Email templates */
+    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 13px; }
+    .tpl-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+      padding: 15px 16px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .tpl-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .tpl-title { font-size: 14.5px; font-weight: 700; }
+    .tpl-vi { font-size: 12px; color: var(--muted); }
+    .tpl-body {
+      background: var(--soft); border-radius: 9px; padding: 11px 12px;
+      font-size: 12.5px; white-space: pre-wrap; line-height: 1.55; color: var(--text);
+    }
+
+    /* Quiz */
+    .quiz-wrap { max-width: 640px; margin: 0 auto; }
+    .quiz-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+    }
+    .quiz-q { font-size: 20px; font-weight: 700; margin: 8px 0 16px; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .q-opt {
+      font-family: inherit; font-size: 13.5px; font-weight: 500; text-align: left;
+      padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--text); cursor: pointer;
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .q-opt.correct { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .q-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    /* Saved toolbar & Modal */
+    .saved-toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 14px; margin-bottom: 14px;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 300;
+    }
+    .modal-card {
+      width: 100%; max-width: 480px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+    }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; font-family: inherit; font-size: 13px; padding: 8px 10px;
+      border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    }
+    .empty {
+      text-align: center; padding: 34px 20px; color: var(--muted); font-size: 13px;
+      background: var(--surface); border: 1px dashed var(--line); border-radius: 13px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease; z-index: 350;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail { position: static; flex-direction: row; overflow-x: auto; padding: 8px; }
+      .rail-label, .nav-sub { display: none; }
+      .nav-btn { width: auto; white-space: nowrap; }
+      .tpl-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <h1>Tiếng Anh Kế toán</h1>
+        <p>Từ điển TK · Flashcard · Mẫu Email · Trắc nghiệm</p>
+      </div>
+      <div class="header-actions">
+        <span id="knownBadge" class="badge-stat">0 / 198 từ</span>
+        <button id="hdrAddBtn" type="button" class="btn btn-soft">+ Thêm từ</button>
+        <button id="themeBtn" type="button" class="btn">Tối / Sáng</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="rail" aria-label="Điều hướng Tiếng Anh kế toán">
+        <div class="rail-label">Học &amp; Tra cứu</div>
+        <button type="button" class="nav-btn active" data-view="vocab">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Từ điển &amp; TK</span><span class="nav-sub">Phát âm · Copy nhanh</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="flash">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Flashcard</span><span class="nav-sub">Lật thẻ luyện nhớ</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="email">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Mẫu Email</span><span class="nav-sub">Copy gửi đối tác</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="quiz">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Trắc nghiệm</span><span class="nav-sub">10 câu ôn nhanh</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="saved">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Đã ghim &amp; Tự thêm</span><span class="nav-sub">Sao lưu .JSON</span></span>
+          <span id="savedCount" class="rail-count">0</span>
+        </button>
+      </aside>
+
+      <main>
+        <div class="banner">
+          <div>
+            <h2 id="bannerTitle">Từ điển &amp; Hệ thống Tài khoản</h2>
+            <p id="bannerSub">Tìm theo tiếng Anh, tiếng Việt hoặc số hiệu TK (vd: 131, 331, VAT, công nợ).</p>
+          </div>
+          <button id="helpBtn" type="button" class="btn btn-sm">? Hướng dẫn</button>
+        </div>
+        <div id="guideBox" class="guide-box hidden"></div>
+
+        <!-- VIEW 1: VOCAB -->
+        <section id="view-vocab">
+          <div class="controls">
+            <input id="searchInput" type="search" class="search-input" placeholder="Tìm thuật ngữ Anh / Việt hoặc số TK (vd: 112, 131, VAT, accrued, đối chiếu)..." />
+            <div id="catChips" class="chips"></div>
+          </div>
+          <div id="vocabGrid" class="vocab-grid"></div>
+          <div id="vocabEmpty" class="empty hidden">Không tìm thấy thuật ngữ phù hợp.</div>
+        </section>
+
+        <!-- VIEW 2: FLASHCARD -->
+        <section id="view-flash" class="hidden">
+          <div class="fc-wrap">
+            <div class="fc-topbar">
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <select id="fcFilter" class="btn btn-sm">
+                  <option value="all">Tất cả thuật ngữ</option>
+                  <option value="unlearned">Chỉ từ chưa thuộc</option>
+                  <option value="saved">Chỉ từ đã ghim ★</option>
+                </select>
+                <select id="fcCatFilter" class="btn btn-sm">
+                  <option value="Tất cả">Mọi nhóm</option>
+                  <option>Tài khoản kế toán</option>
+                  <option>Báo cáo tài chính</option>
+                  <option>Thuế &amp; Hóa đơn</option>
+                  <option>Thanh toán &amp; Công nợ</option>
+                  <option>Lương &amp; Nhân sự</option>
+                  <option>Kiểm toán &amp; Đóng sổ</option>
+                </select>
+                <button id="fcShuffleBtn" type="button" class="btn btn-sm">Trộn ngẫu nhiên</button>
+              </div>
+              <span id="fcCounter" style="font-size:12.5px; color:var(--muted); font-weight:600; font-variant-numeric:tabular-nums;">0 / 0</span>
+            </div>
+            <div class="fc-progress"><div id="fcBar" class="fc-bar"></div></div>
+            <div id="fcCard" class="fc-card" tabindex="0" role="button" aria-label="Lật thẻ flashcard">
+              <div id="fcLabel" class="fc-label">TIẾNG ANH</div>
+              <div id="fcMain" class="fc-main">—</div>
+              <div id="fcSub" class="fc-sub">Bấm vào thẻ (hoặc phím Space) để xem nghĩa</div>
+            </div>
+            <div class="fc-controls">
+              <button id="fcPrevBtn" type="button" class="btn">← Trước</button>
+              <button id="fcSpeakBtn" type="button" class="btn btn-soft">Nghe phát âm</button>
+              <button id="fcToggleKnownBtn" type="button" class="btn btn-primary">Đánh dấu Đã thuộc</button>
+              <button id="fcNextBtn" type="button" class="btn">Tiếp →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: EMAIL TEMPLATES -->
+        <section id="view-email" class="hidden">
+          <div id="tplGrid" class="tpl-grid"></div>
+        </section>
+
+        <!-- VIEW 4: QUIZ -->
+        <section id="view-quiz" class="hidden">
+          <div class="quiz-wrap">
+            <div class="quiz-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:var(--muted);">
+                <span id="quizProg">Câu 1 / 10</span>
+                <span id="quizScore" style="font-weight:700; color:var(--accent);">Điểm: 0</span>
+              </div>
+              <div id="quizQuestion" class="quiz-q">—</div>
+              <div id="quizOpts" class="quiz-opts"></div>
+              <div id="quizFeedback" style="font-size:12.5px; margin-top:12px; color:var(--muted); min-height:20px;"></div>
+              <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+                <select id="quizDir" class="btn btn-sm">
+                  <option value="en2vi">Hỏi: Anh → Việt</option>
+                  <option value="vi2en">Hỏi: Việt → Anh</option>
+                </select>
+                <button id="quizRestartBtn" type="button" class="btn btn-sm">Làm đề mới</button>
+                <button id="quizNextBtn" type="button" class="btn btn-primary hidden">Câu tiếp →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SAVED & CUSTOM -->
+        <section id="view-saved" class="hidden">
+          <div class="saved-toolbar">
+            <span style="font-size:12.5px; color:var(--muted);">Lưu giữ <strong>từ đã ghim, từ tự thêm &amp; tiến độ học</strong> sang máy khác.</span>
+            <div style="display:flex; gap:7px; flex-wrap:wrap;">
+              <button id="openAddBtn" type="button" class="btn btn-sm btn-primary">+ Thêm từ mới</button>
+              <button id="exportCsvBtn" type="button" class="btn btn-sm">Xuất .CSV (Excel)</button>
+              <button id="exportJsonBtn" type="button" class="btn btn-sm">Xuất .JSON</button>
+              <button id="importJsonBtn" type="button" class="btn btn-sm">Nhập .JSON</button>
+              <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+            </div>
+          </div>
+          <div id="savedGrid" class="vocab-grid"></div>
+          <div id="savedEmpty" class="empty">Chưa có thuật ngữ nào được ghim hoặc tự thêm.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add custom term modal -->
+  <div id="addModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-label="Thêm thuật ngữ mới">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:16px; font-weight:700;">Thêm thuật ngữ riêng</h3>
+        <button id="closeModalBtn" type="button" class="btn btn-sm">Đóng</button>
+      </div>
+      <div class="field"><label for="nw_en">Tiếng Anh *</label><input id="nw_en" type="text" placeholder="Vd: Withholding Tax" /></div>
+      <div class="field"><label for="nw_vi">Nghĩa tiếng Việt *</label><input id="nw_vi" type="text" placeholder="Vd: Thuế khấu trừ tại nguồn" /></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="field">
+          <label for="nw_cat">Nhóm</label>
+          <select id="nw_cat">
+            <option>Tài khoản kế toán</option>
+            <option>Báo cáo tài chính</option>
+            <option>Thuế &amp; Hóa đơn</option>
+            <option>Thanh toán &amp; Công nợ</option>
+            <option>Lương &amp; Nhân sự</option>
+            <option>Kiểm toán &amp; Đóng sổ</option>
+          </select>
+        </div>
+        <div class="field"><label for="nw_acc">Số TK (nếu có)</label><input id="nw_acc" type="text" placeholder="Vd: 3338" /></div>
+      </div>
+      <div class="field"><label for="nw_ex">Ví dụ / Ghi chú</label><textarea id="nw_ex" rows="2" placeholder="Câu ví dụ hoặc lưu ý thực tế..."></textarea></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="cancelModalBtn" type="button" class="btn">Hủy</button>
+        <button id="saveTermBtn" type="button" class="btn btn-primary">Lưu thuật ngữ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const VOCAB_DATA = [
+  {
+    "id": "v001",
+    "acc": "111",
+    "cat": "Tài khoản kế toán",
+    "en": "Cash on hand",
+    "vi": "Tiền mặt tại quỹ",
+    "ex": "Count cash on hand at month-end closing."
+  },
+  {
+    "id": "v002",
+    "acc": "112",
+    "cat": "Tài khoản kế toán",
+    "en": "Cash in bank",
+    "vi": "Tiền gửi ngân hàng",
+    "ex": "Reconcile cash in bank against the bank statement."
+  },
+  {
+    "id": "v003",
+    "acc": "113",
+    "cat": "Tài khoản kế toán",
+    "en": "Cash in transit",
+    "vi": "Tiền đang chuyển",
+    "ex": "Track wire transfers not yet credited."
+  },
+  {
+    "id": "v004",
+    "acc": "121",
+    "cat": "Tài khoản kế toán",
+    "en": "Trading securities",
+    "vi": "Chứng khoán kinh doanh",
+    "ex": "Short-term shares or bonds held for trading."
+  },
+  {
+    "id": "v005",
+    "acc": "128",
+    "cat": "Tài khoản kế toán",
+    "en": "Held-to-maturity investments",
+    "vi": "Đầu tư nắm giữ đến ngày đáo hạn",
+    "ex": "Term deposits and bonds held to maturity."
+  },
+  {
+    "id": "v006",
+    "acc": "131",
+    "cat": "Tài khoản kế toán",
+    "en": "Accounts Receivable (AR)",
+    "vi": "Phải thu khách hàng",
+    "ex": "AR aging report lists overdue invoices."
+  },
+  {
+    "id": "v007",
+    "acc": "133",
+    "cat": "Tài khoản kế toán",
+    "en": "Deductible Input VAT",
+    "vi": "Thuế GTGT được khấu trừ",
+    "ex": "Record valid input VAT under account 1331."
+  },
+  {
+    "id": "v008",
+    "acc": "136",
+    "cat": "Tài khoản kế toán",
+    "en": "Intercompany Receivables",
+    "vi": "Phải thu nội bộ",
+    "ex": "Balances due from branches or subsidiaries."
+  },
+  {
+    "id": "v009",
+    "acc": "138",
+    "cat": "Tài khoản kế toán",
+    "en": "Other Receivables",
+    "vi": "Phải thu khác",
+    "ex": "Shortages awaiting settlement or other claims."
+  },
+  {
+    "id": "v010",
+    "acc": "141",
+    "cat": "Tài khoản kế toán",
+    "en": "Advances to Employees",
+    "vi": "Tạm ứng cho nhân viên",
+    "ex": "Settle business trip advances with valid receipts."
+  },
+  {
+    "id": "v011",
+    "acc": "151",
+    "cat": "Tài khoản kế toán",
+    "en": "Goods in Transit",
+    "vi": "Hàng mua đang đi đường",
+    "ex": "Invoiced goods not yet arrived at warehouse."
+  },
+  {
+    "id": "v012",
+    "acc": "152",
+    "cat": "Tài khoản kế toán",
+    "en": "Raw Materials",
+    "vi": "Nguyên liệu, vật liệu",
+    "ex": "Raw materials used directly in production."
+  },
+  {
+    "id": "v013",
+    "acc": "153",
+    "cat": "Tài khoản kế toán",
+    "en": "Tools and Supplies",
+    "vi": "Công cụ, dụng cụ",
+    "ex": "Small equipment allocated over useful periods."
+  },
+  {
+    "id": "v014",
+    "acc": "154",
+    "cat": "Tài khoản kế toán",
+    "en": "Work in Progress (WIP)",
+    "vi": "Chi phí sản xuất, kinh doanh dở dang",
+    "ex": "Unfinished production costs at period end."
+  },
+  {
+    "id": "v015",
+    "acc": "155",
+    "cat": "Tài khoản kế toán",
+    "en": "Finished Goods",
+    "vi": "Thành phẩm",
+    "ex": "Completed products ready for sale."
+  },
+  {
+    "id": "v016",
+    "acc": "156",
+    "cat": "Tài khoản kế toán",
+    "en": "Merchandise / Goods for Resale",
+    "vi": "Hàng hóa",
+    "ex": "Goods purchased for resale without processing."
+  },
+  {
+    "id": "v017",
+    "acc": "157",
+    "cat": "Tài khoản kế toán",
+    "en": "Goods on Consignment",
+    "vi": "Hàng gửi đi bán",
+    "ex": "Goods shipped but ownership not yet transferred."
+  },
+  {
+    "id": "v018",
+    "acc": "211",
+    "cat": "Tài khoản kế toán",
+    "en": "Tangible Fixed Assets",
+    "vi": "Tài sản cố định hữu hình",
+    "ex": "Buildings, machinery, vehicles, and office equipment."
+  },
+  {
+    "id": "v019",
+    "acc": "212",
+    "cat": "Tài khoản kế toán",
+    "en": "Finance Lease Fixed Assets",
+    "vi": "Tài sản cố định thuê tài chính",
+    "ex": "Assets leased under finance lease agreements."
+  },
+  {
+    "id": "v020",
+    "acc": "213",
+    "cat": "Tài khoản kế toán",
+    "en": "Intangible Fixed Assets",
+    "vi": "Tài sản cố định vô hình",
+    "ex": "Software licenses, patents, and land use rights."
+  },
+  {
+    "id": "v021",
+    "acc": "214",
+    "cat": "Tài khoản kế toán",
+    "en": "Accumulated Depreciation",
+    "vi": "Hao mòn lũy kế TSCĐ",
+    "ex": "Contra-asset account reducing net book value."
+  },
+  {
+    "id": "v022",
+    "acc": "217",
+    "cat": "Tài khoản kế toán",
+    "en": "Investment Property",
+    "vi": "Bất động sản đầu tư",
+    "ex": "Property held for rental income or capital appreciation."
+  },
+  {
+    "id": "v023",
+    "acc": "221",
+    "cat": "Tài khoản kế toán",
+    "en": "Investments in Subsidiaries",
+    "vi": "Đầu tư vào công ty con",
+    "ex": "Over 50% voting rights / controlling interest."
+  },
+  {
+    "id": "v024",
+    "acc": "222",
+    "cat": "Tài khoản kế toán",
+    "en": "Investments in Joint Ventures & Associates",
+    "vi": "Đầu tư vào công ty liên doanh, liên kết",
+    "ex": "Typically 20% to 50% voting power."
+  },
+  {
+    "id": "v025",
+    "acc": "228",
+    "cat": "Tài khoản kế toán",
+    "en": "Other Long-term Investments",
+    "vi": "Đầu tư góp vốn vào đơn vị khác",
+    "ex": "Minority equity stakes under 20%."
+  },
+  {
+    "id": "v026",
+    "acc": "229",
+    "cat": "Tài khoản kế toán",
+    "en": "Allowance / Provision for Impairment",
+    "vi": "Dự phòng tổn thất tài sản",
+    "ex": "Covers doubtful debts and obsolete inventory."
+  },
+  {
+    "id": "v027",
+    "acc": "241",
+    "cat": "Tài khoản kế toán",
+    "en": "Construction in Progress (CIP)",
+    "vi": "Xây dựng cơ bản dở dang",
+    "ex": "Capitalized costs before asset is put into use."
+  },
+  {
+    "id": "v028",
+    "acc": "242",
+    "cat": "Tài khoản kế toán",
+    "en": "Prepaid Expenses",
+    "vi": "Chi phí trả trước",
+    "ex": "Annual rent or insurance amortized monthly."
+  },
+  {
+    "id": "v029",
+    "acc": "243",
+    "cat": "Tài khoản kế toán",
+    "en": "Deferred Tax Assets (DTA)",
+    "vi": "Tài sản thuế thu nhập hoãn lại",
+    "ex": "Future tax deductions from temporary differences."
+  },
+  {
+    "id": "v030",
+    "acc": "244",
+    "cat": "Tài khoản kế toán",
+    "en": "Deposits and Collateral",
+    "vi": "Cầm cố, thế chấp, ký quỹ, ký cược",
+    "ex": "Refundable office lease security deposit."
+  },
+  {
+    "id": "v031",
+    "acc": "331",
+    "cat": "Tài khoản kế toán",
+    "en": "Accounts Payable (AP)",
+    "vi": "Phải trả cho người bán",
+    "ex": "Process AP payment run every Friday."
+  },
+  {
+    "id": "v032",
+    "acc": "3331",
+    "cat": "Tài khoản kế toán",
+    "en": "Output VAT Payable",
+    "vi": "Thuế GTGT phải nộp",
+    "ex": "VAT collected on sales less deductible input VAT."
+  },
+  {
+    "id": "v033",
+    "acc": "3332",
+    "cat": "Tài khoản kế toán",
+    "en": "Special Consumption Tax (SCT)",
+    "vi": "Thuế tiêu thụ đặc biệt (TTĐB)",
+    "ex": "Applies to excisable goods and services."
+  },
+  {
+    "id": "v034",
+    "acc": "3333",
+    "cat": "Tài khoản kế toán",
+    "en": "Import / Export Duties",
+    "vi": "Thuế xuất, nhập khẩu",
+    "ex": "Customs duties payable on imported goods."
+  },
+  {
+    "id": "v035",
+    "acc": "3334",
+    "cat": "Tài khoản kế toán",
+    "en": "Corporate Income Tax (CIT) Payable",
+    "vi": "Thuế TNDN phải nộp",
+    "ex": "Provisional quarterly CIT and annual finalization."
+  },
+  {
+    "id": "v036",
+    "acc": "3335",
+    "cat": "Tài khoản kế toán",
+    "en": "Personal Income Tax (PIT) Payable",
+    "vi": "Thuế TNCN phải nộp",
+    "ex": "PIT withheld from employee compensation."
+  },
+  {
+    "id": "v037",
+    "acc": "3338",
+    "cat": "Tài khoản kế toán",
+    "en": "Environmental & Other Taxes",
+    "vi": "Thuế bảo vệ môi trường & thuế khác",
+    "ex": "Includes foreign contractor tax (FCT) tracking."
+  },
+  {
+    "id": "v038",
+    "acc": "334",
+    "cat": "Tài khoản kế toán",
+    "en": "Payables to Employees",
+    "vi": "Phải trả người lao động",
+    "ex": "Accrued monthly salaries and bonuses."
+  },
+  {
+    "id": "v039",
+    "acc": "335",
+    "cat": "Tài khoản kế toán",
+    "en": "Accrued Expenses",
+    "vi": "Chi phí phải trả (trích trước)",
+    "ex": "Expenses incurred but invoice not yet received."
+  },
+  {
+    "id": "v040",
+    "acc": "336",
+    "cat": "Tài khoản kế toán",
+    "en": "Intercompany Payables",
+    "vi": "Phải trả nội bộ",
+    "ex": "Amounts owed to head office or affiliates."
+  },
+  {
+    "id": "v041",
+    "acc": "338",
+    "cat": "Tài khoản kế toán",
+    "en": "Other Payables",
+    "vi": "Phải trả, phải nộp khác",
+    "ex": "Includes SI/HI/UI (3383–3386) and unearned revenue."
+  },
+  {
+    "id": "v042",
+    "acc": "3387",
+    "cat": "Tài khoản kế toán",
+    "en": "Unearned / Deferred Revenue",
+    "vi": "Doanh thu chưa thực hiện",
+    "ex": "Advance payments for services rendered over time."
+  },
+  {
+    "id": "v043",
+    "acc": "341",
+    "cat": "Tài khoản kế toán",
+    "en": "Borrowings and Finance Leases",
+    "vi": "Vay và nợ thuê tài chính",
+    "ex": "Short-term and long-term bank loans."
+  },
+  {
+    "id": "v044",
+    "acc": "344",
+    "cat": "Tài khoản kế toán",
+    "en": "Deposits Received",
+    "vi": "Nhận ký quỹ, ký cược",
+    "ex": "Security deposits received from tenants/customers."
+  },
+  {
+    "id": "v045",
+    "acc": "347",
+    "cat": "Tài khoản kế toán",
+    "en": "Deferred Tax Liabilities (DTL)",
+    "vi": "Thuế thu nhập hoãn lại phải trả",
+    "ex": "Tax payable in future periods from taxable differences."
+  },
+  {
+    "id": "v046",
+    "acc": "352",
+    "cat": "Tài khoản kế toán",
+    "en": "Provisions for Payables",
+    "vi": "Dự phòng phải trả",
+    "ex": "Warranty, restructuring, or legal claim provisions."
+  },
+  {
+    "id": "v047",
+    "acc": "353",
+    "cat": "Tài khoản kế toán",
+    "en": "Bonus and Welfare Fund",
+    "vi": "Quỹ khen thưởng, phúc lợi",
+    "ex": "Appropriated from after-tax profit."
+  },
+  {
+    "id": "v048",
+    "acc": "411",
+    "cat": "Tài khoản kế toán",
+    "en": "Owners’ Equity / Charter Capital",
+    "vi": "Vốn đầu tư của chủ sở hữu",
+    "ex": "Contributed capital recorded on the ERC."
+  },
+  {
+    "id": "v049",
+    "acc": "412",
+    "cat": "Tài khoản kế toán",
+    "en": "Asset Revaluation Reserve",
+    "vi": "Chênh lệch đánh giá lại tài sản",
+    "ex": "Adjustments from authorized asset revaluation."
+  },
+  {
+    "id": "v050",
+    "acc": "413",
+    "cat": "Tài khoản kế toán",
+    "en": "Foreign Exchange Differences",
+    "vi": "Chênh lệch tỷ giá hối đoái",
+    "ex": "Year-end revaluation of FX monetary items."
+  },
+  {
+    "id": "v051",
+    "acc": "419",
+    "cat": "Tài khoản kế toán",
+    "en": "Treasury Shares",
+    "vi": "Cổ phiếu quỹ",
+    "ex": "Company shares repurchased from shareholders."
+  },
+  {
+    "id": "v052",
+    "acc": "421",
+    "cat": "Tài khoản kế toán",
+    "en": "Retained Earnings / Undistributed Profit",
+    "vi": "Lợi nhuận sau thuế chưa phân phối",
+    "ex": "Accumulated net profit after tax."
+  },
+  {
+    "id": "v053",
+    "acc": "511",
+    "cat": "Tài khoản kế toán",
+    "en": "Sales Revenue / Turnover",
+    "vi": "Doanh thu bán hàng và CCDV",
+    "ex": "Recognized net of VAT and trade deductions."
+  },
+  {
+    "id": "v054",
+    "acc": "515",
+    "cat": "Tài khoản kế toán",
+    "en": "Financial Income",
+    "vi": "Doanh thu hoạt động tài chính",
+    "ex": "Bank interest, dividends, and realized FX gains."
+  },
+  {
+    "id": "v055",
+    "acc": "521",
+    "cat": "Tài khoản kế toán",
+    "en": "Sales Deductions",
+    "vi": "Các khoản giảm trừ doanh thu",
+    "ex": "Trade discounts, allowances, and sales returns."
+  },
+  {
+    "id": "v056",
+    "acc": "621",
+    "cat": "Tài khoản kế toán",
+    "en": "Direct Materials Cost",
+    "vi": "Chi phí nguyên liệu, vật liệu trực tiếp",
+    "ex": "Materials directly consumed in manufacturing."
+  },
+  {
+    "id": "v057",
+    "acc": "622",
+    "cat": "Tài khoản kế toán",
+    "en": "Direct Labor Cost",
+    "vi": "Chi phí nhân công trực tiếp",
+    "ex": "Factory worker wages tied to production."
+  },
+  {
+    "id": "v058",
+    "acc": "623",
+    "cat": "Tài khoản kế toán",
+    "en": "Construction Machinery Cost",
+    "vi": "Chi phí sử dụng máy thi công",
+    "ex": "Equipment costs on construction sites."
+  },
+  {
+    "id": "v059",
+    "acc": "627",
+    "cat": "Tài khoản kế toán",
+    "en": "Manufacturing Overhead",
+    "vi": "Chi phí sản xuất chung",
+    "ex": "Factory utilities, supervisor salaries, depreciation."
+  },
+  {
+    "id": "v060",
+    "acc": "632",
+    "cat": "Tài khoản kế toán",
+    "en": "Cost of Goods Sold (COGS)",
+    "vi": "Giá vốn hàng bán",
+    "ex": "Direct cost of inventory sold in the period."
+  },
+  {
+    "id": "v061",
+    "acc": "635",
+    "cat": "Tài khoản kế toán",
+    "en": "Financial Expenses",
+    "vi": "Chi phí tài chính",
+    "ex": "Loan interest expense and realized FX losses."
+  },
+  {
+    "id": "v062",
+    "acc": "641",
+    "cat": "Tài khoản kế toán",
+    "en": "Selling Expenses",
+    "vi": "Chi phí bán hàng",
+    "ex": "Marketing, sales commissions, and delivery costs."
+  },
+  {
+    "id": "v063",
+    "acc": "642",
+    "cat": "Tài khoản kế toán",
+    "en": "General & Administrative (G&A)",
+    "vi": "Chi phí quản lý doanh nghiệp",
+    "ex": "Office rent, admin staff, software, audit fees."
+  },
+  {
+    "id": "v064",
+    "acc": "711",
+    "cat": "Tài khoản kế toán",
+    "en": "Other Income",
+    "vi": "Thu nhập khác",
+    "ex": "Proceeds from disposal of fixed assets or penalties."
+  },
+  {
+    "id": "v065",
+    "acc": "811",
+    "cat": "Tài khoản kế toán",
+    "en": "Other Expenses",
+    "vi": "Chi phí khác",
+    "ex": "Net book value of disposed assets and fines."
+  },
+  {
+    "id": "v066",
+    "acc": "821",
+    "cat": "Tài khoản kế toán",
+    "en": "Corporate Income Tax Expense",
+    "vi": "Chi phí thuế TNDN",
+    "ex": "Includes current (8211) and deferred (8212) tax."
+  },
+  {
+    "id": "v067",
+    "acc": "8211",
+    "cat": "Tài khoản kế toán",
+    "en": "Current CIT Expense",
+    "vi": "Chi phí thuế TNDN hiện hành",
+    "ex": "TT 99/2025 adds sub-accounts under TK 8211."
+  },
+  {
+    "id": "v068",
+    "acc": "8212",
+    "cat": "Tài khoản kế toán",
+    "en": "Deferred CIT Expense",
+    "vi": "Chi phí thuế TNDN hoãn lại",
+    "ex": "Change in DTA/DTL recognized in P&L."
+  },
+  {
+    "id": "v069",
+    "acc": "911",
+    "cat": "Tài khoản kế toán",
+    "en": "Income Summary / P&L Clearing",
+    "vi": "Xác định kết quả kinh doanh",
+    "ex": "Temporary account closed to TK 421 at period end."
+  },
+  {
+    "id": "v070",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Statement of Financial Position",
+    "vi": "Báo cáo tình hình tài chính (TT 99/2025)",
+    "ex": "Replaced the name \"Balance Sheet\" under TT 99/2025."
+  },
+  {
+    "id": "v071",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Balance Sheet",
+    "vi": "Bảng cân đối kế toán (tên cũ)",
+    "ex": "Assets = Liabilities + Owners’ Equity."
+  },
+  {
+    "id": "v072",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Income Statement / Profit & Loss (P&L)",
+    "vi": "Báo cáo kết quả hoạt động kinh doanh",
+    "ex": "Shows revenue, costs, and net profit for a period."
+  },
+  {
+    "id": "v073",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Cash Flow Statement",
+    "vi": "Báo cáo lưu chuyển tiền tệ",
+    "ex": "Direct or indirect method cash inflows/outflows."
+  },
+  {
+    "id": "v074",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Notes to the Financial Statements",
+    "vi": "Bản thuyết minh Báo cáo tài chính",
+    "ex": "Discloses accounting policies and breakdowns."
+  },
+  {
+    "id": "v075",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Statement of Changes in Equity",
+    "vi": "Báo cáo thay đổi vốn chủ sở hữu",
+    "ex": "Standard IFRS component alongside P&L and BS."
+  },
+  {
+    "id": "v076",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Trial Balance",
+    "vi": "Bảng cân đối số phát sinh",
+    "ex": "Verifies total debits equal total credits."
+  },
+  {
+    "id": "v077",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "General Ledger (GL)",
+    "vi": "Sổ cái",
+    "ex": "Master ledger summarizing all posted journal entries."
+  },
+  {
+    "id": "v078",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Sub-ledger / Subsidiary Ledger",
+    "vi": "Sổ chi tiết",
+    "ex": "Tracks individual customer or vendor balances."
+  },
+  {
+    "id": "v079",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Current Assets",
+    "vi": "Tài sản ngắn hạn",
+    "ex": "Expected to be converted to cash within 12 months."
+  },
+  {
+    "id": "v080",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Non-current Assets",
+    "vi": "Tài sản dài hạn",
+    "ex": "Fixed assets, intangibles, long-term investments."
+  },
+  {
+    "id": "v081",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Current Liabilities",
+    "vi": "Nợ ngắn hạn",
+    "ex": "Obligations due within 12 months."
+  },
+  {
+    "id": "v082",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Non-current Liabilities",
+    "vi": "Nợ dài hạn",
+    "ex": "Long-term bank loans and lease obligations."
+  },
+  {
+    "id": "v083",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Working Capital",
+    "vi": "Vốn lưu động",
+    "ex": "Current Assets minus Current Liabilities."
+  },
+  {
+    "id": "v084",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Net Book Value (NBV)",
+    "vi": "Giá trị còn lại",
+    "ex": "Historical cost minus accumulated depreciation."
+  },
+  {
+    "id": "v085",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Gross Profit / Gross Margin",
+    "vi": "Lợi nhuận gộp / Biên lợi nhuận gộp",
+    "ex": "(Revenue − COGS) / Revenue."
+  },
+  {
+    "id": "v086",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Operating Profit (EBIT)",
+    "vi": "Lợi nhuận hoạt động (trước lãi vay & thuế)",
+    "ex": "Earnings before interest and taxes."
+  },
+  {
+    "id": "v087",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "EBITDA",
+    "vi": "Lợi nhuận trước lãi vay, thuế & khấu hao",
+    "ex": "Used to test the 30% interest expense cap."
+  },
+  {
+    "id": "v088",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Net Profit / Bottom Line",
+    "vi": "Lợi nhuận sau thuế (lãi ròng)",
+    "ex": "Final profit after all expenses and CIT."
+  },
+  {
+    "id": "v089",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Current Ratio",
+    "vi": "Hệ số thanh toán hiện hành",
+    "ex": "Current Assets / Current Liabilities."
+  },
+  {
+    "id": "v090",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Quick Ratio (Acid-Test)",
+    "vi": "Hệ số thanh toán nhanh",
+    "ex": "(Current Assets − Inventory) / Current Liabilities."
+  },
+  {
+    "id": "v091",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Debt-to-Equity Ratio (D/E)",
+    "vi": "Hệ số nợ trên vốn chủ sở hữu",
+    "ex": "Total Liabilities / Total Equity."
+  },
+  {
+    "id": "v092",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Return on Equity (ROE)",
+    "vi": "Tỷ suất sinh lời trên vốn chủ sở hữu",
+    "ex": "Net Income / Average Shareholders’ Equity."
+  },
+  {
+    "id": "v093",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Return on Assets (ROA)",
+    "vi": "Tỷ suất sinh lời trên tổng tài sản",
+    "ex": "Net Income / Average Total Assets."
+  },
+  {
+    "id": "v094",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Break-even Point (BEP)",
+    "vi": "Điểm hòa vốn",
+    "ex": "Where total revenue equals total costs."
+  },
+  {
+    "id": "v095",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Days Sales Outstanding (DSO)",
+    "vi": "Số ngày thu tiền bình quân",
+    "ex": "Average days to collect receivables."
+  },
+  {
+    "id": "v096",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Days Payable Outstanding (DPO)",
+    "vi": "Số ngày trả tiền bình quân",
+    "ex": "Average days to pay suppliers."
+  },
+  {
+    "id": "v097",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Free Cash Flow (FCF)",
+    "vi": "Dòng tiền tự do",
+    "ex": "Operating cash flow minus CapEx."
+  },
+  {
+    "id": "v098",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Capital Expenditure (CapEx)",
+    "vi": "Chi phí đầu tư tài sản cố định",
+    "ex": "Cash spent on buying or upgrading fixed assets."
+  },
+  {
+    "id": "v099",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Operating Expense (OpEx)",
+    "vi": "Chi phí vận hành",
+    "ex": "Ongoing day-to-day business expenses."
+  },
+  {
+    "id": "v100",
+    "acc": "",
+    "cat": "Báo cáo tài chính",
+    "en": "Earnings Per Share (EPS)",
+    "vi": "Lãi cơ bản trên cổ phiếu",
+    "ex": "Net profit attributable to common shareholders / shares."
+  },
+  {
+    "id": "v101",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "E-invoice / Electronic Invoice",
+    "vi": "Hóa đơn điện tử (HĐĐT)",
+    "ex": "Issued in XML and readable PDF format."
+  },
+  {
+    "id": "v102",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "VAT Invoice",
+    "vi": "Hóa đơn giá trị gia tăng",
+    "ex": "Shows tax rate, VAT amount, and total payable."
+  },
+  {
+    "id": "v103",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Sales Invoice (Direct Method)",
+    "vi": "Hóa đơn bán hàng",
+    "ex": "Used by direct-method taxpayers without separate VAT."
+  },
+  {
+    "id": "v104",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Adjustment E-invoice",
+    "vi": "Hóa đơn điện tử điều chỉnh",
+    "ex": "Adjusts specific errors without canceling the original."
+  },
+  {
+    "id": "v105",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Replacement E-invoice",
+    "vi": "Hóa đơn điện tử thay thế",
+    "ex": "Replaces an incorrect e-invoice in full."
+  },
+  {
+    "id": "v106",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Tax Identification Number (TIN)",
+    "vi": "Mã số thuế (MST)",
+    "ex": "Verify supplier TIN status before payment."
+  },
+  {
+    "id": "v107",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Zero-rated (0% VAT)",
+    "vi": "Thuế suất 0% (xuất khẩu)",
+    "ex": "Eligible for input VAT deduction and refund."
+  },
+  {
+    "id": "v108",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "VAT-exempt",
+    "vi": "Đối tượng không chịu thuế GTGT",
+    "ex": "Input VAT is generally not deductible."
+  },
+  {
+    "id": "v109",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Non-declaration Item",
+    "vi": "Không phải kê khai, tính nộp GTGT",
+    "ex": "Distinct category under Vietnam VAT law."
+  },
+  {
+    "id": "v110",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "VAT Refund",
+    "vi": "Hoàn thuế GTGT",
+    "ex": "Reclaim excess input VAT on exports or projects."
+  },
+  {
+    "id": "v111",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Foreign Contractor Tax (FCT)",
+    "vi": "Thuế nhà thầu nước ngoài",
+    "ex": "Applies to foreign vendors earning VN-source income."
+  },
+  {
+    "id": "v112",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Withholding Tax (WHT)",
+    "vi": "Thuế khấu trừ tại nguồn",
+    "ex": "Withheld by the Vietnamese payer before remittance."
+  },
+  {
+    "id": "v113",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Net-of-tax / Gross-up",
+    "vi": "Giá Net / Quy đổi giá Gross để tính thuế",
+    "ex": "Gross-up is needed when vendor bears no WHT."
+  },
+  {
+    "id": "v114",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Transfer Pricing",
+    "vi": "Chuyển giá / Xác định giá GDLK",
+    "ex": "Documentation required for related-party deals."
+  },
+  {
+    "id": "v115",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Arm’s Length Principle",
+    "vi": "Nguyên tắc giao dịch độc lập",
+    "ex": "Related parties must price as unrelated parties."
+  },
+  {
+    "id": "v116",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Related-Party Transaction",
+    "vi": "Giao dịch liên kết",
+    "ex": "Disclosed annually with the CIT finalization return."
+  },
+  {
+    "id": "v117",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Tax Finalization",
+    "vi": "Quyết toán thuế",
+    "ex": "Annual CIT and PIT reconciliation with tax office."
+  },
+  {
+    "id": "v118",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Tax Return / Tax Filing",
+    "vi": "Tờ khai thuế / Kê khai thuế",
+    "ex": "Monthly or quarterly electronic tax submission."
+  },
+  {
+    "id": "v119",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Amended Tax Return",
+    "vi": "Tờ khai thuế bổ sung",
+    "ex": "Corrects errors on a previously filed return."
+  },
+  {
+    "id": "v120",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Non-deductible Expense",
+    "vi": "Chi phí không được trừ (loại khỏi CIT)",
+    "ex": "Excluded when calculating taxable income."
+  },
+  {
+    "id": "v121",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Tax Loss Carryforward",
+    "vi": "Chuyển lỗ thuế",
+    "ex": "Losses carried forward for up to 5 years in VN."
+  },
+  {
+    "id": "v122",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Tax Audit / Tax Inspection",
+    "vi": "Kiểm tra thuế / Thanh tra thuế",
+    "ex": "Review of books, invoices, and tax filings."
+  },
+  {
+    "id": "v123",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Late Payment Interest",
+    "vi": "Tiền chậm nộp thuế",
+    "ex": "Daily interest charged on overdue tax liabilities."
+  },
+  {
+    "id": "v124",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Administrative Penalty",
+    "vi": "Tiền phạt vi phạm hành chính",
+    "ex": "Fines for late filing or invoicing errors."
+  },
+  {
+    "id": "v125",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Double Taxation Agreement (DTA)",
+    "vi": "Hiệp định tránh đánh thuế hai lần",
+    "ex": "Provides treaty relief or exemption on WHT."
+  },
+  {
+    "id": "v126",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Certificate of Tax Residency",
+    "vi": "Giấy chứng nhận cư trú thuế",
+    "ex": "Required document to claim DTA benefits."
+  },
+  {
+    "id": "v127",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Permanent Establishment (PE)",
+    "vi": "Cơ sở thường trú",
+    "ex": "Creates corporate tax nexus in Vietnam."
+  },
+  {
+    "id": "v128",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Tax Exemption / Tax Incentive",
+    "vi": "Miễn thuế / Ưu đãi thuế",
+    "ex": "Special CIT rates for encouraged sectors or zones."
+  },
+  {
+    "id": "v129",
+    "acc": "",
+    "cat": "Thuế & Hóa đơn",
+    "en": "Customs Declaration",
+    "vi": "Tờ khai hải quan",
+    "ex": "Proof of imported or exported goods."
+  },
+  {
+    "id": "v130",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Purchase Requisition (PR)",
+    "vi": "Đề xuất mua hàng",
+    "ex": "Internal request before issuing a PO."
+  },
+  {
+    "id": "v131",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Purchase Order (PO)",
+    "vi": "Đơn đặt hàng",
+    "ex": "Formal order confirming price and quantity."
+  },
+  {
+    "id": "v132",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Request for Quotation (RFQ)",
+    "vi": "Yêu cầu báo giá",
+    "ex": "Sent to vendors to compare pricing."
+  },
+  {
+    "id": "v133",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Goods Receipt Note (GRN)",
+    "vi": "Phiếu nhập kho / Biên bản giao nhận",
+    "ex": "Confirms goods physically arrived."
+  },
+  {
+    "id": "v134",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Three-Way Matching",
+    "vi": "Đối chiếu 3 bên (PO – GRN – Hóa đơn)",
+    "ex": "Key AP control preventing overbilling."
+  },
+  {
+    "id": "v135",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Statement of Account (SOA)",
+    "vi": "Bảng đối chiếu công nợ",
+    "ex": "Lists all open invoices and ending balance."
+  },
+  {
+    "id": "v136",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Aging Report",
+    "vi": "Báo cáo tuổi nợ",
+    "ex": "Groups receivables/payables by overdue days."
+  },
+  {
+    "id": "v137",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Bank Slip / Payment Advice",
+    "vi": "Ủy nhiệm chi (UNC) / Giấy báo nợ",
+    "ex": "Bank proof required for non-cash payment rule."
+  },
+  {
+    "id": "v138",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Wire Transfer / Bank Transfer",
+    "vi": "Chuyển khoản ngân hàng",
+    "ex": "Standard domestic and international settlement."
+  },
+  {
+    "id": "v139",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Non-cash Payment",
+    "vi": "Thanh toán không dùng tiền mặt",
+    "ex": "Mandatory for VAT deduction above threshold."
+  },
+  {
+    "id": "v140",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Credit Note",
+    "vi": "Giấy báo có / Phiếu giảm trừ công nợ",
+    "ex": "Issued by seller for returns or discounts."
+  },
+  {
+    "id": "v141",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Debit Note",
+    "vi": "Giấy báo nợ / Phiếu tăng công nợ",
+    "ex": "Requests additional payment or reimbursement."
+  },
+  {
+    "id": "v142",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Proforma Invoice (PI)",
+    "vi": "Hóa đơn chiếu lệ",
+    "ex": "Preliminary invoice used before shipment or payment."
+  },
+  {
+    "id": "v143",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Commercial Invoice (CI)",
+    "vi": "Hóa đơn thương mại",
+    "ex": "Used for international customs clearance."
+  },
+  {
+    "id": "v144",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Packing List",
+    "vi": "Phiếu đóng gói",
+    "ex": "Lists cartons, weight, and item counts."
+  },
+  {
+    "id": "v145",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Bill of Lading (B/L)",
+    "vi": "Vận đơn đường biển",
+    "ex": "Title and shipping receipt for sea freight."
+  },
+  {
+    "id": "v146",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Letter of Credit (L/C)",
+    "vi": "Thư tín dụng",
+    "ex": "Bank payment guarantee for trade finance."
+  },
+  {
+    "id": "v147",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Telegraphic Transfer (T/T)",
+    "vi": "Chuyển tiền bằng điện",
+    "ex": "Common international wire term (e.g., T/T 30/70)."
+  },
+  {
+    "id": "v148",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Overdue / Past Due",
+    "vi": "Quá hạn thanh toán",
+    "ex": "Invoice unpaid past its agreed due date."
+  },
+  {
+    "id": "v149",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Net 30 / Net 60",
+    "vi": "Thanh toán sau 30 / 60 ngày",
+    "ex": "Credit term counted from invoice date."
+  },
+  {
+    "id": "v150",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Bad Debt / Doubtful Account",
+    "vi": "Nợ khó đòi / Nợ xấu",
+    "ex": "Uncollectible receivable requiring provision."
+  },
+  {
+    "id": "v151",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Write-off",
+    "vi": "Xóa sổ nợ khó đòi",
+    "ex": "Removes uncollectible balance from active AR."
+  },
+  {
+    "id": "v152",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Petty Cash",
+    "vi": "Quỹ tiền mặt lặt vặt",
+    "ex": "Small cash float for minor office expenses."
+  },
+  {
+    "id": "v153",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Retention Money",
+    "vi": "Tiền giữ lại bảo hành",
+    "ex": "Common in construction contracts (5%–10%)."
+  },
+  {
+    "id": "v154",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Rebate / Volume Discount",
+    "vi": "Chiết khấu doanh số / Thưởng đạt sản lượng",
+    "ex": "Credit issued after meeting purchase targets."
+  },
+  {
+    "id": "v155",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Cash Discount / Early Payment",
+    "vi": "Chiết khấu thanh toán sớm",
+    "ex": "E.g., 2/10, net 30."
+  },
+  {
+    "id": "v156",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "Bank Charges",
+    "vi": "Phí ngân hàng",
+    "ex": "Wire fees, FX spread, or account maintenance."
+  },
+  {
+    "id": "v157",
+    "acc": "",
+    "cat": "Thanh toán & Công nợ",
+    "en": "FX Gain / FX Loss",
+    "vi": "Lãi / Lỗ chênh lệch tỷ giá",
+    "ex": "Realized on settlement or unrealized at close."
+  },
+  {
+    "id": "v158",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Gross Salary",
+    "vi": "Lương gộp (trước thuế & BH)",
+    "ex": "Total contracted pay before deductions."
+  },
+  {
+    "id": "v159",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Net Salary / Take-home Pay",
+    "vi": "Lương thực nhận",
+    "ex": "Amount transferred to employee bank account."
+  },
+  {
+    "id": "v160",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Base Salary",
+    "vi": "Lương cơ bản",
+    "ex": "Core salary before allowances and bonuses."
+  },
+  {
+    "id": "v161",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Allowance (Meal / Phone / Transport)",
+    "vi": "Phụ cấp (ăn trưa, điện thoại, đi lại)",
+    "ex": "Check tax-exempt caps under PIT rules."
+  },
+  {
+    "id": "v162",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Overtime Pay (OT)",
+    "vi": "Tiền làm thêm giờ",
+    "ex": "Premium portion above normal rate is PIT-exempt."
+  },
+  {
+    "id": "v163",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "13th-Month Salary",
+    "vi": "Lương tháng 13",
+    "ex": "Annual bonus commonly paid before Tet."
+  },
+  {
+    "id": "v164",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Severance Pay",
+    "vi": "Trợ cấp thôi việc",
+    "ex": "Paid per eligible years under labor law."
+  },
+  {
+    "id": "v165",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Social Insurance (SI)",
+    "vi": "Bảo hiểm xã hội (BHXH)",
+    "ex": "Covers retirement, sickness, maternity."
+  },
+  {
+    "id": "v166",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Health Insurance (HI)",
+    "vi": "Bảo hiểm y tế (BHYT)",
+    "ex": "Mandatory medical coverage contribution."
+  },
+  {
+    "id": "v167",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Unemployment Insurance (UI)",
+    "vi": "Bảo hiểm thất nghiệp (BHTN)",
+    "ex": "Shared between employer and employee."
+  },
+  {
+    "id": "v168",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Trade Union Fee",
+    "vi": "Kinh phí công đoàn",
+    "ex": "Employer contribution based on payroll fund."
+  },
+  {
+    "id": "v169",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Personal & Dependent Relief",
+    "vi": "Giảm trừ gia cảnh",
+    "ex": "15.5M self / 6.2M dependent per month (2026)."
+  },
+  {
+    "id": "v170",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Tax Residency",
+    "vi": "Tình trạng cư trú thuế",
+    "ex": "183-day rule determines progressive vs 20% flat PIT."
+  },
+  {
+    "id": "v171",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Payroll / Payslip",
+    "vi": "Bảng lương / Phiếu lương",
+    "ex": "Monthly confidential compensation summary."
+  },
+  {
+    "id": "v172",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Timekeeping / Timesheet",
+    "vi": "Chấm công / Bảng chấm công",
+    "ex": "Basis for computing actual working days and OT."
+  },
+  {
+    "id": "v173",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Probation Period",
+    "vi": "Thời gian thử việc",
+    "ex": "Check 10% flat PIT withholding on non-resident/short contracts."
+  },
+  {
+    "id": "v174",
+    "acc": "",
+    "cat": "Lương & Nhân sự",
+    "en": "Annual Leave Accrual",
+    "vi": "Trích trước phép năm chưa nghỉ",
+    "ex": "Liability accrued for unused paid leave days."
+  },
+  {
+    "id": "v175",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Month-end / Year-end Closing",
+    "vi": "Khóa sổ cuối tháng / cuối năm",
+    "ex": "Finalize reconciliations and lock the period."
+  },
+  {
+    "id": "v176",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Cut-off Procedure",
+    "vi": "Kiểm tra đúng kỳ (Cut-off)",
+    "ex": "Ensures revenue/cost hit the right period."
+  },
+  {
+    "id": "v177",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Reconciliation",
+    "vi": "Đối chiếu số liệu",
+    "ex": "Bank, AR, AP, tax, and inventory reconciliations."
+  },
+  {
+    "id": "v178",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Journal Entry (JE)",
+    "vi": "Bút toán hạch toán",
+    "ex": "Records debit and credit effects in the ledger."
+  },
+  {
+    "id": "v179",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Adjusting Entry",
+    "vi": "Bút toán điều chỉnh",
+    "ex": "Books accruals, prepayments, and depreciation."
+  },
+  {
+    "id": "v180",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Reversing Entry",
+    "vi": "Bút toán hoàn nhập / đảo ngược",
+    "ex": "Reverses prior-month accruals on day 1."
+  },
+  {
+    "id": "v181",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Debit (Dr) / Credit (Cr)",
+    "vi": "Ghi Nợ / Ghi Có",
+    "ex": "Dr increases assets/expenses; Cr increases liabilities/revenue."
+  },
+  {
+    "id": "v182",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Supporting Document / Voucher",
+    "vi": "Chứng từ gốc / Chứng từ kế toán",
+    "ex": "Required evidence for every posted entry."
+  },
+  {
+    "id": "v183",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Variance Analysis",
+    "vi": "Phân tích chênh lệch",
+    "ex": "Compares actual vs budget or prior period."
+  },
+  {
+    "id": "v184",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Audit Trail",
+    "vi": "Dấu vết kiểm toán",
+    "ex": "Clear link from financial report back to voucher."
+  },
+  {
+    "id": "v185",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Materiality",
+    "vi": "Tính trọng yếu",
+    "ex": "Threshold above which errors affect decisions."
+  },
+  {
+    "id": "v186",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Unqualified Opinion",
+    "vi": "Ý kiến kiểm toán chấp nhận toàn phần",
+    "ex": "Clean audit opinion with no major issues."
+  },
+  {
+    "id": "v187",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Qualified Opinion",
+    "vi": "Ý kiến kiểm toán ngoại trừ",
+    "ex": "Fair except for a specific scope/issue."
+  },
+  {
+    "id": "v188",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Internal Control",
+    "vi": "Kiểm soát nội bộ",
+    "ex": "Policies safeguarding assets and preventing fraud."
+  },
+  {
+    "id": "v189",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Segregation of Duties (SoD)",
+    "vi": "Phân tách nhiệm vụ",
+    "ex": "Approver, bookkeeper, and cashier should differ."
+  },
+  {
+    "id": "v190",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Physical Stocktake",
+    "vi": "Kiểm kê tồn kho thực tế",
+    "ex": "Mandatory count at year-end."
+  },
+  {
+    "id": "v191",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Fixed Asset Register",
+    "vi": "Sổ theo dõi TSCĐ",
+    "ex": "Tracks cost, useful life, and depreciation."
+  },
+  {
+    "id": "v192",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Straight-Line Depreciation",
+    "vi": "Khấu hao đường thẳng",
+    "ex": "Equal depreciation expense every period."
+  },
+  {
+    "id": "v193",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Accrual Basis",
+    "vi": "Cơ sở dồn tích",
+    "ex": "Recognize income/expense when earned/incurred."
+  },
+  {
+    "id": "v194",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Matching Principle",
+    "vi": "Nguyên tắc phù hợp",
+    "ex": "Match expenses with the revenue they generate."
+  },
+  {
+    "id": "v195",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Going Concern",
+    "vi": "Giả định hoạt động liên tục",
+    "ex": "Assumes the entity continues operating indefinitely."
+  },
+  {
+    "id": "v196",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Consistency Principle",
+    "vi": "Nguyên tắc nhất quán",
+    "ex": "Apply accounting methods consistently year to year."
+  },
+  {
+    "id": "v197",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Historical Cost",
+    "vi": "Nguyên tắc giá gốc",
+    "ex": "Record assets at original purchase cost."
+  },
+  {
+    "id": "v198",
+    "acc": "",
+    "cat": "Kiểm toán & Đóng sổ",
+    "en": "Impairment",
+    "vi": "Suy giảm giá trị tài sản",
+    "ex": "Occurs when recoverable amount falls below NBV."
+  }
+];
+
+    const EMAIL_TEMPLATES = [
+      {
+        title: 'Payment Reminder (Nhắc công nợ quá hạn)',
+        vi: 'Gửi khách hàng nhắc thanh toán hóa đơn đã đến/quá hạn',
+        body: `Subject: Friendly Reminder: Overdue Invoice #[Number]
+
+Dear [Name],
+
+I hope you are doing well. This is a friendly reminder that invoice #[Number] dated [Date] for [Amount] [Currency] was due on [Due Date].
+
+Could you please advise on the expected payment date? If payment has already been made, kindly share the bank slip for our reconciliation.
+
+Thank you and best regards,
+[Your Name]`
+      },
+      {
+        title: 'Request E-Invoice (Yêu cầu xuất hóa đơn điện tử)',
+        vi: 'Nhắc nhà cung cấp xuất và gửi file XML + PDF HĐĐT',
+        body: `Subject: Request for E-Invoice – PO #[PO Number]
+
+Dear [Supplier Name],
+
+Please issue the e-invoice (both XML and PDF files) for PO #[PO Number] with our billing details below:
+- Company Name: [Company Name]
+- Tax Code: [Tax Code]
+- Address: [Address]
+
+Please send the files to this email address so we can process payment on schedule.
+
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Invoice Revision (Yêu cầu điều chỉnh hóa đơn sai)',
+        vi: 'Báo nhà cung cấp sai thông tin MST/tên/số tiền trên hóa đơn',
+        body: `Subject: Request to Adjust E-Invoice #[Number]
+
+Dear [Supplier Name],
+
+Thank you for sending e-invoice #[Number]. Upon checking, we noticed an error in [Company Name / Tax Code / Unit Price / Amount]:
+- Current: [Incorrect Info]
+- Correct: [Correct Info]
+
+Could you please issue an adjustment/replacement e-invoice and share both XML and PDF copies?
+
+Thank you for your support.
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Statement of Account (Đối chiếu công nợ)',
+        vi: 'Gửi bảng công nợ cuối tháng/quý để đối tác xác nhận số dư',
+        body: `Subject: Statement of Account Confirmation as of [Date]
+
+Dear [Name],
+
+Please find attached the Statement of Account showing an ending balance of [Amount] [Currency] as of [Date].
+
+Kindly review and confirm by replying to this email by [Deadline]. If there are any discrepancies, please let us know so we can reconcile together.
+
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Request Bank Slip (Xin chứng từ chuyển khoản)',
+        vi: 'Xin giấy báo nợ / ủy nhiệm chi để hạch toán đúng ngày',
+        body: `Subject: Request for Bank Slip – Invoice #[Number]
+
+Dear [Name],
+
+Thank you for your cooperation. Could you please share the bank transfer slip for invoice #[Number] ([Amount] [Currency]) so we can match it in our bank reconciliation?
+
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Payment Confirmation (Xác nhận đã thanh toán)',
+        vi: 'Gửi NCC xác nhận kế toán đã chuyển khoản thành công',
+        body: `Subject: Payment Confirmation – Invoice #[Number]
+
+Dear [Supplier Name],
+
+Please be informed that we have processed the payment of [Amount] [Currency] for invoice #[Number] today via bank transfer. The bank slip is attached for your reference.
+
+Kindly confirm once you receive the funds.
+
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Month-End Closing Notice (Nhắc chốt chứng từ cuối tháng)',
+        vi: 'Nhắc các phòng ban nộp hóa đơn/đề nghị thanh toán trước khi khóa sổ',
+        body: `Subject: Reminder: Month-End Closing Cut-off – [Month/Year]
+
+Hi Team,
+
+Please submit all valid invoices, expense claims, and supporting documents for [Month/Year] to the Accounting team no later than [Date & Time].
+
+Documents submitted after the cut-off will be recorded in the next period. Thank you for your cooperation!
+
+Best regards,
+Accounting Team`
+      },
+      {
+        title: 'Variance Explanation (Giải trình chênh lệch chi phí)',
+        vi: 'Giải thích ngắn gọn lý do chi phí tăng/giảm so với ngân sách',
+        body: `Subject: Variance Explanation – [Department/Category] ([Month/Year])
+
+Dear [Manager Name],
+
+In [Month/Year], [Category] expenses were [Amount] [Currency], which is [X]% [higher/lower] than budget mainly due to:
+1. [Reason 1]
+2. [Reason 2]
+
+Please let me know if you need any supporting documents or further details.
+
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Audit Confirmation Letter (Xác nhận số dư kiểm toán)',
+        vi: 'Gửi khách hàng/nhà cung cấp xác nhận số dư phục vụ kiểm toán cuối năm',
+        body: `Subject: Audit Confirmation Request – Balance as of 31 Dec [Year]
+
+Dear [Name],
+
+Our external auditors are conducting the annual audit for fiscal year [Year]. According to our records, the balance as of 31 December [Year] is [Amount] [Currency] [receivable from / payable to] your company.
+
+Kindly sign, stamp, and return the attached confirmation letter directly to our auditor at [Auditor Email] by [Deadline].
+
+Thank you for your kind cooperation.
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Request Contract & Acceptance Minute (Bổ sung hợp đồng / nghiệm thu)',
+        vi: 'Nhắc đối tác hoặc bộ phận nội bộ bổ sung hồ sơ gốc để đủ điều kiện chi phí',
+        body: `Subject: Request for Supporting Documents – Invoice #[Number]
+
+Dear [Name],
+
+To complete our accounting and tax documentation for invoice #[Number], could you please send us the signed copies of:
+- Contract / Service Agreement
+- Acceptance Minute / Delivery Note
+
+Please reply with the scanned PDFs so we can finalize the record before month-end closing.
+
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Deposit Payment Confirmation (Xác nhận thanh toán đặt cọc)',
+        vi: 'Xác nhận chuyển khoản đợt đặt cọc theo hợp đồng / PO',
+        body: `Subject: Deposit Payment Confirmation – PO #[PO Number]
+
+Dear [Supplier Name],
+
+Please be informed that we have transferred the [X]% deposit ([Amount] [Currency]) for PO #[PO Number]. The bank slip is attached.
+
+Kindly confirm receipt and share the expected delivery schedule.
+
+Best regards,
+[Your Name]`
+      },
+      {
+        title: 'Bank Charge / Short-Payment Inquiry (Hỏi chênh lệch phí ngân hàng)',
+        vi: 'Giải thích hoặc trao đổi khi số tiền nhận bị trừ phí trung gian quốc tế',
+        body: `Subject: Payment Discrepancy / Bank Charge – Invoice #[Number]
+
+Dear [Name],
+
+Thank you for your payment for invoice #[Number]. However, we received [Received Amount] instead of [Invoice Amount], a difference of [Diff Amount] [Currency], likely due to intermediary bank charges.
+
+Could you please advise whether the payment term was SHA or OUR so we can reconcile and close this invoice?
+
+Best regards,
+[Your Name]`
+      }
+    ];
+
+    const CATS = ['Tất cả', 'Tài khoản kế toán', 'Báo cáo tài chính', 'Thuế & Hóa đơn', 'Thanh toán & Công nợ', 'Lương & Nhân sự', 'Kiểm toán & Đóng sổ'];
+    const VIEW_META = {
+      vocab: { title: 'Từ điển & Hệ thống Tài khoản', sub: 'Tìm theo tiếng Anh, tiếng Việt hoặc số hiệu TK (vd: 131, 331, VAT, công nợ).', guide: 'Bấm <strong>Nghe</strong> để đọc phát âm tiếng Anh chuẩn ngay trên trình duyệt, bấm <strong>★</strong> để ghim từ hay dùng hoặc <strong>+ Thêm từ</strong> để bổ sung thuật ngữ riêng của công ty.' },
+      flash: { title: 'Flashcard luyện nhớ', sub: 'Lật thẻ, nghe phát âm và đánh dấu từ đã thuộc ngay trong trình duyệt.', guide: 'Nhấn vào thẻ (hoặc phím <strong>Space</strong>) để lật xem nghĩa. Dùng <strong>← / →</strong> để chuyển thẻ nhanh.' },
+      email: { title: 'Mẫu Email kế toán', sub: '12 mẫu tiếng Anh thực chiến gửi khách hàng, nhà cung cấp, kiểm toán và sếp nước ngoài.', guide: 'Bấm <strong>Copy Email</strong> rồi dán thẳng vào Gmail/Outlook, thay các chỗ trong ngoặc vuông <strong>[...]</strong> là gửi được ngay.' },
+      quiz:  { title: 'Trắc nghiệm ôn nhanh', sub: '10 câu hỏi ngẫu nhiên giúp nhớ lâu thuật ngữ và số tài khoản.', guide: 'Chọn đáp án đúng để nhận phản hồi tức thì. Bấm <strong>Làm đề mới</strong> để trộn 10 câu khác.' },
+      saved: { title: 'Đã ghim & Từ tự thêm', sub: 'Quản lý danh sách học riêng và sao lưu sang máy khác.', guide: 'Mọi từ ghim, tiến độ <strong>Đã thuộc</strong> và từ tự thêm lưu trên máy bằng <strong>localStorage</strong> — dùng <strong>Xuất .JSON</strong> để sao lưu bất kỳ lúc nào.' }
+    };
+
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const toast = (m) => {
+        const el = $('toast'); el.textContent = m; el.classList.add('show');
+        clearTimeout(window.__EN_T__); window.__EN_T__ = setTimeout(() => el.classList.remove('show'), 2400);
+      };
+
+      // Theme sync
+      try {
+        if (localStorage.getItem('finhub_util_theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+      $('themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('finhub_util_theme', next); } catch (e) {}
+      });
+
+      // Local storage state
+      let saved = {}, known = {}, custom = [];
+      try { saved = JSON.parse(localStorage.getItem('finhub_en_saved') || '{}'); } catch (e) {}
+      try { known = JSON.parse(localStorage.getItem('finhub_en_known') || '{}'); } catch (e) {}
+      try { custom = JSON.parse(localStorage.getItem('finhub_en_custom') || '[]'); } catch (e) {}
+
+      const allTerms = () => VOCAB_DATA.concat(Array.isArray(custom) ? custom : []);
+      function persist() {
+        try { localStorage.setItem('finhub_en_saved', JSON.stringify(saved)); } catch (e) {}
+        try { localStorage.setItem('finhub_en_known', JSON.stringify(known)); } catch (e) {}
+        try { localStorage.setItem('finhub_en_custom', JSON.stringify(custom)); } catch (e) {}
+        const sCnt = allTerms().filter((t) => saved[t.id] || t.isCustom).length;
+        const kCnt = allTerms().filter((t) => known[t.id]).length;
+        $('savedCount').textContent = sCnt;
+        $('knownBadge').textContent = 'Đã thuộc: ' + kCnt + '/' + allTerms().length;
+      }
+
+      function speak(text) {
+        if (!('speechSynthesis' in window)) { toast('Trình duyệt không hỗ trợ đọc phát âm.'); return; }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US'; u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+
+      function norm(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+      }
+
+      // Vocab
+      let curCat = 'Tất cả';
+      function renderCats() {
+        const box = $('catChips'); box.innerHTML = '';
+        CATS.forEach((c) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'chip' + (curCat === c ? ' active' : '');
+          b.textContent = c;
+          b.onclick = () => { curCat = c; renderCats(); renderVocab(); };
+          box.appendChild(b);
+        });
+      }
+
+      function makeVocabCard(it) {
+        const d = document.createElement('article'); d.className = 'v-card';
+        const isStar = !!saved[it.id];
+        const isKnown = !!known[it.id];
+        d.innerHTML =
+          '<div class="v-top">' +
+            '<div style="display:flex; gap:5px; flex-wrap:wrap;">' +
+              (it.acc ? '<span class="badge b-acc">TK ' + it.acc + '</span>' : '') +
+              '<span class="badge b-cat">' + it.cat + '</span>' +
+              (it.isCustom ? '<span class="badge b-custom">Tự thêm</span>' : '') +
+            '</div>' +
+            '<button type="button" class="star-btn ' + (isStar ? 'on' : '') + '" data-act="star">' + (isStar ? '★' : '☆') + '</button>' +
+          '</div>' +
+          '<div class="v-en">' + it.en + '</div>' +
+          '<div class="v-vi">' + it.vi + '</div>' +
+          (it.ex ? '<div class="v-ex">' + it.ex + '</div>' : '') +
+          '<div class="v-actions">' +
+            '<div style="display:flex; gap:5px;">' +
+              '<button type="button" class="btn btn-sm btn-soft" data-act="speak">Nghe</button>' +
+              '<button type="button" class="btn btn-sm" data-act="copy">Copy</button>' +
+            '</div>' +
+            '<div style="display:flex; gap:5px;">' +
+              '<button type="button" class="btn btn-sm ' + (isKnown ? 'btn-primary' : '') + '" data-act="known">' + (isKnown ? 'Đã thuộc' : 'Học xong') + '</button>' +
+              (it.isCustom ? '<button type="button" class="btn btn-sm btn-del" data-act="del">Xóa</button>' : '') +
+            '</div>' +
+          '</div>';
+        d.querySelector('[data-act="star"]').onclick = () => { saved[it.id] = !saved[it.id]; persist(); renderVocab(); renderSaved(); };
+        d.querySelector('[data-act="speak"]').onclick = () => speak(it.en);
+        d.querySelector('[data-act="copy"]').onclick = () => navigator.clipboard.writeText(it.en + ' — ' + it.vi).then(() => toast('Đã copy!'));
+        d.querySelector('[data-act="known"]').onclick = () => { known[it.id] = !known[it.id]; persist(); renderVocab(); renderSaved(); };
+        const del = d.querySelector('[data-act="del"]');
+        if (del) del.onclick = () => { custom = custom.filter((x) => x.id !== it.id); delete saved[it.id]; delete known[it.id]; persist(); renderVocab(); renderSaved(); toast('Đã xóa từ tự thêm.'); };
+        return d;
+      }
+
+      function renderVocab() {
+        const q = norm($('searchInput').value);
+        const list = allTerms().filter((it) => {
+          if (curCat !== 'Tất cả' && it.cat !== curCat) return false;
+          if (!q) return true;
+          return norm([it.acc, it.en, it.vi, it.cat, it.ex].join(' ')).includes(q);
+        });
+        const g = $('vocabGrid'); g.innerHTML = '';
+        list.forEach((it) => g.appendChild(makeVocabCard(it)));
+        $('vocabEmpty').classList.toggle('hidden', list.length > 0);
+      }
+      $('searchInput').addEventListener('input', renderVocab);
+
+      function renderSaved() {
+        const list = allTerms().filter((it) => saved[it.id] || it.isCustom);
+        const g = $('savedGrid'); g.innerHTML = '';
+        list.forEach((it) => g.appendChild(makeVocabCard(it)));
+        $('savedEmpty').classList.toggle('hidden', list.length > 0);
+      }
+
+      // Email templates
+      function renderEmails() {
+        const g = $('tplGrid'); g.innerHTML = '';
+        EMAIL_TEMPLATES.forEach((t) => {
+          const c = document.createElement('article'); c.className = 'tpl-card';
+          c.innerHTML =
+            '<div class="tpl-head"><div><div class="tpl-title">' + t.title + '</div><div class="tpl-vi">' + t.vi + '</div></div>' +
+            '<button type="button" class="btn btn-sm btn-soft">Copy Email</button></div>' +
+            '<div class="tpl-body"></div>';
+          c.querySelector('.tpl-body').textContent = t.body;
+          c.querySelector('button').onclick = () => navigator.clipboard.writeText(t.body).then(() => toast('Đã copy mẫu email!'));
+          g.appendChild(c);
+        });
+      }
+
+      // Flashcards
+      let fcList = [], fcIdx = 0, fcFlipped = false;
+      function buildFcList(shuffle) {
+        const mode = $('fcFilter').value;
+        const catSel = ($('fcCatFilter') || {}).value || 'Tất cả';
+        fcList = allTerms().filter((it) => {
+          if (catSel !== 'Tất cả' && it.cat !== catSel) return false;
+          if (mode === 'unlearned') return !known[it.id];
+          if (mode === 'saved') return !!saved[it.id] || it.isCustom;
+          return true;
+        });
+        if (shuffle) {
+          for (let i = fcList.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = fcList[i]; fcList[i] = fcList[j]; fcList[j] = tmp;
+          }
+        }
+        fcIdx = 0; fcFlipped = false; renderFc();
+      }
+      function renderFc() {
+        const card = $('fcCard');
+        if (!fcList.length) {
+          $('fcCounter').textContent = '0 / 0';
+          $('fcBar').style.width = '0%';
+          $('fcLabel').textContent = 'TRỐNG';
+          $('fcMain').textContent = 'Không có thẻ nào trong nhóm lọc này';
+          $('fcSub').textContent = 'Thử đổi bộ lọc sang "Tất cả thuật ngữ".';
+          card.classList.remove('flipped');
+          return;
+        }
+        const it = fcList[fcIdx];
+        $('fcCounter').textContent = (fcIdx + 1) + ' / ' + fcList.length;
+        $('fcBar').style.width = Math.round(((fcIdx + 1) / fcList.length) * 100) + '%';
+        card.classList.toggle('flipped', fcFlipped);
+        if (!fcFlipped) {
+          $('fcLabel').textContent = it.acc ? ('TIẾNG ANH · TK ' + it.acc) : 'TIẾNG ANH';
+          $('fcMain').textContent = it.en;
+          $('fcSub').textContent = 'Bấm vào thẻ (hoặc Space) để xem nghĩa tiếng Việt';
+        } else {
+          $('fcLabel').textContent = 'NGHĨA TIẾNG VIỆT';
+          $('fcMain').textContent = it.vi;
+          $('fcSub').textContent = it.ex || it.cat;
+        }
+        $('fcToggleKnownBtn').textContent = known[it.id] ? 'Bỏ đánh dấu Đã thuộc' : 'Đánh dấu Đã thuộc';
+      }
+      $('fcCard').onclick = () => { if (!fcList.length) return; fcFlipped = !fcFlipped; renderFc(); };
+      $('fcPrevBtn').onclick = () => { if (!fcList.length) return; fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; fcFlipped = false; renderFc(); };
+      $('fcNextBtn').onclick = () => { if (!fcList.length) return; fcIdx = (fcIdx + 1) % fcList.length; fcFlipped = false; renderFc(); };
+      $('fcSpeakBtn').onclick = () => { if (fcList.length) speak(fcList[fcIdx].en); };
+      $('fcToggleKnownBtn').onclick = () => {
+        if (!fcList.length) return;
+        const id = fcList[fcIdx].id;
+        known[id] = !known[id]; persist(); renderFc();
+        toast(known[id] ? 'Đã đánh dấu Đã thuộc!' : 'Đã chuyển về chưa thuộc.');
+      };
+      $('fcFilter').onchange = () => buildFcList(false);
+      $('fcCatFilter').onchange = () => buildFcList(false);
+      $('fcShuffleBtn').onclick = () => buildFcList(true);
+
+      // Quiz (10 random questions)
+      let quizQs = [], qIdx = 0, qScore = 0, qAnswered = false;
+      function buildQuiz() {
+        const pool = allTerms().slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        quizQs = pool.slice(0, Math.min(10, pool.length)).map((target) => {
+          const others = allTerms().filter((x) => x.id !== target.id);
+          for (let i = others.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = others[i]; others[i] = others[j]; others[j] = tmp;
+          }
+          const opts = [target].concat(others.slice(0, 3));
+          for (let i = opts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp;
+          }
+          return { target, opts };
+        });
+        qIdx = 0; qScore = 0; qAnswered = false; renderQuiz();
+      }
+      function renderQuiz() {
+        if (!quizQs.length) return;
+        const q = quizQs[qIdx];
+        qAnswered = false;
+        $('quizProg').textContent = 'Câu ' + (qIdx + 1) + ' / ' + quizQs.length;
+        $('quizScore').textContent = 'Điểm: ' + qScore;
+        const qDir = ($('quizDir') || {}).value || 'en2vi';
+        $('quizQuestion').textContent = qDir === 'en2vi'
+          ? ('Nghĩa tiếng Việt của “' + q.target.en + '” là gì?')
+          : ('Thuật ngữ tiếng Anh của “' + q.target.vi + '” là gì?');
+        $('quizFeedback').textContent = '';
+        $('quizNextBtn').classList.add('hidden');
+        const box = $('quizOpts'); box.innerHTML = '';
+        q.opts.forEach((opt) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'q-opt'; b.textContent = qDir === 'en2vi' ? opt.vi : opt.en;
+          b.onclick = () => {
+            if (qAnswered) return;
+            qAnswered = true;
+            const ok = opt.id === q.target.id;
+            if (ok) { qScore++; b.classList.add('correct'); $('quizFeedback').textContent = 'Chính xác! ' + (q.target.acc ? '(TK ' + q.target.acc + ')' : ''); }
+            else {
+              b.classList.add('wrong');
+              Array.from(box.querySelectorAll('.q-opt')).forEach((x, idx) => { if (q.opts[idx].id === q.target.id) x.classList.add('correct'); });
+              $('quizFeedback').textContent = 'Đáp án đúng: ' + (qDir === 'en2vi' ? q.target.vi : q.target.en);
+            }
+            $('quizScore').textContent = 'Điểm: ' + qScore;
+            if (qIdx < quizQs.length - 1) $('quizNextBtn').classList.remove('hidden');
+            else $('quizFeedback').textContent += ' — Hoàn thành: ' + qScore + '/' + quizQs.length + ' điểm!';
+          };
+          box.appendChild(b);
+        });
+      }
+      $('quizNextBtn').onclick = () => { if (qIdx < quizQs.length - 1) { qIdx++; renderQuiz(); } };
+      $('quizDir').onchange = buildQuiz;
+      $('quizRestartBtn').onclick = buildQuiz;
+
+      // Add custom term modal
+      const modal = $('addModal');
+      const openM = () => modal.classList.remove('hidden');
+      const closeM = () => modal.classList.add('hidden');
+      $('hdrAddBtn').onclick = openM;
+      $('openAddBtn').onclick = openM;
+      $('closeModalBtn').onclick = closeM;
+      $('cancelModalBtn').onclick = closeM;
+      modal.onclick = (e) => { if (e.target === modal) closeM(); };
+      $('saveTermBtn').onclick = () => {
+        const en = ($('nw_en').value || '').trim();
+        const vi = ($('nw_vi').value || '').trim();
+        if (!en || !vi) { toast('Hãy nhập cả Tiếng Anh và Tiếng Việt.'); return; }
+        const it = {
+          id: 'cus-' + Date.now(), en, vi,
+          cat: $('nw_cat').value, acc: ($('nw_acc').value || '').trim(),
+          ex: ($('nw_ex').value || '').trim(), isCustom: true
+        };
+        custom.unshift(it); saved[it.id] = true; persist();
+        ['nw_en','nw_vi','nw_acc','nw_ex'].forEach((id) => { $(id).value = ''; });
+        closeM(); renderVocab(); renderSaved(); toast('Đã lưu thuật ngữ mới!');
+      };
+
+      // Export / Import JSON
+            $('exportCsvBtn').onclick = () => {
+        const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+        const rows = [['So TK', 'Nhom', 'Tieng Anh', 'Tieng Viet', 'Vi du', 'Da thuoc', 'Da ghim']];
+        allTerms().forEach((it) => {
+          rows.push([it.acc, it.cat, it.en, it.vi, it.ex, known[it.id] ? 'Co' : 'Chua', saved[it.id] ? 'Co' : '']);
+        });
+        const csv = '\uFEFF' + rows.map((r) => r.map(esc).join(',')).join('\r\n');
+        const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        const a = document.createElement('a'); a.href = url; a.download = 'tieng-anh-ke-toan.csv'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        toast('Đã xuất file Excel CSV (tieng-anh-ke-toan.csv)!');
+      };
+      $('exportJsonBtn').onclick = () => {
+        const payload = { version: 1, saved, known, custom };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+        const a = document.createElement('a'); a.href = url; a.download = 'finhub-english-backup.json'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        toast('Đã xuất file finhub-english-backup.json!');
+      };
+      $('importJsonBtn').onclick = () => $('importJsonInput').click();
+      $('importJsonInput').onchange = async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const d = JSON.parse(await f.text());
+          if (d.saved) saved = Object.assign({}, saved, d.saved);
+          if (d.known) known = Object.assign({}, known, d.known);
+          if (Array.isArray(d.custom)) {
+            const ids = new Set(custom.map((x) => x.id));
+            d.custom.forEach((x) => { if (x && x.id && !ids.has(x.id)) custom.push(x); });
+          }
+          persist(); renderVocab(); renderSaved(); toast('Đã khôi phục dữ liệu thành công!');
+        } catch (err) { toast('File JSON không hợp lệ.'); }
+        finally { e.target.value = ''; }
+      };
+
+      // View switcher
+      let curView = 'vocab';
+      const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+      function switchView(v) {
+        curView = v;
+        navBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-view') === v));
+        ['vocab', 'flash', 'email', 'quiz', 'saved'].forEach((k) => $('view-' + k).classList.toggle('hidden', k !== v));
+        const m = VIEW_META[v];
+        $('bannerTitle').textContent = m.title;
+        $('bannerSub').textContent = m.sub;
+        $('guideBox').innerHTML = m.guide;
+        if (v === 'saved') renderSaved();
+        if (v === 'flash' && !fcList.length) buildFcList(false);
+      }
+      navBtns.forEach((b) => b.onclick = () => switchView(b.getAttribute('data-view')));
+      $('helpBtn').onclick = () => $('guideBox').classList.toggle('hidden');
+
+      document.addEventListener('keydown', (e) => {
+        if (curView !== 'flash') return;
+        if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+        if (e.code === 'Space') { e.preventDefault(); $('fcCard').click(); }
+        else if (e.key === 'ArrowRight') $('fcNextBtn').click();
+        else if (e.key === 'ArrowLeft') $('fcPrevBtn').click();
+      });
+
+      persist();
+      renderCats();
+      renderVocab();
+      renderEmails();
+      buildFcList(false);
+      buildQuiz();
+      switchView('vocab');
+    })();
+  </script>
+</body>
+</html>
