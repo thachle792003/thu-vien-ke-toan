@@ -5024,6 +5024,12 @@ function openImportModal({ modalBackdrop, modalDialog, onImportComplete }) {
     renderStagedList();
   }
 
+  function escapeImportedHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
   function renderStagedList() {
     listEl.innerHTML = '';
     stagedItems.forEach((item) => {
@@ -5035,7 +5041,7 @@ function openImportModal({ modalBackdrop, modalDialog, onImportComplete }) {
       row.innerHTML = `
         <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
           <input type="checkbox" ${item.checked ? 'checked' : ''} />
-          <span><strong>${item.fileName}</strong> → [${item.kind}] ${item.itemName}</span>
+          <span><strong>${escapeImportedHtml(item.fileName)}</strong> → [${escapeImportedHtml(item.kind)}] ${escapeImportedHtml(item.itemName)}</span>
         </label>
         <button class="sq-btn-secondary sq-btn-preview">Xem trước</button>
       `;
@@ -5060,9 +5066,9 @@ function openImportModal({ modalBackdrop, modalDialog, onImportComplete }) {
   function renderPreview(table) {
     previewEl.classList.remove('hidden');
     const maxR = Math.min(20, table.rowCount);
-    let html = `<table><thead><tr>${table.columns.map(c => `<th>${c.name}</th>`).join('')}</tr></thead><tbody>`;
+    let html = `<table><thead><tr>${table.columns.map(c => `<th>${escapeImportedHtml(c.name)}</th>`).join('')}</tr></thead><tbody>`;
     for (let r = 0; r < maxR; r++) {
-      html += `<tr>${table.columns.map(c => `<td>${c.values[r] ?? ''}</td>`).join('')}</tr>`;
+      html += `<tr>${table.columns.map(c => `<td>${escapeImportedHtml(c.values[r] ?? '')}</td>`).join('')}</tr>`;
     }
     html += `</tbody></table>`;
     previewEl.innerHTML = html;
