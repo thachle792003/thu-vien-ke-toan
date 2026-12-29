@@ -1,5 +1,12 @@
 # Lịch sử phiên bản FinHub
 
+## [1.10.0] — 2026-12-29
+- Đưa Tra cứu luật và Tiếng Anh kế toán vào vùng nội dung FinHub; điều hướng nội bộ, không mở tab mới.
+- Duy trì hai trang công cụ trong iframe cùng origin để giữ dữ liệu localStorage và chức năng riêng của từng công cụ.
+- Thay lớp nền mèo ghép cảnh bằng minh họa Mèo Mỡ SVG nền trong suốt; bỏ opacity thấp, soft-light và bộ lọc hòa màu để không làm đổi màu nền sáng/tối.
+- Cập nhật PWA shell và cache version.
+
+
 ## [1.9.0] — 2026-12-29
 - Tích hợp công cụ Tiếng Anh Kế toán vào Thư viện công cụ và mục Tiếng Anh kế toán trên thanh điều hướng.
 - Giữ nguyên nội dung từ vựng, flashcard, mẫu email, trắc nghiệm, từ ghim, từ tự thêm và chức năng sao lưu/khôi phục JSON.

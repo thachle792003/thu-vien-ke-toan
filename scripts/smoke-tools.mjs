@@ -195,18 +195,17 @@ try {
     if (!(await home.locator("html").evaluate(el => el.classList.contains("dark")))) throw new Error("Dark Mode preference did not persist");
 
 
-    // Dedicated legal lookup: standalone tab, law data, controls and shared theme.
-    const [lawPage] = await Promise.all([
-      home.waitForEvent("popup", { timeout: 10000 }),
-      home.locator('[data-view="law"]').click()
-    ]);
-    await lawPage.waitForLoadState("domcontentloaded");
-    await lawPage.waitForSelector("#lawGrid .law-card", { timeout: 15000 });
-    if (await lawPage.locator("#lawGrid .law-card").count() < 10) throw new Error("Legal lookup did not load bundled law records.");
+    // Dedicated legal lookup: embedded in FinHub, law data, controls and shared theme.
+    const pagesBeforeLaw = home.context().pages().length;
+    await home.locator('[data-view="law"]').click();
+    const lawFrame = home.frameLocator("#lawLookupFrame");
+    await lawFrame.locator("#lawGrid .law-card").first().waitFor({ timeout: 15000 });
+    if (await lawFrame.locator("#lawGrid .law-card").count() < 10) throw new Error("Embedded legal lookup did not load bundled law records.");
+    if (home.context().pages().length !== pagesBeforeLaw) throw new Error("Tra cứu luật unexpectedly opened a new tab.");
     await home.evaluate(() => localStorage.setItem("finhub_dark_v1", "true"));
-    await lawPage.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "dark", { timeout: 5000 });
-    const lawContrast = await lawPage.evaluate(() => {
-      const css = getComputedStyle(document.documentElement);
+    await lawFrame.locator("html[data-theme='dark']").waitFor({ timeout: 5000 });
+    const lawContrast = await lawFrame.locator("html").evaluate(el => {
+      const css = getComputedStyle(el);
       const rgb = value => { const m = value.match(/#([0-9a-f]{6})/i); if (!m) return null; const n = parseInt(m[1], 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
       const lum = c => c.map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a,v,i) => a + v * [.2126,.7152,.0722][i], 0);
       const fg = rgb(css.getPropertyValue("--text").trim()), bg = rgb(css.getPropertyValue("--bg").trim());
@@ -214,29 +213,35 @@ try {
     });
     if (lawContrast < 7) throw new Error("Legal lookup dark-mode contrast below target: " + lawContrast);
     await home.evaluate(() => localStorage.setItem("finhub_dark_v1", "false"));
-    await lawPage.waitForFunction(() => document.documentElement.getAttribute("data-theme") !== "dark", { timeout: 5000 });
-    await lawPage.locator("#searchInput").fill("Thông tư 99/2025");
-    if (await lawPage.locator("#lawGrid .law-card").count() !== 2) throw new Error("Legal lookup search should show the current TT99 and its replaced TT200 record.");
-    await lawPage.locator("#lawGrid [data-act='star']").first().click();
-    await lawPage.locator('[data-view="saved"]').click();
-    if (await lawPage.locator("#savedGrid .law-card").count() < 1) throw new Error("Legal lookup bookmark/save view failed.");
-    await lawPage.locator('[data-view="compare"]').click();
-    if (await lawPage.locator("#compareBody tr").count() < 1) throw new Error("Legal comparison table did not render.");
-    await lawPage.locator('[data-view="tncn"]').click();
-    await lawPage.locator("#calcIncome").fill("25000000");
-    if (!(await lawPage.locator("#kpiNew").innerText()).trim()) throw new Error("TNCN calculator did not update.");
-    await lawPage.locator('[data-view="lookup"]').click();
-    await lawPage.locator("#hdrAddLawBtn").click();
-    await lawPage.locator("#nl_code").fill("CI-XSS-001");
-    await lawPage.locator("#nl_title").fill("<img src=x onerror=alert(1)>");
-    await lawPage.locator("#saveAddLawBtn").click();
-    await lawPage.locator("#searchInput").fill("CI-XSS-001");
-    if (await lawPage.locator("#lawGrid img").count()) throw new Error("Custom law content was interpreted as HTML.");
-    if (!(await lawPage.locator("#lawGrid .law-card").first().innerText()).includes("<img src=x onerror=alert(1)>")) throw new Error("Custom law title was not safely rendered as text.");
-    await lawPage.locator('[data-view="saved"]').click();
-    const [lawBackup] = await Promise.all([lawPage.waitForEvent("download"), lawPage.locator("#exportJsonBtn").click()]);
+    await lawFrame.locator("html:not([data-theme='dark'])").waitFor({ timeout: 5000 });
+    await lawFrame.locator("#searchInput").fill("Thông tư 99/2025");
+    if (await lawFrame.locator("#lawGrid .law-card").count() !== 2) throw new Error("Legal lookup search should show the current TT99 and its replaced TT200 record.");
+    await lawFrame.locator("#lawGrid [data-act='star']").first().click();
+    await lawFrame.locator('[data-view="saved"]').click();
+    if (await lawFrame.locator("#savedGrid .law-card").count() < 1) throw new Error("Legal lookup bookmark/save view failed.");
+    await lawFrame.locator('[data-view="compare"]').click();
+    if (await lawFrame.locator("#compareBody tr").count() < 1) throw new Error("Legal comparison table did not render.");
+    await lawFrame.locator('[data-view="tncn"]').click();
+    await lawFrame.locator("#calcIncome").fill("25000000");
+    if (!(await lawFrame.locator("#kpiNew").innerText()).trim()) throw new Error("TNCN calculator did not update.");
+    await lawFrame.locator('[data-view="lookup"]').click();
+    await lawFrame.locator("#hdrAddLawBtn").click();
+    await lawFrame.locator("#nl_code").fill("CI-XSS-001");
+    await lawFrame.locator("#nl_title").fill("<img src=x onerror=alert(1)>");
+    await lawFrame.locator("#saveAddLawBtn").click();
+    await lawFrame.locator("#searchInput").fill("CI-XSS-001");
+    if (await lawFrame.locator("#lawGrid img").count()) throw new Error("Custom law content was interpreted as HTML.");
+    if (!(await lawFrame.locator("#lawGrid .law-card").first().innerText()).includes("<img src=x onerror=alert(1)>")) throw new Error("Custom law title was not safely rendered as text.");
+    await lawFrame.locator('[data-view="saved"]').click();
+    const [lawBackup] = await Promise.all([home.waitForEvent("download"), lawFrame.locator("#exportJsonBtn").click()]);
     if (!lawBackup.suggestedFilename().includes("finhub-luat-backup")) throw new Error("Legal lookup JSON backup export failed.");
-    await lawPage.close();
+
+    // Accounting English is also embedded and must not open a new tab.
+    await home.locator('[data-view="english"]').click();
+    const englishFrame = home.frameLocator("#accountingEnglishFrame");
+    await englishFrame.locator("h1").filter({ hasText: "Tiếng Anh Kế toán" }).waitFor({ timeout: 15000 });
+    if (home.context().pages().length !== pagesBeforeLaw) throw new Error("Tiếng Anh kế toán unexpectedly opened a new tab.");
+
     // Restore light theme for the rest of the isolated test.
     await home.locator("#avatarBtn").click();
     await home.locator("#themeBtn").click();

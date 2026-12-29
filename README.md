@@ -4,6 +4,8 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 
 **Website:** https://thachle792003.github.io/thu-vien-ke-toan/
 
+**Phiên bản:** 1.10.0
+
 ## Cấu trúc repository
 
 - `tools/`: các công cụ HTML đang được FinHub khai báo và sử dụng.
@@ -15,9 +17,9 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 - `tools.json`: danh mục công cụ.
 - `guides.json`: hướng dẫn theo từng công cụ.
 - `laws-data.json`: dữ liệu văn bản cho mục Tra cứu luật.
-- `legal-lookup/`: công cụ tra cứu văn bản pháp luật, mở độc lập từ thanh điều hướng.
-- `tools/tieng-anh-ke-toan/`: công cụ học tiếng Anh chuyên ngành kế toán.
-- `tools/tieng-anh-ke-toan/`: công cụ học tiếng Anh chuyên ngành kế toán.
+- `legal-lookup/`: công cụ tra cứu văn bản pháp luật, hiển thị trong vùng nội dung FinHub.
+- `tools/tieng-anh-ke-toan/`: công cụ học tiếng Anh chuyên ngành kế toán, hiển thị trong vùng nội dung FinHub.
+- `assets/finhub-cat-overlay.svg`: minh họa Mèo Mỡ nền trong suốt, tách biệt với màu nền giao diện.
 
 ## Phiên bản
 
@@ -27,7 +29,7 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 
 ## Tra cứu luật
 
-Mục **Tra cứu luật** trên thanh điều hướng mở công cụ Tra cứu Luật Thuế & Kế toán trong tab riêng. Dữ liệu văn bản nằm tại `laws-data.json`; ghi chú, văn bản ghim và văn bản người dùng tự thêm được lưu cục bộ trong trình duyệt.
+Mục **Tra cứu luật** trên thanh điều hướng hiển thị công cụ Tra cứu Luật Thuế & Kế toán ngay trong FinHub; dữ liệu và ghi chú vẫn lưu cục bộ trên trình duyệt. Dữ liệu văn bản nằm tại `laws-data.json`; ghi chú, văn bản ghim và văn bản người dùng tự thêm được lưu cục bộ trong trình duyệt.
 
 ## Cấu hình tùy chọn
 
