@@ -1,5 +1,12 @@
 # Lịch sử phiên bản FinHub
 
+## [1.8.0] — 2026-12-29
+- Hòa trộn hình nền Mèo Mỡ với màu nền FinHub bằng lớp phủ chuyển sắc mềm; giảm độ nổi của ảnh ở chế độ tối để không xuất hiện đường biên ghép.
+- Thiết kế lại bảng màu tối, tăng tương phản chữ và đồng bộ nền thẻ, ô nhập liệu, nút, thanh bên và trạng thái tương tác.
+- Tích hợp Tra cứu Luật Thuế & Kế toán vào mục Tra cứu luật; mở công cụ trong tab riêng và đồng bộ chế độ sáng/tối với FinHub.
+- Bổ sung kiểm soát nội dung hiển thị từ dữ liệu luật, chỉ cho phép liên kết nguồn HTTPS và đưa trang/dữ liệu luật vào PWA cache.
+- Đồng bộ phiên bản phát hành và ngày cập nhật từ VERSION.json.
+
 ## [1.7.1] — 2026-12-29
 - Bỏ mục “Tiện ích khác” khỏi thanh điều hướng; tất cả công cụ, kể cả công cụ tiện ích, được hiển thị tập trung trong Thư viện công cụ.
 - Phân loại Xưởng xử lý Tài liệu & File vào nhóm “Tài liệu & tiện ích” bên trong thư viện, không tạo khu vực điều hướng riêng.
