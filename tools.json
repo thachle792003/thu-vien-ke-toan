@@ -468,5 +468,26 @@
       "Lưu trữ hồ sơ",
       "Dữ liệu cá nhân"
     ]
+  },
+  {
+    "id": "xuong-xu-ly-tai-lieu",
+    "name": "XƯỞNG XỬ LÝ TÀI LIỆU & FILE",
+    "displayName": "Xưởng xử lý Tài liệu & File",
+    "group": "Tiện ích khác",
+    "category": "Tiện ích khác",
+    "version": "",
+    "ext": ".html",
+    "filename": "index.html",
+    "path": "./tools/xuong-xu-ly-tai-lieu/index.html",
+    "desc": "Xử lý PDF và ảnh: ghép/tách, đóng dấu, che thông tin, dàn trang, chuyển đổi, nén, OCR, xử lý văn bản và mã QR.",
+    "icon": "XL",
+    "image": "./assets/tool-covers.svg#xuong-xu-ly-tai-lieu",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Không áp dụng",
+    "legalReviewRequired": false,
+    "legalCoverageLevel": "unreviewed",
+    "legalReviewStatus": "Công cụ xử lý tệp tại trình duyệt; cần lưu ý các thư viện xử lý bên thứ ba được tải từ CDN.",
+    "legalReferences": [],
+    "legalTopics": []
   }
 ]

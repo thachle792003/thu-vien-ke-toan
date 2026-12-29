@@ -111,6 +111,11 @@ try {
     await home.locator("#finhub-mo .mo-paw-button").click({ force: true });
     if (await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed"))) throw new Error("Mascot paw restore failed");
     await home.locator('[data-view="all"]').click();
+    await home.locator('[data-view="other"]').click();
+    if (await home.locator("#libraryPage").evaluate(el => el.classList.contains("hidden"))) throw new Error("Utilities navigation did not open the tool library.");
+    if (await home.locator(".tool-entry").count() !== 1 || !(await home.locator(".tool-original-name").first().innerText()).includes("XƯỞNG XỬ LÝ TÀI LIỆU")) throw new Error("Utilities view did not isolate the imported document workshop.");
+    if (!(await home.locator("#pageTitle").innerText()).includes("Tiện ích khác")) throw new Error("Utilities page title is missing.");
+    await home.locator('[data-view="all"]').click();
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (homeConsoleErrors.length) throw new Error("Homepage console errors: " + homeConsoleErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");

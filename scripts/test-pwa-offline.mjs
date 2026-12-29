@@ -25,14 +25,14 @@ page.on("pageerror", error => errors.push(error.message));
 const base = "http://127.0.0.1:4175";
 try {
   await page.goto(base + "/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "18", { timeout: 15000 });
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, { timeout: 10000 });
-  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "18", { timeout: 15000 });
 
   const cacheCheck = await page.evaluate(async () => {
-    const cache = await caches.open("finhub-shell-v1.6.2-r2");
+    const cache = await caches.open("finhub-shell-v1.7.0-r1");
     const paths = (await cache.keys()).map(request => new URL(request.url).pathname);
     return {
       tools: paths.some(path => path.endsWith("/tools.json")),
@@ -45,11 +45,11 @@ try {
 
   await context.setOffline(true);
   await page.goto(base + "/index.html?view=all", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "17", { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "18", { timeout: 15000 });
   await page.locator("#searchInput").fill("opera-vat-control");
   if (await page.locator(".tool-entry").count() !== 1) throw new Error("Offline tool catalog search failed.");
   if (errors.length) throw new Error("PWA offline page runtime: " + errors.join(" | "));
-  console.log("PASS: service worker precache, query-insensitive JSON cache fallback, and offline tool catalog search (17 tools).");
+  console.log("PASS: service worker precache, query-insensitive JSON cache fallback, and offline tool catalog search (18 tools).");
 } finally {
   await context.setOffline(false).catch(() => {});
   await browser.close();
