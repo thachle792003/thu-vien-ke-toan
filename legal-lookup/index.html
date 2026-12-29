@@ -603,7 +603,14 @@
     .toast{background:var(--text);color:var(--bg)}
     .header-actions .btn:focus-visible,.btn:focus-visible,.nav-btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     @media(max-width:980px){.app{padding:12px 14px 42px}.law-grid{grid-template-columns:1fr}}
-  </style>
+  
+/* FinHub embedded layout: use the full workspace width and cover the parent wallpaper. */
+html,body{min-height:100%;background:var(--bg)!important}
+body{min-height:100dvh}
+.app{width:100%;max-width:none;min-height:100dvh;margin:0;padding:18px clamp(16px,2vw,32px) 24px;background:var(--bg)}
+@media(max-width:980px){.app{padding:12px 14px 20px}}
+
+</style>
 
 </head>
 <body>
