@@ -158,19 +158,24 @@ html.dark #app>.main>.topbar,.dark .library-page .topbar{background:rgba(36,37,3
 :root{color-scheme:light;--bg:#FAF9F6;--panel:rgba(255,254,250,.96);--panel2:rgba(242,239,233,.94);--text:#2C2825;--muted:#625B52;--line:#D9D3C9;--blue:#2E6A58;--blue-hover:#255847;--sidebar:rgba(243,241,236,.96);--sidebar-text:#2C2825;--shadow:0 8px 24px rgba(44,40,37,.08);--green:#26734F;--red:#B54745}
 html.dark{color-scheme:dark;--bg:#18212B;--panel:rgba(31,43,57,.97);--panel2:rgba(40,54,70,.97);--text:#F1F5F9;--muted:#C1CBD7;--line:#465568;--blue:#8FC1FF;--blue-hover:#B0D3FF;--sidebar:rgba(26,38,52,.98);--sidebar-text:#F1F5F9;--shadow:0 10px 28px rgba(0,0,0,.32);--green:#85D6A5;--red:#FF9999}
 html,body{min-height:100%;background:var(--bg)!important}body{position:relative;isolation:isolate;background-image:none!important;color:var(--text)}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("./assets/finhub-cat-background.webp");background-repeat:no-repeat;background-position:center bottom;background-size:auto min(74vh,740px);opacity:.23;-webkit-mask-image:radial-gradient(ellipse 68% 82% at 50% 76%,#000 32%,transparent 100%);mask-image:radial-gradient(ellipse 68% 82% at 50% 76%,#000 32%,transparent 100%);mix-blend-mode:soft-light}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("./assets/finhub-cat-overlay.svg");background-repeat:no-repeat;background-position:center bottom;background-size:auto min(62vh,620px);opacity:1;mix-blend-mode:normal}
 #app.app{position:relative;z-index:1;isolation:isolate;background:transparent}#app>.sidebar{background:var(--sidebar)!important;backdrop-filter:blur(14px)}
 #app>.main>.topbar,.library-page .topbar{background:color-mix(in srgb,var(--panel) 88%,transparent)!important;backdrop-filter:blur(14px)}#app>.main,.library-page,.library-page .main,.library-page .content,.lobby-page,.category-page{background:transparent}
 .nav-btn{text-decoration:none}.nav-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 75%,white);outline-offset:2px}
-html.dark body::before{opacity:.12;filter:brightness(.72) saturate(.68);mix-blend-mode:screen}
+html.dark body::before{opacity:1;filter:none;mix-blend-mode:normal}
 html.dark .welcome,html.dark .stat,html.dark .home-panel,html.dark .category-group,html.dark .tool-card,html.dark .guide-card,html.dark .profile-modal,html.dark .workset-modal,html.dark .menu,html.dark .legal-review{background:var(--panel);border-color:var(--line);color:var(--text)}
 html.dark .tool-short-desc,html.dark .tool-original-name,html.dark .legal-review-note,html.dark .muted{color:var(--muted)}html.dark .category-toggle,html.dark .tool-name-toggle,html.dark .menu-item,html.dark .secondary,html.dark .footer-btn{color:var(--text)}
 html.dark .search input,html.dark .field,html.dark input,html.dark textarea,html.dark select{background:var(--panel2);color:var(--text);border-color:var(--line);color-scheme:dark}
 html.dark .chip,html.dark .panel-action,html.dark .recent-item,html.dark .workset-item{background:var(--panel2);color:var(--text);border-color:var(--line)}html.dark .nav-btn:hover,html.dark .menu-item:hover,html.dark .category-toggle:hover{background:var(--panel2);color:var(--text)}
 html.dark .tool-actions a,html.dark .guide-help-link,html.dark .guide-open{border-color:var(--line)}html.dark .side-foot,html.dark .site-footer{border-color:var(--line);color:var(--muted)}
 .mascot-slot{position:relative;width:38px;height:42px;min-width:38px;flex:0 0 38px;overflow:visible}.side-foot-row>.mascot-slot{position:relative}
-@media(max-width:680px){body::before{background-size:min(100vw,480px) auto;background-position:center bottom;opacity:.2}html.dark body::before{opacity:.1}#app>.sidebar{background:var(--sidebar)!important}}
+@media(max-width:680px){body::before{background-size:min(78vw,390px) auto;background-position:center bottom;opacity:1}html.dark body::before{opacity:1}#app>.sidebar{background:var(--sidebar)!important}}
 
+
+.category-page{height:100vh;min-height:620px;width:100%;overflow:hidden;background:var(--bg)}
+.embedded-tool-frame{display:block;width:100%;height:100%;min-height:620px;border:0;background:var(--bg)}
+.embedded-tool-frame.hidden{display:none!important}
+@media(max-width:680px){.category-page{height:100dvh;min-height:560px}.embedded-tool-frame{min-height:560px}}
 </style>
 <link rel="stylesheet" href="./assets/css/finhub-typography.css">
 
@@ -182,7 +187,7 @@ html.dark .tool-actions a,html.dark .guide-help-link,html.dark .guide-open{borde
     <div class="side-head"><a class="github-mark-link" href="https://github.com/thachle792003/thu-vien-ke-toan" target="_blank" rel="noopener noreferrer" aria-label="Mở repository FinHub trên GitHub" title="Mở FinHub trên GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><button class="home-brand" id="lobbyHome" type="button" aria-label="Về Sảnh chờ" title="Về Sảnh chờ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button id="collapseBtn" class="icon-btn" title="Thu gọn thanh điều hướng" aria-label="Thu gọn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="13" height="12" rx="1.5"/><path d="M7 3v12M11.5 6.5 9 9l2.5 2.5"/></svg></button></div>
     <nav class="nav" aria-label="Điều hướng chính">
       <button class="nav-btn" data-view="all" title="Thư viện công cụ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20"/></svg><span class="nav-label">Thư viện công cụ</span></button>
-      <a class="nav-btn" data-view="law" href="./legal-lookup/index.html" target="_blank" rel="noopener noreferrer" title="Mở Tra cứu luật trong tab mới"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m14 3 7 7M4 20l6-6m-3-3 6 6m-9-9 8-5 6 6-5 8z"/></svg><span class="nav-label">Tra cứu luật</span></a>
+      <button class="nav-btn" data-view="law" type="button" title="Tra cứu luật"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m14 3 7 7M4 20l6-6m-3-3 6 6m-9-9 8-5 6 6-5 8z"/></svg><span class="nav-label">Tra cứu luật</span></button>
       <button class="nav-btn" data-view="english" title="Tiếng Anh kế toán"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h11M9.5 4v2m4 0c-.8 4-3.2 7-7.5 9m2-6c1 2 3.5 4.5 6 5.5M14 20l4-10 4 10m-6.5-3h5"/></svg><span class="nav-label">Tiếng Anh kế toán</span></button>
     </nav>
     <div class="side-foot">
@@ -213,7 +218,7 @@ html.dark .tool-actions a,html.dark .guide-help-link,html.dark .guide-open{borde
         <aside class="lobby-tasks"><h2>Ghi chú hôm nay</h2><div id="todayNotes" class="today-notes"></div><form id="noteForm" class="note-form"><input id="noteInput" maxlength="180" placeholder="Thêm ghi chú..." autocomplete="off"><button type="submit" aria-label="Thêm ghi chú">+</button></form><div id="maintenanceNote" class="maintenance-note hidden"></div></aside>
       </div>
     </section>
-    <section id="categoryPage" class="category-page hidden"><div class="category-placeholder"><h1 id="categoryTitle">Tiếng Anh kế toán</h1><p id="categoryDescription">Tra cứu thuật ngữ Anh–Việt, số hiệu tài khoản, luyện flashcard, nghe phát âm, thực hành email và kiểm tra kiến thức kế toán.</p><a class="open-link" href="./tools/tieng-anh-ke-toan/index.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:18px">Mở công cụ Tiếng Anh kế toán →</a><p style="margin-top:12px;color:var(--muted);font-size:12px">Tiến độ học, từ đã ghim và thuật ngữ tự thêm được lưu trên trình duyệt. Hãy dùng chức năng xuất JSON để sao lưu.</p></div></section>
+    <section id="categoryPage" class="category-page hidden" aria-label="Công cụ tích hợp"><iframe id="lawLookupFrame" class="embedded-tool-frame hidden" src="./legal-lookup/index.html" title="Tra cứu luật thuế và kế toán" loading="eager"></iframe><iframe id="accountingEnglishFrame" class="embedded-tool-frame hidden" src="./tools/tieng-anh-ke-toan/index.html" title="Tiếng Anh kế toán" loading="eager"></iframe></section>
   </main>
   <section id="libraryPage" class="library-page hidden"><main class="main">
     <header class="topbar">
@@ -317,9 +322,11 @@ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function escapeAttr(v){return escapeHtml(v).replace(/`/g,'&#96;')}
 function switchView(view){
  const lobby=document.getElementById('lobbyPage'),library=document.getElementById('libraryPage'),category=document.getElementById('categoryPage');
- if(view==='other')view='all';if(!['lobby','all','english'].includes(view))view='lobby';
+ const lawFrame=document.getElementById('lawLookupFrame'),englishFrame=document.getElementById('accountingEnglishFrame');
+ if(view==='other')view='all';if(!['lobby','all','english','law'].includes(view))view='lobby';
  activeView=view;
- lobby.classList.toggle('hidden',view!=='lobby');library.classList.toggle('hidden',view!=='all');category.classList.toggle('hidden',view!=='english');
+ lobby.classList.toggle('hidden',view!=='lobby');library.classList.toggle('hidden',view!=='all');category.classList.toggle('hidden',!['law','english'].includes(view));
+ lawFrame.classList.toggle('hidden',view!=='law');englishFrame.classList.toggle('hidden',view!=='english');
  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
  document.getElementById('sidebar').classList.remove('mobile-open');
  const nextUrl=view==='lobby'?'./index.html':'./index.html?view='+encodeURIComponent(view);
@@ -327,9 +334,8 @@ function switchView(view){
  if(location.pathname+location.search!==next.pathname+next.search)history.replaceState({view},'',nextUrl);
  if(view==='lobby')window.dispatchEvent(new CustomEvent('finhub:lobby-enter'));
  if(view==='all'){document.getElementById('pageTitle').textContent='Thư viện công cụ';render()}
- if(view==='english'){document.getElementById('categoryTitle').textContent='Tiếng Anh kế toán';document.getElementById('categoryDescription').textContent='Tra cứu thuật ngữ Anh–Việt, số hiệu tài khoản, luyện flashcard, nghe phát âm, thực hành email và kiểm tra kiến thức kế toán.';}
 }
-document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{if(b.dataset.view==='law'){document.getElementById('sidebar').classList.remove('mobile-open');return}switchView(b.dataset.view)});
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 document.getElementById('lobbyHome').onclick=()=>switchView('lobby');
 document.getElementById('favoritesViewBtn').onclick=()=>{activeView=activeView==='favorites'?'all':'favorites';document.getElementById('favoritesViewBtn').textContent=activeView==='favorites'?'Xem tất cả công cụ':'Xem công cụ đã ghim';render()};
 document.getElementById('mobileMenuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');document.getElementById('libraryMobileMenuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');
@@ -423,7 +429,7 @@ if(finhubNavigation?.type==='reload'){
  if(location.search||location.hash)history.replaceState({view:'lobby'},'', './index.html');
 }else{
  const requestedView=new URLSearchParams(location.search).get('view');
- if(['all','english','other'].includes(requestedView))switchView(requestedView);
+ if(['all','english','law','other'].includes(requestedView))switchView(requestedView);
 }
 </script>
 <script src="./mascot-mo.js"></script>
