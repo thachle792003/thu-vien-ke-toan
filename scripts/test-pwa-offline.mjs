@@ -50,7 +50,7 @@ try {
 
   await context.setOffline(true);
   await page.goto(base + "/index.html?view=all", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === String(toolCount), { timeout: 15000 });
+  await page.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), toolCount, { timeout: 15000 });
   await page.locator("#searchInput").fill("opera-vat-control");
   if (await page.locator(".tool-entry").count() !== 1) throw new Error("Offline tool catalog search failed.");
   const lawPage = await context.newPage();
