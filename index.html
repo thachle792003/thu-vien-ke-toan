@@ -141,6 +141,19 @@ body{font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);colo
 .sidebar.collapsed .mascot-slot #finhub-mo .mo-bubble{transform:translateY(6px) scale(1.22)!important}
 .sidebar.collapsed .mascot-slot #finhub-mo .mo-bubble.show{transform:translateY(0) scale(1.22)!important}
 
+
+/* FinHub full-page flag background: reveal image behind the workspace without reducing text clarity */
+body{background:var(--bg)}
+body::before{opacity:.30;background-position:center center;background-size:cover;background-repeat:no-repeat}
+#app.app{background:transparent}
+#app>.main{background:transparent}
+#app>.sidebar{background:rgba(243,241,236,.88);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#app>.main>.topbar{background:rgba(250,249,246,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#app>.main>.content,.library-page,.library-page .main,.library-page .content,.lobby-page,.category-page{background:transparent}
+.library-page .topbar{background:rgba(250,249,246,.86)}
+html.dark #app>.sidebar{background:rgba(41,42,38,.90)}
+html.dark #app>.main>.topbar,.dark .library-page .topbar{background:rgba(36,37,34,.88)}
+
 </style>
 <link rel="stylesheet" href="./assets/css/finhub-typography.css">
 
