@@ -349,6 +349,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.avatar-wrap'))docum
 function setTheme(dark){document.documentElement.classList.toggle('dark',dark);write(THEME_KEY,dark);document.getElementById('themeGlyph').textContent=dark?'☀':'☾';document.getElementById('themeLabel').textContent=dark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối'}
 document.getElementById('themeBtn').onclick=()=>setTheme(!document.documentElement.classList.contains('dark'));
 setTheme(read(THEME_KEY,false));
+window.addEventListener('storage',e=>{if(e.key===THEME_KEY){const dark=e.newValue==='true';document.documentElement.classList.toggle('dark',dark);document.getElementById('themeGlyph').textContent=dark?'☀':'☾';document.getElementById('themeLabel').textContent=dark?'Chuyển sang giao diện sáng':'Chuyển sang giao diện tối'}});
 
 const LOBBY_NOTES_KEY='finhub_lobby_notes_v1',LOBBY_RATE_CACHE_KEY='finhub_lobby_rates_v1';
 let lobbyConfig=null,dailyTips=null,dailyEnglish=null,lobbyNews=null;
