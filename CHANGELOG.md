@@ -1,5 +1,11 @@
 # Lịch sử phiên bản FinHub
 
+## [1.11.2] — 2026-12-29
+- Khắc phục HTML injection khi dữ liệu từ file JSON thuật ngữ kế toán tiếng Anh được hiển thị.
+- Khắc phục HTML injection từ tiêu đề/cell trong file Excel của công cụ POS 3-way reconciliation.
+- Bổ sung kiểm thử trình duyệt với dữ liệu đầu vào chứa HTML không tin cậy; cập nhật cache PWA.
+
+
 ## [1.11.1] — 2026-12-29
 - Sửa lớp hình nền Mèo Mỡ: chuyển sang background trực tiếp của body để tránh bị stacking context che khuất.
 - Tăng kích thước hiển thị hợp lý trên desktop và mobile; tăng phiên bản cache PWA.

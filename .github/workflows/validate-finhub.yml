@@ -65,6 +65,10 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs
         run: node scripts/smoke-tools.mjs
+      - name: Test untrusted imported text rendering
+        env:
+          PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs
+        run: node scripts/test-untrusted-input-rendering.mjs
       - name: Test PWA offline shell and catalog
         env:
           PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs

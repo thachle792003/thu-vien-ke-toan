@@ -1,7 +1,7 @@
 {
   "name": "FinHub",
-  "version": "1.11.1",
+  "version": "1.11.2",
   "releaseDate": "2026-12-29",
   "releaseType": "patch",
-  "notes": "Sửa hiển thị lớp hình nền Mèo Mỡ trên giao diện FinHub; giữ nguyên màu nền và bố cục."
+  "notes": "Khắc phục HTML injection từ dữ liệu nhập không tin cậy trong Tiếng Anh kế toán và POS 3-way reconciliation; bổ sung kiểm thử bảo mật trình duyệt."
 }

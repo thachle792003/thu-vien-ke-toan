@@ -577,10 +577,10 @@
 
         // Render Column Audit
         document.getElementById('colAuditBox').innerHTML = `
-          <div>• <b>29 Cột chuẩn từ File 1 (Menu Item):</b> <span class="text-slate-800">${res.baseHeaders.join(', ')}</span></div>
-          <div>• <b>File 2 (Payment Type):</b> Trùng 100% (29/29 cột) với File 1 → Không tạo cột trùng; trích xuất thêm 3 cột tổng hợp thanh toán: <span class="text-indigo-700 font-medium">${res.derivedPaymentCols.join(', ')}</span></div>
-          <div>• <b>File 3 (Closed Checks):</b> Loại bỏ 3 cột trùng (<i>Transaction Employee, Check Number, Business Date</i>); thêm 5 cột mới: <span class="text-teal-700 font-medium">${res.extraColsFrom3.join(', ')}</span></div>
-          <div>• <b>Cột kiểm toán đối chiếu:</b> <span class="text-blue-700 font-medium">${res.auditCols.join(', ')}</span></div>
+          <div>• <b>29 Cột chuẩn từ File 1 (Menu Item):</b> <span class="text-slate-800">${escapeHtml(res.baseHeaders.join(', '))}</span></div>
+          <div>• <b>File 2 (Payment Type):</b> Trùng 100% (29/29 cột) với File 1 → Không tạo cột trùng; trích xuất thêm 3 cột tổng hợp thanh toán: <span class="text-indigo-700 font-medium">${escapeHtml(res.derivedPaymentCols.join(', '))}</span></div>
+          <div>• <b>File 3 (Closed Checks):</b> Loại bỏ 3 cột trùng (<i>Transaction Employee, Check Number, Business Date</i>); thêm 5 cột mới: <span class="text-teal-700 font-medium">${escapeHtml(res.extraColsFrom3.join(', '))}</span></div>
+          <div>• <b>Cột kiểm toán đối chiếu:</b> <span class="text-blue-700 font-medium">${escapeHtml(res.auditCols.join(', '))}</span></div>
         `;
 
         renderPreviewTable(res.finalHeaders, res.mergedRows);
@@ -590,6 +590,12 @@
         showError('Lỗi xử lý dữ liệu: ' + err.message);
       }
     });
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
 
     function formatDisplayVal(val) {
       if (val === null || val === undefined || val === '') return '';
@@ -608,7 +614,7 @@
       const tbody = document.getElementById('previewBody');
 
       thead.innerHTML = `<tr>${headers.map((h, i) => `
-        <th class="px-3 py-2.5 font-semibold whitespace-nowrap border-r border-slate-200 ${i >= 29 ? 'bg-blue-50 text-blue-900' : ''}">${h}</th>
+        <th class="px-3 py-2.5 font-semibold whitespace-nowrap border-r border-slate-200 ${i >= 29 ? 'bg-blue-50 text-blue-900' : ''}">${escapeHtml(h)}</th>
       `).join('')}</tr>`;
 
       const filtered = filterText
@@ -626,7 +632,7 @@
             } else if (i >= 29) {
               cls += ' bg-blue-50/20';
             }
-            return `<td class="${cls}">${val}</td>`;
+            return `<td class="${cls}">${escapeHtml(val)}</td>`;
           }).join('')}
         </tr>
       `).join('');
