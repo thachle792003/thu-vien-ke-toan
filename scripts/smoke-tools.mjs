@@ -233,6 +233,7 @@ try {
     await lawPage.locator("#searchInput").fill("CI-XSS-001");
     if (await lawPage.locator("#lawGrid img").count()) throw new Error("Custom law content was interpreted as HTML.");
     if (!(await lawPage.locator("#lawGrid .law-card").first().innerText()).includes("<img src=x onerror=alert(1)>")) throw new Error("Custom law title was not safely rendered as text.");
+    await lawPage.locator('[data-view="saved"]').click();
     const [lawBackup] = await Promise.all([lawPage.waitForEvent("download"), lawPage.locator("#exportJsonBtn").click()]);
     if (!lawBackup.suggestedFilename().includes("finhub-luat-backup")) throw new Error("Legal lookup JSON backup export failed.");
     await lawPage.close();
