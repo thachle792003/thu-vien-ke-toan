@@ -33,7 +33,7 @@ try {
   await page.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), toolCount, { timeout: 15000 });
 
   const cacheCheck = await page.evaluate(async () => {
-    const cache = await caches.open("finhub-shell-v1.10.0-r1");
+    const cache = await caches.open("finhub-shell-v1.11.0-r1");
     const paths = (await cache.keys()).map(request => new URL(request.url).pathname);
     return {
       tools: paths.some(path => path.endsWith("/tools.json")),
@@ -44,7 +44,7 @@ try {
       lawTool: paths.some(path => path.endsWith("/legal-lookup/index.html")),
       lawData: paths.some(path => path.endsWith("/laws-data.json")),
       legacyWallpaper: paths.some(path => path.endsWith("/assets/finhub-cat-background.webp")),
-      transparentCat: paths.some(path => path.endsWith("/assets/finhub-cat-overlay.svg"))
+      transparentCat: paths.some(path => path.endsWith("/assets/finhub-cat-cutout.webp"))
     };
   });
   if (Object.values(cacheCheck).some(value => !value)) throw new Error("PWA precache is missing required shell data: " + JSON.stringify(cacheCheck));
