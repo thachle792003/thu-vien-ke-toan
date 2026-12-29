@@ -158,7 +158,10 @@ html.dark #app>.main>.topbar,.dark .library-page .topbar{background:rgba(36,37,3
 :root{color-scheme:light;--bg:#FAF9F6;--panel:rgba(255,254,250,.96);--panel2:rgba(242,239,233,.94);--text:#2C2825;--muted:#625B52;--line:#D9D3C9;--blue:#2E6A58;--blue-hover:#255847;--sidebar:rgba(243,241,236,.96);--sidebar-text:#2C2825;--shadow:0 8px 24px rgba(44,40,37,.08);--green:#26734F;--red:#B54745}
 html.dark{color-scheme:dark;--bg:#18212B;--panel:rgba(31,43,57,.97);--panel2:rgba(40,54,70,.97);--text:#F1F5F9;--muted:#C1CBD7;--line:#465568;--blue:#8FC1FF;--blue-hover:#B0D3FF;--sidebar:rgba(26,38,52,.98);--sidebar-text:#F1F5F9;--shadow:0 10px 28px rgba(0,0,0,.32);--green:#85D6A5;--red:#FF9999}
 html,body{min-height:100%;background:var(--bg)!important}body{position:relative;isolation:isolate;background-image:none!important;color:var(--text)}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("./assets/finhub-cat-cutout.webp");background-repeat:no-repeat;background-position:center bottom;background-size:auto min(34vh,300px);opacity:1;mix-blend-mode:normal}
+/* Wallpaper Mèo Mỡ: dùng trực tiếp background của body để tránh bị stacking context che khuất. */
+body::before{content:none!important}
+body{background-color:var(--bg)!important;background-image:url("./assets/finhub-cat-cutout.webp")!important;background-repeat:no-repeat!important;background-position:center bottom!important;background-size:auto min(48vh,420px)!important;background-attachment:fixed!important}
+@media(max-width:680px){body{background-size:min(78vw,390px) auto!important;background-position:center bottom!important}}
 #app.app{position:relative;z-index:1;isolation:isolate;background:transparent}#app>.sidebar{background:var(--sidebar)!important;backdrop-filter:blur(14px)}
 #app>.main>.topbar,.library-page .topbar{background:color-mix(in srgb,var(--panel) 88%,transparent)!important;backdrop-filter:blur(14px)}#app>.main,.library-page,.library-page .main,.library-page .content,.lobby-page,.category-page{background:transparent}
 .nav-btn{text-decoration:none}.nav-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 75%,white);outline-offset:2px}
@@ -169,7 +172,7 @@ html.dark .search input,html.dark .field,html.dark input,html.dark textarea,html
 html.dark .chip,html.dark .panel-action,html.dark .recent-item,html.dark .workset-item{background:var(--panel2);color:var(--text);border-color:var(--line)}html.dark .nav-btn:hover,html.dark .menu-item:hover,html.dark .category-toggle:hover{background:var(--panel2);color:var(--text)}
 html.dark .tool-actions a,html.dark .guide-help-link,html.dark .guide-open{border-color:var(--line)}html.dark .side-foot,html.dark .site-footer{border-color:var(--line);color:var(--muted)}
 .mascot-slot{position:relative;width:38px;height:42px;min-width:38px;flex:0 0 38px;overflow:visible}.side-foot-row>.mascot-slot{position:relative}
-@media(max-width:680px){body::before{background-size:min(78vw,390px) auto;background-position:center bottom;opacity:1}html.dark body::before{opacity:1}#app>.sidebar{background:var(--sidebar)!important}}
+@media(max-width:680px){#app>.sidebar{background:var(--sidebar)!important}}
 
 
 .category-page{height:100vh;min-height:620px;width:100%;overflow:hidden;background:var(--bg)}

@@ -1,7 +1,7 @@
 {
   "name": "FinHub",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "releaseDate": "2026-12-29",
-  "releaseType": "minor",
-  "notes": "Tích hợp hai công cụ thu mua và lớp ảnh Mèo Mỡ gốc đã tách nền."
+  "releaseType": "patch",
+  "notes": "Sửa hiển thị lớp hình nền Mèo Mỡ trên giao diện FinHub; giữ nguyên màu nền và bố cục."
 }

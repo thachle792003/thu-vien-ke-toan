@@ -1,5 +1,10 @@
 # Lịch sử phiên bản FinHub
 
+## [1.11.1] — 2026-12-29
+- Sửa lớp hình nền Mèo Mỡ: chuyển sang background trực tiếp của body để tránh bị stacking context che khuất.
+- Tăng kích thước hiển thị hợp lý trên desktop và mobile; tăng phiên bản cache PWA.
+
+
 ## [1.11.0] — 2026-12-29
 - Tích hợp Công cụ so sánh giá và Công cụ upload giá vào Smile.
 - Bỏ danh sách NCC cố định; người dùng tự nhập danh bạ theo công ty.
