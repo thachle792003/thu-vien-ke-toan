@@ -1,9 +1,9 @@
 {
   "name": "FinHub",
-  "version": "1.6.2",
-  "releaseDate": "2026-12-28",
+  "version": "1.7.0",
+  "releaseDate": "2026-12-29",
   "baselineVersion": "1.0.0",
   "baselineCommit": "99ae633d6386a5688b78d06ee02bda9d2e29c6fd",
   "releaseType": "minor",
-  "notes": "Tích hợp công cụ theo dõi hợp đồng/chứng từ/thanh toán và OCR; bổ sung dọn dữ liệu phiên, cảnh báo phân quyền và cập nhật rà soát pháp lý."
+  "notes": "Tích hợp Xưởng xử lý Tài liệu & File vào mục Tiện ích khác; làm mềm chuyển màu nền mèo và đồng bộ điều hướng."
 }
