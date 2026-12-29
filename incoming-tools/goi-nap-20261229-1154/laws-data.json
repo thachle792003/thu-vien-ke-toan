@@ -1,0 +1,358 @@
+{
+  "lastUpdated": "29/12/2026",
+  "lastCheckedISO": "2026-12-29T04:52:19.606Z",
+  "laws": [
+    {
+      "id": "tt99-2025",
+      "code": "Thông tư 99/2025/TT-BTC",
+      "title": "Chế độ kế toán doanh nghiệp (thay thế Thông tư 200/2014/TT-BTC)",
+      "group": "Kế toán & BCTC",
+      "status": "active",
+      "effective": "01/01/2026",
+      "replaces": [
+        "TT 200",
+        "Thông tư 200",
+        "200/2014",
+        "TT 75/2015"
+      ],
+      "points": [
+        "Áp dụng cho năm tài chính bắt đầu từ hoặc sau 01/01/2026.",
+        "Đổi tên \"Bảng cân đối kế toán\" thành \"Báo cáo tình hình tài chính\" (4 báo cáo cơ bản).",
+        "Cập nhật phụ lục biểu mẫu chứng từ, hệ thống tài khoản (bổ sung chi tiết dưới TK 8211).",
+        "Chỉ tiêu không có số liệu được miễn trình bày nhưng không đánh lại \"Mã số\"."
+      ],
+      "citation": "Căn cứ Thông tư số 99/2025/TT-BTC của Bộ Tài chính hướng dẫn chế độ kế toán doanh nghiệp (có hiệu lực từ ngày 01/01/2026, thay thế Thông tư 200/2014/TT-BTC).",
+      "url": "https://www.meinvoice.vn/tin-tuc/39331/thong-tu-99-2025-tt-btc-thay-the-thong-tu-200/"
+    },
+    {
+      "id": "tt58-2026",
+      "code": "Thông tư 58/2026/TT-BTC",
+      "title": "Chế độ kế toán doanh nghiệp siêu nhỏ (thay thế TT 132/2018/TT-BTC)",
+      "group": "Kế toán & BCTC",
+      "status": "active",
+      "effective": "01/07/2026",
+      "replaces": [
+        "TT 132",
+        "Thông tư 132",
+        "132/2018"
+      ],
+      "points": [
+        "Tối giản hóa hệ thống sổ sách cho doanh nghiệp siêu nhỏ.",
+        "Không bắt buộc tài khoản kế toán Nợ/Có phức tạp; ghi chép trực tiếp tiền, doanh thu, chi phí.",
+        "Danh mục sổ áp dụng theo 4 trường hợp nộp thuế chính."
+      ],
+      "citation": "Căn cứ Thông tư số 58/2026/TT-BTC hướng dẫn chế độ kế toán cho doanh nghiệp siêu nhỏ (hiệu lực từ ngày 01/07/2026, thay thế Thông tư 132/2018/TT-BTC).",
+      "url": "https://acman.vn/van-ban-phap-luat-ve-ke-toan-va-thue-co-hieu-luc-tu-01-07-2026.html"
+    },
+    {
+      "id": "luat-kt-88",
+      "code": "Luật Kế toán 88/2015/QH13 (VBHN 41/VBHN-VPQH)",
+      "title": "Luật nền về kế toán (hợp nhất sửa đổi đến Luật Quản lý thuế 2025)",
+      "group": "Kế toán & BCTC",
+      "status": "active",
+      "effective": "01/01/2017",
+      "replaces": [],
+      "points": [
+        "Vẫn là luật kế toán đang có hiệu lực (chưa có luật mới thay thế toàn bộ).",
+        "Đã sửa đổi từng phần qua Luật QLT 2019, Luật 56/2024/QH15 và Luật QLT 2025.",
+        "Khi tra cứu mức phạt kế toán, đọc cùng NĐ 41/2018 sửa bởi NĐ 132/2026/NĐ-CP (hiệu lực 21/05/2026)."
+      ],
+      "citation": "Căn cứ Luật Kế toán số 88/2015/QH13 (Văn bản hợp nhất số 41/VBHN-VPQH).",
+      "url": "https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/"
+    },
+    {
+      "id": "nd254-2026",
+      "code": "Nghị định 254/2026/NĐ-CP & TT 91/2026/TT-BTC",
+      "title": "Hóa đơn, chứng từ điện tử (thay thế NĐ 123/2020, NĐ 70/2025 & TT 32/2025)",
+      "group": "Hóa đơn",
+      "status": "active",
+      "effective": "01/07/2026",
+      "replaces": [
+        "NĐ 123",
+        "Nghị định 123",
+        "123/2020",
+        "NĐ 70",
+        "Nghị định 70",
+        "70/2025",
+        "TT 32/2025"
+      ],
+      "points": [
+        "Hóa đơn lập từ 01/07/2026 bắt buộc dẫn căn cứ theo NĐ 254/2026/NĐ-CP và TT 91/2026/TT-BTC.",
+        "Không còn viện dẫn NĐ 123/2020, NĐ 70/2025 hay TT 32/2025 cho hóa đơn mới phát sinh.",
+        "Thay đổi toàn diện quy trình hóa đơn điện tử đồng bộ với Luật Quản lý thuế 2025."
+      ],
+      "citation": "Căn cứ Nghị định số 254/2026/NĐ-CP và Thông tư số 91/2026/TT-BTC quy định về hóa đơn, chứng từ điện tử (có hiệu lực từ ngày 01/07/2026).",
+      "url": "https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/"
+    },
+    {
+      "id": "luat-qlt-108",
+      "code": "Luật Quản lý thuế 108/2025/QH15 & NĐ 252/2026/NĐ-CP",
+      "title": "Quản lý thuế (thay thế Luật QLT 2019 & NĐ 126/2020)",
+      "group": "Quản lý thuế & Phạt",
+      "status": "active",
+      "effective": "01/07/2026",
+      "replaces": [
+        "NĐ 126",
+        "Nghị định 126",
+        "126/2020",
+        "Luật Quản lý thuế 2019",
+        "QLT 2019"
+      ],
+      "points": [
+        "Giảm thời hạn khai bổ sung hồ sơ khai thuế.",
+        "Bổ sung các trường hợp khoanh tiền thuế nợ.",
+        "Riêng Điều 13 & quy định HĐĐT của hộ kinh doanh (Điều 26) có hiệu lực sớm từ 01/01/2026."
+      ],
+      "citation": "Căn cứ Luật Quản lý thuế số 108/2025/QH15 và Nghị định số 252/2026/NĐ-CP (hiệu lực từ ngày 01/07/2026).",
+      "url": "https://acman.vn/van-ban-phap-luat-ve-ke-toan-va-thue-co-hieu-luc-tu-01-07-2026.html"
+    },
+    {
+      "id": "nd125-nd310",
+      "code": "NĐ 125/2020 (sửa bởi NĐ 102/2021 & NĐ 310/2025/NĐ-CP)",
+      "title": "Xử phạt vi phạm hành chính về thuế, hóa đơn",
+      "group": "Quản lý thuế & Phạt",
+      "status": "active",
+      "effective": "16/01/2026 (NĐ 310)",
+      "replaces": [],
+      "points": [
+        "Bổ sung rõ các trường hợp bất khả kháng (thiên tai, dịch bệnh, hỏa hoạn...).",
+        "Phạt lập hóa đơn không đúng thời điểm: mức 50–70 triệu đồng nếu từ 100 số hóa đơn trở lên.",
+        "Tiêu hủy hóa đơn quá hạn: cảnh cáo (1–5 ngày, giảm nhẹ); 2–4 triệu (1–10 ngày); 4–8 triệu (≥ 11 ngày).",
+        "Điều chỉnh thẩm quyền xử phạt của Công chức thuế, Trưởng Thuế cơ sở, Chi cục trưởng và Cục trưởng."
+      ],
+      "citation": "Căn cứ Nghị định số 125/2020/NĐ-CP (đã được sửa đổi, bổ sung bởi Nghị định số 102/2021/NĐ-CP và Nghị định số 310/2025/NĐ-CP).",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-310-2025-nd-cp-sua-doi-bo-sung-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-thue-hoa-don-119251209114648204.htm"
+    },
+    {
+      "id": "luat-gtgt-48",
+      "code": "Luật Thuế GTGT 48/2024/QH15, NĐ 181/2025 & NĐ 144/2026",
+      "title": "Thuế giá trị gia tăng (mới nhất)",
+      "group": "GTGT",
+      "status": "active",
+      "effective": "01/07/2025 (NĐ 144: 20/06/2026)",
+      "replaces": [],
+      "points": [
+        "Luật 48/2024/QH15 và NĐ 181/2025/NĐ-CP có hiệu lực từ 01/07/2025.",
+        "NĐ 144/2026/NĐ-CP (từ 20/06/2026): hàng mua trả chậm/trả góp trên 5 triệu đồng được khấu trừ VAT trước khi đến hạn thanh toán.",
+        "Đến hạn thanh toán nếu không có chứng từ chuyển khoản phải điều chỉnh giảm VAT đã khấu trừ.",
+        "Lưu ý đọc cùng Luật 09/2026/QH16 (áp dụng hồi tố từ 01/01/2026)."
+      ],
+      "citation": "Căn cứ Luật Thuế GTGT số 48/2024/QH15, Nghị định số 181/2025/NĐ-CP (đã sửa đổi bởi Nghị định số 144/2026/NĐ-CP) và Luật số 09/2026/QH16.",
+      "url": "https://vanban.chinhphu.vn/?docid=212476&orggroupid=1&pageid=27160"
+    },
+    {
+      "id": "luat-tndn-67",
+      "code": "Luật Thuế TNDN 67/2025/QH15 & NĐ 320/2025/NĐ-CP",
+      "title": "Thuế thu nhập doanh nghiệp",
+      "group": "TNDN",
+      "status": "active",
+      "effective": "01/10/2025 (NĐ 320: 15/12/2025)",
+      "replaces": [],
+      "points": [
+        "Áp dụng cho kỳ tính thuế TNDN từ năm 2025.",
+        "Đọc kết hợp với Luật 09/2026/QH16 (phần sửa đổi áp dụng từ 01/01/2026)."
+      ],
+      "citation": "Căn cứ Luật Thuế TNDN số 67/2025/QH15, Nghị định số 320/2025/NĐ-CP và Luật số 09/2026/QH16.",
+      "url": "https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/"
+    },
+    {
+      "id": "luat-tncn-109",
+      "code": "Luật Thuế TNCN 109/2025/QH15 & NĐ 253/2026/NĐ-CP",
+      "title": "Thuế thu nhập cá nhân — Giảm trừ mới & Biểu thuế 5 bậc",
+      "group": "TNCN",
+      "status": "active",
+      "effective": "01/07/2026 (áp dụng kỳ 2026)",
+      "replaces": [
+        "TT 111/2013",
+        "7 bậc",
+        "biểu thuế cũ",
+        "giảm trừ 11 triệu"
+      ],
+      "points": [
+        "Giảm trừ gia cảnh mới: bản thân 15,5 triệu/tháng (186 tr/năm); mỗi người phụ thuộc 6,2 triệu/tháng (74,4 tr/năm).",
+        "Rút gọn biểu thuế lũy tiến từ 7 bậc xuống 5 bậc (5%, 10%, 20%, 30%, 35%).",
+        "Nâng ngưỡng chịu thuế lên 20 triệu đồng với thu nhập từng lần phát sinh (trúng thưởng, bản quyền, nhượng quyền...).",
+        "Thu nhập tiền lương, tiền công áp dụng cho cả kỳ tính thuế năm 2026."
+      ],
+      "citation": "Căn cứ Luật Thuế thu nhập cá nhân số 109/2025/QH15 và Nghị định số 253/2026/NĐ-CP.",
+      "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm"
+    },
+    {
+      "id": "luat-09-2026",
+      "code": "Luật số 09/2026/QH16",
+      "title": "Sửa đổi các luật thuế GTGT, TNDN, TNCN và TTĐB",
+      "group": "Quản lý thuế & Phạt",
+      "status": "active",
+      "effective": "24/04/2026 (hồi tố 01/01/2026)",
+      "replaces": [],
+      "points": [
+        "Văn bản rất dễ bỏ sót khi làm quyết toán đầu năm 2026.",
+        "Ban hành ngày 24/04/2026 nhưng Điều 1, 2, 3 sửa GTGT, TNDN, TNCN áp dụng ngược từ 01/01/2026."
+      ],
+      "citation": "Căn cứ Luật số 09/2026/QH16 sửa đổi, bổ sung một số điều của các luật thuế GTGT, TNDN, TNCN, TTĐB.",
+      "url": "https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/"
+    },
+    {
+      "id": "tt200-old",
+      "code": "Thông tư 200/2014/TT-BTC",
+      "title": "Chế độ kế toán doanh nghiệp (CŨ — ĐÃ HẾT HIỆU LỰC)",
+      "group": "Kế toán & BCTC",
+      "status": "expired",
+      "effective": "Hết hiệu lực từ 01/01/2026",
+      "replacedById": "tt99-2025",
+      "replacedByCode": "Thông tư 99/2025/TT-BTC",
+      "replaces": [],
+      "points": [
+        "Không dùng cho năm tài chính bắt đầu từ hoặc sau ngày 01/01/2026.",
+        "Chuyển sang viện dẫn Thông tư 99/2025/TT-BTC."
+      ],
+      "citation": "",
+      "url": "https://www.meinvoice.vn/tin-tuc/39331/thong-tu-99-2025-tt-btc-thay-the-thong-tu-200/"
+    },
+    {
+      "id": "nd123-nd70-old",
+      "code": "Nghị định 123/2020 & Nghị định 70/2025 & TT 32/2025",
+      "title": "Hóa đơn, chứng từ điện tử (CŨ — ĐÃ HẾT HIỆU LỰC)",
+      "group": "Hóa đơn",
+      "status": "expired",
+      "effective": "Hết hiệu lực từ 01/07/2026",
+      "replacedById": "nd254-2026",
+      "replacedByCode": "Nghị định 254/2026/NĐ-CP & TT 91/2026/TT-BTC",
+      "replaces": [],
+      "points": [
+        "NĐ 70/2025 từng sửa NĐ 123/2020 (từ 01/06/2025), nhưng cả bộ đã hết hiệu lực từ 01/07/2026.",
+        "Hóa đơn mới lập từ 01/07/2026 phải dẫn căn cứ NĐ 254/2026/NĐ-CP và TT 91/2026/TT-BTC."
+      ],
+      "citation": "",
+      "url": "https://vanban.chinhphu.vn/?docid=213179&pageid=27160"
+    },
+    {
+      "id": "tt132-old",
+      "code": "Thông tư 132/2018/TT-BTC",
+      "title": "Chế độ kế toán DN siêu nhỏ (CŨ — ĐÃ HẾT HIỆU LỰC)",
+      "group": "Kế toán & BCTC",
+      "status": "expired",
+      "effective": "Hết hiệu lực từ 01/07/2026",
+      "replacedById": "tt58-2026",
+      "replacedByCode": "Thông tư 58/2026/TT-BTC",
+      "replaces": [],
+      "points": [
+        "Đã được thay thế bởi Thông tư 58/2026/TT-BTC với mẫu sổ tối giản hơn."
+      ],
+      "citation": "",
+      "url": "https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/"
+    },
+    {
+      "id": "nd126-old",
+      "code": "Luật QLT 2019 & Nghị định 126/2020/NĐ-CP",
+      "title": "Quản lý thuế (CŨ — ĐÃ HẾT HIỆU LỰC)",
+      "group": "Quản lý thuế & Phạt",
+      "status": "expired",
+      "effective": "Hết hiệu lực từ 01/07/2026",
+      "replacedById": "luat-qlt-108",
+      "replacedByCode": "Luật QLT 108/2025/QH15 & NĐ 252/2026/NĐ-CP",
+      "replaces": [],
+      "points": [
+        "Đã thay bằng Luật Quản lý thuế 2025 và Nghị định 252/2026/NĐ-CP."
+      ],
+      "citation": "",
+      "url": "https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/"
+    },
+    {
+      "id": "tt89-2026",
+      "code": "Thông tư 89/2026/TT-BTC",
+      "title": "Hướng dẫn Luật Quản lý thuế & NĐ 252/2026 (bãi bỏ 10 thông tư cũ gồm TT 103 & TT 80)",
+      "group": "FCT & Liên kết",
+      "status": "active",
+      "effective": "01/07/2026",
+      "replaces": [
+        "TT 103",
+        "Thông tư 103",
+        "103/2014",
+        "TT 80",
+        "Thông tư 80",
+        "80/2021",
+        "thuế nhà thầu cũ"
+      ],
+      "points": [
+        "Điều 99 bãi bỏ 10 thông tư thuế cũ từ 01/07/2026, gồm cả TT 103/2014/TT-BTC (thuế nhà thầu) và TT 80/2021/TT-BTC.",
+        "Kết hợp TT 90/2026/TT-BTC về cấu trúc mã số thuế (nhà thầu nước ngoài trực tiếp kê khai cấp MST 10 số theo từng hợp đồng).",
+        "Kiểm tra kỹ trước khi dẫn lại căn cứ cũ cho hợp đồng dịch vụ nước ngoài."
+      ],
+      "citation": "Căn cứ Thông tư số 89/2026/TT-BTC của Bộ Tài chính hướng dẫn Luật Quản lý thuế và Nghị định số 252/2026/NĐ-CP (hiệu lực từ ngày 01/07/2026).",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2026-10-thong-tu-ve-thue-het-hieu-luc-thi-hanh-186-110487-article.html"
+    },
+    {
+      "id": "nd132-nd20-gdlk",
+      "code": "NĐ 132/2020 (sửa bởi NĐ 20/2025/NĐ-CP)",
+      "title": "Quản lý thuế đối với doanh nghiệp có giao dịch liên kết",
+      "group": "FCT & Liên kết",
+      "status": "active",
+      "effective": "10/02/2025 (NĐ 20)",
+      "replaces": [],
+      "points": [
+        "Loại bỏ một số tổ chức tín dụng khỏi danh sách bên liên kết nếu không tham gia điều hành/kiểm soát/góp vốn (giảm rủi ro bị khống chế trần lãi vay 30% EBITDA).",
+        "Thay thế Phụ lục I về thông tin quan hệ liên kết và giao dịch liên kết.",
+        "Miễn lập Hồ sơ xác định giá nếu doanh thu dưới 50 tỷ đồng và tổng giá trị GDLK dưới 30 tỷ đồng."
+      ],
+      "citation": "Căn cứ Nghị định số 132/2020/NĐ-CP (đã được sửa đổi, bổ sung bởi Nghị định số 20/2025/NĐ-CP ngày 10/02/2025).",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212716"
+    },
+    {
+      "id": "luat-bhxh-41",
+      "code": "Luật Bảo hiểm xã hội 41/2024/QH15",
+      "title": "Luật Bảo hiểm xã hội mới (đa tầng, mở rộng đối tượng & mức tham chiếu)",
+      "group": "BHXH & Lương",
+      "status": "active",
+      "effective": "01/07/2025",
+      "replaces": [
+        "Luật BHXH 2014",
+        "58/2014"
+      ],
+      "points": [
+        "Hệ thống BHXH đa tầng gồm trợ cấp hưu trí xã hội, BHXH bắt buộc, BHXH tự nguyện và hưu trí bổ sung.",
+        "Đưa khái niệm \"mức tham chiếu\" thay dần mức lương cơ sở để tính đóng/hưởng BHXH.",
+        "Bổ sung chế độ trợ cấp thai sản cho người tham gia BHXH tự nguyện."
+      ],
+      "citation": "Căn cứ Luật Bảo hiểm xã hội số 41/2024/QH15 (có hiệu lực từ ngày 01/07/2025).",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=211199"
+    },
+    {
+      "id": "nd161-2026",
+      "code": "Nghị định 161/2026/NĐ-CP",
+      "title": "Quy định mức lương cơ sở 2.530.000 đ/tháng (thay thế NĐ 73/2024)",
+      "group": "BHXH & Lương",
+      "status": "active",
+      "effective": "01/07/2026",
+      "replaces": [
+        "NĐ 73/2024",
+        "2.340.000",
+        "2340000"
+      ],
+      "points": [
+        "Tăng mức lương cơ sở từ 2.340.000 đồng lên 2.530.000 đồng/tháng từ ngày 01/07/2026.",
+        "Ảnh hưởng trực tiếp tới các khoản trích, mức hưởng và trợ cấp tính theo lương cơ sở.",
+        "Bãi bỏ Nghị định 73/2024/NĐ-CP kể từ ngày 01/07/2026."
+      ],
+      "citation": "Căn cứ Nghị định số 161/2026/NĐ-CP quy định mức lương cơ sở 2.530.000 đồng/tháng (hiệu lực từ ngày 01/07/2026).",
+      "url": "https://luatvietnam.vn/lao-dong/nghi-dinh-161-2026-nd-cp-quy-dinh-muc-luong-co-so-va-che-do-tien-thuong-cho-can-bo-cong-chuc-434784-d1.html"
+    },
+    {
+      "id": "tt103-tt80-old",
+      "code": "Thông tư 103/2014 & Thông tư 80/2021/TT-BTC",
+      "title": "Thuế nhà thầu nước ngoài & Hướng dẫn QLT (CŨ — ĐÃ HẾT HIỆU LỰC)",
+      "group": "FCT & Liên kết",
+      "status": "expired",
+      "effective": "Hết hiệu lực từ 01/07/2026",
+      "replacedById": "tt89-2026",
+      "replacedByCode": "Thông tư 89/2026/TT-BTC",
+      "replaces": [],
+      "points": [
+        "Đã bị bãi bỏ theo khoản 1 Điều 99 Thông tư 89/2026/TT-BTC từ ngày 01/07/2026.",
+        "Chuyển sang đối chiếu theo Thông tư 89/2026/TT-BTC và Thông tư 90/2026/TT-BTC."
+      ],
+      "citation": "",
+      "url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/chinh-thuc-thong-tu-103-2014-tt-btc-thue-nha-thau-het-hieu-luc-tu-1-7-2026-dung-khong-138097732.html"
+    }
+  ]
+}

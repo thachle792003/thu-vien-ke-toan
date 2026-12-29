@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu Luật Thuế &amp; Kế toán — FinHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --sidebar: #F3F1EC;
+      --soft: #F2EFE9;
+      --text: #2C2825;
+      --muted: #7A7268;
+      --line: #E6E2DA;
+      --accent: #2E6A58;
+      --accent-hover: #245647;
+      --accent-soft: #E5F0EC;
+      --warn: #9A5B13;
+      --warn-soft: #FBF1E3;
+      --danger: #A63A3A;
+      --danger-soft: #F9EBEB;
+      --blue: #3A5E82;
+      --blue-soft: #E7EEF5;
+    }
+    [data-theme="dark"] {
+      --bg: #181A18;
+      --surface: #202320;
+      --sidebar: #1C1F1C;
+      --soft: #272B27;
+      --text: #ECE9E2;
+      --muted: #9E988E;
+      --line: #323732;
+      --accent: #68B89E;
+      --accent-hover: #7EC5AD;
+      --accent-soft: rgba(104, 184, 158, 0.14);
+      --warn: #E5A95E;
+      --warn-soft: rgba(229, 169, 94, 0.14);
+      --danger: #E07D7D;
+      --danger-soft: rgba(224, 125, 125, 0.14);
+      --blue: #8AB3DB;
+      --blue-soft: rgba(138, 179, 219, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 20px 56px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .title-wrap h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .title-wrap p { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .badge-update {
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: var(--soft); border-color: var(--muted); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .btn-primary { color: #0F1714; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-soft:hover { border-color: var(--accent); }
+    .btn-sm { font-size: 11.5px; padding: 5px 9px; border-radius: 8px; }
+
+    /* Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 228px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    .rail {
+      position: sticky;
+      top: 14px;
+      background: var(--sidebar);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 2px 10px 6px;
+    }
+    .nav-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 8px 9px;
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .nav-btn:hover { background: rgba(127,127,127,0.08); }
+    .nav-btn.active {
+      background: var(--surface);
+      border-color: var(--line);
+      box-shadow: inset 3px 0 0 var(--accent), 0 2px 6px rgba(0,0,0,0.04);
+      font-weight: 600;
+    }
+    .nav-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-btn.active .nav-ico { background: var(--accent-soft); border-color: transparent; }
+    .nav-ico svg { width: 16px; height: 16px; }
+    .nav-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .nav-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-sub { font-size: 11px; color: var(--muted); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rail-count {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    /* Banner */
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 13px;
+      padding: 11px 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .banner h2 { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+    .banner p { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .guide-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: -6px 0 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .guide-box strong { color: var(--text); }
+
+    /* Search & Filter bar */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .status-seg {
+      display: inline-flex;
+      background: var(--soft);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .status-seg button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .status-seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .chip {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chip:hover { color: var(--text); border-color: var(--muted); }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Alert when searching outdated law */
+    .warn-banner {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .warn-banner strong { color: var(--warn); }
+
+    /* Law cards */
+    .law-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 13px;
+    }
+    .law-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.14s ease;
+    }
+    .law-card:hover { border-color: var(--muted); }
+    .law-card.is-expired { border-left: 3px solid var(--danger); opacity: 0.92; }
+    .law-card.is-active { border-left: 3px solid var(--accent); }
+    .law-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .law-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-active { background: var(--accent-soft); color: var(--accent); }
+    .b-review { background: var(--warn-soft); color: var(--warn); }
+    .law-card.is-review { border-left: 3px solid var(--warn); }
+    .b-expired { background: var(--danger-soft); color: var(--danger); }
+    .b-group { background: var(--blue-soft); color: var(--blue); }
+    .star-btn {
+      border: none;
+      background: transparent;
+      font-size: 17px;
+      cursor: pointer;
+      color: var(--muted);
+      line-height: 1;
+      padding: 2px 4px;
+    }
+    .star-btn.on { color: #D4941E; }
+    .law-code { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .law-title { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+    .law-eff {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .law-eff strong { color: var(--text); font-weight: 600; }
+    .law-points {
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .law-note-box {
+      width: 100%;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px dashed var(--line);
+      background: var(--bg);
+      color: var(--text);
+      resize: vertical;
+      min-height: 36px;
+    }
+    .law-note-box:focus { outline: none; border-style: solid; border-color: var(--accent); }
+    .law-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .law-actions-left { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Table */
+    .card-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+    }
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .txt-old { color: var(--danger); }
+    .txt-new { color: var(--accent); font-weight: 600; }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus { outline: none; border-color: var(--accent); }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--soft);
+      border-radius: 11px;
+      padding: 12px;
+    }
+    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 19px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi.save { background: var(--accent-soft); }
+    .kpi.save .kpi-val { color: var(--accent); }
+    .empty {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 13px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail { position: static; flex-direction: row; overflow-x: auto; padding: 8px; }
+      .rail-label, .nav-sub { display: none; }
+      .nav-btn { width: auto; white-space: nowrap; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: 1fr; }
+      .law-grid { grid-template-columns: 1fr; }
+    }
+
+    .b-custom { background: var(--warn-soft); color: var(--warn); }
+    .saved-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+    .saved-toolbar-btns { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .disclaimer-bar {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: -4px 0 12px;
+      padding-left: 2px;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { font-size: 16px; font-weight: 700; }
+    .modal-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .modal-grid2 { grid-template-columns: 1fr; } }
+    .field select, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .btn-del-custom {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+    }
+    .btn-del-custom:hover { background: var(--danger-soft); border-color: transparent; }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <h1>Tra cứu Luật Thuế &amp; Kế toán</h1>
+        <p>Tổng hợp văn bản Việt Nam · Phân biệt rõ hiệu lực</p>
+      </div>
+      <div class="header-actions">
+        <span id="lastUpdateBadge" class="badge-update">Cập nhật đến cuối 2026</span>
+        <button id="hdrAddLawBtn" type="button" class="btn btn-soft">+ Thêm luật</button>
+        <button id="themeBtn" type="button" class="btn">Tối / Sáng</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="rail" aria-label="Điều hướng tra cứu luật">
+        <div class="rail-label">Phân khu</div>
+        <button type="button" class="nav-btn active" data-view="lookup">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Tra cứu văn bản</span><span class="nav-sub">Tìm · Lọc · Copy căn cứ</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="compare">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Cũ → Mới</span><span class="nav-sub">Bảng đối chiếu 2026</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="tncn">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Tính TNCN 5 bậc</span><span class="nav-sub">So với 7 bậc cũ</span></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="saved">
+          <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="nav-meta"><span class="nav-name">Đã ghim</span><span class="nav-sub">Bookmark &amp; ghi chú</span></span>
+          <span id="savedCount" class="rail-count">0</span>
+        </button>
+      </aside>
+
+      <main>
+        <div class="banner">
+          <div>
+            <h2 id="bannerTitle">Tra cứu văn bản</h2>
+            <p id="bannerSub">Gõ số hiệu cũ hoặc mới (vd: TT 200, NĐ 123, NĐ 254, trả chậm 5 triệu) để kiểm tra ngay.</p>
+          </div>
+          <button id="helpBtn" type="button" class="btn btn-sm">? Hướng dẫn</button>
+        </div>
+        <div id="guideBox" class="guide-box hidden"></div>
+
+        <!-- VIEW 1: LOOKUP -->
+        <section id="view-lookup">
+          <div class="controls">
+            <div class="search-row">
+              <input id="searchInput" type="search" class="search-input" placeholder="Tìm số hiệu, nội dung hoặc văn bản cũ (vd: TT 200, NĐ 123, NĐ 70, TNCN 5 bậc, chậm nộp)..." />
+              <div class="status-seg" id="statusSeg">
+                <button type="button" data-status="all" class="active">Tất cả</button>
+                <button type="button" data-status="active">Còn hiệu lực</button>
+                <button type="button" data-status="expired">Đã thay thế</button>
+                <button type="button" data-status="review">Mới · Cần duyệt</button>
+              </div>
+            </div>
+            <div class="chips" id="groupChips"></div>
+          </div>
+
+          <div class="disclaimer-bar">Lưu ý: Tóm tắt để tra cứu nhanh &amp; tránh trích nhầm luật cũ. Khi lập hồ sơ giải trình/quyết toán, luôn bấm <strong>Nguồn gốc ↗</strong> để đối chiếu điều khoản đầy đủ.</div>
+          <div id="warnBanner" class="warn-banner hidden">
+            <div id="warnText"></div>
+            <button id="warnJumpBtn" type="button" class="btn btn-sm btn-primary">Xem văn bản thay thế</button>
+          </div>
+
+          <div id="lawGrid" class="law-grid"></div>
+          <div id="lawEmpty" class="empty hidden">Không tìm thấy văn bản phù hợp. Thử xóa bớt bộ lọc hoặc gõ từ khóa ngắn hơn.</div>
+        </section>
+
+        <!-- VIEW 2: COMPARE OLD -> NEW -->
+        <section id="view-compare" class="hidden">
+          <div class="card-panel">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:16%;">Lĩnh vực</th>
+                  <th style="width:24%;">Quy định cũ (đã thay thế)</th>
+                  <th style="width:26%;">Quy định mới (áp dụng 2026)</th>
+                  <th style="width:13%;">Hiệu lực</th>
+                  <th style="width:21%;">Lưu ý thực chiến</th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:10px;">
+            Ghi chú: Dữ liệu dùng để tra cứu nhanh tham khảo. Khi soạn công văn giải trình hoặc hồ sơ quyết toán, luôn bấm link nguồn chính thức để đối chiếu điều khoản gốc.
+          </div>
+        </section>
+
+        <!-- VIEW 3: TNCN 5-BRACKET CALCULATOR -->
+        <section id="view-tncn" class="hidden">
+          <div class="calc-grid">
+            <aside class="card-panel">
+              <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:12px;">Thông số thu nhập / tháng</div>
+              <div class="field">
+                <label for="calcIncome">Thu nhập chịu thuế (VNĐ/tháng)</label>
+                <input id="calcIncome" type="number" min="0" step="500000" value="45000000" />
+              </div>
+              <div class="field">
+                <label for="calcIns">Bảo hiểm bắt buộc trừ lương (VNĐ/tháng)</label>
+                <input id="calcIns" type="number" min="0" step="100000" value="4500000" />
+              </div>
+              <div class="field">
+                <label for="calcDep">Số người phụ thuộc</label>
+                <input id="calcDep" type="number" min="0" max="20" step="1" value="1" />
+              </div>
+              <div class="field">
+                <label for="calcExempt">Khoản miễn thuế (tăng ca, phụ cấp hợp lệ...)</label>
+                <input id="calcExempt" type="number" min="0" step="100000" value="0" />
+              </div>
+              <div class="field">
+                <label for="calcOtherDed">Giảm trừ khác (từ thiện, hưu trí tự nguyện...)</label>
+                <input id="calcOtherDed" type="number" min="0" step="100000" value="0" />
+              </div>
+              <div style="font-size:11.5px; color:var(--muted); background:var(--soft); padding:10px; border-radius:9px; line-height:1.5;">
+                <strong>Luật 109/2025/QH15 (từ 2026):</strong><br />
+                • Bản thân: <strong>15.500.000 đ/tháng</strong><br />
+                • Người phụ thuộc: <strong>6.200.000 đ/tháng</strong><br />
+                • Cũ (≤ 2025): 11.000.000 đ / 4.400.000 đ
+              </div>
+            </aside>
+
+            <div>
+              <div class="kpi-row">
+                <div class="kpi">
+                  <div class="kpi-lbl">Thuế TNCN mới (5 bậc)</div>
+                  <div id="kpiNew" class="kpi-val">0 đ</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpi-lbl">Thuế TNCN cũ (7 bậc)</div>
+                  <div id="kpiOld" class="kpi-val" style="color:var(--muted);">0 đ</div>
+                </div>
+                <div class="kpi save">
+                  <div class="kpi-lbl">Chênh lệch giảm / tháng</div>
+                  <div id="kpiSave" class="kpi-val">0 đ</div>
+                </div>
+              </div>
+
+              <div class="card-panel">
+                <div style="font-size:12px; font-weight:700; margin-bottom:8px;">Chi tiết theo biểu 5 bậc mới (Điều 9 Luật 109/2025/QH15)</div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Bậc</th>
+                      <th>Thu nhập tính thuế / tháng</th>
+                      <th>Thuế suất</th>
+                      <th>Phần tính thuế</th>
+                      <th>Tiền thuế</th>
+                    </tr>
+                  </thead>
+                  <tbody id="calcBody"></tbody>
+                </table>
+                <div id="calcSummary" style="font-size:12px; color:var(--muted); margin-top:10px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SAVED / BOOKMARKS -->
+        <section id="view-saved" class="hidden">
+          <div class="saved-toolbar">
+            <span style="font-size:12.5px; color:var(--muted);">Sao lưu toàn bộ <strong>dấu sao, ghi chú &amp; văn bản tự thêm</strong> sang máy khác.</span>
+            <div class="saved-toolbar-btns">
+              <button id="openAddLawBtn" type="button" class="btn btn-sm btn-primary">+ Thêm văn bản</button>
+              <button id="exportJsonBtn" type="button" class="btn btn-sm">Xuất .JSON</button>
+              <button id="importJsonBtn" type="button" class="btn btn-sm">Nhập .JSON</button>
+              <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+            </div>
+          </div>
+          <div id="savedGrid" class="law-grid"></div>
+          <div id="savedEmpty" class="empty">Chưa có văn bản nào được ghim. Bấm biểu tượng ★ trên thẻ văn bản ở mục <strong>Tra cứu văn bản</strong> để lưu nhanh.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+  <div id="addLawModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-label="Thêm văn bản pháp luật riêng">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Thêm văn bản / Công văn riêng</h3>
+        <button id="closeAddLawBtn" type="button" class="btn btn-sm">Đóng</button>
+      </div>
+      <div class="modal-grid2">
+        <div class="field">
+          <label for="nl_code">Số hiệu văn bản *</label>
+          <input id="nl_code" type="text" placeholder="Vd: Công văn 1234/CT-TTHT" />
+        </div>
+        <div class="field">
+          <label for="nl_eff">Ngày hiệu lực</label>
+          <input id="nl_eff" type="text" placeholder="Vd: 01/01/2027" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="nl_title">Tiêu đề ngắn *</label>
+        <input id="nl_title" type="text" placeholder="Vd: Hướng dẫn chi phí công tác..." />
+      </div>
+      <div class="modal-grid2">
+        <div class="field">
+          <label for="nl_group">Nhóm</label>
+          <select id="nl_group">
+            <option>Kế toán &amp; BCTC</option>
+            <option>Hóa đơn</option>
+            <option>Quản lý thuế &amp; Phạt</option>
+            <option>GTGT</option>
+            <option>TNDN</option>
+            <option>TNCN</option>
+            <option>FCT &amp; Liên kết</option>
+            <option>BHXH &amp; Lương</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nl_status">Trạng thái</label>
+          <select id="nl_status">
+            <option value="active">Còn hiệu lực</option>
+            <option value="expired">Đã thay thế</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="nl_points">Điểm chính (mỗi dòng 1 ý)</label>
+        <textarea id="nl_points" rows="3" placeholder="Ý chính 1...&#10;Ý chính 2..."></textarea>
+      </div>
+      <div class="field">
+        <label for="nl_url">Link nguồn gốc (tùy chọn)</label>
+        <input id="nl_url" type="url" placeholder="https://..." />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+        <button id="cancelAddLawBtn" type="button" class="btn">Hủy</button>
+        <button id="saveAddLawBtn" type="button" class="btn btn-primary">Lưu văn bản</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * DỮ LIỆU VĂN BẢN PHÁP LUẬT (CẬP NHẬT ĐẾN CUỐI NĂM 2026)
+     * Dễ bảo trì: khi có văn bản mới, chỉ cần thêm 1 object vào mảng LAWS_DATA bên dưới.
+     */
+    const LAWS_DATA = [
+      {
+        id: 'tt99-2025',
+        code: 'Thông tư 99/2025/TT-BTC',
+        title: 'Chế độ kế toán doanh nghiệp (thay thế Thông tư 200/2014/TT-BTC)',
+        group: 'Kế toán & BCTC',
+        status: 'active',
+        effective: '01/01/2026',
+        replaces: ['TT 200', 'Thông tư 200', '200/2014', 'TT 75/2015'],
+        points: [
+          'Áp dụng cho năm tài chính bắt đầu từ hoặc sau 01/01/2026.',
+          'Đổi tên "Bảng cân đối kế toán" thành "Báo cáo tình hình tài chính" (4 báo cáo cơ bản).',
+          'Cập nhật phụ lục biểu mẫu chứng từ, hệ thống tài khoản (bổ sung chi tiết dưới TK 8211).',
+          'Chỉ tiêu không có số liệu được miễn trình bày nhưng không đánh lại "Mã số".'
+        ],
+        citation: 'Căn cứ Thông tư số 99/2025/TT-BTC của Bộ Tài chính hướng dẫn chế độ kế toán doanh nghiệp (có hiệu lực từ ngày 01/01/2026, thay thế Thông tư 200/2014/TT-BTC).',
+        url: 'https://www.meinvoice.vn/tin-tuc/39331/thong-tu-99-2025-tt-btc-thay-the-thong-tu-200/'
+      },
+      {
+        id: 'tt58-2026',
+        code: 'Thông tư 58/2026/TT-BTC',
+        title: 'Chế độ kế toán doanh nghiệp siêu nhỏ (thay thế TT 132/2018/TT-BTC)',
+        group: 'Kế toán & BCTC',
+        status: 'active',
+        effective: '01/07/2026',
+        replaces: ['TT 132', 'Thông tư 132', '132/2018'],
+        points: [
+          'Tối giản hóa hệ thống sổ sách cho doanh nghiệp siêu nhỏ.',
+          'Không bắt buộc tài khoản kế toán Nợ/Có phức tạp; ghi chép trực tiếp tiền, doanh thu, chi phí.',
+          'Danh mục sổ áp dụng theo 4 trường hợp nộp thuế chính.'
+        ],
+        citation: 'Căn cứ Thông tư số 58/2026/TT-BTC hướng dẫn chế độ kế toán cho doanh nghiệp siêu nhỏ (hiệu lực từ ngày 01/07/2026, thay thế Thông tư 132/2018/TT-BTC).',
+        url: 'https://acman.vn/van-ban-phap-luat-ve-ke-toan-va-thue-co-hieu-luc-tu-01-07-2026.html'
+      },
+      {
+        id: 'luat-kt-88',
+        code: 'Luật Kế toán 88/2015/QH13 (VBHN 41/VBHN-VPQH)',
+        title: 'Luật nền về kế toán (hợp nhất sửa đổi đến Luật Quản lý thuế 2025)',
+        group: 'Kế toán & BCTC',
+        status: 'active',
+        effective: '01/01/2017',
+        replaces: [],
+        points: [
+          'Vẫn là luật kế toán đang có hiệu lực (chưa có luật mới thay thế toàn bộ).',
+          'Đã sửa đổi từng phần qua Luật QLT 2019, Luật 56/2024/QH15 và Luật QLT 2025.',
+          'Khi tra cứu mức phạt kế toán, đọc cùng NĐ 41/2018 sửa bởi NĐ 132/2026/NĐ-CP (hiệu lực 21/05/2026).'
+        ],
+        citation: 'Căn cứ Luật Kế toán số 88/2015/QH13 (Văn bản hợp nhất số 41/VBHN-VPQH).',
+        url: 'https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/'
+      },
+      {
+        id: 'nd254-2026',
+        code: 'Nghị định 254/2026/NĐ-CP & TT 91/2026/TT-BTC',
+        title: 'Hóa đơn, chứng từ điện tử (thay thế NĐ 123/2020, NĐ 70/2025 & TT 32/2025)',
+        group: 'Hóa đơn',
+        status: 'active',
+        effective: '01/07/2026',
+        replaces: ['NĐ 123', 'Nghị định 123', '123/2020', 'NĐ 70', 'Nghị định 70', '70/2025', 'TT 32/2025'],
+        points: [
+          'Hóa đơn lập từ 01/07/2026 bắt buộc dẫn căn cứ theo NĐ 254/2026/NĐ-CP và TT 91/2026/TT-BTC.',
+          'Không còn viện dẫn NĐ 123/2020, NĐ 70/2025 hay TT 32/2025 cho hóa đơn mới phát sinh.',
+          'Thay đổi toàn diện quy trình hóa đơn điện tử đồng bộ với Luật Quản lý thuế 2025.'
+        ],
+        citation: 'Căn cứ Nghị định số 254/2026/NĐ-CP và Thông tư số 91/2026/TT-BTC quy định về hóa đơn, chứng từ điện tử (có hiệu lực từ ngày 01/07/2026).',
+        url: 'https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/'
+      },
+      {
+        id: 'luat-qlt-108',
+        code: 'Luật Quản lý thuế 108/2025/QH15 & NĐ 252/2026/NĐ-CP',
+        title: 'Quản lý thuế (thay thế Luật QLT 2019 & NĐ 126/2020)',
+        group: 'Quản lý thuế & Phạt',
+        status: 'active',
+        effective: '01/07/2026',
+        replaces: ['NĐ 126', 'Nghị định 126', '126/2020', 'Luật Quản lý thuế 2019', 'QLT 2019'],
+        points: [
+          'Giảm thời hạn khai bổ sung hồ sơ khai thuế.',
+          'Bổ sung các trường hợp khoanh tiền thuế nợ.',
+          'Riêng Điều 13 & quy định HĐĐT của hộ kinh doanh (Điều 26) có hiệu lực sớm từ 01/01/2026.'
+        ],
+        citation: 'Căn cứ Luật Quản lý thuế số 108/2025/QH15 và Nghị định số 252/2026/NĐ-CP (hiệu lực từ ngày 01/07/2026).',
+        url: 'https://acman.vn/van-ban-phap-luat-ve-ke-toan-va-thue-co-hieu-luc-tu-01-07-2026.html'
+      },
+      {
+        id: 'nd125-nd310',
+        code: 'NĐ 125/2020 (sửa bởi NĐ 102/2021 & NĐ 310/2025/NĐ-CP)',
+        title: 'Xử phạt vi phạm hành chính về thuế, hóa đơn',
+        group: 'Quản lý thuế & Phạt',
+        status: 'active',
+        effective: '16/01/2026 (NĐ 310)',
+        replaces: [],
+        points: [
+          'Bổ sung rõ các trường hợp bất khả kháng (thiên tai, dịch bệnh, hỏa hoạn...).',
+          'Phạt lập hóa đơn không đúng thời điểm: mức 50–70 triệu đồng nếu từ 100 số hóa đơn trở lên.',
+          'Tiêu hủy hóa đơn quá hạn: cảnh cáo (1–5 ngày, giảm nhẹ); 2–4 triệu (1–10 ngày); 4–8 triệu (≥ 11 ngày).',
+          'Điều chỉnh thẩm quyền xử phạt của Công chức thuế, Trưởng Thuế cơ sở, Chi cục trưởng và Cục trưởng.'
+        ],
+        citation: 'Căn cứ Nghị định số 125/2020/NĐ-CP (đã được sửa đổi, bổ sung bởi Nghị định số 102/2021/NĐ-CP và Nghị định số 310/2025/NĐ-CP).',
+        url: 'https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-310-2025-nd-cp-sua-doi-bo-sung-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-thue-hoa-don-119251209114648204.htm'
+      },
+      {
+        id: 'luat-gtgt-48',
+        code: 'Luật Thuế GTGT 48/2024/QH15, NĐ 181/2025 & NĐ 144/2026',
+        title: 'Thuế giá trị gia tăng (mới nhất)',
+        group: 'GTGT',
+        status: 'active',
+        effective: '01/07/2025 (NĐ 144: 20/06/2026)',
+        replaces: [],
+        points: [
+          'Luật 48/2024/QH15 và NĐ 181/2025/NĐ-CP có hiệu lực từ 01/07/2025.',
+          'NĐ 144/2026/NĐ-CP (từ 20/06/2026): hàng mua trả chậm/trả góp trên 5 triệu đồng được khấu trừ VAT trước khi đến hạn thanh toán.',
+          'Đến hạn thanh toán nếu không có chứng từ chuyển khoản phải điều chỉnh giảm VAT đã khấu trừ.',
+          'Lưu ý đọc cùng Luật 09/2026/QH16 (áp dụng hồi tố từ 01/01/2026).'
+        ],
+        citation: 'Căn cứ Luật Thuế GTGT số 48/2024/QH15, Nghị định số 181/2025/NĐ-CP (đã sửa đổi bởi Nghị định số 144/2026/NĐ-CP) và Luật số 09/2026/QH16.',
+        url: 'https://vanban.chinhphu.vn/?docid=212476&orggroupid=1&pageid=27160'
+      },
+      {
+        id: 'luat-tndn-67',
+        code: 'Luật Thuế TNDN 67/2025/QH15 & NĐ 320/2025/NĐ-CP',
+        title: 'Thuế thu nhập doanh nghiệp',
+        group: 'TNDN',
+        status: 'active',
+        effective: '01/10/2025 (NĐ 320: 15/12/2025)',
+        replaces: [],
+        points: [
+          'Áp dụng cho kỳ tính thuế TNDN từ năm 2025.',
+          'Đọc kết hợp với Luật 09/2026/QH16 (phần sửa đổi áp dụng từ 01/01/2026).'
+        ],
+        citation: 'Căn cứ Luật Thuế TNDN số 67/2025/QH15, Nghị định số 320/2025/NĐ-CP và Luật số 09/2026/QH16.',
+        url: 'https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/'
+      },
+      {
+        id: 'luat-tncn-109',
+        code: 'Luật Thuế TNCN 109/2025/QH15 & NĐ 253/2026/NĐ-CP',
+        title: 'Thuế thu nhập cá nhân — Giảm trừ mới & Biểu thuế 5 bậc',
+        group: 'TNCN',
+        status: 'active',
+        effective: '01/07/2026 (áp dụng kỳ 2026)',
+        replaces: ['TT 111/2013', '7 bậc', 'biểu thuế cũ', 'giảm trừ 11 triệu'],
+        points: [
+          'Giảm trừ gia cảnh mới: bản thân 15,5 triệu/tháng (186 tr/năm); mỗi người phụ thuộc 6,2 triệu/tháng (74,4 tr/năm).',
+          'Rút gọn biểu thuế lũy tiến từ 7 bậc xuống 5 bậc (5%, 10%, 20%, 30%, 35%).',
+          'Nâng ngưỡng chịu thuế lên 20 triệu đồng với thu nhập từng lần phát sinh (trúng thưởng, bản quyền, nhượng quyền...).',
+          'Thu nhập tiền lương, tiền công áp dụng cho cả kỳ tính thuế năm 2026.'
+        ],
+        citation: 'Căn cứ Luật Thuế thu nhập cá nhân số 109/2025/QH15 và Nghị định số 253/2026/NĐ-CP.',
+        url: 'https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm'
+      },
+      {
+        id: 'luat-09-2026',
+        code: 'Luật số 09/2026/QH16',
+        title: 'Sửa đổi các luật thuế GTGT, TNDN, TNCN và TTĐB',
+        group: 'Quản lý thuế & Phạt',
+        status: 'active',
+        effective: '24/04/2026 (hồi tố 01/01/2026)',
+        replaces: [],
+        points: [
+          'Văn bản rất dễ bỏ sót khi làm quyết toán đầu năm 2026.',
+          'Ban hành ngày 24/04/2026 nhưng Điều 1, 2, 3 sửa GTGT, TNDN, TNCN áp dụng ngược từ 01/01/2026.'
+        ],
+        citation: 'Căn cứ Luật số 09/2026/QH16 sửa đổi, bổ sung một số điều của các luật thuế GTGT, TNDN, TNCN, TTĐB.',
+        url: 'https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/'
+      },
+      // === CÁC VĂN BẢN ĐÃ HẾT HIỆU LỰC (ĐỂ CẢNH BÁO TRÁNH TRÍCH NHẦM) ===
+      {
+        id: 'tt200-old',
+        code: 'Thông tư 200/2014/TT-BTC',
+        title: 'Chế độ kế toán doanh nghiệp (CŨ — ĐÃ HẾT HIỆU LỰC)',
+        group: 'Kế toán & BCTC',
+        status: 'expired',
+        effective: 'Hết hiệu lực từ 01/01/2026',
+        replacedById: 'tt99-2025',
+        replacedByCode: 'Thông tư 99/2025/TT-BTC',
+        replaces: [],
+        points: [
+          'Không dùng cho năm tài chính bắt đầu từ hoặc sau ngày 01/01/2026.',
+          'Chuyển sang viện dẫn Thông tư 99/2025/TT-BTC.'
+        ],
+        citation: '',
+        url: 'https://www.meinvoice.vn/tin-tuc/39331/thong-tu-99-2025-tt-btc-thay-the-thong-tu-200/'
+      },
+      {
+        id: 'nd123-nd70-old',
+        code: 'Nghị định 123/2020 & Nghị định 70/2025 & TT 32/2025',
+        title: 'Hóa đơn, chứng từ điện tử (CŨ — ĐÃ HẾT HIỆU LỰC)',
+        group: 'Hóa đơn',
+        status: 'expired',
+        effective: 'Hết hiệu lực từ 01/07/2026',
+        replacedById: 'nd254-2026',
+        replacedByCode: 'Nghị định 254/2026/NĐ-CP & TT 91/2026/TT-BTC',
+        replaces: [],
+        points: [
+          'NĐ 70/2025 từng sửa NĐ 123/2020 (từ 01/06/2025), nhưng cả bộ đã hết hiệu lực từ 01/07/2026.',
+          'Hóa đơn mới lập từ 01/07/2026 phải dẫn căn cứ NĐ 254/2026/NĐ-CP và TT 91/2026/TT-BTC.'
+        ],
+        citation: '',
+        url: 'https://vanban.chinhphu.vn/?docid=213179&pageid=27160'
+      },
+      {
+        id: 'tt132-old',
+        code: 'Thông tư 132/2018/TT-BTC',
+        title: 'Chế độ kế toán DN siêu nhỏ (CŨ — ĐÃ HẾT HIỆU LỰC)',
+        group: 'Kế toán & BCTC',
+        status: 'expired',
+        effective: 'Hết hiệu lực từ 01/07/2026',
+        replacedById: 'tt58-2026',
+        replacedByCode: 'Thông tư 58/2026/TT-BTC',
+        replaces: [],
+        points: [
+          'Đã được thay thế bởi Thông tư 58/2026/TT-BTC với mẫu sổ tối giản hơn.'
+        ],
+        citation: '',
+        url: 'https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/'
+      },
+      {
+        id: 'nd126-old',
+        code: 'Luật QLT 2019 & Nghị định 126/2020/NĐ-CP',
+        title: 'Quản lý thuế (CŨ — ĐÃ HẾT HIỆU LỰC)',
+        group: 'Quản lý thuế & Phạt',
+        status: 'expired',
+        effective: 'Hết hiệu lực từ 01/07/2026',
+        replacedById: 'luat-qlt-108',
+        replacedByCode: 'Luật QLT 108/2025/QH15 & NĐ 252/2026/NĐ-CP',
+        replaces: [],
+        points: [
+          'Đã thay bằng Luật Quản lý thuế 2025 và Nghị định 252/2026/NĐ-CP.'
+        ],
+        citation: '',
+        url: 'https://asp.misa.vn/tt/kien-thuc/luat-ke-toan-moi-nhat/'
+      },
+      {
+        id: 'tt89-2026',
+        code: 'Thông tư 89/2026/TT-BTC',
+        title: 'Hướng dẫn Luật Quản lý thuế & NĐ 252/2026 (bãi bỏ 10 thông tư cũ gồm TT 103 & TT 80)',
+        group: 'FCT & Liên kết',
+        status: 'active',
+        effective: '01/07/2026',
+        replaces: ['TT 103', 'Thông tư 103', '103/2014', 'TT 80', 'Thông tư 80', '80/2021', 'thuế nhà thầu cũ'],
+        points: [
+          'Điều 99 bãi bỏ 10 thông tư thuế cũ từ 01/07/2026, gồm cả TT 103/2014/TT-BTC (thuế nhà thầu) và TT 80/2021/TT-BTC.',
+          'Kết hợp TT 90/2026/TT-BTC về cấu trúc mã số thuế (nhà thầu nước ngoài trực tiếp kê khai cấp MST 10 số theo từng hợp đồng).',
+          'Kiểm tra kỹ trước khi dẫn lại căn cứ cũ cho hợp đồng dịch vụ nước ngoài.'
+        ],
+        citation: 'Căn cứ Thông tư số 89/2026/TT-BTC của Bộ Tài chính hướng dẫn Luật Quản lý thuế và Nghị định số 252/2026/NĐ-CP (hiệu lực từ ngày 01/07/2026).',
+        url: 'https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2026-10-thong-tu-ve-thue-het-hieu-luc-thi-hanh-186-110487-article.html'
+      },
+      {
+        id: 'nd132-nd20-gdlk',
+        code: 'NĐ 132/2020 (sửa bởi NĐ 20/2025/NĐ-CP)',
+        title: 'Quản lý thuế đối với doanh nghiệp có giao dịch liên kết',
+        group: 'FCT & Liên kết',
+        status: 'active',
+        effective: '10/02/2025 (NĐ 20)',
+        replaces: [],
+        points: [
+          'Loại bỏ một số tổ chức tín dụng khỏi danh sách bên liên kết nếu không tham gia điều hành/kiểm soát/góp vốn (giảm rủi ro bị khống chế trần lãi vay 30% EBITDA).',
+          'Thay thế Phụ lục I về thông tin quan hệ liên kết và giao dịch liên kết.',
+          'Miễn lập Hồ sơ xác định giá nếu doanh thu dưới 50 tỷ đồng và tổng giá trị GDLK dưới 30 tỷ đồng.'
+        ],
+        citation: 'Căn cứ Nghị định số 132/2020/NĐ-CP (đã được sửa đổi, bổ sung bởi Nghị định số 20/2025/NĐ-CP ngày 10/02/2025).',
+        url: 'https://vanban.chinhphu.vn/?pageid=27160&docid=212716'
+      },
+      {
+        id: 'luat-bhxh-41',
+        code: 'Luật Bảo hiểm xã hội 41/2024/QH15',
+        title: 'Luật Bảo hiểm xã hội mới (đa tầng, mở rộng đối tượng & mức tham chiếu)',
+        group: 'BHXH & Lương',
+        status: 'active',
+        effective: '01/07/2025',
+        replaces: ['Luật BHXH 2014', '58/2014'],
+        points: [
+          'Hệ thống BHXH đa tầng gồm trợ cấp hưu trí xã hội, BHXH bắt buộc, BHXH tự nguyện và hưu trí bổ sung.',
+          'Đưa khái niệm "mức tham chiếu" thay dần mức lương cơ sở để tính đóng/hưởng BHXH.',
+          'Bổ sung chế độ trợ cấp thai sản cho người tham gia BHXH tự nguyện.'
+        ],
+        citation: 'Căn cứ Luật Bảo hiểm xã hội số 41/2024/QH15 (có hiệu lực từ ngày 01/07/2025).',
+        url: 'https://vanban.chinhphu.vn/?pageid=27160&docid=211199'
+      },
+      {
+        id: 'nd161-2026',
+        code: 'Nghị định 161/2026/NĐ-CP',
+        title: 'Quy định mức lương cơ sở 2.530.000 đ/tháng (thay thế NĐ 73/2024)',
+        group: 'BHXH & Lương',
+        status: 'active',
+        effective: '01/07/2026',
+        replaces: ['NĐ 73/2024', '2.340.000', '2340000'],
+        points: [
+          'Tăng mức lương cơ sở từ 2.340.000 đồng lên 2.530.000 đồng/tháng từ ngày 01/07/2026.',
+          'Ảnh hưởng trực tiếp tới các khoản trích, mức hưởng và trợ cấp tính theo lương cơ sở.',
+          'Bãi bỏ Nghị định 73/2024/NĐ-CP kể từ ngày 01/07/2026.'
+        ],
+        citation: 'Căn cứ Nghị định số 161/2026/NĐ-CP quy định mức lương cơ sở 2.530.000 đồng/tháng (hiệu lực từ ngày 01/07/2026).',
+        url: 'https://luatvietnam.vn/lao-dong/nghi-dinh-161-2026-nd-cp-quy-dinh-muc-luong-co-so-va-che-do-tien-thuong-cho-can-bo-cong-chuc-434784-d1.html'
+      },
+      {
+        id: 'tt103-tt80-old',
+        code: 'Thông tư 103/2014 & Thông tư 80/2021/TT-BTC',
+        title: 'Thuế nhà thầu nước ngoài & Hướng dẫn QLT (CŨ — ĐÃ HẾT HIỆU LỰC)',
+        group: 'FCT & Liên kết',
+        status: 'expired',
+        effective: 'Hết hiệu lực từ 01/07/2026',
+        replacedById: 'tt89-2026',
+        replacedByCode: 'Thông tư 89/2026/TT-BTC',
+        replaces: [],
+        points: [
+          'Đã bị bãi bỏ theo khoản 1 Điều 99 Thông tư 89/2026/TT-BTC từ ngày 01/07/2026.',
+          'Chuyển sang đối chiếu theo Thông tư 89/2026/TT-BTC và Thông tư 90/2026/TT-BTC.'
+        ],
+        citation: '',
+        url: 'https://thuvienphapluat.vn/hoi-dap-phap-luat/chinh-thuc-thong-tu-103-2014-tt-btc-thue-nha-thau-het-hieu-luc-tu-1-7-2026-dung-khong-138097732.html'
+      }
+    ];
+
+    const COMPARE_ROWS = [
+      ['Chế độ kế toán DN', 'TT 200/2014/TT-BTC', 'TT 99/2025/TT-BTC', '01/01/2026', 'Đổi tên "Báo cáo tình hình tài chính", cập nhật mẫu & tài khoản.'],
+      ['DN siêu nhỏ', 'TT 132/2018/TT-BTC', 'TT 58/2026/TT-BTC', '01/07/2026', 'Bỏ hệ thống Nợ/Có phức tạp, ghi trực tiếp tiền/doanh thu/chi phí.'],
+      ['Hóa đơn, chứng từ', 'NĐ 123/2020, NĐ 70/2025, TT 32/2025', 'NĐ 254/2026/NĐ-CP & TT 91/2026/TT-BTC', '01/07/2026', 'Không viện dẫn NĐ 123 hay TT 32 cho hóa đơn từ 01/07/2026.'],
+      ['Quản lý thuế', 'Luật QLT 2019 & NĐ 126/2020', 'Luật 108/2025/QH15 & NĐ 252/2026', '01/07/2026', 'Giảm thời hạn khai bổ sung; bổ sung trường hợp khoanh nợ.'],
+      ['Xử phạt thuế, HĐ', 'NĐ 125/2020 & NĐ 102/2021', 'Bổ sung NĐ 310/2025/NĐ-CP', '16/01/2026', 'Thêm bất khả kháng; phạt lập HĐ sai thời điểm ≥ 100 số: 50–70tr.'],
+      ['GTGT trả chậm', 'Chưa rõ trường hợp trước hạn', 'NĐ 144/2026 sửa NĐ 181/2025', '20/06/2026', 'Trả chậm > 5tr được khấu trừ trước hạn; quá hạn không CK phải giảm.'],
+      ['Giảm trừ TNCN', '11 tr bản thân / 4,4 tr NPT', '15,5 tr bản thân / 6,2 tr NPT', 'Kỳ 2026', 'Áp dụng cho thu nhập tiền lương, tiền công cả năm 2026.'],
+      ['Biểu thuế TNCN', '7 bậc (5% → 35%, đỉnh > 80tr)', '5 bậc (5%, 10%, 20%, 30%, 35%; đỉnh > 100tr)', 'Kỳ 2026', 'Bỏ bậc 15% và 25%, nới rộng ngưỡng chịu thuế thấp.'],
+      ['Thuế nhà thầu / QLT', 'TT 103/2014 & TT 80/2021/TT-BTC', 'TT 89/2026/TT-BTC & TT 90/2026', '01/07/2026', 'Bãi bỏ 10 thông tư cũ; NTTT kê khai trực tiếp cấp MST 10 số.'],
+      ['Giao dịch liên kết', 'NĐ 132/2020/NĐ-CP', 'Sửa bởi NĐ 20/2025/NĐ-CP', '10/02/2025', 'Loại trừ 1 số tổ chức tín dụng khỏi bên liên kết, giảm rủi ro trần lãi vay 30%.'],
+      ['Lương cơ sở', '2.340.000 đ (NĐ 73/2024)', '2.530.000 đ (NĐ 161/2026)', '01/07/2026', 'Cập nhật trần trích nộp & trợ cấp tính theo lương cơ sở.']
+    ];
+
+    const GROUPS = ['Tất cả', 'Kế toán & BCTC', 'Hóa đơn', 'Quản lý thuế & Phạt', 'GTGT', 'TNDN', 'TNCN', 'FCT & Liên kết', 'BHXH & Lương'];
+
+    const VIEW_META = {
+      lookup:  { title: 'Tra cứu văn bản', sub: 'Gõ số hiệu cũ hoặc mới (vd: TT 200, NĐ 123, NĐ 254, trả chậm 5 triệu) để kiểm tra ngay.', guide: 'Gõ <strong>số hiệu cũ</strong> như <strong>TT 200, NĐ 123, NĐ 70</strong> sẽ tự bật cảnh báo vàng kèm văn bản thay thế. Bấm <strong>Copy căn cứ</strong> để dán thẳng vào email giải trình thuế hoặc hợp đồng.' },
+      compare: { title: 'Bảng đối chiếu Cũ → Mới', sub: 'Tóm tắt nhanh những thay đổi lớn nhất giữa quy định cũ và quy định áp dụng năm 2026.', guide: 'Dùng bảng này trước khi <strong>chốt BCTC, lập hợp đồng hoặc xuất hóa đơn</strong> để tránh dùng nhầm căn cứ đã hết hiệu lực.' },
+      tncn:    { title: 'Tính nhanh Thuế TNCN 5 bậc', sub: 'So sánh trực tiếp số thuế theo biểu 5 bậc mới (2026) và biểu 7 bậc cũ (≤ 2025).', guide: 'Nhập <strong>thu nhập chịu thuế</strong>, <strong>bảo hiểm bắt buộc</strong> và <strong>số người phụ thuộc</strong> để xem ngay số thuế chênh lệch tiết kiệm được mỗi tháng.' },
+      saved:   { title: 'Văn bản đã ghim', sub: 'Danh sách đánh dấu nhanh và ghi chú riêng lưu cục bộ trên trình duyệt của bạn.', guide: 'Mọi ghi chú và dấu sao ★ được lưu an toàn bằng <strong>localStorage</strong> trên máy bạn (không gửi ra ngoài).' }
+    };
+
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const toast = (m) => {
+        const el = $('toast');
+        el.textContent = m;
+        el.classList.add('show');
+        clearTimeout(window.__TL_T__);
+        window.__TL_T__ = setTimeout(() => el.classList.remove('show'), 2500);
+      };
+
+      // Theme sync with FinHub utilities
+      try {
+        const t = localStorage.getItem('finhub_util_theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+      $('themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('finhub_util_theme', next); } catch (e) {}
+      });
+
+      // State persisted locally
+      let bookmarks = {};
+      let notes = {};
+      let customLaws = [];
+      try { bookmarks = JSON.parse(localStorage.getItem('finhub_law_bookmarks') || '{}'); } catch (e) {}
+      try { notes = JSON.parse(localStorage.getItem('finhub_law_notes') || '{}'); } catch (e) {}
+      try { customLaws = JSON.parse(localStorage.getItem('finhub_law_custom') || '[]'); } catch (e) {}
+
+      let remoteLaws = null;
+      function allLaws() {
+        const base = Array.isArray(remoteLaws) ? remoteLaws : LAWS_DATA;
+        return base.concat(Array.isArray(customLaws) ? customLaws : []);
+      }
+      async function tryLoadRemoteLaws() {
+        if (!/^https?:$/i.test(location.protocol)) return;
+        try {
+          const res = await fetch('./laws-data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && Array.isArray(data.laws) && data.laws.length) {
+            remoteLaws = data.laws;
+            if (data.lastUpdated && $('lastUpdateBadge')) {
+              $('lastUpdateBadge').textContent = 'Cập nhật tự động: ' + data.lastUpdated;
+            }
+            renderLaws();
+            if (curView === 'saved') renderSaved();
+          }
+        } catch (e) {
+          // Im lặng dùng LAWS_DATA dự phòng khi chưa có file JSON đi kèm
+        }
+      }
+
+      function saveStorage() {
+        try { localStorage.setItem('finhub_law_bookmarks', JSON.stringify(bookmarks)); } catch (e) {}
+        try { localStorage.setItem('finhub_law_notes', JSON.stringify(notes)); } catch (e) {}
+        try { localStorage.setItem('finhub_law_custom', JSON.stringify(customLaws)); } catch (e) {}
+        const cnt = Object.keys(bookmarks).filter((k) => bookmarks[k]).length;
+        $('savedCount').textContent = cnt;
+      }
+
+      let curGroup = 'Tất cả';
+      let curStatus = 'all';
+      let curView = 'lookup';
+
+      function normalize(s) {
+        return (s || '').toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd').replace(/[^a-z0-9\s/.-]/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function renderChips() {
+        const box = $('groupChips');
+        box.innerHTML = '';
+        GROUPS.forEach((g) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip' + (curGroup === g ? ' active' : '');
+          b.textContent = g;
+          b.onclick = () => { curGroup = g; renderChips(); renderLaws(); };
+          box.appendChild(b);
+        });
+      }
+
+      function createCard(item) {
+        const card = document.createElement('article');
+        card.className = 'law-card ' + (item.status === 'active' ? 'is-active' : (item.status === 'review' ? 'is-review' : 'is-expired'));
+        const isStar = !!bookmarks[item.id];
+        const statusBadge = item.status === 'active'
+          ? '<span class="badge b-active">Còn hiệu lực</span>'
+          : (item.status === 'review'
+              ? '<span class="badge b-review">Mới · Cần duyệt</span>'
+              : '<span class="badge b-expired">Đã thay thế</span>');
+        const pts = (item.points || []).map((p) => '<li>' + p + '</li>').join('');
+        const noteVal = notes[item.id] || '';
+        const copyBtn = item.citation
+          ? '<button type="button" class="btn btn-sm btn-soft" data-act="copy">Copy căn cứ</button>'
+          : (item.replacedById ? '<button type="button" class="btn btn-sm btn-primary" data-act="jump">→ Xem ' + item.replacedByCode.split('&')[0].trim() + '</button>' : '');
+
+        card.innerHTML =
+          '<div class="law-top">' +
+            '<div class="law-badges">' + statusBadge + '<span class="badge b-group">' + item.group + '</span>' + (item.isCustom ? '<span class="badge b-custom">Tự thêm</span>' : '') + '</div>' +
+            '<button type="button" class="star-btn ' + (isStar ? 'on' : '') + '" data-act="star" title="Ghim văn bản">' + (isStar ? '★' : '☆') + '</button>' +
+          '</div>' +
+          '<div><div class="law-code">' + item.code + '</div><div class="law-title">' + item.title + '</div></div>' +
+          '<div class="law-eff"><span>Hiệu lực: <strong>' + item.effective + '</strong></span></div>' +
+          '<ul class="law-points">' + pts + '</ul>' +
+          '<textarea class="law-note-box" data-act="note" placeholder="Ghi chú riêng (vd: đã áp dụng cho hồ sơ Q3)..."></textarea>' +
+          '<div class="law-actions">' +
+            '<div class="law-actions-left">' + copyBtn + '</div>' +
+            (item.isCustom ? '<button type="button" class="btn btn-sm btn-del-custom" data-act="del">Xóa</button>' : '') + (item.url ? '<a class="btn btn-sm" href="' + item.url + '" target="_blank" rel="noopener noreferrer">Nguồn gốc ↗</a>' : '') +
+          '</div>';
+
+        const ta = card.querySelector('[data-act="note"]');
+        ta.value = noteVal;
+        ta.addEventListener('input', () => {
+          notes[item.id] = ta.value;
+          saveStorage();
+        });
+        card.querySelector('[data-act="star"]').addEventListener('click', () => {
+          bookmarks[item.id] = !bookmarks[item.id];
+          saveStorage();
+          toast(bookmarks[item.id] ? 'Đã ghim văn bản!' : 'Đã bỏ ghim.');
+          renderLaws();
+          renderSaved();
+        });
+        const cb = card.querySelector('[data-act="copy"]');
+        if (cb) {
+          cb.addEventListener('click', () => {
+            navigator.clipboard.writeText(item.citation).then(() => toast('Đã copy căn cứ pháp lý chuẩn!'));
+          });
+        }
+        const jb = card.querySelector('[data-act="jump"]');
+        if (jb) {
+          jb.addEventListener('click', () => {
+            const target = allLaws().find((x) => x.id === item.replacedById);
+            if (target) {
+              $('searchInput').value = target.code.split('&')[0].trim();
+              curGroup = 'Tất cả'; curStatus = 'active';
+              syncStatusSeg(); renderChips(); renderLaws();
+            }
+          });
+        }
+        const db = card.querySelector('[data-act="del"]');
+        if (db) {
+          db.addEventListener('click', () => {
+            customLaws = customLaws.filter((x) => x.id !== item.id);
+            delete bookmarks[item.id];
+            delete notes[item.id];
+            saveStorage();
+            renderLaws();
+            renderSaved();
+            toast('Đã xóa văn bản tự thêm.');
+          });
+        }
+        return card;
+      }
+
+      function renderLaws() {
+        const q = normalize($('searchInput').value);
+        const warn = $('warnBanner');
+        let matchedReplacement = null;
+
+        if (q.length >= 2) {
+          for (const it of allLaws()) {
+            if (it.status === 'active' && (it.replaces || []).some((r) => normalize(r).includes(q) || q.includes(normalize(r)))) {
+              matchedReplacement = it;
+              break;
+            }
+          }
+        }
+        if (matchedReplacement) {
+          warn.classList.remove('hidden');
+          $('warnText').innerHTML = '<strong>Cảnh báo văn bản cũ:</strong> Từ khóa bạn tìm liên quan đến quy định đã hết hiệu lực. Hiện đang áp dụng <strong>' + matchedReplacement.code + '</strong> (từ ' + matchedReplacement.effective + ').';
+          $('warnJumpBtn').onclick = () => {
+            $('searchInput').value = matchedReplacement.code.split('&')[0].trim();
+            curStatus = 'active'; curGroup = 'Tất cả';
+            syncStatusSeg(); renderChips(); renderLaws();
+          };
+        } else {
+          warn.classList.add('hidden');
+        }
+
+        const filtered = allLaws().filter((it) => {
+          if (curGroup !== 'Tất cả' && it.group !== curGroup) return false;
+          if (curStatus !== 'all' && it.status !== curStatus) return false;
+          if (!q) return true;
+          const hay = normalize([it.code, it.title, it.group, it.effective, (it.points || []).join(' '), (it.replaces || []).join(' ')].join(' '));
+          return hay.includes(q);
+        });
+
+        const grid = $('lawGrid');
+        grid.innerHTML = '';
+        filtered.forEach((it) => grid.appendChild(createCard(it)));
+        $('lawEmpty').classList.toggle('hidden', filtered.length > 0);
+      }
+
+      function renderSaved() {
+        const list = allLaws().filter((it) => bookmarks[it.id]);
+        const grid = $('savedGrid');
+        grid.innerHTML = '';
+        list.forEach((it) => grid.appendChild(createCard(it)));
+        $('savedEmpty').classList.toggle('hidden', list.length > 0);
+      }
+
+      function renderCompare() {
+        const tb = $('compareBody');
+        tb.innerHTML = COMPARE_ROWS.map((r) =>
+          '<tr><td><strong>' + r[0] + '</strong></td>' +
+          '<td class="txt-old">' + r[1] + '</td>' +
+          '<td class="txt-new">' + r[2] + '</td>' +
+          '<td style="font-variant-numeric:tabular-nums;">' + r[3] + '</td>' +
+          '<td>' + r[4] + '</td></tr>'
+        ).join('');
+      }
+
+      // TNCN Calculator (2026 5-bracket vs old 7-bracket)
+      const fmtVND = (n) => Math.round(n).toLocaleString('vi-VN') + ' đ';
+      const NEW_BRACKETS = [
+        { max: 10e6, rate: 0.05, lbl: 'Đến 10 triệu' },
+        { max: 30e6, rate: 0.10, lbl: 'Trên 10 đến 30 triệu' },
+        { max: 60e6, rate: 0.20, lbl: 'Trên 30 đến 60 triệu' },
+        { max: 100e6, rate: 0.30, lbl: 'Trên 60 đến 100 triệu' },
+        { max: Infinity, rate: 0.35, lbl: 'Trên 100 triệu' }
+      ];
+      const OLD_BRACKETS = [
+        { max: 5e6, rate: 0.05 }, { max: 10e6, rate: 0.10 }, { max: 18e6, rate: 0.15 },
+        { max: 32e6, rate: 0.20 }, { max: 52e6, rate: 0.25 }, { max: 80e6, rate: 0.30 },
+        { max: Infinity, rate: 0.35 }
+      ];
+      function calcProg(taxable, brackets) {
+        let prev = 0, total = 0; const rows = [];
+        brackets.forEach((b, i) => {
+          const part = Math.max(0, Math.min(taxable, b.max) - prev);
+          const tax = part * b.rate;
+          total += tax;
+          rows.push({ idx: i + 1, lbl: b.lbl || '', rate: b.rate, part, tax });
+          prev = b.max;
+        });
+        return { total, rows };
+      }
+      function updateCalc() {
+        const inc = Math.max(0, parseFloat($('calcIncome').value) || 0);
+        const ins = Math.max(0, parseFloat($('calcIns').value) || 0);
+        const dep = Math.max(0, parseInt($('calcDep').value, 10) || 0);
+        const ex = Math.max(0, parseFloat($('calcExempt').value) || 0);
+        const od = Math.max(0, parseFloat($('calcOtherDed').value) || 0);
+        const tNewTaxable = Math.max(0, inc - ex - ins - od - 15.5e6 - dep * 6.2e6);
+        const tOldTaxable = Math.max(0, inc - ex - ins - od - 11e6 - dep * 4.4e6);
+        const rNew = calcProg(tNewTaxable, NEW_BRACKETS);
+        const rOld = calcProg(tOldTaxable, OLD_BRACKETS);
+        const diff = rOld.total - rNew.total;
+
+        $('kpiNew').textContent = fmtVND(rNew.total);
+        $('kpiOld').textContent = fmtVND(rOld.total);
+        $('kpiSave').textContent = (diff >= 0 ? '− ' : '+ ') + fmtVND(Math.abs(diff));
+        $('calcBody').innerHTML = rNew.rows.map((r) =>
+          '<tr><td>Bậc ' + r.idx + '</td><td>' + r.lbl + '</td><td>' + (r.rate * 100) + '%</td>' +
+          '<td style="font-variant-numeric:tabular-nums;">' + fmtVND(r.part) + '</td>' +
+          '<td style="font-variant-numeric:tabular-nums; font-weight:600;">' + fmtVND(r.tax) + '</td></tr>'
+        ).join('');
+        $('calcSummary').innerHTML =
+          'Thu nhập tính thuế mới: <strong>' + fmtVND(tNewTaxable) + '</strong>/tháng · ' +
+          'Ước tính giảm cả năm (12 tháng): <strong>' + fmtVND(Math.max(0, diff * 12)) + '</strong>.';
+      }
+      ['calcIncome', 'calcIns', 'calcDep', 'calcExempt', 'calcOtherDed'].forEach((id) => $(id).addEventListener('input', updateCalc));
+
+      function syncStatusSeg() {
+        Array.from($('statusSeg').querySelectorAll('button')).forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-status') === curStatus);
+        });
+      }
+      $('statusSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        curStatus = b.getAttribute('data-status');
+        syncStatusSeg(); renderLaws();
+      });
+      $('searchInput').addEventListener('input', renderLaws);
+
+      // View switcher
+      const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+      function switchView(v) {
+        curView = v;
+        navBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-view') === v));
+        ['lookup', 'compare', 'tncn', 'saved'].forEach((k) => {
+          $('view-' + k).classList.toggle('hidden', k !== v);
+        });
+        const m = VIEW_META[v];
+        $('bannerTitle').textContent = m.title;
+        $('bannerSub').textContent = m.sub;
+        $('guideBox').innerHTML = m.guide;
+        if (v === 'saved') renderSaved();
+      }
+      navBtns.forEach((b) => b.addEventListener('click', () => switchView(b.getAttribute('data-view'))));
+      $('helpBtn').addEventListener('click', () => $('guideBox').classList.toggle('hidden'));
+
+      // Add Custom Law Modal
+      const modal = $('addLawModal');
+      const openModal = () => modal.classList.remove('hidden');
+      const closeModal = () => modal.classList.add('hidden');
+      $('openAddLawBtn').addEventListener('click', openModal);
+      $('hdrAddLawBtn').addEventListener('click', openModal);
+      $('closeAddLawBtn').addEventListener('click', closeModal);
+      $('cancelAddLawBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      $('saveAddLawBtn').addEventListener('click', () => {
+        const code = ($('nl_code').value || '').trim();
+        const title = ($('nl_title').value || '').trim();
+        if (!code || !title) { toast('Hãy nhập tối thiểu Số hiệu và Tiêu đề.'); return; }
+        const pts = ($('nl_points').value || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        const newItem = {
+          id: 'custom-' + Date.now(),
+          code: code,
+          title: title,
+          group: $('nl_group').value,
+          status: $('nl_status').value,
+          effective: ($('nl_eff').value || 'Tự cập nhật').trim(),
+          replaces: [],
+          points: pts.length ? pts : ['Văn bản/công văn tự thêm của bạn.'],
+          citation: 'Căn cứ ' + code + ' — ' + title + '.',
+          url: ($('nl_url').value || '').trim(),
+          isCustom: true
+        };
+        customLaws.unshift(newItem);
+        bookmarks[newItem.id] = true;
+        saveStorage();
+        ['nl_code','nl_title','nl_eff','nl_points','nl_url'].forEach((id) => { $(id).value = ''; });
+        closeModal();
+        renderLaws();
+        renderSaved();
+        toast('Đã lưu văn bản mới và tự động ghim!');
+      });
+
+      // Backup Export / Import JSON
+      $('exportJsonBtn').addEventListener('click', () => {
+        const payload = { version: 1, exportedAt: new Date().toISOString(), bookmarks, notes, customLaws };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'finhub-luat-backup.json'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+        toast('Đã xuất file sao lưu finhub-luat-backup.json!');
+      });
+      $('importJsonBtn').addEventListener('click', () => $('importJsonInput').click());
+      $('importJsonInput').addEventListener('change', async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        try {
+          const data = JSON.parse(await f.text());
+          if (data.bookmarks && typeof data.bookmarks === 'object') bookmarks = Object.assign({}, bookmarks, data.bookmarks);
+          if (data.notes && typeof data.notes === 'object') notes = Object.assign({}, notes, data.notes);
+          if (Array.isArray(data.customLaws)) {
+            const seenIds = new Set(customLaws.map((x) => x.id));
+            data.customLaws.forEach((it) => { if (it && it.id && !seenIds.has(it.id)) customLaws.push(it); });
+          }
+          saveStorage();
+          renderLaws();
+          renderSaved();
+          toast('Đã khôi phục sao lưu thành công!');
+        } catch (err) {
+          toast('File JSON không hợp lệ.');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      saveStorage();
+      renderChips();
+      renderLaws();
+      renderCompare();
+      updateCalc();
+      switchView('lookup');
+      tryLoadRemoteLaws();
+    })();
+  </script>
+</body>
+</html>
