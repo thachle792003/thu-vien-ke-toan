@@ -33,12 +33,13 @@ try {
   await page.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), toolCount, { timeout: 15000 });
 
   const cacheCheck = await page.evaluate(async () => {
-    const cache = await caches.open("finhub-shell-v1.8.0-r1");
+    const cache = await caches.open("finhub-shell-v1.9.0-r1");
     const paths = (await cache.keys()).map(request => new URL(request.url).pathname);
     return {
       tools: paths.some(path => path.endsWith("/tools.json")),
       guides: paths.some(path => path.endsWith("/guides.json")),
       english: paths.some(path => path.endsWith("/data/daily-english.json")),
+      accountingEnglishTool: paths.some(path => path.endsWith("/tools/tieng-anh-ke-toan/index.html")),
       legal: paths.some(path => path.endsWith("/legal-monitor/latest.json")),
       lawTool: paths.some(path => path.endsWith("/legal-lookup/index.html")),
       lawData: paths.some(path => path.endsWith("/laws-data.json")),
@@ -49,7 +50,7 @@ try {
 
   await context.setOffline(true);
   await page.goto(base + "/index.html?view=all", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "18", { timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === String(toolCount), { timeout: 15000 });
   await page.locator("#searchInput").fill("opera-vat-control");
   if (await page.locator(".tool-entry").count() !== 1) throw new Error("Offline tool catalog search failed.");
   const lawPage = await context.newPage();
