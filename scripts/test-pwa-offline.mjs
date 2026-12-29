@@ -26,11 +26,11 @@ page.on("pageerror", error => errors.push(error.message));
 const base = "http://127.0.0.1:4175";
 try {
   await page.goto(base + "/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === String(toolCount), { timeout: 15000 });
+  await page.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), toolCount, { timeout: 15000 });
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, { timeout: 10000 });
-  await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "18", { timeout: 15000 });
+  await page.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), toolCount, { timeout: 15000 });
 
   const cacheCheck = await page.evaluate(async () => {
     const cache = await caches.open("finhub-shell-v1.8.0-r1");
