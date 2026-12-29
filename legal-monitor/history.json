@@ -437,5 +437,50 @@
         "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
       }
     ]
+  },
+  {
+    "runAt": "2026-12-29T05:49:33.136Z",
+    "status": "warning",
+    "counts": {
+      "monitoredSources": 3,
+      "successfulChecks": 14,
+      "failedChecks": 0,
+      "alerts": 2,
+      "newSearchResults": 1
+    },
+    "coverage": {
+      "sourcesConfigured": 3,
+      "queriesConfigured": 13,
+      "successfulChecks": 14,
+      "failedChecks": 0,
+      "officialApiConnected": false,
+      "officialApiNote": "Chưa có thông tin cấp quyền/đầu mối NDXP hoặc API credentials để kết nối trực tiếp CSDLQGPL. Bing RSS chỉ là lớp phát hiện công khai dự phòng."
+    },
+    "alerts": [
+      {
+        "type": "source_content_changed",
+        "severity": "warning",
+        "sourceId": "tt-89-2026",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Nội dung trang nguồn đã thay đổi",
+        "detail": "Phát hiện khác biệt kỹ thuật so với lần trước. Đây có thể là thay đổi trình bày hoặc nội dung; cần mở văn bản gốc để xác minh hiệu lực và tác động.",
+        "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Thông tư số 20/2026/TT-BTC của Bộ Tài chính: Quy định chi tiết một số ... · Tue, 29 Dec 2026 02:47:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/?docid=217191&orggroupid=4&pageid=27160"
+      }
+    ]
   }
 ]

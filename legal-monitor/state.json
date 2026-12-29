@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "sources": {
     "tt-89-2026": {
-      "hash": "ebe292ffbc4cac3b4a23d4dfd142114cf202c8dbd164cece923b41ca9c969248",
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "hash": "44663e816ce345cb5e6e697c003403e0568e4314fb69f76a85082992fda3d1ff",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
       "label": "Cổng TTĐT Chính phủ – Thông tư 89/2026/TT-BTC"
     },
@@ -22,10 +22,11 @@
   },
   "queries": {
     "q-tt89": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": [
         "https://vanban.chinhphu.vn/?pageid=27160&docid=218974&classid=1&orggroupid=4",
         "https://vanban.chinhphu.vn/?pageid=27160&docid=220070",
+        "https://vanban.chinhphu.vn/?docid=217191&orggroupid=4&pageid=27160",
         "https://vanban.chinhphu.vn/?pageid=27160&docid=217357",
         "https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1&typegroupid=6",
         "https://vanban.chinhphu.vn/?pageid=27160&docid=218839&classid=1",
@@ -36,54 +37,54 @@
       ]
     },
     "q-nd398": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-nq43": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-tncn": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-vat": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-tt78-nd123": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-tt99": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-payroll": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-hotel-vat": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-accounting": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-file-privacy": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-invoice-data-privacy": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     },
     "q-contract-payment-docs": {
-      "checkedAt": "2026-12-29T04:51:31.484Z",
+      "checkedAt": "2026-12-29T05:49:33.136Z",
       "seenUrls": []
     }
   },
-  "lastRunAt": "2026-12-29T04:51:31.484Z",
+  "lastRunAt": "2026-12-29T05:49:33.136Z",
   "lastStatus": "warning"
 }
