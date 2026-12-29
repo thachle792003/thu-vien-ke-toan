@@ -1,5 +1,11 @@
 # Lịch sử phiên bản FinHub
 
+## [1.11.6] — 2026-12-29
+- Dùng trực tiếp `assets/finhub-cat-background.webp` (ảnh gốc đã có trên GitHub), bỏ ảnh tách nền khỏi lớp hiển thị.
+- Cân chỉnh kích thước, vị trí và hòa màu nhẹ để ảnh khớp nền FinHub; không thay đổi màu giao diện hoặc chức năng.
+- Cập nhật PWA cache.
+
+
 ## [1.11.5] — 2026-12-29
 - Tách nền trực tiếp ảnh Mèo Mỡ người dùng cung cấp; thêm ảnh trong suốt mới và đặt ở vùng nội dung dưới như ảnh tham chiếu.
 - Cập nhật PWA cache để tải ảnh mới; giữ nguyên màu nền và chức năng.

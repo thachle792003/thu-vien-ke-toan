@@ -1,4 +1,4 @@
-const CACHE_NAME='finhub-shell-v1.11.5-r1';
+const CACHE_NAME='finhub-shell-v1.11.6-r1';
 const SHELL=[
   './','./index.html','./tools.json','./guides.json','./laws-data.json','./legal-lookup/index.html','./manifest.webmanifest',
   './config.js','./settings.html','./settings.js','./services/githubSync.js',

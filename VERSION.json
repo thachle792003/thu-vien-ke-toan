@@ -1,7 +1,7 @@
 {
   "name": "FinHub",
-  "version": "1.11.5",
+  "version": "1.11.6",
   "releaseDate": "2026-12-29",
   "releaseType": "patch",
-  "notes": "Tách nền ảnh Mèo Mỡ gốc và hiển thị trực tiếp như watermark ở vùng nội dung; giữ nguyên giao diện và chức năng."
+  "notes": "Dùng trực tiếp ảnh Mèo Mỡ gốc trên GitHub, cân chỉnh kích thước và hòa màu với nền; không tách nền hay vẽ lại."
 }
