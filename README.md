@@ -17,6 +17,7 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 - `laws-data.json`: dữ liệu văn bản cho mục Tra cứu luật.
 - `legal-lookup/`: công cụ tra cứu văn bản pháp luật, mở độc lập từ thanh điều hướng.
 - `tools/tieng-anh-ke-toan/`: công cụ học tiếng Anh chuyên ngành kế toán.
+- `tools/tieng-anh-ke-toan/`: công cụ học tiếng Anh chuyên ngành kế toán.
 
 ## Phiên bản
 
