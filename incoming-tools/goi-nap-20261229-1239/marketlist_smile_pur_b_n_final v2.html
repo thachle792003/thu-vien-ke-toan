@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketlist Smile PUR — Bản Final</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .drop-active { border-color: #111111 !important; background-color: #f5f5f5 !important; }
+    .tab-btn { transition: none; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f5f5f5; }
+    ::-webkit-scrollbar-thumb { background: #a3a3a3; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #525252; }
+    .sticky-col { position: sticky; left: 0; z-index: 10; }
+  </style>
+
+<style id="sage-warm-theme">
+    :root { color-scheme: light; }
+    body {
+      background-color: #f4f3ef !important;
+      color: #262b2a !important;
+    }
+    header {
+      background-color: #fcfbf8 !important;
+      border-color: #e2e0d8 !important;
+    }
+    header .border-t {
+      background-color: #f6f5f0 !important;
+      border-color: #e6e4dc !important;
+    }
+
+    /* Soft Ivory Cards & Surfaces */
+    .bg-white { background-color: #fcfbf8 !important; }
+    .bg-neutral-50 { background-color: #f6f5f0 !important; }
+    .bg-neutral-50\/70, .bg-neutral-50\/60 { background-color: #f4f3ee !important; }
+    .bg-neutral-100, .bg-neutral-100\/70 { background-color: #e9efec !important; }
+    .bg-neutral-200 { background-color: #f3ecda !important; }
+
+    /* Brand Accent: Soft Deep Sage (#2d6a5d) */
+    .bg-neutral-900, .bg-neutral-950 {
+      background-color: #2d6a5d !important;
+      color: #fcfbf8 !important;
+    }
+    .hover\:bg-black:hover {
+      background-color: #22544a !important;
+      color: #ffffff !important;
+    }
+    .hover\:bg-neutral-100:hover { background-color: #e6eeeb !important; }
+    .hover\:bg-neutral-200:hover { background-color: #dce6e2 !important; }
+
+    /* Table Header: Calm Dark Forest Slate */
+    thead.bg-neutral-950, thead .bg-neutral-950, th.sticky-col.bg-neutral-950 {
+      background-color: #2a4742 !important;
+      color: #f6f8f7 !important;
+    }
+    td.sticky-col { background-color: #fcfbf8 !important; }
+    tr.bg-neutral-50 td.sticky-col, tr.bg-neutral-50 { background-color: #fbf7ed !important; }
+    tr.bg-neutral-100\/70 td.sticky-col, tr.bg-neutral-100\/70 { background-color: #f1f4f2 !important; }
+    tbody tr:hover, tbody tr:hover td.sticky-col { background-color: #eef4f1 !important; }
+
+    /* Typography */
+    .text-neutral-950, .text-neutral-900, .text-black { color: #22302d !important; }
+    .text-neutral-800, .text-neutral-700 { color: #3a4a46 !important; }
+    .text-neutral-600, .text-neutral-500 { color: #66736f !important; }
+    .text-neutral-400 { color: #909b98 !important; }
+    .bg-neutral-900.text-white, .bg-neutral-950.text-white,
+    .bg-neutral-900 .text-white, .bg-neutral-950 .text-white {
+      color: #fcfbf8 !important;
+    }
+    .hover\:text-neutral-950:hover, .hover\:text-neutral-900:hover, .hover\:text-black:hover {
+      color: #1c3a33 !important;
+    }
+
+    /* Active Tab */
+    .tab-btn.border-b-2.border-neutral-950 {
+      border-bottom-color: #2d6a5d !important;
+      background-color: #fcfbf8 !important;
+      color: #215247 !important;
+    }
+
+    /* Warm Stone Borders */
+    .border-neutral-100 { border-color: #e9e7e0 !important; }
+    .border-neutral-200 { border-color: #dfddd5 !important; }
+    .border-neutral-300 { border-color: #ced6d2 !important; }
+    .border-neutral-400 { border-color: #8eb0a7 !important; }
+    .border-neutral-500 { border-color: #d6be86 !important; }
+    .border-neutral-900, .border-neutral-950 { border-color: #2d6a5d !important; }
+    .divide-neutral-100 > :not([hidden]) ~ :not([hidden]) { border-color: #eae8e1 !important; }
+
+    /* Step progress active subtle highlight */
+    #stepCard1.border-neutral-300, #stepCard2.border-neutral-300, #stepCard3.border-neutral-300, #stepCard4.border-neutral-300 {
+      background-color: #edf4f1 !important;
+      border-color: #b7d0c9 !important;
+    }
+    #stepCard1.border-neutral-500, #stepCard2.border-neutral-500, #stepCard3.border-neutral-500, #stepCard4.border-neutral-500 {
+      background-color: #fcf7eb !important;
+      border-color: #e2cfa2 !important;
+    }
+
+    /* Inputs & Selects */
+    input, select, textarea {
+      background-color: #ffffff !important;
+      color: #262b2a !important;
+      border-color: #d8d5cc !important;
+    }
+    input::placeholder, textarea::placeholder { color: #969f9c !important; }
+    input:focus, select:focus, textarea:focus {
+      border-color: #2d6a5d !important;
+      --tw-ring-color: rgba(45, 106, 93, 0.22) !important;
+    }
+
+    /* Subtle Dropzone Styling */
+    #masterDrop {
+      background-color: #f6f8f7 !important;
+      border-color: #c2d1cc !important;
+    }
+    #vendorDrop {
+      background-color: #eef5f2 !important;
+      border-color: #93b8ad !important;
+    }
+    .drop-active {
+      border-color: #2d6a5d !important;
+      background-color: #dfede8 !important;
+    }
+
+    /* Primary Export Button */
+    #btnExportXlsx {
+      background-color: #2d6a5d !important;
+      color: #ffffff !important;
+      border: none !important;
+    }
+    #btnExportXlsx:hover:not(:disabled) {
+      background-color: #22544a !important;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar-track { background: #efede7; }
+    ::-webkit-scrollbar-thumb { background: #c2c9c5; }
+    ::-webkit-scrollbar-thumb:hover { background: #96a49e; }
+
+    /* Toast */
+    #toastContainer > div {
+      background-color: #2a4742 !important;
+      color: #f6f8f7 !important;
+      border-color: #3d635c !important;
+    }
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-neutral-200 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-neutral-900 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-neutral-950 truncate">Tổng hợp Marketlist Smile PUR</h1>
+          <p class="text-[11px] sm:text-xs text-neutral-500 truncate">Tự động nhận diện Mã Vendor từ danh bạ NCC &amp; ghép chuẩn 25 cột Template up MKT</p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2">
+        <button id="btnResetSession" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-200 hover:border-neutral-300">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Làm mới phiên</span>
+        </button>
+        <button id="btnExportXlsx" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-black text-white shadow-sm disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Xuất Excel chuẩn PUR</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto border-t border-neutral-100 bg-neutral-50/70">
+      <button type="button" data-tab="upload" class="tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-neutral-900 text-neutral-900 bg-white">
+        1. Template &amp; Nạp báo giá
+      </button>
+      <button type="button" data-tab="match" class="tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-neutral-600 hover:text-neutral-950">
+        2. Ghép Mã Vendor (<span id="tabFileCount">0</span>)
+      </button>
+      <button type="button" data-tab="preview" class="tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-neutral-600 hover:text-neutral-950">
+        3. Bảng tổng hợp &amp; Xuất (<span id="tabRowCount">0</span>)
+      </button>
+      <button type="button" data-tab="vendors" class="tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-neutral-600 hover:text-neutral-950">
+        4. Danh bạ NCC (<span id="tabVendorDirCount">0</span>)
+      </button>
+      <button type="button" data-tab="rules" class="tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-neutral-600 hover:text-neutral-950">
+        5. Quy tắc ghép
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 flex-1 space-y-5">
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm"></div>
+
+    <!-- Step Progress Bar -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+      <button type="button" data-step-go="upload" id="stepCard1" class="text-left rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 flex items-center gap-2.5 hover:border-neutral-400">
+        <span id="stepDot1" class="w-6 h-6 rounded-full bg-neutral-100 text-neutral-600 font-bold flex items-center justify-center shrink-0">1</span>
+        <div class="min-w-0">
+          <p class="font-semibold text-neutral-950 truncate">Nạp Template Smile PUR</p>
+          <p id="stepSub1" class="text-[11px] text-neutral-500 truncate">Tùy chọn / Khuyến nghị</p>
+        </div>
+      </button>
+      <button type="button" data-step-go="upload" id="stepCard2" class="text-left rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 flex items-center gap-2.5 hover:border-neutral-400">
+        <span id="stepDot2" class="w-6 h-6 rounded-full bg-neutral-100 text-neutral-600 font-bold flex items-center justify-center shrink-0">2</span>
+        <div class="min-w-0">
+          <p class="font-semibold text-neutral-950 truncate">Nạp file báo giá NCC</p>
+          <p id="stepSub2" class="text-[11px] text-neutral-500 truncate">Chưa nạp file nào</p>
+        </div>
+      </button>
+      <button type="button" data-step-go="match" id="stepCard3" class="text-left rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 flex items-center gap-2.5 hover:border-neutral-400">
+        <span id="stepDot3" class="w-6 h-6 rounded-full bg-neutral-100 text-neutral-600 font-bold flex items-center justify-center shrink-0">3</span>
+        <div class="min-w-0">
+          <p class="font-semibold text-neutral-950 truncate">Xác nhận Mã Vendor</p>
+          <p id="stepSub3" class="text-[11px] text-neutral-500 truncate">0 / 0 file đã khớp</p>
+        </div>
+      </button>
+      <button type="button" data-step-go="preview" id="stepCard4" class="text-left rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 flex items-center gap-2.5 hover:border-neutral-400">
+        <span id="stepDot4" class="w-6 h-6 rounded-full bg-neutral-100 text-neutral-600 font-bold flex items-center justify-center shrink-0">4</span>
+        <div class="min-w-0">
+          <p class="font-semibold text-neutral-950 truncate">Kiểm tra &amp; Xuất Excel</p>
+          <p id="stepSub4" class="text-[11px] text-neutral-500 truncate">0 mã hàng sẵn sàng</p>
+        </div>
+      </button>
+    </div>
+
+    <!-- Privacy Notice -->
+    <div class="bg-white border border-neutral-300 rounded-xl px-4 py-2 flex items-center justify-between flex-wrap gap-2 text-xs text-neutral-800">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4 text-neutral-900 shrink-0"></i>
+        <span><strong>Chạy hoàn toàn trên máy bạn:</strong> File báo giá &amp; danh bạ NCC lưu cục bộ trong trình duyệt, không tải lên máy chủ ngoài.</span>
+      </div>
+      <span id="headerVendorDirBadge" class="px-2 py-0.5 rounded-full bg-white border border-neutral-300 text-[11px] font-semibold text-neutral-900">132 NCC đã nạp</span>
+    </div>
+
+    <!-- TAB 1: UPLOAD TEMPLATE & QUOTATIONS -->
+    <section id="panel-upload" class="space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Step 1: Master Template -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-neutral-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-sm font-bold text-neutral-950 flex items-center gap-2">
+                <i data-lucide="table-2" class="w-4 h-4 text-neutral-900"></i>
+                Bước 1: Nạp Template Smile PUR
+              </h2>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-900 font-medium">Chuẩn 25 cột</span>
+            </div>
+            <p class="text-xs text-neutral-500 mb-3 leading-relaxed">
+              Tải lên file <strong>Template up MKT.xlsx</strong> (hoặc danh mục hàng Smile PUR) để khóa thứ tự dòng và lấy chuẩn <strong>Code, Item, PrintName, UnitCode, Unit, Qty, VATCode</strong>.
+            </p>
+            <label id="masterDrop" class="block border-2 border-dashed border-neutral-300 hover:border-neutral-900 rounded-xl p-5 text-center cursor-pointer bg-neutral-50 hover:bg-neutral-50">
+              <input id="masterFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+              <i data-lucide="upload-cloud" class="w-7 h-7 text-neutral-900 mx-auto mb-1.5"></i>
+              <p class="text-xs font-semibold text-neutral-900">Chọn hoặc kéo thả file Template up MKT.xlsx</p>
+              <p class="text-[11px] text-neutral-500 mt-0.5">Hỗ trợ .xlsx, .xls, .csv</p>
+            </label>
+          </div>
+          <div id="masterStatus" class="mt-3 hidden rounded-xl border border-neutral-300 bg-neutral-50 p-3 text-xs"></div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+            <span>Cần file mẫu trống chuẩn 25 cột?</span>
+            <button id="btnDownloadTemplate" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-900 font-semibold">
+              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+              <span>Tải Template up MKT.xlsx</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Multiple Vendor Quotation Files -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-neutral-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h2 class="text-sm font-bold text-neutral-950 flex items-center gap-2">
+                <i data-lucide="files" class="w-4 h-4 text-neutral-900"></i>
+                Bước 2: Nạp các file báo giá nhà cung cấp
+              </h2>
+              <span id="vendorCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-900 font-semibold">0 file</span>
+            </div>
+            <p class="text-xs text-neutral-500 mb-3 leading-relaxed">
+              Kéo thả cùng lúc nhiều file báo giá (<strong>.xlsx, .xls, .csv</strong>). Sau khi nạp, công cụ tự động quét tên file, mã số và tiêu đề bên trong bảng để <strong>gợi ý đúng Mã Vendor</strong> trong danh bạ NCC.
+            </p>
+            <label id="vendorDrop" class="block border-2 border-dashed border-neutral-400 hover:border-neutral-900 rounded-xl p-5 text-center cursor-pointer bg-neutral-50 hover:bg-neutral-100">
+              <input id="vendorFilesInput" type="file" accept=".xlsx,.xls,.csv" multiple class="hidden" />
+              <i data-lucide="folder-plus" class="w-7 h-7 text-neutral-900 mx-auto mb-1.5"></i>
+              <p class="text-xs sm:text-sm font-semibold text-neutral-950">Chọn hoặc kéo thả nhiều file báo giá tại đây</p>
+              <p class="text-[11px] text-neutral-900 mt-0.5">Tự động chuyển sang bước ghép &amp; xác nhận Mã Vendor</p>
+            </label>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+            <span>Dữ liệu được đối chiếu trực tiếp với danh bạ <strong id="inlineDirCount">132</strong> nhà cung cấp đã lưu.</span>
+            <button id="btnGoMatch" type="button" class="inline-flex items-center gap-1 text-neutral-900 font-semibold hover:underline">
+              <span>Sang Bước 2: Ghép Mã Vendor</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Summary of Loaded Files -->
+      <div id="uploadQuickList" class="hidden bg-white rounded-2xl border border-neutral-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-bold text-neutral-900 uppercase tracking-wide">Các file báo giá đã nạp</h3>
+          <button id="btnGoMatch2" type="button" class="px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-black text-white text-xs font-semibold">Tiếp tục ghép Mã Vendor →</button>
+        </div>
+        <div id="uploadQuickListBody" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MATCH VENDOR CODE & MAP COLUMNS -->
+    <section id="panel-match" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-bold text-neutral-950">Bước 3: Ghép đúng Mã Vendor với từng file báo giá</h2>
+          <p class="text-xs text-neutral-500 mt-0.5">Công cụ đã tự động gợi ý dựa trên tên file, ký hiệu mã số và nội dung đầu bảng. Vui lòng rà lại các file màu vàng/đỏ trước khi xuất.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="matchSummaryBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-neutral-100 text-neutral-700">0 / 0 đã xác nhận</span>
+          <button id="btnGoPreview" type="button" class="px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-semibold">
+            Sang bảng tổng hợp →
+          </button>
+        </div>
+      </div>
+
+      <div id="vendorCardsContainer" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-neutral-200 p-10 text-center text-neutral-400">
+          <i data-lucide="inbox" class="w-9 h-9 mx-auto mb-2 opacity-50"></i>
+          <p class="text-sm font-medium text-neutral-600">Chưa có file báo giá nào</p>
+          <p class="text-xs mt-1">Quay lại tab <strong>1. Template &amp; Nạp báo giá</strong> để tải file báo giá NCC.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PREVIEW & EXPORT -->
+    <section id="panel-preview" class="hidden space-y-4">
+      <!-- Warning if unmatched vendor files exist -->
+      <div id="unmatchedAlertBar" class="hidden bg-neutral-100 border border-neutral-500 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-900">
+        <div class="flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-neutral-700 shrink-0"></i>
+          <span id="unmatchedAlertText">Có file báo giá chưa được gán Mã Vendor.</span>
+        </div>
+        <button id="btnFixUnmatched" type="button" class="px-2.5 py-1 rounded-lg bg-neutral-800 hover:bg-black text-white font-semibold">Mở bước ghép Vendor</button>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-neutral-200 p-4 shadow-sm">
+          <p class="text-[11px] font-medium text-neutral-500 uppercase tracking-wide">Tổng mã hàng (Code)</p>
+          <p id="kpiTotal" class="text-2xl font-bold text-neutral-950 mt-1">0</p>
+          <p id="kpiTotalSub" class="text-[11px] text-neutral-500 mt-0.5">0 file báo giá đang ghép</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-neutral-300 p-4 shadow-sm">
+          <p class="text-[11px] font-medium text-neutral-900 uppercase tracking-wide">Đủ 3 báo giá</p>
+          <p id="kpiFull3" class="text-2xl font-bold text-neutral-950 mt-1">0</p>
+          <p class="text-[11px] text-neutral-900 mt-0.5">Vendor1, Vendor2, Vendor3</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-neutral-300 p-4 shadow-sm">
+          <p class="text-[11px] font-medium text-neutral-700 uppercase tracking-wide">Có 1–2 báo giá</p>
+          <p id="kpiPartial" class="text-2xl font-bold text-neutral-700 mt-1">0</p>
+          <p class="text-[11px] text-neutral-600 mt-0.5">Còn thiếu báo giá so sánh</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-neutral-300 p-4 shadow-sm">
+          <p class="text-[11px] font-medium text-neutral-800 uppercase tracking-wide">Cần kiểm tra</p>
+          <p id="kpiAlerts" class="text-2xl font-bold text-neutral-800 mt-1">0</p>
+          <p class="text-[11px] text-neutral-700 mt-0.5">&gt;3 BG, lệch giá, thiếu BG / ngoài Template</p>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="bg-white rounded-2xl border border-neutral-200 p-3.5 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[220px] max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="Tìm theo Code, Item, PrintName hoặc Mã Vendor..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 bg-neutral-50 border border-neutral-200 rounded-lg px-2.5 py-1.5 cursor-pointer">
+              <input id="toggleFullCols" type="checkbox" class="rounded text-neutral-900 focus:ring-neutral-900" />
+              <span>Hiện đủ 25 cột PUR</span>
+            </label>
+            <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-neutral-50 text-neutral-700 border border-neutral-200 disabled:opacity-40" disabled>
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>Xuất CSV</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="filterChips">
+          <button type="button" data-filter="all" class="filter-chip px-3 py-1 rounded-full text-xs font-semibold bg-neutral-950 text-white">Tất cả</button>
+          <button type="button" data-filter="full3" class="filter-chip px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 hover:bg-neutral-200">Đủ 3 BG</button>
+          <button type="button" data-filter="partial" class="filter-chip px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 hover:bg-neutral-200">1–2 BG</button>
+          <button type="button" data-filter="over3" class="filter-chip px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 hover:bg-neutral-200">&gt;3 BG</button>
+          <button type="button" data-filter="spread" class="filter-chip px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 hover:bg-neutral-200">Lệch giá cao</button>
+          <button type="button" data-filter="noquote" class="filter-chip px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 hover:bg-neutral-200">Chưa có BG</button>
+          <button type="button" data-filter="notintemplate" class="filter-chip px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 hover:bg-neutral-200">Ngoài Template</button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto max-h-[580px]">
+          <table class="min-w-full text-xs border-collapse">
+            <thead id="previewHead" class="bg-neutral-950 text-white sticky top-0 z-20"></thead>
+            <tbody id="previewBody" class="divide-y divide-neutral-100"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-2.5 bg-neutral-50 border-t border-neutral-200 text-xs text-neutral-500 flex flex-wrap items-center justify-between gap-2">
+          <span>Ô giá <span class="font-bold underline text-neutral-950">in đậm gạch chân</span> là giá thấp nhất. Di chuột lên Mã Vendor để xem tên đầy đủ nhà cung cấp.</span>
+          <span id="previewShowing">Hiển thị 0 / 0 dòng</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VENDOR DIRECTORY MANAGEMENT -->
+    <section id="panel-vendors" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-neutral-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-neutral-950 flex items-center gap-2">
+              <i data-lucide="building-2" class="w-4 h-4 text-neutral-900"></i>
+              Danh bạ Nhà cung cấp (Tự động lưu trên máy bạn)
+            </h2>
+            <p class="text-xs text-neutral-500 mt-0.5">Đã tích hợp sẵn <strong>132 nhà cung cấp</strong> từ file <strong>Vendor ncc.xlsx</strong>. Bạn có thể thêm, sửa, xóa hoặc nhập file Excel mới — mọi thay đổi tự động lưu lại trên trình duyệt.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-900 border border-neutral-300 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Nhập thêm từ Excel</span>
+              <input id="vendorDirImportInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+            </label>
+            <button id="btnExportVendorDir" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-neutral-50 text-neutral-700 border border-neutral-200">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Xuất danh bạ (.xlsx)</span>
+            </button>
+            <button id="btnRestoreDefaultVendors" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-300">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Khôi phục 132 NCC gốc</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Add/Edit Form -->
+        <form id="vendorAddForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 items-end">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold text-neutral-700 mb-1">Mã Vendor *</label>
+            <input id="newVendorCode" type="text" required placeholder="vd: 1269" class="w-full text-xs sm:text-sm font-mono border border-neutral-200 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold text-neutral-700 mb-1">Tên nhà cung cấp *</label>
+            <input id="newVendorName" type="text" required placeholder="vd: Công ty TNHH Thực phẩm ABC" class="w-full text-xs sm:text-sm border border-neutral-200 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold text-neutral-700 mb-1">Địa chỉ</label>
+            <input id="newVendorAddr" type="text" placeholder="Địa chỉ nhà cung cấp (tùy chọn)" class="w-full text-xs sm:text-sm border border-neutral-200 rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+          </div>
+          <div class="sm:col-span-2 flex gap-1.5">
+            <button type="submit" id="btnSaveVendor" class="flex-1 px-3 py-2 rounded-lg bg-neutral-900 hover:bg-black text-white text-xs font-semibold">
+              + Thêm NCC
+            </button>
+            <button type="button" id="btnCancelEditVendor" class="hidden px-2.5 py-2 rounded-lg bg-white border border-neutral-200 text-neutral-600 text-xs font-medium">
+              Hủy
+            </button>
+          </div>
+        </form>
+
+        <!-- Search Vendor Directory -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="relative flex-1 min-w-[220px] max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="vendorDirSearch" type="text" placeholder="Tìm Mã Vendor, tên công ty hoặc địa chỉ..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm border border-neutral-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+          </div>
+          <span id="vendorDirShowing" class="text-xs text-neutral-500">Hiển thị 0 / 0 NCC</span>
+        </div>
+
+        <div class="overflow-x-auto max-h-[500px] border border-neutral-200 rounded-xl">
+          <table class="min-w-full text-xs border-collapse">
+            <thead class="bg-neutral-950 text-white sticky top-0 z-10">
+              <tr>
+                <th class="px-3 py-2.5 text-left font-semibold w-28">Mã Vendor</th>
+                <th class="px-3 py-2.5 text-left font-semibold">Tên nhà cung cấp</th>
+                <th class="px-3 py-2.5 text-left font-semibold">Địa chỉ</th>
+                <th class="px-3 py-2.5 text-right font-semibold w-28">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="vendorDirBody" class="divide-y divide-neutral-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RULES -->
+    <section id="panel-rules" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-neutral-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-sm font-bold text-neutral-950 flex items-center gap-2">
+            <i data-lucide="git-merge" class="w-4 h-4 text-neutral-900"></i>
+            Quy tắc xếp Vendor1 / Vendor2 / Vendor3
+          </h2>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="block font-semibold text-neutral-700 mb-1">Thứ tự sắp xếp báo giá cho từng Mã Code</label>
+              <select id="optVendorSort" class="w-full border border-neutral-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900">
+                <option value="lowest">Giá thấp nhất trước (Vendor1 = giá tốt nhất)</option>
+                <option value="upload">Theo thứ tự file báo giá đã nạp</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-neutral-700 mb-1">Khi 1 file báo giá trùng cùng Mã Code</label>
+              <select id="optDupInFile" class="w-full border border-neutral-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900">
+                <option value="lowest">Giữ mức giá thấp nhất</option>
+                <option value="last">Giữ dòng cuối cùng</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-neutral-700 mb-1">Ngưỡng cảnh báo chênh lệch giá (%)</label>
+              <input id="optSpreadThreshold" type="number" min="5" max="500" value="30" class="w-full border border-neutral-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+            </div>
+            <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+              <input id="optFallbackPrintName" type="checkbox" checked class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" />
+              <span><strong>Tự điền PrintName = Item</strong> nếu Template và file báo giá để trống cột PrintName.</span>
+            </label>
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="optIncludeUnquotedMaster" type="checkbox" checked class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" />
+              <span><strong>Giữ cả mã hàng trong Template gốc</strong> dù chưa có báo giá (gắn nhãn Thiếu BG).</span>
+            </label>
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="optIncludeOutsideTemplate" type="checkbox" checked class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" />
+              <span><strong>Giữ cả mã báo giá nằm ngoài Template</strong> (gắn nhãn Ngoài Template để dễ rà soát).</span>
+            </label>
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="optExtraVendorInNotes" type="checkbox" checked class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" />
+              <span><strong>Ghi chú NCC thứ 4+ vào cột Notes</strong> khi 1 Mã Code có nhiều hơn 3 báo giá.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-neutral-200 p-5 shadow-sm space-y-4">
+          <h2 class="text-sm font-bold text-neutral-950 flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-4 h-4 text-neutral-900"></i>
+            Tùy chọn xuất file Smile PUR
+          </h2>
+          <div class="space-y-3 text-xs">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="optAutoApproveLowest" type="checkbox" class="mt-0.5 rounded text-neutral-900 focus:ring-neutral-900" />
+              <span><strong>Tự điền AppVendor / AppPrice</strong> theo nhà có giá thấp nhất (mặc định tắt).</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-neutral-700 mb-1">Giá trị mặc định ApproveBy</label>
+                <input id="optApproveBy" type="text" placeholder="Để trống hoặc nhập tên" class="w-full border border-neutral-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+              </div>
+              <div>
+                <label class="block font-semibold text-neutral-700 mb-1">Tỷ giá mặc định ExRate</label>
+                <input id="optExRate" type="text" placeholder="Để trống hoặc vd: 25400" class="w-full border border-neutral-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-neutral-700 mb-1">Tên file Excel xuất ra</label>
+              <input id="optFileName" type="text" value="Marketlist_SmilePUR" class="w-full border border-neutral-200 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+            </div>
+            <div class="rounded-xl bg-neutral-50 border border-neutral-200 p-3 space-y-1.5">
+              <p class="font-semibold text-neutral-700">Thứ tự 25 cột cố định trong Sheet1:</p>
+              <p class="text-[11px] text-neutral-500 leading-relaxed font-mono">
+                Code, Item, PrintName, Qty, UnitCode, Unit, Vendor1, Price1, Price1_USD, Vendor2, Price2, Price2_USD, Vendor3, Price3, Price3_USD, IsLabel, IsManual, AppVendor, AppPrice, AppPrice_USD, ApproveBy, VATCode, Notes, IstmpItem, ExRate
+              </p>
+            </div>
+            <div class="rounded-xl bg-neutral-100 border border-neutral-300 p-3 text-[11px] text-neutral-950 space-y-1">
+              <p class="font-semibold">Bộ nhớ nhận diện tự động theo tên file:</p>
+              <p id="aliasCountText">Đang ghi nhớ 0 quy tắc ghép tên file → Mã Vendor.</p>
+              <button type="button" id="btnClearAliases" class="text-white font-semibold underline hover:text-black">Xóa các quy tắc đã nhớ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-neutral-950/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-neutral-200 shadow-xl max-w-md w-full p-5 space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold text-neutral-950">Xác nhận</h3>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-neutral-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirmCancel" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-100 hover:bg-neutral-200 text-neutral-700">Hủy</button>
+        <button id="confirmOk" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-black text-white">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Built-in 132 real vendors extracted directly from Vendor ncc.xlsx
+    const DEFAULT_VENDOR_DIRECTORY = [{"code": "1001", "name": "Số dư đầu kỳ", "address": ""}, {"code": "1002", "name": "Công ty TNHH MTV Ngọc Khánh Vinh", "address": ""}, {"code": "1003", "name": "Công ty TNHH MTV Miền Trung Xanh", "address": "138 Vo Van Ngan, P Hoa Xuan, Q Cam Le"}, {"code": "1004", "name": "Công ty TNHH Hoài Giang Xanh", "address": "44 Hoa Nam 5, P Hoa Minh, Q Lien Chieu"}, {"code": "1005", "name": "Công ty TNHH Gia Trường Phúc", "address": "14 Da Phuoc, P.Khue My,Q.Ngu Hanh Son"}, {"code": "1007", "name": "Chi nhánh Công ty TNHH thực phẩm Ân Nam tại Đà Nẵng", "address": "161-163 Bùi Tá Hán, Ngũ Hành Sơn"}, {"code": "1008", "name": "Doanh nghiệp tư nhân Việt Hải", "address": "T6 Toa Nha TTHC,So 24 Tran Phu,P Thach Thang,Q Hai Châu"}, {"code": "1009", "name": "Công ty TNHH Đạt Phú Nguyên", "address": "Lo 10,11/C9, Ly Nhat Quang,P Nai Hien Dong,Q Son Tra"}, {"code": "1010", "name": "Công ty TNHH thương mại Đông Dương", "address": "135 Đống Đa, Hải Châu"}, {"code": "1011", "name": "Công ty TNHH TM & DVTH Bảo Trung", "address": "116 Trần Phú, Hải Châu"}, {"code": "1012", "name": "Chi nhánh Công ty TNHH Hầm Rượu Châu á (Celliers D'Asie)", "address": "46 Phan Chau Trinh st., Hai Chau – Da Nang"}, {"code": "1013", "name": "Công ty TNHH Hầm rượu Việt Nam Chi nhánh Đà Nẵng (Wine Cellar)", "address": "172 Nguyễn Văn Linh, Thanh Khê"}, {"code": "1014", "name": "Công ty TNHH Group Asie", "address": "67 (gian hàng số L2-K1), Tòa Nhà Sai Gon Centre, Lê Lợi, Phường Bến Nghé, Quận 1"}, {"code": "1015", "name": "Công ty TNHH tư vấn và quản lý Khách sạn Tam Tam", "address": "12 Phước Mỹ 1, Sơn Trà"}, {"code": "1016", "name": "CÔNG TY TNHH AMERICA INDOCHINA MANAGEMENT VIETNAM (Diversey)", "address": "117-119-121 Nguyen Du, Ben Thanh Ward, Dist 1"}, {"code": "1017", "name": "Công ty cổ phần Vườn trái Cửu Long", "address": "16, An Hai 1 Street, An Hai Bac Ward, Son Tra District"}, {"code": "1018", "name": "Công ty thực phẩm Hai Thuyên", "address": "1173/3 Điện Hòa, Điện Bàn"}, {"code": "1019", "name": "Công ty TNHH thương mại Dũng Lương", "address": "1159 Ngô Quyền, Sơn Trà"}, {"code": "1020", "name": "Công ty TNHH Dịch vụ thực phẩm INDOGUNA VINA", "address": "18 Ly Nhat Quang street, Son Tra"}, {"code": "1021", "name": "CTY TNHH Kim Bảo Đà Nẵng", "address": "410 Âu Cơ- Phường Liên Chiểu-TP Đà Nẵng"}, {"code": "1022", "name": "Công ty TNHH TMDV Phương Bảo Ngọc", "address": "Kiệt 55 K20 - Tổ 33 - Phường Ngũ Hành Sơn"}, {"code": "1023", "name": "Công ty TNHH TM Và DV Tuyết Vinh", "address": ""}, {"code": "1024", "name": "Huỳnh Thị Bích Trâm", "address": "Thôn Hà My Đông B, Phường Điện Dương, Điện Bàn"}, {"code": "1025", "name": "Chi nhánh công ty TNHH Rau sạch Xứ Nghệ tại Đà Nẵng", "address": "25 Đõ Nhuận - Phường Hòa Minh - Quận Liên Chiểu"}, {"code": "1026", "name": "Công Ty TNHH XNK TM Và Dịch Vụ Đại Dương Xanh", "address": "30/7 Tran Phu,P Hai Chau I,Q Hai Chau"}, {"code": "1027", "name": "Hộ kinh doanh Mười Thảo- Thịnh", "address": "20 Nguyen Duy Hieu, P. An Hai Dong, Q. Son Tra"}, {"code": "1029", "name": "Công ty TNHH Đắc Vinh", "address": "407 Trưng Nữ Vương, Phường Hòa Cường, Thành Phố Đà Nẵng"}, {"code": "1031", "name": "CÔNG TY TNHH RENTOKIL INITIAL (VIệT NAM)", "address": ""}, {"code": "1032", "name": "CÔNG TY TNHH THựC PHẩM DELTA D' ASIA", "address": "107 Đường 2, KP 1, Phường Tăng Nhơn Phú"}, {"code": "1033", "name": "Công ty TNHH Thương mại Hành Tinh Xanh", "address": "33 Phan Bá Phiến, Phường Bảy Hiền"}, {"code": "1034", "name": "Công ty cổ phần Pest Master Việt Nam", "address": "Thửa đất số 27–28, Khu B7 Đô thị mới 1B, đường Trịnh Hoài Đức, Phường Điện Bàn Đông"}, {"code": "1035", "name": "Công ty cổ phần giặt là công nghiệp VSTAR", "address": "KCN Giang Điền, phường Trảng Bom"}, {"code": "1036", "name": "Chi nhánh công ty TNHH Nước giải khát Swire Coca- Cola Việt Nam tại TP Đà Nẵng", "address": "414 Tôn Đức Thắng, Phường Hòa Khánh"}, {"code": "1037", "name": "Công ty TNHH Huyền Thoại Núi", "address": "74-76 Nguyễn Phúc Chu, Phường Tân Sơn"}, {"code": "1039", "name": "Công ty TNHH Phúc Hào", "address": "60 Hương Hải Thiền Sư, Phường An Hải"}, {"code": "1041", "name": "Công ty TNHH Thương mại và dịch vụ Ngọc An", "address": "131 Lê Lợi, Phường Hải Châu"}, {"code": "1042", "name": "Công ty TNHH Thương mại Phước Ngọc Bảo", "address": "60 Văn Cận,Phường Cẩm Lệ,TP Đà Nẵng"}, {"code": "1043", "name": "Hộ Kinh Doanh Phúc Lâm", "address": "159/33 Phó Đức Chính-Phường An Hải- Quận Sơn Trà-TP Đà Nẵng"}, {"code": "1044", "name": "Chi nhánh công ty cổ phần thương mại và dịch vụ Ngọc Hà tại Đà Nẵng", "address": "131 Nguyễn Nhược Pháp,Khu đô thị Phước Lý,Phường Hòa Khánh,TP Đà Nẵng"}, {"code": "1047", "name": "Công Ty Cổ Phần Nguyễn Kim Đà Nẵng", "address": "46 Điện Biên Phủ, Thanh Khê, Đà Nẵng"}, {"code": "1050", "name": "Công Ty Thương Mại - Dịch Vụ Trân Thanh Bình", "address": "99 Lê Đình Lý, Phường Thanh Khê, Thành Phố Đà Nẵng, Việt Nam"}, {"code": "1051", "name": "Công ty cổ phần in Công Thành", "address": "302 Hải Phòng,Phường Thanh Khê,TP Đà Nẵng"}, {"code": "1052", "name": "Công ty cổ phần Netnam", "address": "Tầng 2,tòa nhà HITC,số 239 đường Xuân Thủy, Phường Cầu giấy,Hà Nội"}, {"code": "1053", "name": "Công ty TNHH Smart Pro", "address": "392/8 Cao Thắng,phường Hòa Hưng, thành phố Hồ Chí Minh"}, {"code": "1054", "name": "Công ty TNHH Một thành viên Viễn thông quốc tế FPT", "address": "Lô L.29B-31B-33B Đường Tân Thuận,KCX Tân Thuận,p.Tân Thuận,TP HCM"}, {"code": "1056", "name": "Hộ kinh doanh Châu Thủy 90", "address": "K159/45 Phó Đức Chính(thửa đất số 61,tờ bản đồ 22),phường An Hải Bắc,quận Sơn Trà,thành phố Đà Nẵng"}, {"code": "1060", "name": "BOOKING.COM", "address": ""}, {"code": "1062", "name": "Công Ty TNHH Một Thành Viên Tú Anh Tài", "address": "52 Tăng Bạt Hổ - phường Hải Châu,TP Đà Nẵng"}, {"code": "1063", "name": "Hộ kinh doanh Trương Thị Ngọc Thu", "address": "52 Tăng Bạt Hổ,phường Hải Châu, Thành phố Đà Nẵng"}, {"code": "1065", "name": "Công ty TNHH Thiết bị khách sạn quốc tế Furnotel Việt Nam", "address": "241A Đường Âu Cơ,phường Quảng An,quận Tây Hồ,Hà Nội,Việt Nam"}, {"code": "1067", "name": "Công ty TNHH TSPA", "address": "Thôn Phú Ân Nam 5,xã Diên Khánh,tỉnh Khánh Hòa"}, {"code": "1069", "name": "Công ty cổ phần Diệp Thu Trang", "address": "61/9 Bình giả,Phường Tân Bình,Hồ Chí Minh"}, {"code": "1071", "name": "Công ty TNHH Thương mại dịch vụ Lộc An Khang", "address": "H31/04 K866 Ngô Quyền,Phường An Hải, TP Đà Nẵng"}, {"code": "1073", "name": "Công ty TNHH TM và DV Tân Bảo Khoa", "address": "157 Nguyễn Tất Thành- Hội An- Đà Nẵng"}, {"code": "1075", "name": "Công ty TNHH Quảng cáo sự kiện Phú Qúi ADV", "address": "92 Lan Sơn- Phường Bàn Thạch- TP Đà Nẵng"}, {"code": "1077", "name": "Công ty TNHH Truyền thông và sự kiện BINBEN", "address": "96 Vu Miên-Phường Hòa Xuân-TP Đà Nẵng"}, {"code": "1078", "name": "Công ty TNHH MTV Can Do", "address": "Số 7D Phường số 4,khu phố 6,phường Hiệp Bình,TP HCM"}, {"code": "1081", "name": "Công ty TNHH Thương mại và dịch vụ MN Hiển Vinh", "address": "56 Dương Bá Trạc, phường Hòa Cường,thành phố Đà Nẵng,Việt nam"}, {"code": "1083", "name": "Công ty TNHH TMDV Xuân Phát", "address": "153 đường 19 tháng 3,phường Hòa Xuân,thành phố Đà Nẵng"}, {"code": "1085", "name": "Công ty TNHH Evergreen Social Ventures", "address": "Tầng 2,Tòa nhà Hoa Phan,75 Phạm Tuấn Tài,Ngũ Hành Sơn,Đà Nẵng"}, {"code": "1087", "name": "Công ty cổ phần Thanh Tân Thừa Thiên Huế", "address": "12 Nguyễn Văn Cừ,phường Thuận Hóa,Thành phố Huế,Việt Nam"}, {"code": "1089", "name": "Công ty cổ phần thương mại và dịch vụ sản xuất Hương Thủy", "address": "Nhà ở số 39 Khu nhà ở tại phân khu 18A,đường Nguyễn Hữu Thị,xã Nhà Bè, TP HCM"}, {"code": "1096", "name": "Công Ty TNHH Thương Mại Vietoils", "address": "Số 420 Đồng Văn Cống, Khu phố 10, Phường Cát Lái, TP.Hồ Chí Minh, Việt Nam"}, {"code": "1098", "name": "Công Ty Cổ Phần Đức Việt Trading", "address": "18 đường Lý Nhật Quang, Phường Sơn Trà, TP. Đà Nẵng, Việt Nam"}, {"code": "1103", "name": "Công ty TNHH Sản xuất- Thương mại-Dịch vụ Vua Việt", "address": "86 Khuôn Việt,phường Tân Phú,tp HCM"}, {"code": "1105", "name": "Công Ty TNHH Thương Mại và Dịch Vụ Tổng Hợp Trần Trương", "address": "53 Thanh Sơn, Phường Hải Châu, Thành phố Đà Nẵng, Việt Nam"}, {"code": "1108", "name": "Công Ty Cổ Phần Truyền Thông Sen Đỏ", "address": "356/82 Xô Viết Nghệ Tĩnh, Phường Thạnh Mỹ Tây, Thành Phố Hồ Chí Minh, Việt Nam"}, {"code": "1109", "name": "Báo Và Phát Thanh, Truyền Hình Đà Nẵng", "address": "525 Trần Hưng Đạo, Phường An Hải, Thành Phố Đà Nẵng,Việt Nam"}, {"code": "1111", "name": "Công Ty TNHH Dịch Vụ Tư Vấn Truyền Thông Việt Hiền", "address": "Tầng 2, Số 41 Vũ Phạm Hàm, Phường Yên Hòa, Thành Phố Hà Nội"}, {"code": "1113", "name": "Công ty TNHH Thủ công Mỹ Nghệ hải Hà", "address": "6E Truong Sa St, Ward 17, Binh Thanh Dist, HCM city, Viet Nam"}, {"code": "1116", "name": "Chi nhánh công ty TNHH Thực phẩm Ngon Cổ Điển tại TP Đà Nẵng", "address": "Lô C4-6 Trần Nhân Tông, KCN Dịch vụ thủy sản Đà Nẵng, Phường Sơn Trà, TP. Đà Nẵng"}, {"code": "1118", "name": "Công ty TNHH Du mục Art", "address": "77 Khái Tây 1- Phường Ngũ Hành- Đà Nẵng"}, {"code": "1119", "name": "Công ty TNHH SHOPMICA", "address": "Khu 55-56 Khu B2-14,Khu đô thị biệt thự sinh thái,Công viên văn hóa làng quê và quần thể du lịch sông nước,phường Ngũ Hành Sơn,TP Đà Nẵng"}, {"code": "1123", "name": "Ngân Hàng TMCP Đầu Tư và Phát Triển Việt Nam", "address": "Tầng 1,2,3 Khu tổ hợp văn phòng, TTTM và CCCC Golden Palace, Đường Mễ Trì, Phường  Từ Liêm, TP Hà Nội"}, {"code": "1125", "name": "Công ty TNHH Thương mại và dịch vụ Phúc Khang Thịnh Phát", "address": ""}, {"code": "1127", "name": "Nguyễn Thanh Hoàng Trung", "address": ""}, {"code": "1128", "name": "Nguyễn Thị Ngân Hạnh", "address": ""}, {"code": "1130", "name": "Công ty TNHH Thương mại và Du lịch Go Vietnam 365", "address": "Tầng 2 tòa nhà 60 An thượng 1,phường Ngũ Hành Sơn, TP Đà Nẵng"}, {"code": "1133", "name": "Công ty TNHH In Đất Quảng", "address": "Lô 45 Khu B2.60 khu đô thị ven sông Hòa Quý, phường Hòa Quý, quận Ngũ Hành Sơn, TP Đà Nẵng"}, {"code": "1136", "name": "Công Ty TNHH Pacisoft International", "address": "Số 01 Đường Đặng Văn Sâm, Phường Đức Nhuận, Thành Phố Hồ Chí Minh"}, {"code": "1138", "name": "Hộ kinh doanh ánh dương 94", "address": "K325/16 Hung Vuong, phuong thanh khe, TP Da Nang"}, {"code": "1139", "name": "Công ty TNHH thương mại và công nghệ Hanteco Việt Nam", "address": "So 02-BT, Ngo 332 đường Hoàng Công Chất, TP Hà Nội"}, {"code": "1143", "name": "Lighthouse Intelligence Ltd", "address": "207 Regent street, Suite 8, Third Floor, W1B3 HH Lon don"}, {"code": "1147", "name": "Công ty TNHH Công nghệ ADH", "address": "543/58 Lương Định Của- Phường Tây Nha Trang- Khánh Hòa"}, {"code": "1149", "name": "Chi nhánh Công ty TNHH Truyền hình cáp Saigontourist-Thành phố Đà Nẵng", "address": "Số 93-95 Xuân Thủy,Phường Cẩm Lệ,Thành Phố Đà Nẵng,Việt nam"}, {"code": "1151", "name": "Cụng Ty TNHH Abline", "address": "28 Đầm Rong 2, phường Hải Châu, TP Đà Nẵng"}, {"code": "1153", "name": "Công ty TNHH Nhiên liệu xanh", "address": "13B,KP 1, Phường Biên Hòa, Thành phố Đồng Nai,Việt Nam"}, {"code": "1155", "name": "Công Ty TNHH Thi Phúc", "address": "88 Tiêu La, Phường Hòa Cường, TP. Đà Nẵng"}, {"code": "1158", "name": "Công ty TNHH Aeon Việt Nam - Chi nhánh Đà Nẵng", "address": "Tầng 1 và Tầng 2 khu trung tâm cao ốc phức hợp Nguyễn Kim, số 46 đường Điện Biên Phủ, phường Thanh Khê, TP Đà Nẵng"}, {"code": "1160", "name": "Công Ty NHHH MộT Thành Viên Hùng Loan Tâm", "address": "179 Lê Đình Lý, Phường Hòa Cường, Tp. Đà Nẵng"}, {"code": "1163", "name": "Khách lẻ", "address": "Khách sạn Tui Suneo Đà Nẵng"}, {"code": "1165", "name": "Hộ kinh doanh Trần Thị Hồng Hạnh", "address": "19 Nguyễn Văn Thoại, phường An Hải, TP Đà Nẵng"}, {"code": "1168", "name": "Hộ kinh doanh Ngô Thị Cẩm Hồng", "address": "lô D11-D12 tầng 1 chợ Dầm, phường Nha Trang, tỉnh Khánh Hòa"}, {"code": "1169", "name": "Công ty TNHH Thương mại Dịch vụ Somi", "address": "51 Nguyễn Khoái, Phường Hòa Cường,TP Đà Nẵng"}, {"code": "1170", "name": "Hộ Kinh Doanh The Open Beer", "address": "Lô 2-A2.5 Trần Thị Lý, Phường Hòa Cường,TP Đà Nẵng"}, {"code": "1172", "name": "Công ty TNHH Thu Ly Minh Đông", "address": "260 Trần Thủ Độ, phường Điện Bàn Đông, tp Đà Nẵng"}, {"code": "1174", "name": "Công Ty Cổ Phần Mỹ Thuật ABC - TTP", "address": "43 Huỳnh Thị Bảo Hòa, Phường Hòa Khánh Nam, Đà Nẵng"}, {"code": "1176", "name": "CÔNG TY TNHH MộT THàNH VI£N VạN ý TƯởNG", "address": "402/62 - Trưng Nữ Vương, Phường Bình Thuận,  TP. Đà Nẵng"}, {"code": "1178", "name": "Hộ kinh doanh hoa tươi Nguyên cherry", "address": "489 Điện Biên Phủ, phường Thanh Khê, TP Đà Nẵng"}, {"code": "1182", "name": "Trung tâm xúc tiến du lịch Thành phố Đà Nẵng", "address": "18 Hùng Vương,Phường Hải Châu, TP Đà Nẵng"}, {"code": "1185", "name": "Chi nhánh công ty TNHH MTV Viễn thông quốc tế FPT", "address": "48 Vạn Bảo, Phường Ngọc Hà,TP Hà Nội"}, {"code": "1187", "name": "Địa Điểm Kinh Doanh Chi Nhánh Công Ty Cổ Phần Đầu Tư Điện Máy Xanh - 9722", "address": "Thôn La, Xã Tam Xuân, Tp Đà Nẵng"}, {"code": "1189", "name": "Công ty TNHH MTV Phạm Thị Vân", "address": "374 Hải Phòng, Phường Thanh Khê,TP Đà Nẵng"}, {"code": "1192", "name": "Hộ kinh doanh hoa tươi Phương Nhi", "address": "72 Trần Đại Nghĩa, P. Ngũ hành sơn, TP Đà Nẵng"}, {"code": "1200", "name": "Cong ty TNHH Elec Horeca Viet Nam", "address": "59 Le Phung Hieu Street, An Hai Ward, Da Nang City, Vietnam"}, {"code": "1203", "name": "Công Ty TNHH Giải Pháp Kỹ Thuật Thành Đạt Minh", "address": "Số 29 Lý Thái Tổ , Thị Trán ái Tử, Huyện Triệu Phong , Quảng Trị"}, {"code": "1205", "name": "Quầy Tạp Hóa Bích Thủy", "address": "318 Lý Thường Kiệt, Phường Tân An, Tp Hội An"}, {"code": "1212", "name": "Công Ty TNHH Một Thành Viên Thương Mại - Dịch Vụ Tổng Hợp Chí Tâm", "address": "17Phan Chu Trinh, Phường Tân An, Tp Đà Nẵng"}, {"code": "1214", "name": "Công ty TNHH Du lịch và dịch vụ Skylux", "address": "455 Điện Biên Phủ- Phường Thanh Khê-TP Đà Nẵng"}, {"code": "1216", "name": "Công Ty Cổ Phần Mắt Bão", "address": ""}, {"code": "1219", "name": "Công ty TNHH An Khánh", "address": "Lô C4-4 Phạm Văn Xảo- Khu công nghiệp dịch vụ Thủy sản,Phường Sơn Trà, TP Đà Nẵng"}, {"code": "1221", "name": "Chi Nhánh Tập Đoàn Bưu Chính Viễn Thông Việt Nam- Viễn Thông Thành Phố Hồ Chí Minh", "address": "125 Hai Bà Trưng, Phường Sài Gòn, Thành Phố Hồ Chí Minh, Việt Nam"}, {"code": "1223", "name": "Công Ty TNHH Quảng Cáo Và Truyền Thông Sao Media", "address": "116 Ngô Huy Diễn, Phường Hòa Xuân, Thành Phố Đà Nẵng, Việt Nam"}, {"code": "1225", "name": "Ngân hàng TMCP Đầu Tư Và Phát Triển Việt Nam - CN Đà Nẵng", "address": "Số 90, đường Nguyễn Chí Thanh, Phường Hải Châu, TP. Đà Nẵng, Việt Nam"}, {"code": "1227", "name": "Hộ Kinh Doanh Cửa Hàng Vật Tư Y Tế Quảng Nam", "address": "72 Nguyễn Du, Phường Bàn Thạch, Tp Đà nẵng"}, {"code": "1229", "name": "Hộ Kinh Doanh Nhà Thuốc Lộc Thiện", "address": "70 Nguyễn Du ,  Phường Bàn Thạch, Tp Đà Nẵng"}, {"code": "1233", "name": "Công ty TNHH Bệnh viện Đa khoa Phúc Khang Đà Nẵng", "address": "Số 2 Lê Thanh Nghị, Phường Hòa Cường,TP Đà Nẵng"}, {"code": "1235", "name": "Công ty TNHH Thương mại Thiên Hồng Tâm", "address": "Tầng 5,Tòa nhà TTM Building,số 309 Bạch Đằng,phường Gia Định,TP HCM"}, {"code": "1239", "name": "MobiFone Đà Nẵng - Chi Nhánh Tổng Công Ty Viên Thông Mobifone", "address": "586 Nguyễn Hữu Thọ, Phường Cẩm Lệ, Tp Đàn Nẵng"}, {"code": "1243", "name": "Công Ty TNHH IN Trùng Khoa", "address": "28-30 Nguyễn Chí Thanh, Phường Hải Châu, TP Đà Nẵng"}, {"code": "1245", "name": "Shiji (Singapore) Pte Ltd", "address": ""}, {"code": "1247", "name": "CÔNG TY TNHH KHảI TRANG ÂN", "address": "8/12 Bùi Thị Xuân, Phường Điện Bàn, Thành phố Đà Nẵng, Việt Nam"}, {"code": "1249", "name": "Công ty TNHH Thương mại dịch vụ Tâm Tín Thịnh", "address": "Thửa đât số 268,tờ bản đồ số 17,Tổ 35,Phường Cẩm Lê,Đà Nẵng"}, {"code": "1251", "name": "Công ty cổ phần Hàn Việt", "address": "Km 14,quốc lộ 1A, Thanh Trì,Hà Nội"}, {"code": "1253", "name": "Công ty cố phần xây dựng Thương mại Du lịch Hồng Ngọc Hà- Chi nhánh Đà nẵng", "address": "Số 6 Duy Tân-phường Hòa Cường,TP Đà Nẵng,Việt Nam"}, {"code": "1256", "name": "Công ty TNHH thương mại - dịch vụ TDFC", "address": "237 an dương vương, phường mỹ an, quận ngũ hành sơn, tp Đà Nẵng"}, {"code": "1258", "name": "Hộ Kinh Doanh Nguyễn Chi Phát", "address": "Tổ 1, Thôn Phú Quý, Xã Tam Phú , TP Tam Kỳ"}, {"code": "1261", "name": "Chi nhánh Công ty TNHH Thực phẩm tốt lành tại Đà Nẵng", "address": "Lô 26 Khu B1-2, Khu số 4, Khu đô thị mới Nam cầu Tuyên Sơn, Phường Ngũ Hành Sơn, Thành phố Đà Nẵng, Việt Nam"}, {"code": "1263", "name": "Chi nhánh Công ty TNHH Thư Mục Bếp VN tại Đà Nẵng", "address": "Lô 18-B1.6 thuộc lô A1.6 khu đô thị Vịnh mân quang, Sơn Trà, TP Đà Nẵng"}, {"code": "1265", "name": "Công ty TNHH thiết bị Sao Nam", "address": "132 Trương Vĩnh Ký, phường Tân Sơn Nhì, quận Tân Phú, TP HCM"}, {"code": "1267", "name": "Công ty cổ phần TMDV Y tế DHA", "address": "221-221 Bis Nguyễn Thị Minh Khai- Phường Cầu Ông Lãnh, TP HCM"}, {"code": "1268", "name": "Hộ kinh doanh Hồ Xuân Thủy Ngọc", "address": "163 Ông ích Khiêm-phường Hải Châu- TP Đà Nẵng"}];
+
+    const STORAGE_VENDORS_KEY = 'smilepur_vendor_directory_v1';
+    const STORAGE_ALIASES_KEY = 'smilepur_file_aliases_v1';
+    const STORAGE_PREFS_KEY = 'smilepur_mkt_prefs_v1';
+
+    const PUR_HEADERS = [
+      'Code', 'Item', 'PrintName', 'Qty', 'UnitCode', 'Unit',
+      'Vendor1', 'Price1', 'Price1_USD',
+      'Vendor2', 'Price2', 'Price2_USD',
+      'Vendor3', 'Price3', 'Price3_USD',
+      'IsLabel', 'IsManual', 'AppVendor', 'AppPrice', 'AppPrice_USD',
+      'ApproveBy', 'VATCode', 'Notes', 'IstmpItem', 'ExRate'
+    ];
+
+    const CORE_PREVIEW_HEADERS = [
+      'Code', 'Item', 'PrintName', 'Unit',
+      'Vendor1', 'Price1', 'Vendor2', 'Price2', 'Vendor3', 'Price3', 'Notes'
+    ];
+
+    const MAPPING_FIELDS = [
+      { key: 'code', label: 'Code (Mã hàng) *', required: true },
+      { key: 'item', label: 'Item (Tên hàng)', required: false },
+      { key: 'printName', label: 'PrintName (Tên in)', required: false },
+      { key: 'price', label: 'Price (Giá VND) *', required: true },
+      { key: 'priceUsd', label: 'Price_USD', required: false },
+      { key: 'vendorCodeCol', label: 'Cột Mã Vendor (nếu có)', required: false },
+      { key: 'unit', label: 'Unit (ĐVT)', required: false },
+      { key: 'unitCode', label: 'UnitCode', required: false },
+      { key: 'qty', label: 'Qty (SL)', required: false },
+      { key: 'vatCode', label: 'VATCode', required: false },
+      { key: 'notes', label: 'Notes (Ghi chú)', required: false }
+    ];
+
+    const VENDOR_STOPWORDS = new Set([
+      'cong', 'ty', 'tnhh', 'mtv', 'cp', 'co', 'phan', 'chi', 'nhanh', 'tai', 'da', 'nang',
+      'doanh', 'nghiep', 'tu', 'nhan', 'ho', 'kinh', 'thuong', 'mai', 'dich', 'vu', 'tm', 'dv',
+      'tmdv', 'sx', 'dvth', 'va', 'viet', 'nam', 'vn', 'bao', 'gia', 'bg', 'file', 'xlsx', 'xls',
+      'csv', 'mkt', 'marketlist', 'thang', 'nam', 'moi', 'cap', 'nhat', 'update', 'final', 'gui',
+      'cua', 'duong', 'phuong', 'quan', 'tp', 'so', 'lo', 'khu', 'the', 'and', 'ltd', 'jsc'
+    ]);
+
+    const state = {
+      vendorDir: [],
+      fileAliases: {},
+      master: null,
+      vendors: [],
+      mergedRows: [],
+      activeFilter: 'all',
+      search: '',
+      vendorDirSearch: '',
+      editingVendorCode: null,
+      showFullCols: false,
+      activeTab: 'upload'
+    };
+
+    // Modal confirm helper (no window.confirm)
+    let confirmResolver = null;
+    function showConfirm(title, message, okLabel = 'Xác nhận', okClass = 'bg-neutral-900 hover:bg-black') {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const okBtn = document.getElementById('confirmOk');
+      okBtn.textContent = okLabel;
+      okBtn.className = `px-3.5 py-2 rounded-xl text-xs font-semibold text-white ${okClass}`;
+      document.getElementById('confirmModal').classList.remove('hidden');
+      return new Promise(resolve => { confirmResolver = resolve; });
+    }
+    document.getElementById('confirmCancel').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      if (confirmResolver) confirmResolver(false);
+    });
+    document.getElementById('confirmOk').addEventListener('click', () => {
+      document.getElementById('confirmModal').classList.add('hidden');
+      if (confirmResolver) confirmResolver(true);
+    });
+
+    function toast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        info: 'bg-neutral-950 text-white border-neutral-700',
+        success: 'bg-neutral-900 text-white border-neutral-900',
+        warn: 'bg-neutral-800 text-white border-amber-500',
+        error: 'bg-black text-white border-black'
+      };
+      const el = document.createElement('div');
+      el.className = `px-3.5 py-2.5 rounded-xl text-xs font-medium shadow-lg border ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3600);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function normText(s) {
+      return String(s ?? '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    function normCode(val) {
+      if (val === null || val === undefined) return '';
+      let s = String(val).trim();
+      if (/^\d+\.0+$/.test(s)) s = s.replace(/\.0+$/, '');
+      return s;
+    }
+
+    function parseNumber(val) {
+      if (val === null || val === undefined || val === '') return null;
+      if (typeof val === 'number' && isFinite(val)) return val;
+      let s = String(val).trim();
+      if (!s) return null;
+      s = s.replace(/[^\d.,-]/g, '');
+      if (!s) return null;
+      const hasDot = s.includes('.');
+      const hasComma = s.includes(',');
+      if (hasDot && hasComma) {
+        s = (s.lastIndexOf(',') > s.lastIndexOf('.'))
+          ? s.replace(/\./g, '').replace(',', '.')
+          : s.replace(/,/g, '');
+      } else if (hasDot && /^\d{1,3}(\.\d{3})+$/.test(s)) {
+        s = s.replace(/\./g, '');
+      } else if (hasComma && /^\d{1,3}(,\d{3})+$/.test(s)) {
+        s = s.replace(/,/g, '');
+      } else if (hasComma) {
+        s = s.replace(',', '.');
+      }
+      const n = Number(s);
+      return isFinite(n) ? n : null;
+    }
+
+    function formatPrice(val) {
+      if (val === null || val === undefined || val === '') return '';
+      const n = Number(val);
+      if (!isFinite(n)) return String(val);
+      return n.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+    }
+
+    // Storage helpers
+    function loadVendorDirectory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_VENDORS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) {
+            state.vendorDir = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      state.vendorDir = DEFAULT_VENDOR_DIRECTORY.map(v => ({ ...v }));
+      saveVendorDirectory();
+    }
+
+    function saveVendorDirectory() {
+      try {
+        localStorage.setItem(STORAGE_VENDORS_KEY, JSON.stringify(state.vendorDir));
+      } catch (e) {}
+      updateDirCounts();
+    }
+
+    function loadAliases() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ALIASES_KEY);
+        if (raw) state.fileAliases = JSON.parse(raw) || {};
+      } catch (e) { state.fileAliases = {}; }
+      updateAliasBadge();
+    }
+
+    function saveAliases() {
+      try {
+        localStorage.setItem(STORAGE_ALIASES_KEY, JSON.stringify(state.fileAliases));
+      } catch (e) {}
+      updateAliasBadge();
+    }
+
+    function updateAliasBadge() {
+      const cnt = Object.keys(state.fileAliases).length;
+      document.getElementById('aliasCountText').textContent = `Đang ghi nhớ ${cnt} quy tắc ghép tên file → Mã Vendor.`;
+    }
+
+    function loadPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_PREFS_KEY) || '{}');
+        if (p.vendorSort) document.getElementById('optVendorSort').value = p.vendorSort;
+        if (p.dupInFile) document.getElementById('optDupInFile').value = p.dupInFile;
+        if (p.spreadThreshold) document.getElementById('optSpreadThreshold').value = p.spreadThreshold;
+        if (typeof p.fallbackPrintName === 'boolean') document.getElementById('optFallbackPrintName').checked = p.fallbackPrintName;
+        if (typeof p.includeUnquotedMaster === 'boolean') document.getElementById('optIncludeUnquotedMaster').checked = p.includeUnquotedMaster;
+        if (typeof p.includeOutsideTemplate === 'boolean') document.getElementById('optIncludeOutsideTemplate').checked = p.includeOutsideTemplate;
+        if (typeof p.extraVendorInNotes === 'boolean') document.getElementById('optExtraVendorInNotes').checked = p.extraVendorInNotes;
+        if (typeof p.autoApproveLowest === 'boolean') document.getElementById('optAutoApproveLowest').checked = p.autoApproveLowest;
+        if (typeof p.approveBy === 'string') document.getElementById('optApproveBy').value = p.approveBy;
+        if (typeof p.exRate === 'string') document.getElementById('optExRate').value = p.exRate;
+        if (typeof p.fileName === 'string' && p.fileName.trim()) document.getElementById('optFileName').value = p.fileName;
+      } catch (e) {}
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify({
+          vendorSort: document.getElementById('optVendorSort').value,
+          dupInFile: document.getElementById('optDupInFile').value,
+          spreadThreshold: Number(document.getElementById('optSpreadThreshold').value) || 30,
+          fallbackPrintName: document.getElementById('optFallbackPrintName').checked,
+          includeUnquotedMaster: document.getElementById('optIncludeUnquotedMaster').checked,
+          includeOutsideTemplate: document.getElementById('optIncludeOutsideTemplate').checked,
+          extraVendorInNotes: document.getElementById('optExtraVendorInNotes').checked,
+          autoApproveLowest: document.getElementById('optAutoApproveLowest').checked,
+          approveBy: document.getElementById('optApproveBy').value.trim(),
+          exRate: document.getElementById('optExRate').value.trim(),
+          fileName: document.getElementById('optFileName').value.trim() || 'Marketlist_SmilePUR'
+        }));
+      } catch (e) {}
+    }
+
+    function getVendorByCode(code) {
+      return state.vendorDir.find(v => v.code === String(code).trim()) || null;
+    }
+
+    function updateDirCounts() {
+      const n = state.vendorDir.length;
+      document.getElementById('tabVendorDirCount').textContent = n;
+      document.getElementById('headerVendorDirBadge').textContent = `${n} NCC đã lưu`;
+      document.getElementById('inlineDirCount').textContent = n;
+    }
+
+    // Extract normalized filename signature (remove extension, dates, numbers) for alias memory
+    function fileAliasKey(fileName) {
+      const k = normText(fileName.replace(/\.[^.]+$/, ''))
+        .replace(/\b\d{1,2}\s+\d{1,2}\s+\d{2,4}\b/g, '')
+        .replace(/\bt\d{1,2}\b/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const meaningful = k.split(' ').filter(t => t.length >= 2 && !VENDOR_STOPWORDS.has(t));
+      return meaningful.length ? k : '';
+    }
+
+    // Smart Vendor Auto-Matcher against 132+ Vendor Directory
+    function matchVendorForFile(fileName, matrix, headerRow, mapping) {
+      const nameClean = normText(fileName.replace(/\.[^.]+$/, ''));
+      const nameRaw = fileName.replace(/\.[^.]+$/, '');
+      const aliasKey = fileAliasKey(fileName);
+
+      // 1) Check saved user alias memory
+      if (aliasKey && state.fileAliases[aliasKey]) {
+        const saved = getVendorByCode(state.fileAliases[aliasKey]);
+        if (saved) {
+          return {
+            matchedCode: saved.code,
+            confidence: 'high',
+            reason: `Đã ghi nhớ từ lần ghép trước (${saved.code})`,
+            suggestions: [{ vendor: saved, score: 100, why: 'Quy tắc đã nhớ' }]
+          };
+        }
+      }
+
+      // 2) Check explicit Vendor column inside quotation file
+      if (mapping.vendorCodeCol >= 0) {
+        for (let r = headerRow + 1; r < Math.min(matrix.length, headerRow + 12); r++) {
+          const val = normCode(matrix[r]?.[mapping.vendorCodeCol]);
+          if (val) {
+            const exact = getVendorByCode(val);
+            if (exact) {
+              return {
+                matchedCode: exact.code,
+                confidence: 'high',
+                reason: `Khớp cột Mã Vendor trong file (${exact.code})`,
+                suggestions: [{ vendor: exact, score: 100, why: 'Trong cột Vendor' }]
+              };
+            }
+          }
+        }
+      }
+
+      // 3) Check exact Vendor Code inside filename (e.g. 1007_AnNam.xlsx)
+      const codeTokens = nameRaw.match(/\b(\d{4,6})\b/g) || [];
+      for (const tok of codeTokens) {
+        const exact = getVendorByCode(tok);
+        if (exact) {
+          return {
+            matchedCode: exact.code,
+            confidence: 'high',
+            reason: `Khớp mã số ${exact.code} trong tên file`,
+            suggestions: [{ vendor: exact, score: 96, why: 'Mã trong tên file' }]
+          };
+        }
+      }
+
+      // 4) Gather top letterhead text from sheet (rows before header)
+      const topLines = [];
+      for (let r = 0; r < Math.min(matrix.length, Math.max(headerRow, 8)); r++) {
+        const line = (matrix[r] || []).map(c => String(c ?? '').trim()).filter(Boolean).join(' ');
+        if (line) topLines.push(line);
+      }
+      const contentClean = normText(topLines.join(' '));
+      const fileTokens = nameClean.split(' ').filter(t => t.length >= 2 && !VENDOR_STOPWORDS.has(t));
+      const contentTokens = contentClean.split(' ').filter(t => t.length >= 2 && !VENDOR_STOPWORDS.has(t));
+      const contentTokenSet = new Set(contentTokens);
+      const fileTokenSet = new Set(fileTokens);
+
+      // Score every vendor in directory
+      const scored = [];
+      for (const v of state.vendorDir) {
+        const vNameNorm = normText(v.name);
+        const vTokens = vNameNorm.split(' ').filter(t => t.length >= 2 && !VENDOR_STOPWORDS.has(t));
+        if (!vTokens.length) continue;
+
+        let score = 0;
+        let reasons = [];
+
+        // Check code appearing in content letterhead
+        if (v.code.length >= 4 && new RegExp(`\\b${v.code}\\b`).test(topLines.join(' '))) {
+          score += 55;
+          reasons.push(`Mã ${v.code} trong file`);
+        }
+
+        // Check parenthetical brand alias e.g. (Wine Cellar), (Celliers D'Asie), (Diversey)
+        const parenMatches = v.name.match(/\(([^)]+)\)/g) || [];
+        for (const pm of parenMatches) {
+          const brand = normText(pm.slice(1, -1));
+          if (brand.length >= 3) {
+            if (nameClean.includes(brand)) { score += 50; reasons.push(`Khớp tên "${brand}"`); }
+            else if (contentClean.includes(brand)) { score += 45; reasons.push(`Khớp "${brand}" trong file`); }
+          }
+        }
+
+        // Check distinctive vendor core tokens matched in filename
+        const fileHit = vTokens.filter(t => fileTokenSet.has(t));
+        if (fileHit.length) {
+          const ratio = fileHit.length / Math.max(1, Math.min(vTokens.length, 4));
+          score += Math.round(ratio * 48);
+          reasons.push(`Tên file: ${fileHit.slice(0, 3).join(' ')}`);
+        }
+
+        // Check vendor core tokens matched in letterhead content
+        const contentHit = vTokens.filter(t => contentTokenSet.has(t));
+        if (contentHit.length >= 2) {
+          const ratio = contentHit.length / Math.max(1, Math.min(vTokens.length, 5));
+          score += Math.round(ratio * 42);
+          reasons.push(`Đầu bảng: ${contentHit.slice(0, 3).join(' ')}`);
+        }
+
+        // Compact substring match without spaces (e.g. "annam", "ngockhanhvinh")
+        const compactFile = nameClean.replace(/\s+/g, '');
+        const compactV = vTokens.join('');
+        if (compactV.length >= 5 && compactFile.includes(compactV.slice(0, Math.min(compactV.length, 8)))) {
+          score += 24;
+          if (!reasons.length) reasons.push('Viết liền tên NCC');
+        }
+
+        // Acronym match (e.g. NKV for Ngoc Khanh Vinh)
+        if (vTokens.length >= 3) {
+          const acr = vTokens.map(t => t[0]).join('');
+          if (acr.length >= 3 && fileTokenSet.has(acr)) {
+            score += 28;
+            reasons.push(`Ký hiệu "${acr.toUpperCase()}"`);
+          }
+        }
+
+        if (score >= 22) {
+          scored.push({ vendor: v, score: Math.min(score, 95), why: reasons.join(' · ') });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      const top = scored.slice(0, 4);
+
+      if (top.length && top[0].score >= 65 && (!top[1] || top[0].score - top[1].score >= 12)) {
+        return {
+          matchedCode: top[0].vendor.code,
+          confidence: 'high',
+          reason: top[0].why,
+          suggestions: top
+        };
+      }
+      if (top.length) {
+        return {
+          matchedCode: '',
+          confidence: 'medium',
+          reason: 'Chưa chắc chắn — hãy chọn từ gợi ý bên dưới',
+          suggestions: top
+        };
+      }
+      return {
+        matchedCode: '',
+        confidence: 'none',
+        reason: 'Không tự nhận diện được — vui lòng chọn thủ công',
+        suggestions: []
+      };
+    }
+
+    function detectHeaderRow(matrix) {
+      const keywords = ['code', 'ma hang', 'ma vat tu', 'item', 'ten hang', 'printname', 'price', 'gia', 'don gia', 'vendor', 'unit', 'dvt'];
+      let bestRow = 0;
+      let bestScore = -1;
+      const limit = Math.min(matrix.length, 15);
+      for (let r = 0; r < limit; r++) {
+        const row = matrix[r] || [];
+        let score = 0;
+        let nonEmpty = 0;
+        row.forEach(cell => {
+          const n = normText(cell);
+          if (!n) return;
+          nonEmpty++;
+          if (keywords.some(k => n === k || n.includes(k))) score += 3;
+        });
+        if (nonEmpty >= 2) score += Math.min(nonEmpty, 8) * 0.2;
+        if (score > bestScore) { bestScore = score; bestRow = r; }
+      }
+      return bestRow;
+    }
+
+    function autoMapColumns(headers) {
+      const map = {
+        code: -1, item: -1, printName: -1, price: -1, priceUsd: -1,
+        vendorCodeCol: -1, unit: -1, unitCode: -1, qty: -1, vatCode: -1, notes: -1
+      };
+      const norm = headers.map(h => normText(h));
+      const pick = (exactList, partialList, exclude = []) => {
+        for (let i = 0; i < norm.length; i++) {
+          if (!norm[i] || exclude.some(ex => norm[i].includes(ex))) continue;
+          if (exactList.includes(norm[i])) return i;
+        }
+        for (let i = 0; i < norm.length; i++) {
+          if (!norm[i] || exclude.some(ex => norm[i].includes(ex))) continue;
+          if (partialList.some(p => norm[i].includes(p))) return i;
+        }
+        return -1;
+      };
+      map.code = pick(['code', 'ma', 'ma hang', 'ma sp', 'ma vt', 'item code', 'sku', 'ma vat tu'], ['item code', 'ma hang', 'ma sp', 'ma vt', 'code', 'sku'], ['unitcode', 'unit code', 'vatcode', 'vat code', 'vendor']);
+      map.item = pick(['item', 'item name', 'ten hang', 'ten san pham', 'ten vat tu', 'description', 'dien giai', 'hang hoa'], ['ten hang', 'ten sp', 'item name', 'ten vat tu', 'description', 'item', 'dien giai'], ['code', 'print']);
+      map.printName = pick(['printname', 'print name', 'ten in', 'ten in phieu', 'ten rut gon'], ['printname', 'print name', 'ten in']);
+      map.priceUsd = pick(['price usd', 'price1 usd', 'gia usd', 'usd'], ['price usd', 'gia usd', 'usd']);
+      map.price = pick(['price', 'don gia', 'gia', 'gia vnd', 'unit price', 'bao gia', 'gia moi', 'price1'], ['don gia', 'unit price', 'bao gia', 'price', 'gia'], ['usd', 'appprice', 'cu']);
+      map.vendorCodeCol = pick(['vendor', 'vendor code', 'ma ncc', 'vendor1', 'ncc', 'ma nha cung cap'], ['vendor', 'ma ncc', 'nha cung cap']);
+      map.unitCode = pick(['unitcode', 'unit code', 'ma dvt', 'ma don vi'], ['unitcode', 'unit code', 'ma dvt']);
+      map.unit = pick(['unit', 'dvt', 'don vi', 'don vi tinh', 'uom'], ['dvt', 'don vi tinh', 'unit', 'uom'], ['code', 'price']);
+      map.qty = pick(['qty', 'quantity', 'sl', 'so luong'], ['qty', 'quantity', 'so luong']);
+      map.vatCode = pick(['vatcode', 'vat code', 'vat', 'thue', 'ma thue', 'thue suat'], ['vatcode', 'vat', 'thue']);
+      map.notes = pick(['notes', 'note', 'ghi chu', 'remark', 'remarks'], ['ghi chu', 'note', 'remark']);
+      return map;
+    }
+
+    function readWorkbook(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          try { resolve(XLSX.read(new Uint8Array(e.target.result), { type: 'array' })); }
+          catch (err) { reject(err); }
+        };
+        reader.onerror = reject;
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    function sheetToMatrix(wb, sheetName) {
+      return XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, raw: true, defval: '' });
+    }
+
+    // Master Template Upload
+    async function handleMasterFile(file) {
+      if (!file) return;
+      try {
+        const wb = await readWorkbook(file);
+        const sheetName = wb.SheetNames[0];
+        const matrix = sheetToMatrix(wb, sheetName);
+        if (!matrix.length) throw new Error('File rỗng.');
+        const headerRow = detectHeaderRow(matrix);
+        const headers = (matrix[headerRow] || []).map(h => String(h ?? '').trim());
+        const map = autoMapColumns(headers);
+
+        const rows = new Map();
+        const order = [];
+        for (let r = headerRow + 1; r < matrix.length; r++) {
+          const row = matrix[r] || [];
+          const code = map.code >= 0 ? normCode(row[map.code]) : '';
+          if (!code) continue;
+          const obj = {
+            Code: code,
+            Item: map.item >= 0 ? String(row[map.item] ?? '').trim() : '',
+            PrintName: map.printName >= 0 ? String(row[map.printName] ?? '').trim() : '',
+            Qty: map.qty >= 0 && row[map.qty] !== '' ? row[map.qty] : '',
+            UnitCode: map.unitCode >= 0 ? String(row[map.unitCode] ?? '').trim() : '',
+            Unit: map.unit >= 0 ? String(row[map.unit] ?? '').trim() : '',
+            VATCode: map.vatCode >= 0 ? String(row[map.vatCode] ?? '').trim() : '',
+            Notes: map.notes >= 0 ? String(row[map.notes] ?? '').trim() : ''
+          };
+          if (!rows.has(code)) order.push(code);
+          rows.set(code, obj);
+        }
+
+        const normHeaders = headers.map(h => normText(h));
+        const expectedCore = ['code', 'item', 'printname', 'vendor1', 'price1'];
+        const missingCore = expectedCore.filter(k => !normHeaders.some(h => h === k));
+        if (map.code < 0) {
+          toast('File không có cột "Code" — hãy kiểm tra lại hoặc bấm "Tải Template up MKT.xlsx" để dùng đúng mẫu chuẩn.', 'error');
+          return;
+        }
+        state.master = { fileName: file.name, sheetName, headerRow, count: rows.size, rows, order, missingCore };
+        renderMasterStatus();
+        recomputeMerged();
+        toast(`Đã nạp Template "${file.name}" (${rows.size} mã hàng).`, 'success');
+      } catch (err) {
+        toast(`Lỗi đọc file Template: ${err.message}`, 'error');
+      }
+    }
+
+    function renderMasterStatus() {
+      const box = document.getElementById('masterStatus');
+      if (!state.master) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-semibold text-neutral-950 truncate">${escapeHtml(state.master.fileName)}</p>
+            <p class="text-[11px] text-neutral-900 mt-0.5">Sheet: <strong>${escapeHtml(state.master.sheetName)}</strong> · Đã nạp <strong>${state.master.count}</strong> mã hàng chuẩn</p>
+            ${state.master.missingCore && state.master.missingCore.length ? `<p class="text-[11px] mt-1 font-medium" style="color:#8f621b">Lưu ý: File thiếu cột chuẩn (${escapeHtml(state.master.missingCore.join(', '))}). Nếu chọn nhầm mẫu, hãy tải <strong>Template up MKT.xlsx</strong> bên dưới.</p>` : ''}
+          </div>
+          <button type="button" id="btnRemoveMaster" class="text-neutral-800 hover:text-black text-[11px] font-semibold shrink-0">Gỡ bỏ</button>
+        </div>`;
+      document.getElementById('btnRemoveMaster').addEventListener('click', () => {
+        state.master = null;
+        renderMasterStatus();
+        recomputeMerged();
+      });
+    }
+
+    // Multiple Vendor Quotation Upload
+    async function handleVendorFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      let added = 0;
+      for (const file of files) {
+        try {
+          const wb = await readWorkbook(file);
+          const sheetName = wb.SheetNames[0];
+          const matrix = sheetToMatrix(wb, sheetName);
+          const headerRow = detectHeaderRow(matrix);
+          const headers = (matrix[headerRow] || []).map((h, idx) => String(h ?? '').trim() || `Cột ${idx + 1}`);
+          const mapping = autoMapColumns(headers);
+          const match = matchVendorForFile(file.name, matrix, headerRow, mapping);
+
+          state.vendors.push({
+            id: 'v_' + Math.random().toString(36).slice(2, 9),
+            fileName: file.name,
+            wb,
+            sheetNames: wb.SheetNames,
+            sheetName,
+            matrix,
+            headerRow,
+            headers,
+            mapping,
+            vendorCode: match.matchedCode,
+            confidence: match.confidence,
+            matchReason: match.reason,
+            suggestions: match.suggestions,
+            rememberAlias: false,
+            enabled: true
+          });
+          added++;
+        } catch (err) {
+          toast(`Không đọc được file "${file.name}": ${err.message}`, 'error');
+        }
+      }
+      if (added) {
+        renderUploadQuickList();
+        renderVendorCards();
+        recomputeMerged();
+        toast(`Đã nạp ${added} file báo giá. Đang chuyển sang bước ghép Mã Vendor.`, 'success');
+        switchTab('match');
+      }
+    }
+
+    function refreshVendorSheet(v, newSheetName, newHeaderRow) {
+      v.sheetName = newSheetName;
+      v.matrix = sheetToMatrix(v.wb, newSheetName);
+      v.headerRow = (typeof newHeaderRow === 'number') ? newHeaderRow : detectHeaderRow(v.matrix);
+      v.headers = (v.matrix[v.headerRow] || []).map((h, idx) => String(h ?? '').trim() || `Cột ${idx + 1}`);
+      v.mapping = autoMapColumns(v.headers);
+      const match = matchVendorForFile(v.fileName, v.matrix, v.headerRow, v.mapping);
+      if (!v.vendorCode) v.vendorCode = match.matchedCode;
+      v.confidence = v.vendorCode ? (match.matchedCode === v.vendorCode ? 'high' : 'manual') : match.confidence;
+      v.matchReason = match.reason;
+      v.suggestions = match.suggestions;
+    }
+
+    function countValidQuotes(v) {
+      if (v.mapping.code < 0 || v.mapping.price < 0) return 0;
+      let count = 0;
+      for (let r = v.headerRow + 1; r < v.matrix.length; r++) {
+        const row = v.matrix[r] || [];
+        if (normCode(row[v.mapping.code]) && parseNumber(row[v.mapping.price]) !== null) count++;
+      }
+      return count;
+    }
+
+    function renderUploadQuickList() {
+      const box = document.getElementById('uploadQuickList');
+      const body = document.getElementById('uploadQuickListBody');
+      document.getElementById('vendorCountBadge').textContent = `${state.vendors.length} file`;
+      if (!state.vendors.length) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      body.innerHTML = state.vendors.map(v => {
+        const ok = !!v.vendorCode;
+        return `<div class="px-3 py-2 rounded-lg border ${ok ? 'border-neutral-300 bg-neutral-50' : 'border-neutral-300 bg-neutral-50'} flex items-center justify-between gap-2">
+          <span class="truncate font-medium text-neutral-900">${escapeHtml(v.fileName)}</span>
+          <span class="shrink-0 font-mono text-[11px] font-bold ${ok ? 'text-neutral-900' : 'text-neutral-800'}">${ok ? escapeHtml(v.vendorCode) : 'Chưa gán'}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function buildVendorOptions(selectedCode) {
+      const opts = ['<option value="">— Chọn nhà cung cấp trong danh bạ —</option>'];
+      state.vendorDir.forEach(vd => {
+        const sel = vd.code === selectedCode ? 'selected' : '';
+        opts.push(`<option value="${escapeHtml(vd.code)}" ${sel}>${escapeHtml(vd.code)} — ${escapeHtml(vd.name)}</option>`);
+      });
+      if (selectedCode && !getVendorByCode(selectedCode)) {
+        opts.push(`<option value="${escapeHtml(selectedCode)}" selected>${escapeHtml(selectedCode)} (mã ngoài danh bạ)</option>`);
+      }
+      return opts.join('');
+    }
+
+    function renderVendorCards() {
+      const container = document.getElementById('vendorCardsContainer');
+      const matched = state.vendors.filter(v => v.enabled && v.vendorCode).length;
+      const enabledTotal = state.vendors.filter(v => v.enabled).length;
+      document.getElementById('tabFileCount').textContent = state.vendors.length;
+      document.getElementById('matchSummaryBadge').textContent = `${matched} / ${enabledTotal} đã gán Mã Vendor`;
+      document.getElementById('matchSummaryBadge').className = (enabledTotal > 0 && matched === enabledTotal)
+        ? 'px-2.5 py-1 rounded-full text-xs font-semibold bg-neutral-950 text-white'
+        : 'px-2.5 py-1 rounded-full text-xs font-semibold bg-neutral-200 text-neutral-900';
+
+      if (!state.vendors.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-neutral-200 p-10 text-center text-neutral-400">
+            <i data-lucide="inbox" class="w-9 h-9 mx-auto mb-2 opacity-50"></i>
+            <p class="text-sm font-medium text-neutral-600">Chưa có file báo giá nào</p>
+            <p class="text-xs mt-1">Quay lại tab <strong>1. Template &amp; Nạp báo giá</strong> để tải các file báo giá NCC.</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = state.vendors.map((v, idx) => {
+        const validCount = countValidQuotes(v);
+        const mappingOk = v.mapping.code >= 0 && v.mapping.price >= 0;
+        const selectedVendor = v.vendorCode ? getVendorByCode(v.vendorCode) : null;
+
+        let badgeHtml = '';
+        if (v.vendorCode) {
+          badgeHtml = v.confidence === 'high'
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-900 text-white">Tự nhận diện</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-200 text-neutral-900">Đã ghép</span>`;
+        } else if (v.confidence === 'medium') {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-200 text-neutral-900">Cần xác nhận</span>`;
+        } else {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-200 text-neutral-900">Chưa gán NCC</span>`;
+        }
+
+        const suggestionChips = (v.suggestions || []).map(s => `
+          <button type="button" data-vid="${v.id}" data-pickcode="${escapeHtml(s.vendor.code)}" class="suggest-chip text-left px-2.5 py-1 rounded-lg border text-[11px] ${v.vendorCode === s.vendor.code ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white hover:bg-neutral-100 text-neutral-700 border-neutral-200'}">
+            <span class="font-mono font-bold">${escapeHtml(s.vendor.code)}</span> · ${escapeHtml(s.vendor.name.slice(0, 38))}${s.vendor.name.length > 38 ? '…' : ''}
+            <span class="opacity-70 ml-1">(${s.score}%)</span>
+          </button>`).join('');
+
+        const borderCls = !v.enabled
+          ? 'border-neutral-200 opacity-60'
+          : (!v.vendorCode ? 'border-neutral-500 ring-1 ring-neutral-300' : (mappingOk ? 'border-neutral-300' : 'border-neutral-500'));
+
+        const sheetOpts = v.sheetNames.map(sn =>
+          `<option value="${escapeHtml(sn)}" ${sn === v.sheetName ? 'selected' : ''}>${escapeHtml(sn)}</option>`
+        ).join('');
+
+        const mapSelects = MAPPING_FIELDS.map(f => {
+          const current = v.mapping[f.key];
+          return `
+            <div>
+              <label class="block text-[10px] font-semibold ${f.required && current < 0 ? 'text-neutral-800' : 'text-neutral-500'} mb-0.5 truncate">${escapeHtml(f.label)}</label>
+              <select data-vid="${v.id}" data-field="${f.key}" class="map-select w-full text-[11px] border ${f.required && current < 0 ? 'border-neutral-500 bg-neutral-100' : 'border-neutral-200 bg-white'} rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-neutral-900">
+                <option value="-1">— Bỏ qua —</option>
+                ${v.headers.map((h, ci) => `<option value="${ci}" ${ci === current ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('')}
+              </select>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="bg-white border ${borderCls} rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+            <!-- Top Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <input type="checkbox" data-vid="${v.id}" class="vendor-toggle w-4 h-4 rounded text-neutral-900" ${v.enabled ? 'checked' : ''} />
+                <span class="w-6 h-6 rounded-full bg-neutral-950 text-white text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <div class="min-w-0">
+                  <div class="flex items-center flex-wrap gap-2">
+                    <p class="text-xs sm:text-sm font-bold text-neutral-950 truncate">${escapeHtml(v.fileName)}</p>
+                    ${badgeHtml}
+                  </div>
+                  <p class="text-[11px] text-neutral-500 mt-0.5">
+                    ${mappingOk ? `Đọc được <strong class="text-neutral-900">${validCount}</strong> dòng có Code &amp; Giá` : '<span class="text-neutral-800 font-semibold">Vui lòng chọn cột Code &amp; Price bên dưới</span>'}
+                    · ${escapeHtml(v.matchReason)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${v.sheetNames.length > 1 ? `<select data-vid="${v.id}" class="sheet-select text-[11px] border border-neutral-200 rounded-lg px-2 py-1.5 bg-neutral-50">${sheetOpts}</select>` : ''}
+                <label class="flex items-center gap-1 text-[11px] text-neutral-600 bg-neutral-50 border border-neutral-200 rounded-lg px-2 py-1">
+                  <span>Dòng tiêu đề:</span>
+                  <input type="number" min="1" max="50" value="${v.headerRow + 1}" data-vid="${v.id}" class="header-row-input w-11 text-center font-semibold bg-white border border-neutral-200 rounded px-1 py-0.5" />
+                </label>
+                <button type="button" data-vid="${v.id}" class="vendor-remove p-1.5 rounded-lg text-neutral-400 hover:text-neutral-800 hover:bg-neutral-100" title="Xóa file này">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Vendor Selection Zone -->
+            <div class="p-3 rounded-xl ${v.vendorCode ? 'bg-neutral-50 border border-neutral-300' : 'bg-neutral-50 border border-neutral-300'} space-y-2.5">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
+                <div class="lg:col-span-3">
+                  <label class="block text-[10px] font-semibold text-neutral-600 mb-0.5">Tìm nhanh NCC (mã/tên)</label>
+                  <input type="text" data-vid="${v.id}" placeholder="Gõ vd: 1007 hoặc Ân Nam..." class="vendor-quick-filter w-full text-xs border border-neutral-200 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900" />
+                </div>
+                <div class="lg:col-span-6">
+                  <label class="block text-[10px] font-semibold text-neutral-600 mb-0.5">Chọn Nhà cung cấp áp dụng cho file này *</label>
+                  <select data-vid="${v.id}" class="vendor-dir-select w-full text-xs font-medium border ${v.vendorCode ? 'border-neutral-400' : 'border-neutral-500'} rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-neutral-900">
+                    ${buildVendorOptions(v.vendorCode)}
+                  </select>
+                </div>
+                <div class="lg:col-span-3 flex items-end justify-between lg:justify-end gap-2 pt-3 lg:pt-4">
+                  <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-700 cursor-pointer" title="Lần sau nạp file tương tự sẽ tự nhận diện 100%">
+                    <input type="checkbox" data-vid="${v.id}" class="remember-alias-chk rounded text-neutral-900" ${v.rememberAlias ? 'checked' : ''} />
+                    <span>Nhớ tên file này</span>
+                  </label>
+                </div>
+              </div>
+
+              ${selectedVendor ? `<p class="text-[11px] text-neutral-900">Đã gán: <strong class="font-mono">${escapeHtml(selectedVendor.code)}</strong> — <strong>${escapeHtml(selectedVendor.name)}</strong>${selectedVendor.address ? ` (${escapeHtml(selectedVendor.address)})` : ''}</p>` : ''}
+
+              ${suggestionChips ? `
+                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                  <span class="text-[10px] font-semibold text-neutral-500 uppercase mr-1">Gợi ý:</span>
+                  ${suggestionChips}
+                </div>` : ''}
+            </div>
+
+            <!-- Column Mapping -->
+            <details ${mappingOk ? '' : 'open'} class="group">
+              <summary class="text-[11px] font-semibold text-neutral-600 cursor-pointer hover:text-neutral-950 select-none flex items-center gap-1">
+                <span>Kiểm tra ghép cột báo giá (${v.headers.length} cột)</span>
+              </summary>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 pt-2.5 mt-2 border-t border-neutral-100">
+                ${mapSelects}
+              </div>
+            </details>
+          </div>`;
+      }).join('');
+
+      // Attach listeners
+      container.querySelectorAll('.vendor-toggle').forEach(el => {
+        el.addEventListener('change', e => {
+          const v = state.vendors.find(x => x.id === e.target.dataset.vid);
+          if (v) { v.enabled = e.target.checked; renderVendorCards(); renderUploadQuickList(); recomputeMerged(); }
+        });
+      });
+
+      container.querySelectorAll('.vendor-quick-filter').forEach(inp => {
+        inp.addEventListener('input', e => {
+          const vid = e.target.dataset.vid;
+          const q = normText(e.target.value);
+          const sel = container.querySelector(`.vendor-dir-select[data-vid="${vid}"]`);
+          const v = state.vendors.find(x => x.id === vid);
+          if (!sel || !v) return;
+          const matches = state.vendorDir.filter(vd => !q || normText(`${vd.code} ${vd.name}`).includes(q));
+          const opts = ['<option value="">— Chọn nhà cung cấp —</option>'];
+          matches.slice(0, 60).forEach(vd => {
+            opts.push(`<option value="${escapeHtml(vd.code)}" ${vd.code === v.vendorCode ? 'selected' : ''}>${escapeHtml(vd.code)} — ${escapeHtml(vd.name)}</option>`);
+          });
+          sel.innerHTML = opts.join('');
+        });
+      });
+
+      container.querySelectorAll('.vendor-dir-select').forEach(sel => {
+        sel.addEventListener('change', e => {
+          const v = state.vendors.find(x => x.id === e.target.dataset.vid);
+          if (!v) return;
+          v.vendorCode = e.target.value;
+          v.confidence = v.vendorCode ? 'manual' : 'none';
+          v.matchReason = v.vendorCode ? 'Bạn đã gán từ danh bạ NCC' : 'Chưa gán NCC';
+          if (v.rememberAlias && v.vendorCode) {
+            state.fileAliases[fileAliasKey(v.fileName)] = v.vendorCode;
+            saveAliases();
+          }
+          renderVendorCards();
+          renderUploadQuickList();
+          recomputeMerged();
+        });
+      });
+
+      container.querySelectorAll('.suggest-chip').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const v = state.vendors.find(x => x.id === e.currentTarget.dataset.vid);
+          if (!v) return;
+          v.vendorCode = e.currentTarget.dataset.pickcode;
+          v.confidence = 'manual';
+          v.matchReason = 'Đã chọn từ gợi ý tự động';
+          if (v.rememberAlias && v.vendorCode) {
+            state.fileAliases[fileAliasKey(v.fileName)] = v.vendorCode;
+            saveAliases();
+          }
+          renderVendorCards();
+          renderUploadQuickList();
+          recomputeMerged();
+        });
+      });
+
+      container.querySelectorAll('.remember-alias-chk').forEach(chk => {
+        chk.addEventListener('change', e => {
+          const v = state.vendors.find(x => x.id === e.target.dataset.vid);
+          if (!v) return;
+          v.rememberAlias = e.target.checked;
+          const key = fileAliasKey(v.fileName);
+          if (v.rememberAlias && v.vendorCode && key) {
+            state.fileAliases[key] = v.vendorCode;
+            saveAliases();
+            toast(`Đã ghi nhớ: "${v.fileName}" → Mã ${v.vendorCode}.`, 'success');
+          } else if (!v.rememberAlias && key && state.fileAliases[key]) {
+            delete state.fileAliases[key];
+            saveAliases();
+          }
+        });
+      });
+
+      container.querySelectorAll('.sheet-select').forEach(el => {
+        el.addEventListener('change', e => {
+          const v = state.vendors.find(x => x.id === e.target.dataset.vid);
+          if (v) { refreshVendorSheet(v, e.target.value); renderVendorCards(); recomputeMerged(); }
+        });
+      });
+
+      container.querySelectorAll('.header-row-input').forEach(el => {
+        el.addEventListener('change', e => {
+          const v = state.vendors.find(x => x.id === e.target.dataset.vid);
+          const idx = Math.max(0, (parseInt(e.target.value, 10) || 1) - 1);
+          if (v) { refreshVendorSheet(v, v.sheetName, idx); renderVendorCards(); recomputeMerged(); }
+        });
+      });
+
+      container.querySelectorAll('.map-select').forEach(el => {
+        el.addEventListener('change', e => {
+          const v = state.vendors.find(x => x.id === e.target.dataset.vid);
+          if (v) { v.mapping[e.target.dataset.field] = parseInt(e.target.value, 10); renderVendorCards(); recomputeMerged(); }
+        });
+      });
+
+      container.querySelectorAll('.vendor-remove').forEach(el => {
+        el.addEventListener('click', e => {
+          const id = e.currentTarget.dataset.vid;
+          state.vendors = state.vendors.filter(x => x.id !== id);
+          renderUploadQuickList();
+          renderVendorCards();
+          recomputeMerged();
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    // Core Merge Engine
+    function recomputeMerged() {
+      const sortMode = document.getElementById('optVendorSort').value;
+      const dupMode = document.getElementById('optDupInFile').value;
+      const spreadPct = Number(document.getElementById('optSpreadThreshold').value) || 30;
+      const fallbackPrint = document.getElementById('optFallbackPrintName').checked;
+      const includeUnquoted = document.getElementById('optIncludeUnquotedMaster').checked;
+      const includeOutside = document.getElementById('optIncludeOutsideTemplate').checked;
+      const extraInNotes = document.getElementById('optExtraVendorInNotes').checked;
+      const autoApprove = document.getElementById('optAutoApproveLowest').checked;
+      const defaultApproveBy = document.getElementById('optApproveBy').value.trim();
+      const defaultExRate = document.getElementById('optExRate').value.trim();
+
+      const itemMap = new Map();
+      const codeOrder = [];
+      const hasMaster = !!state.master;
+
+      const ensureItem = (code, fromMaster = false) => {
+        if (!itemMap.has(code)) {
+          const m = state.master?.rows?.get(code);
+          itemMap.set(code, {
+            Code: code,
+            Item: m?.Item || '',
+            PrintName: m?.PrintName || '',
+            Qty: m?.Qty ?? '',
+            UnitCode: m?.UnitCode || '',
+            Unit: m?.Unit || '',
+            VATCode: m?.VATCode || '',
+            baseNotes: m?.Notes || '',
+            quotes: [],
+            inMaster: !!m || fromMaster
+          });
+          codeOrder.push(code);
+        }
+        return itemMap.get(code);
+      };
+
+      if (hasMaster && includeUnquoted) {
+        state.master.order.forEach(c => ensureItem(c, true));
+      }
+
+      const activeVendors = state.vendors.filter(v => v.enabled && v.vendorCode && v.mapping.code >= 0 && v.mapping.price >= 0);
+      const unmatchedFiles = state.vendors.filter(v => v.enabled && !v.vendorCode);
+
+      activeVendors.forEach((v, vOrder) => {
+        const fileQuotesByCode = new Map();
+        const m = v.mapping;
+        for (let r = v.headerRow + 1; r < v.matrix.length; r++) {
+          const row = v.matrix[r] || [];
+          const code = normCode(row[m.code]);
+          if (!code) continue;
+          const price = parseNumber(row[m.price]);
+          if (price === null) continue;
+          const inMaster = hasMaster ? state.master.rows.has(code) : true;
+          if (hasMaster && !inMaster && !includeOutside) continue;
+
+          const priceUsd = m.priceUsd >= 0 ? parseNumber(row[m.priceUsd]) : null;
+          const quote = {
+            vendorCode: v.vendorCode,
+            price,
+            priceUsd,
+            item: m.item >= 0 ? String(row[m.item] ?? '').trim() : '',
+            printName: m.printName >= 0 ? String(row[m.printName] ?? '').trim() : '',
+            unit: m.unit >= 0 ? String(row[m.unit] ?? '').trim() : '',
+            unitCode: m.unitCode >= 0 ? String(row[m.unitCode] ?? '').trim() : '',
+            qty: m.qty >= 0 && row[m.qty] !== '' ? row[m.qty] : '',
+            vatCode: m.vatCode >= 0 ? String(row[m.vatCode] ?? '').trim() : '',
+            notes: m.notes >= 0 ? String(row[m.notes] ?? '').trim() : '',
+            orderIdx: vOrder
+          };
+          const dedupKey = `${code}||${v.vendorCode}`;
+          if (!fileQuotesByCode.has(dedupKey)) {
+            fileQuotesByCode.set(dedupKey, quote);
+          } else {
+            const prev = fileQuotesByCode.get(dedupKey);
+            if (dupMode === 'last' || (dupMode === 'lowest' && quote.price < prev.price)) {
+              fileQuotesByCode.set(dedupKey, quote);
+            }
+          }
+        }
+
+        fileQuotesByCode.forEach((q, key) => {
+          const code = key.split('||')[0];
+          const entry = ensureItem(code);
+          if (!entry.Item && q.item) entry.Item = q.item;
+          if (!entry.PrintName && q.printName) entry.PrintName = q.printName;
+          if (!entry.Unit && q.unit) entry.Unit = q.unit;
+          if (!entry.UnitCode && q.unitCode) entry.UnitCode = q.unitCode;
+          if (entry.Qty === '' && q.qty !== '') entry.Qty = q.qty;
+          if (!entry.VATCode && q.vatCode) entry.VATCode = q.vatCode;
+          if (!entry.baseNotes && q.notes) entry.baseNotes = q.notes;
+          const dupCrossIdx = entry.quotes.findIndex(x => x.vendorCode === q.vendorCode);
+          if (dupCrossIdx < 0) {
+            entry.quotes.push(q);
+          } else if (dupMode === 'last' || (dupMode === 'lowest' && q.price < entry.quotes[dupCrossIdx].price)) {
+            entry.quotes[dupCrossIdx] = q;
+          }
+        });
+      });
+
+      const merged = codeOrder.map(code => {
+        const entry = itemMap.get(code);
+        const qs = [...entry.quotes];
+        if (sortMode === 'lowest') qs.sort((a, b) => a.price - b.price || a.orderIdx - b.orderIdx);
+        else qs.sort((a, b) => a.orderIdx - b.orderIdx);
+
+        const q1 = qs[0] || null;
+        const q2 = qs[1] || null;
+        const q3 = qs[2] || null;
+        const extra = qs.slice(3);
+
+        const validPrices = [q1, q2, q3].filter(Boolean).map(q => q.price).filter(p => p !== null);
+        const minPrice = validPrices.length ? Math.min(...validPrices) : null;
+        const maxPrice = validPrices.length ? Math.max(...validPrices) : null;
+        const spread = (minPrice !== null && minPrice > 0 && maxPrice !== null)
+          ? ((maxPrice - minPrice) / minPrice) * 100 : 0;
+        const isHighSpread = qs.length >= 2 && spread > spreadPct;
+        const lowestQuote = qs.length ? [...qs].sort((a, b) => a.price - b.price)[0] : null;
+
+        let notes = entry.baseNotes || '';
+        if (extraInNotes && extra.length) {
+          const extraText = extra.map(x => `${x.vendorCode}: ${formatPrice(x.price)}`).join('; ');
+          notes = notes ? `${notes} | BG thêm: ${extraText}` : `BG thêm: ${extraText}`;
+        }
+
+        const printName = entry.PrintName || (fallbackPrint ? entry.Item : '');
+        const outsideTemplate = hasMaster && !entry.inMaster;
+
+        return {
+          Code: entry.Code,
+          Item: entry.Item,
+          PrintName: printName,
+          Qty: entry.Qty,
+          UnitCode: entry.UnitCode,
+          Unit: entry.Unit,
+          Vendor1: q1 ? q1.vendorCode : '',
+          Price1: q1 ? q1.price : '',
+          Price1_USD: q1 && q1.priceUsd !== null ? q1.priceUsd : '',
+          Vendor2: q2 ? q2.vendorCode : '',
+          Price2: q2 ? q2.price : '',
+          Price2_USD: q2 && q2.priceUsd !== null ? q2.priceUsd : '',
+          Vendor3: q3 ? q3.vendorCode : '',
+          Price3: q3 ? q3.price : '',
+          Price3_USD: q3 && q3.priceUsd !== null ? q3.priceUsd : '',
+          IsLabel: '',
+          IsManual: '',
+          AppVendor: (autoApprove && lowestQuote) ? lowestQuote.vendorCode : '',
+          AppPrice: (autoApprove && lowestQuote) ? lowestQuote.price : '',
+          AppPrice_USD: (autoApprove && lowestQuote && lowestQuote.priceUsd !== null) ? lowestQuote.priceUsd : '',
+          ApproveBy: defaultApproveBy,
+          VATCode: entry.VATCode,
+          Notes: notes,
+          IstmpItem: '',
+          ExRate: defaultExRate,
+          _meta: {
+            quoteCount: qs.length,
+            minPrice,
+            spread: Math.round(spread),
+            isHighSpread,
+            isOver3: qs.length > 3,
+            outsideTemplate
+          }
+        };
+      });
+
+      state.mergedRows = merged;
+      document.getElementById('tabRowCount').textContent = merged.length;
+      document.getElementById('btnExportXlsx').disabled = merged.length === 0;
+      document.getElementById('btnExportCsv').disabled = merged.length === 0;
+
+      // Update unmatched banner
+      const alertBar = document.getElementById('unmatchedAlertBar');
+      if (unmatchedFiles.length) {
+        alertBar.classList.remove('hidden');
+        document.getElementById('unmatchedAlertText').textContent = `Còn ${unmatchedFiles.length} file báo giá chưa được gán Mã Vendor nên chưa đưa vào bảng tổng hợp.`;
+      } else {
+        alertBar.classList.add('hidden');
+      }
+
+      updateStepBar();
+      renderPreview();
+    }
+
+    function updateStepBar() {
+      const setStep = (n, done, active, subText) => {
+        const dot = document.getElementById(`stepDot${n}`);
+        const card = document.getElementById(`stepCard${n}`);
+        document.getElementById(`stepSub${n}`).textContent = subText;
+        if (done) {
+          dot.className = 'w-6 h-6 rounded-full bg-neutral-900 text-white font-bold flex items-center justify-center shrink-0';
+          card.className = 'text-left rounded-xl border border-neutral-300 bg-neutral-50 px-3.5 py-2.5 flex items-center gap-2.5';
+        } else if (active) {
+          dot.className = 'w-6 h-6 rounded-full bg-neutral-800 text-white font-bold flex items-center justify-center shrink-0';
+          card.className = 'text-left rounded-xl border border-neutral-500 bg-neutral-50 px-3.5 py-2.5 flex items-center gap-2.5';
+        } else {
+          dot.className = 'w-6 h-6 rounded-full bg-neutral-100 text-neutral-600 font-bold flex items-center justify-center shrink-0';
+          card.className = 'text-left rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 flex items-center gap-2.5 hover:border-neutral-400';
+        }
+      };
+      const enabled = state.vendors.filter(v => v.enabled);
+      const matched = enabled.filter(v => v.vendorCode);
+      setStep(1, !!state.master, false, state.master ? `${state.master.count} mã từ Template` : 'Tùy chọn / Khuyến nghị');
+      setStep(2, enabled.length > 0, enabled.length === 0, enabled.length ? `Đã nạp ${enabled.length} file` : 'Chưa nạp file nào');
+      setStep(3, enabled.length > 0 && matched.length === enabled.length, enabled.length > 0 && matched.length < enabled.length, `${matched.length} / ${enabled.length} file đã khớp`);
+      setStep(4, state.mergedRows.length > 0 && matched.length === enabled.length, false, `${state.mergedRows.length} mã hàng sẵn sàng`);
+    }
+
+    function getFilteredRows() {
+      const q = state.search.trim().toLowerCase();
+      return state.mergedRows.filter(r => {
+        if (state.activeFilter === 'full3' && r._meta.quoteCount < 3) return false;
+        if (state.activeFilter === 'partial' && (r._meta.quoteCount < 1 || r._meta.quoteCount >= 3)) return false;
+        if (state.activeFilter === 'over3' && !r._meta.isOver3) return false;
+        if (state.activeFilter === 'spread' && !r._meta.isHighSpread) return false;
+        if (state.activeFilter === 'noquote' && r._meta.quoteCount > 0) return false;
+        if (state.activeFilter === 'notintemplate' && !r._meta.outsideTemplate) return false;
+        if (q) {
+          const hay = `${r.Code} ${r.Item} ${r.PrintName} ${r.Vendor1} ${r.Vendor2} ${r.Vendor3}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderPreview() {
+      const rows = state.mergedRows;
+      const full3 = rows.filter(r => r._meta.quoteCount >= 3).length;
+      const partial = rows.filter(r => r._meta.quoteCount >= 1 && r._meta.quoteCount < 3).length;
+      const alerts = rows.filter(r => r._meta.isOver3 || r._meta.isHighSpread || r._meta.quoteCount === 0 || r._meta.outsideTemplate).length;
+      const activeVendorCount = state.vendors.filter(v => v.enabled && v.vendorCode).length;
+
+      document.getElementById('kpiTotal').textContent = rows.length;
+      document.getElementById('kpiTotalSub').textContent = `${activeVendorCount} file báo giá đang ghép`;
+      document.getElementById('kpiFull3').textContent = full3;
+      document.getElementById('kpiPartial').textContent = partial;
+      document.getElementById('kpiAlerts').textContent = alerts;
+
+      const cols = state.showFullCols ? PUR_HEADERS : CORE_PREVIEW_HEADERS;
+      document.getElementById('previewHead').innerHTML = `<tr>${cols.map((c, i) =>
+        `<th class="px-3 py-2.5 text-left font-semibold whitespace-nowrap border-r border-neutral-700/60 ${i === 0 ? 'sticky-col bg-neutral-950' : ''}">${c}</th>`
+      ).join('')}</tr>`;
+
+      const filtered = getFilteredRows();
+      document.getElementById('previewShowing').textContent = `Hiển thị ${filtered.length} / ${rows.length} dòng`;
+
+      if (!filtered.length) {
+        document.getElementById('previewBody').innerHTML = `
+          <tr>
+            <td colspan="${cols.length}" class="px-4 py-10 text-center text-neutral-400">
+              ${rows.length ? 'Không có mã hàng khớp bộ lọc hiện tại.' : 'Chưa có dữ liệu. Hãy nạp Template / file báo giá ở bước 1 và gán Mã Vendor ở bước 2.'}
+            </td>
+          </tr>`;
+        return;
+      }
+
+      document.getElementById('previewBody').innerHTML = filtered.slice(0, 500).map(r => {
+        const minP = r._meta.minPrice;
+        const rowBg = r._meta.quoteCount === 0
+          ? 'bg-neutral-100/70'
+          : (r._meta.outsideTemplate ? 'bg-neutral-100/70' : (r._meta.isOver3 || r._meta.isHighSpread ? 'bg-neutral-50' : 'bg-white'));
+
+        const tds = cols.map((col, idx) => {
+          const val = r[col];
+          const isPriceCol = ['Price1', 'Price2', 'Price3', 'AppPrice'].includes(col);
+          const isMin = isPriceCol && val !== '' && minP !== null && Number(val) === minP && r._meta.quoteCount >= 2;
+          const isVendor = ['Vendor1', 'Vendor2', 'Vendor3', 'AppVendor'].includes(col);
+          const vdObj = isVendor && val ? getVendorByCode(val) : null;
+
+          let cls = 'px-3 py-2 border-r border-neutral-100 whitespace-nowrap';
+          if (idx === 0) cls += ` sticky-col font-mono font-semibold text-neutral-950 ${rowBg}`;
+          else if (col === 'Item' || col === 'PrintName' || col === 'Notes') cls += ' max-w-[240px] truncate';
+          else if (isPriceCol) cls += ' text-right font-mono ' + (isMin ? 'bg-neutral-100 text-neutral-900 border border-neutral-300 font-bold' : 'text-neutral-700');
+          else if (isVendor) cls += ' font-mono text-neutral-900 font-semibold text-center';
+
+          let display = isPriceCol ? formatPrice(val) : escapeHtml(val);
+          if (idx === 0) {
+            if (r._meta.quoteCount === 0) display += '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-neutral-200 text-neutral-900 text-[10px] font-sans">Thiếu BG</span>';
+            else if (r._meta.outsideTemplate) display += '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-neutral-200 text-neutral-900 text-[10px] font-sans">Ngoài Template</span>';
+            else if (r._meta.isOver3) display += `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-neutral-200 text-neutral-900 text-[10px] font-sans">${r._meta.quoteCount} BG</span>`;
+            else if (r._meta.isHighSpread) display += `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-neutral-200 text-neutral-900 text-[10px] font-sans">+${r._meta.spread}%</span>`;
+          }
+          const titleText = vdObj ? `${vdObj.code} — ${vdObj.name}` : String(val ?? '');
+          return `<td class="${cls}" title="${escapeHtml(titleText)}">${display}</td>`;
+        }).join('');
+        return `<tr class="${rowBg} hover:bg-neutral-50">${tds}</tr>`;
+      }).join('');
+
+      if (filtered.length > 500) {
+        document.getElementById('previewBody').innerHTML += `
+          <tr><td colspan="${cols.length}" class="px-4 py-2 text-center text-[11px] text-neutral-500 bg-neutral-50">
+            Đang hiển thị xem trước 500 dòng đầu (file Excel xuất ra chứa đầy đủ toàn bộ ${rows.length} dòng).
+          </td></tr>`;
+      }
+    }
+
+    // Vendor Directory Management UI
+    function renderVendorDirectory() {
+      const q = normText(state.vendorDirSearch);
+      const filtered = state.vendorDir.filter(v => !q || normText(`${v.code} ${v.name} ${v.address}`).includes(q));
+      document.getElementById('vendorDirShowing').textContent = `Hiển thị ${filtered.length} / ${state.vendorDir.length} NCC`;
+      const body = document.getElementById('vendorDirBody');
+
+      if (!filtered.length) {
+        body.innerHTML = '<tr><td colspan="4" class="px-4 py-8 text-center text-neutral-400">Không tìm thấy nhà cung cấp khớp từ khóa.</td></tr>';
+        return;
+      }
+
+      body.innerHTML = filtered.map(v => `
+        <tr class="hover:bg-neutral-50">
+          <td class="px-3 py-2 font-mono font-bold text-white whitespace-nowrap">${escapeHtml(v.code)}</td>
+          <td class="px-3 py-2 font-medium text-neutral-950">${escapeHtml(v.name)}</td>
+          <td class="px-3 py-2 text-neutral-500">${escapeHtml(v.address || '')}</td>
+          <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
+            <button type="button" data-code="${escapeHtml(v.code)}" class="vd-edit px-2 py-1 rounded-md text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-700">Sửa</button>
+            <button type="button" data-code="${escapeHtml(v.code)}" class="vd-del px-2 py-1 rounded-md text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 text-neutral-900">Xóa</button>
+          </td>
+        </tr>`).join('');
+
+      body.querySelectorAll('.vd-edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = getVendorByCode(btn.dataset.code);
+          if (!v) return;
+          state.editingVendorCode = v.code;
+          document.getElementById('newVendorCode').value = v.code;
+          document.getElementById('newVendorName').value = v.name;
+          document.getElementById('newVendorAddr').value = v.address || '';
+          document.getElementById('btnSaveVendor').textContent = 'Lưu sửa';
+          document.getElementById('btnCancelEditVendor').classList.remove('hidden');
+          document.getElementById('newVendorName').focus();
+        });
+      });
+
+      body.querySelectorAll('.vd-del').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const v = getVendorByCode(btn.dataset.code);
+          if (!v) return;
+          const ok = await showConfirm('Xóa nhà cung cấp', `Bạn chắc chắn muốn xóa [${v.code}] ${v.name} khỏi danh bạ lưu trên máy?`, 'Xóa');
+          if (!ok) return;
+          state.vendorDir = state.vendorDir.filter(x => x.code !== v.code);
+          saveVendorDirectory();
+          renderVendorDirectory();
+          renderVendorCards();
+          toast(`Đã xóa NCC ${v.code}.`, 'info');
+        });
+      });
+    }
+
+    document.getElementById('vendorAddForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const code = document.getElementById('newVendorCode').value.trim();
+      const name = document.getElementById('newVendorName').value.trim();
+      const address = document.getElementById('newVendorAddr').value.trim();
+      if (!code || !name) return;
+
+      if (state.editingVendorCode) {
+        if (code !== state.editingVendorCode && state.vendorDir.some(v => v.code === code)) {
+          toast(`Mã Vendor ${code} đã tồn tại trong danh bạ.`, 'error');
+          return;
+        }
+        const idx = state.vendorDir.findIndex(v => v.code === state.editingVendorCode);
+        if (idx >= 0) {
+          state.vendorDir[idx] = { code, name, address };
+          toast(`Đã cập nhật NCC ${code}.`, 'success');
+        }
+        state.editingVendorCode = null;
+        document.getElementById('btnSaveVendor').textContent = '+ Thêm NCC';
+        document.getElementById('btnCancelEditVendor').classList.add('hidden');
+      } else {
+        const existing = state.vendorDir.findIndex(v => v.code === code);
+        if (existing >= 0) {
+          state.vendorDir[existing] = { code, name, address };
+          toast(`Mã ${code} đã tồn tại — đã cập nhật thông tin mới.`, 'warn');
+        } else {
+          state.vendorDir.push({ code, name, address });
+          state.vendorDir.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
+          toast(`Đã thêm NCC ${code} — ${name}.`, 'success');
+        }
+      }
+      e.target.reset();
+      saveVendorDirectory();
+      renderVendorDirectory();
+      renderVendorCards();
+    });
+
+    document.getElementById('btnCancelEditVendor').addEventListener('click', () => {
+      state.editingVendorCode = null;
+      document.getElementById('vendorAddForm').reset();
+      document.getElementById('btnSaveVendor').textContent = '+ Thêm NCC';
+      document.getElementById('btnCancelEditVendor').classList.add('hidden');
+    });
+
+    document.getElementById('vendorDirSearch').addEventListener('input', e => {
+      state.vendorDirSearch = e.target.value;
+      renderVendorDirectory();
+    });
+
+    document.getElementById('vendorDirImportInput').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const wb = await readWorkbook(file);
+        const matrix = sheetToMatrix(wb, wb.SheetNames[0]);
+        const hRow = detectHeaderRow(matrix);
+        const headers = (matrix[hRow] || []).map(h => normText(h));
+        let cCode = headers.findIndex(h => h === 'code' || h.includes('ma'));
+        let cName = headers.findIndex(h => h.includes('vendorname') || h.includes('ten') || h.includes('name'));
+        let cAddr = headers.findIndex(h => h.includes('address') || h.includes('dia chi'));
+        if (cCode < 0 || cName < 0) throw new Error('Không tìm thấy cột Code / VendorName trong file Excel.');
+        let added = 0, updated = 0;
+        for (let r = hRow + 1; r < matrix.length; r++) {
+          const row = matrix[r] || [];
+          const code = normCode(row[cCode]);
+          const name = String(row[cName] ?? '').trim();
+          const address = cAddr >= 0 ? String(row[cAddr] ?? '').trim() : '';
+          if (!code || !name) continue;
+          const idx = state.vendorDir.findIndex(v => v.code === code);
+          if (idx >= 0) { state.vendorDir[idx] = { code, name, address }; updated++; }
+          else { state.vendorDir.push({ code, name, address }); added++; }
+        }
+        state.vendorDir.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
+        saveVendorDirectory();
+        renderVendorDirectory();
+        renderVendorCards();
+        toast(`Nhập thành công: thêm ${added} NCC mới, cập nhật ${updated} NCC.`, 'success');
+      } catch (err) {
+        toast(`Lỗi nhập danh bạ NCC: ${err.message}`, 'error');
+      }
+    });
+
+    document.getElementById('btnExportVendorDir').addEventListener('click', () => {
+      const aoa = [['Code', 'VendorName', 'Address']];
+      state.vendorDir.forEach(v => aoa.push([v.code, v.name, v.address || '']));
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [{ wch: 14 }, { wch: 52 }, { wch: 55 }];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+      XLSX.writeFile(wb, `Danh_ba_NCC_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      toast('Đã xuất file Danh bạ NCC (.xlsx).', 'success');
+    });
+
+    document.getElementById('btnRestoreDefaultVendors').addEventListener('click', async () => {
+      const ok = await showConfirm(
+        'Khôi phục 132 NCC gốc',
+        'Thao tác này sẽ đặt lại danh bạ về đúng 132 nhà cung cấp ban đầu từ file Vendor ncc.xlsx.',
+        'Khôi phục',
+        'bg-neutral-800 hover:bg-black'
+      );
+      if (!ok) return;
+      state.vendorDir = DEFAULT_VENDOR_DIRECTORY.map(v => ({ ...v }));
+      saveVendorDirectory();
+      renderVendorDirectory();
+      renderVendorCards();
+      toast('Đã khôi phục 132 NCC gốc.', 'success');
+    });
+
+    // Download blank official Template up MKT.xlsx (25 columns, Sheet1)
+    function downloadMasterTemplate() {
+      const ws = XLSX.utils.aoa_to_sheet([PUR_HEADERS]);
+      ws['!cols'] = [
+        { wch: 15.6 }, { wch: 30.6 }, { wch: 15.6 }, { wch: 13 }, { wch: 13 }, { wch: 10.6 },
+        { wch: 13 }, { wch: 13 }, { wch: 13 },
+        { wch: 13 }, { wch: 13 }, { wch: 13 },
+        { wch: 13 }, { wch: 13 }, { wch: 13 },
+        { wch: 15.6 }, { wch: 13 }, { wch: 10.6 }, { wch: 13 }, { wch: 13 },
+        { wch: 13 }, { wch: 13 }, { wch: 30.6 }, { wch: 15.6 }, { wch: 13 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+      XLSX.writeFile(wb, 'Template up MKT.xlsx');
+      toast('Đã tải file mẫu chuẩn "Template up MKT.xlsx" (25 cột).', 'success');
+    }
+
+    // Export Smile PUR Excel
+    async function exportPurXlsx() {
+      if (!state.mergedRows.length) return;
+      const unmatched = state.vendors.filter(v => v.enabled && !v.vendorCode);
+      if (unmatched.length) {
+        const go = await showConfirm(
+          'Còn file báo giá chưa gán Mã Vendor',
+          `Hiện còn ${unmatched.length} file báo giá chưa được gán Mã Vendor nên sẽ không có trong file xuất. Bạn vẫn muốn xuất Excel ngay bây giờ chứ?`,
+          'Vẫn xuất Excel',
+          'bg-neutral-800 hover:bg-black'
+        );
+        if (!go) { switchTab('match'); return; }
+      }
+      savePrefs();
+      const baseName = (document.getElementById('optFileName').value.trim() || 'Marketlist_SmilePUR').replace(/\.xlsx$/i, '');
+      const outName = `${baseName}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+
+      const aoa = [PUR_HEADERS];
+      state.mergedRows.forEach(r => {
+        aoa.push(PUR_HEADERS.map(h => {
+          const val = r[h];
+          if (val === null || val === undefined) return '';
+          if (['Price1', 'Price2', 'Price3', 'Price1_USD', 'Price2_USD', 'Price3_USD', 'AppPrice', 'AppPrice_USD', 'Qty', 'ExRate'].includes(h)) {
+            if (val === '') return '';
+            const n = parseNumber(val);
+            return n !== null ? n : val;
+          }
+          return String(val);
+        }));
+      });
+
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [
+        { wch: 15.6 }, { wch: 30.6 }, { wch: 24 }, { wch: 12 }, { wch: 13 }, { wch: 10.6 },
+        { wch: 13 }, { wch: 14 }, { wch: 13 },
+        { wch: 13 }, { wch: 14 }, { wch: 13 },
+        { wch: 13 }, { wch: 14 }, { wch: 13 },
+        { wch: 13 }, { wch: 12 }, { wch: 12 }, { wch: 14 }, { wch: 13 },
+        { wch: 13 }, { wch: 12 }, { wch: 30.6 }, { wch: 13 }, { wch: 13 }
+      ];
+
+      // Preserve Code & Vendor codes as exact text strings
+      const textCols = [0, 6, 9, 12, 17];
+      for (let r = 1; r <= state.mergedRows.length; r++) {
+        textCols.forEach(c => {
+          const addr = XLSX.utils.encode_cell({ r, c });
+          if (ws[addr] && ws[addr].v !== '') {
+            ws[addr].t = 's';
+            ws[addr].v = String(ws[addr].v);
+            ws[addr].z = '@';
+          }
+        });
+      }
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+      XLSX.writeFile(wb, outName);
+      toast(`Đã xuất "${outName}" (${state.mergedRows.length} mã hàng, 25 cột chuẩn Smile PUR).`, 'success');
+    }
+
+    function exportPurCsv() {
+      if (!state.mergedRows.length) return;
+      const baseName = (document.getElementById('optFileName').value.trim() || 'Marketlist_SmilePUR').replace(/\.csv$/i, '');
+      const esc = v => {
+        const s = String(v ?? '');
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const lines = [PUR_HEADERS.join(',')];
+      state.mergedRows.forEach(r => lines.push(PUR_HEADERS.map(h => esc(r[h])).join(',')));
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast(`Đã xuất CSV "${a.download}".`, 'success');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['upload', 'match', 'preview', 'vendors', 'rules'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-neutral-950 text-neutral-950 bg-white'
+          : 'tab-btn whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-neutral-600 hover:text-neutral-950';
+      });
+    }
+
+    function setupDropZone(zoneId, inputId, handler) {
+      const zone = document.getElementById(zoneId);
+      const input = document.getElementById(inputId);
+      input.addEventListener('change', e => { handler(e.target.files); input.value = ''; });
+      ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('drop-active'); }));
+      ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('drop-active'); }));
+      zone.addEventListener('drop', e => handler(e.dataTransfer.files));
+    }
+
+    // Init
+    loadVendorDirectory();
+    loadAliases();
+    loadPrefs();
+    updateDirCounts();
+    renderVendorDirectory();
+    renderVendorCards();
+    recomputeMerged();
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('[data-step-go]').forEach(el => el.addEventListener('click', () => switchTab(el.dataset.stepGo)));
+    document.getElementById('btnGoMatch').addEventListener('click', () => switchTab('match'));
+    document.getElementById('btnGoMatch2').addEventListener('click', () => switchTab('match'));
+    document.getElementById('btnGoPreview').addEventListener('click', () => switchTab('preview'));
+    document.getElementById('btnFixUnmatched').addEventListener('click', () => switchTab('match'));
+
+    document.getElementById('btnResetSession').addEventListener('click', () => {
+      state.master = null;
+      state.vendors = [];
+      state.mergedRows = [];
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      renderMasterStatus();
+      renderUploadQuickList();
+      renderVendorCards();
+      recomputeMerged();
+      toast('Đã làm mới phiên làm việc (Danh bạ NCC vẫn được giữ nguyên).', 'info');
+    });
+
+    document.getElementById('btnDownloadTemplate').addEventListener('click', downloadMasterTemplate);
+    document.getElementById('btnExportXlsx').addEventListener('click', exportPurXlsx);
+    document.getElementById('btnExportCsv').addEventListener('click', exportPurCsv);
+    document.getElementById('btnClearAliases').addEventListener('click', () => {
+      state.fileAliases = {};
+      saveAliases();
+      toast('Đã xóa các quy tắc nhớ tên file.', 'info');
+    });
+
+    setupDropZone('masterDrop', 'masterFileInput', files => handleMasterFile(files[0]));
+    setupDropZone('vendorDrop', 'vendorFilesInput', handleVendorFiles);
+
+    document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderPreview(); });
+    document.getElementById('toggleFullCols').addEventListener('change', e => { state.showFullCols = e.target.checked; renderPreview(); });
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        state.activeFilter = chip.dataset.filter;
+        document.querySelectorAll('.filter-chip').forEach(c => {
+          c.className = c === chip
+            ? 'filter-chip px-3 py-1 rounded-full text-xs font-semibold bg-neutral-950 text-white'
+            : 'filter-chip px-3 py-1 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 hover:bg-neutral-200';
+        });
+        renderPreview();
+      });
+    });
+
+    ['optVendorSort', 'optDupInFile', 'optSpreadThreshold', 'optFallbackPrintName',
+     'optIncludeUnquotedMaster', 'optIncludeOutsideTemplate', 'optExtraVendorInNotes',
+     'optAutoApproveLowest', 'optApproveBy', 'optExRate', 'optFileName'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => { savePrefs(); recomputeMerged(); });
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
