@@ -12,8 +12,9 @@ function showRandomPhrase(){
  var previous=-1;
  try{previous=Number(localStorage.getItem(LAST_PHRASE_KEY))}catch(_){}
  if(!Number.isInteger(previous)||previous<0||previous>=englishPhrases.length)previous=-1;
- var index=englishPhrases.length>1?Math.floor(Math.random()*(englishPhrases.length-1)):0;
- if(englishPhrases.length>1&&index>=previous)index++;
+ var index;
+ if(englishPhrases.length>1&&previous>=0){index=Math.floor(Math.random()*(englishPhrases.length-1));if(index>=previous)index++}
+ else{index=Math.floor(Math.random()*englishPhrases.length)}
  var phrase=englishPhrases[index];
  try{localStorage.setItem(LAST_PHRASE_KEY,String(index))}catch(_){}
  say(phrase.sentence+(phrase.meaning?'\n'+phrase.meaning:'')+(phrase.usage?'\n'+phrase.usage:''),10000);
