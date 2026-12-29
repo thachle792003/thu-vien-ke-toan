@@ -1,9 +1,9 @@
 {
   "name": "FinHub",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "releaseDate": "2026-12-29",
   "baselineVersion": "1.0.0",
   "baselineCommit": "99ae633d6386a5688b78d06ee02bda9d2e29c6fd",
-  "releaseType": "patch",
-  "notes": "Gộp toàn bộ công cụ vào Thư viện công cụ; bỏ mục Tiện ích khác khỏi thanh điều hướng; mở công cụ độc lập, đồng bộ nền và bố trí Mèo Mỡ."
+  "releaseType": "minor",
+  "notes": "Làm mới nền và Mèo Mỡ; thiết kế lại chế độ tối; tích hợp Tra cứu Luật Thuế & Kế toán vào điều hướng; đồng bộ phiên bản và PWA."
 }
