@@ -2283,6 +2283,13 @@ Best regards,
         return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
       }
 
+      // Imported/custom vocabulary is untrusted text: escape it before HTML rendering.
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
       // Vocab
       let curCat = 'Tất cả';
       function renderCats() {
@@ -2303,15 +2310,15 @@ Best regards,
         d.innerHTML =
           '<div class="v-top">' +
             '<div style="display:flex; gap:5px; flex-wrap:wrap;">' +
-              (it.acc ? '<span class="badge b-acc">TK ' + it.acc + '</span>' : '') +
-              '<span class="badge b-cat">' + it.cat + '</span>' +
+              (it.acc ? '<span class="badge b-acc">TK ' + escapeHtml(it.acc) + '</span>' : '') +
+              '<span class="badge b-cat">' + escapeHtml(it.cat) + '</span>' +
               (it.isCustom ? '<span class="badge b-custom">Tự thêm</span>' : '') +
             '</div>' +
             '<button type="button" class="star-btn ' + (isStar ? 'on' : '') + '" data-act="star">' + (isStar ? '★' : '☆') + '</button>' +
           '</div>' +
-          '<div class="v-en">' + it.en + '</div>' +
-          '<div class="v-vi">' + it.vi + '</div>' +
-          (it.ex ? '<div class="v-ex">' + it.ex + '</div>' : '') +
+          '<div class="v-en">' + escapeHtml(it.en) + '</div>' +
+          '<div class="v-vi">' + escapeHtml(it.vi) + '</div>' +
+          (it.ex ? '<div class="v-ex">' + escapeHtml(it.ex) + '</div>' : '') +
           '<div class="v-actions">' +
             '<div style="display:flex; gap:5px;">' +
               '<button type="button" class="btn btn-sm btn-soft" data-act="speak">Nghe</button>' +
