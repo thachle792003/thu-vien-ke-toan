@@ -216,7 +216,7 @@ try {
     await home.evaluate(() => localStorage.setItem("finhub_dark_v1", "false"));
     await lawPage.waitForFunction(() => document.documentElement.getAttribute("data-theme") !== "dark", { timeout: 5000 });
     await lawPage.locator("#searchInput").fill("Thông tư 99/2025");
-    if (await lawPage.locator("#lawGrid .law-card").count() !== 1) throw new Error("Legal lookup search did not filter the expected law.");
+    if (await lawPage.locator("#lawGrid .law-card").count() !== 2) throw new Error("Legal lookup search should show the current TT99 and its replaced TT200 record.");
     await lawPage.locator("#lawGrid [data-act='star']").first().click();
     await lawPage.locator('[data-view="saved"]').click();
     if (await lawPage.locator("#savedGrid .law-card").count() < 1) throw new Error("Legal lookup bookmark/save view failed.");
