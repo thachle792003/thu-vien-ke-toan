@@ -33,7 +33,9 @@ try {
   await page.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), toolCount, { timeout: 15000 });
 
   const cacheCheck = await page.evaluate(async () => {
-    const cache = await caches.open("finhub-shell-v1.11.0-r1");
+    const cacheName = (await (await fetch("./sw.js")).text()).match(/const CACHE_NAME=['"]([^'"]+)['"]/)?.[1];
+    if (!cacheName) throw new Error("PWA cache name was not found in sw.js.");
+    const cache = await caches.open(cacheName);
     const paths = (await cache.keys()).map(request => new URL(request.url).pathname);
     return {
       tools: paths.some(path => path.endsWith("/tools.json")),
