@@ -815,6 +815,76 @@
           ]
         }
       ]
+    },
+    {
+      "id": "xuong-xu-ly-tai-lieu",
+      "overview": "Bộ tiện ích xử lý tài liệu ngay trên trình duyệt, gồm PDF, ảnh, OCR, văn bản và QR. Chọn nhóm chức năng trên thanh tab, tải tệp đầu vào, xem trước kết quả rồi xuất tệp hoàn chỉnh.",
+      "sections": [
+        {
+          "title": "PDF và ảnh ghép – tách – scan",
+          "intro": "Ghép nhiều PDF/ảnh, sắp xếp trang, xoay trang, tách hoặc xuất bản scan theo thứ tự mong muốn.",
+          "steps": [
+            "Mở tab PDF & Ảnh Ghép · Tách · Scan.",
+            "Kéo thả hoặc chọn nhiều tệp PDF/ảnh.",
+            "Kiểm tra thứ tự, lựa chọn trang và các tùy chọn hiển thị.",
+            "Xem trước kết quả, sau đó xuất PDF."
+          ],
+          "notes": [
+            "Kiểm tra số trang và thứ tự trước khi xuất; giữ bản gốc riêng."
+          ]
+        },
+        {
+          "title": "Đóng dấu, chữ ký và che thông tin",
+          "intro": "Đóng dấu lên PDF/ảnh hoặc che vùng thông tin cần ẩn.",
+          "steps": [
+            "Chọn tab Đóng dấu Watermark · Chữ ký hoặc Che thông tin Redact · Làm phẳng.",
+            "Tải tệp cần xử lý và thêm ảnh chữ ký/con dấu nếu cần.",
+            "Điều chỉnh vị trí, kích thước và xem trước từng trang.",
+            "Xuất tệp mới và kiểm tra lại bản xuất."
+          ],
+          "notes": [
+            "Che thông tin nhạy cảm phải kiểm tra bản xuất cuối cùng; lớp phủ hình chữ nhật không tự bảo đảm dữ liệu gốc đã bị xóa nếu chưa làm phẳng và kiểm chứng."
+          ]
+        },
+        {
+          "title": "Dàn trang, chuyển đổi và tối ưu ảnh",
+          "intro": "Dàn nhiều trang PDF trên một tờ, chuyển PDF thành ảnh, xử lý metadata, tách nền, nén ảnh và ghép ảnh dài.",
+          "steps": [
+            "Chọn tab N-up, PDF → Ảnh, PDF → TXT & Meta, Tách nền, Nén ảnh hoặc Ghép ảnh dài.",
+            "Tải tệp và chọn định dạng, chất lượng, bố cục hoặc thông số xử lý.",
+            "Theo dõi vùng xem trước và điều chỉnh.",
+            "Xuất kết quả bằng nút tải xuống."
+          ],
+          "notes": [
+            "Nén ảnh có thể làm giảm chất lượng; chọn mức nén theo mục đích sử dụng."
+          ]
+        },
+        {
+          "title": "Đổi tên, ZIP, OCR, văn bản và QR",
+          "intro": "Đổi tên hàng loạt theo quy tắc/CSV, nén ZIP, OCR ảnh/PDF scan, xử lý văn bản và tạo/quét mã QR.",
+          "steps": [
+            "Chọn tab Đổi tên & ZIP, OCR chữ, hoặc Văn bản & QR.",
+            "Thêm tệp hoặc nhập nội dung theo hướng dẫn trên màn hình.",
+            "Kiểm tra kết quả nhận dạng, tên tệp hoặc nội dung QR trước khi xuất.",
+            "Tải tệp kết quả hoặc sao chép nội dung."
+          ],
+          "notes": [
+            "OCR có thể nhận dạng sai ký tự, số tiền, mã số thuế và ngày tháng; cần đối chiếu với chứng từ gốc."
+          ]
+        },
+        {
+          "title": "Dữ liệu và quyền riêng tư",
+          "intro": "Mã nguồn xử lý tệp trong trình duyệt và tạo tệp kết quả tải về; không thấy endpoint tải tệp nghiệp vụ lên máy chủ trong mã nguồn đã kiểm tra.",
+          "steps": [
+            "Chỉ mở các tệp cần xử lý trên thiết bị phù hợp.",
+            "Sau khi hoàn tất, tải và lưu kết quả vào thư mục do bạn quản lý.",
+            "Đóng phiên làm việc và xóa tệp khỏi vùng thao tác nếu giao diện có tùy chọn."
+          ],
+          "notes": [
+            "Một số thư viện PDF/OCR/QR được tải từ CDN nên cần Internet khi sử dụng. Không đưa dữ liệu mật hoặc dữ liệu cá nhân lên thiết bị/dịch vụ không được phép; OCR cần rà soát thủ công trước khi dùng kết quả chính thức."
+          ]
+        }
+      ]
     }
   ]
 }
