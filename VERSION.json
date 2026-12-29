@@ -1,9 +1,7 @@
 {
   "name": "FinHub",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "releaseDate": "2026-12-29",
-  "baselineVersion": "1.0.0",
-  "baselineCommit": "99ae633d6386a5688b78d06ee02bda9d2e29c6fd",
   "releaseType": "minor",
-  "notes": "Hiển thị Tra cứu luật và Tiếng Anh kế toán ngay trong FinHub; bổ sung lớp minh họa Mèo Mỡ SVG nền trong suốt, không hòa trộn màu nền; cập nhật PWA."
+  "notes": "Tích hợp hai công cụ thu mua và lớp ảnh Mèo Mỡ gốc đã tách nền."
 }

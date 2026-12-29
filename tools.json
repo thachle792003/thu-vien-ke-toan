@@ -510,5 +510,37 @@
     "legalTopics": [],
     "image": "./assets/tool-covers.svg#tieng-anh-ke-toan",
     "lastReviewedAt": null
+  },
+  {
+    "id": "price-comparison",
+    "name": "CÔNG CỤ SO SÁNH GIÁ",
+    "displayName": "Công cụ so sánh giá",
+    "category": "Thu mua & nhà cung cấp",
+    "group": "Thu mua & nhà cung cấp",
+    "version": "1.0",
+    "ext": ".html",
+    "filename": "index.html",
+    "path": "./tools/price-comparison/index.html",
+    "desc": "Nhập báo giá nhiều nhà cung cấp, chuẩn hóa dữ liệu và so sánh giá theo mặt hàng.",
+    "icon": "SS",
+    "image": "./assets/tool-covers.svg#price-comparison",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Không áp dụng"
+  },
+  {
+    "id": "smile-price-upload",
+    "name": "CÔNG CỤ UPLOAD GIÁ VÀO SMILE",
+    "displayName": "Công cụ upload giá vào Smile",
+    "category": "Thu mua & nhà cung cấp",
+    "group": "Thu mua & nhà cung cấp",
+    "version": "1.0",
+    "ext": ".html",
+    "filename": "index.html",
+    "path": "./tools/smile-price-upload/index.html",
+    "desc": "Quản lý danh bạ NCC riêng theo công ty, ánh xạ mã Vendor và xuất Marketlist theo mẫu Smile PUR.",
+    "icon": "SM",
+    "image": "./assets/tool-covers.svg#smile-price-upload",
+    "lastReviewedAt": null,
+    "legalBasisStatus": "Không áp dụng"
   }
 ]
