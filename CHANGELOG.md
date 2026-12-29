@@ -1,5 +1,11 @@
 # Lịch sử phiên bản FinHub
 
+## [1.8.1] — 2026-12-29
+- Khôi phục độ hiển thị của hình nền Mèo Mỡ: tăng độ rõ, nới vùng mặt nạ hòa trộn và bỏ chế độ hòa trộn soft-light làm ảnh quá mờ.
+- Điều chỉnh riêng độ hiển thị ở chế độ tối và màn hình điện thoại; giữ lớp ảnh độc lập phía sau giao diện để không làm mờ chữ.
+- Tăng phiên bản PWA cache để trình duyệt nhận CSS nền mới.
+
+
 ## [1.8.0] — 2026-12-29
 - Hòa trộn hình nền Mèo Mỡ với màu nền FinHub bằng lớp phủ chuyển sắc mềm; giảm độ nổi của ảnh ở chế độ tối để không xuất hiện đường biên ghép.
 - Thiết kế lại bảng màu tối, tăng tương phản chữ và đồng bộ nền thẻ, ô nhập liệu, nút, thanh bên và trạng thái tương tác.
