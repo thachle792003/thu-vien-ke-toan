@@ -1,5 +1,11 @@
 # Lịch sử phiên bản FinHub
 
+## [1.11.7] — 2026-12-29
+- Cân chỉnh hai công cụ Tra cứu luật và Tiếng Anh kế toán dùng toàn bộ chiều rộng vùng làm việc, giảm khoảng trống hai bên.
+- Đồng bộ chiều cao iframe theo viewport và đặt nền đặc để không lộ hình nền Mèo Mỡ phía sau khi đang mở công cụ.
+- Giữ nguyên chức năng, dữ liệu và bố cục nghiệp vụ bên trong từng công cụ; cập nhật PWA cache.
+
+
 ## [1.11.6] — 2026-12-29
 - Dùng trực tiếp `assets/finhub-cat-background.webp` (ảnh gốc đã có trên GitHub), bỏ ảnh tách nền khỏi lớp hiển thị.
 - Cân chỉnh kích thước, vị trí và hòa màu nhẹ để ảnh khớp nền FinHub; không thay đổi màu giao diện hoặc chức năng.

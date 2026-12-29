@@ -4,7 +4,7 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 
 **Website:** https://thachle792003.github.io/thu-vien-ke-toan/
 
-**Phiên bản:** 1.11.6
+**Phiên bản:** 1.11.7
 
 ## Cấu trúc repository
 
@@ -23,7 +23,7 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 
 ## Phiên bản
 
-- Phiên bản hiện tại: **1.11.6** (`VERSION.json`).
+- Phiên bản hiện tại: **1.11.7** (`VERSION.json`).
 - Lịch sử thay đổi: `CHANGELOG.md`; Git commit là mốc khôi phục.
 - Dùng Semantic Versioning: MAJOR thay đổi không tương thích, MINOR thêm tính năng, PATCH sửa lỗi.
 
