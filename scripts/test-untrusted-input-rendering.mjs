@@ -57,7 +57,28 @@ try {
     throw new Error("POS imported workbook text was not safely rendered: " + JSON.stringify(posResult));
   }
   await pos.close();
-  console.log("PASS: untrusted imported vocabulary and workbook headers/cells render as text; no injected elements or script execution.");
+
+  const smart = await browser.newPage();
+  await smart.goto("http://127.0.0.1:4176/tools/smart-query/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+  await smart.getByText("1. Lấy dữ liệu", { exact: true }).click();
+  await smart.locator("#impInputFiles").setInputFiles({
+    name: "security-probe.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from('<img src=x data-xss-probe="smart-head" onerror="window.__smartXss=1">,<img src=x data-xss-probe="smart-cell" onerror="window.__smartXss=1">\\nrow1,row2', "utf8")
+  });
+  await smart.locator("#impList .sq-file-item").waitFor({ timeout: 10000 });
+  await smart.locator("#impList .sq-btn-preview").click();
+  await smart.locator("#impPreview table").waitFor({ timeout: 10000 });
+  const smartResult = await smart.evaluate(() => ({
+    injected: !!document.querySelector('img[data-xss-probe^="smart-"]'),
+    executed: window.__smartXss === 1,
+    text: document.querySelector("#impPreview")?.textContent || ""
+  }));
+  if (smartResult.injected || smartResult.executed || !smartResult.text.includes("<img")) {
+    throw new Error("Smart Query imported CSV text was not safely rendered: " + JSON.stringify(smartResult));
+  }
+  await smart.close();
+  console.log("PASS: untrusted imported vocabulary, POS workbook headers/cells, and Smart Query CSV file/table data render as text; no injected elements or script execution.");
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
