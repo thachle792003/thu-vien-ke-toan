@@ -213,7 +213,7 @@ html.dark .tool-actions a,html.dark .guide-help-link,html.dark .guide-open{borde
         <aside class="lobby-tasks"><h2>Ghi chú hôm nay</h2><div id="todayNotes" class="today-notes"></div><form id="noteForm" class="note-form"><input id="noteInput" maxlength="180" placeholder="Thêm ghi chú..." autocomplete="off"><button type="submit" aria-label="Thêm ghi chú">+</button></form><div id="maintenanceNote" class="maintenance-note hidden"></div></aside>
       </div>
     </section>
-    <section id="categoryPage" class="category-page hidden"><div class="category-placeholder"><h1 id="categoryTitle">Chuyên mục</h1><p id="categoryDescription">Nội dung đang được chuẩn bị và sẽ được bổ sung ở giai đoạn tiếp theo.</p></div></section>
+    <section id="categoryPage" class="category-page hidden"><div class="category-placeholder"><h1 id="categoryTitle">Tiếng Anh kế toán</h1><p id="categoryDescription">Tra cứu thuật ngữ Anh–Việt, số hiệu tài khoản, luyện flashcard, nghe phát âm, thực hành email và kiểm tra kiến thức kế toán.</p><a class="open-link" href="./tools/tieng-anh-ke-toan/index.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:18px">Mở công cụ Tiếng Anh kế toán →</a><p style="margin-top:12px;color:var(--muted);font-size:12px">Tiến độ học, từ đã ghim và thuật ngữ tự thêm được lưu trên trình duyệt. Hãy dùng chức năng xuất JSON để sao lưu.</p></div></section>
   </main>
   <section id="libraryPage" class="library-page hidden"><main class="main">
     <header class="topbar">
@@ -327,7 +327,7 @@ function switchView(view){
  if(location.pathname+location.search!==next.pathname+next.search)history.replaceState({view},'',nextUrl);
  if(view==='lobby')window.dispatchEvent(new CustomEvent('finhub:lobby-enter'));
  if(view==='all'){document.getElementById('pageTitle').textContent='Thư viện công cụ';render()}
- if(view==='english'){const cfg=['Tiếng Anh kế toán','Từ vựng, thuật ngữ và bài học tiếng Anh chuyên ngành kế toán sẽ được bổ sung ở giai đoạn tiếp theo.'];document.getElementById('categoryTitle').textContent=cfg[0];document.getElementById('categoryDescription').textContent=cfg[1];}
+ if(view==='english'){document.getElementById('categoryTitle').textContent='Tiếng Anh kế toán';document.getElementById('categoryDescription').textContent='Tra cứu thuật ngữ Anh–Việt, số hiệu tài khoản, luyện flashcard, nghe phát âm, thực hành email và kiểm tra kiến thức kế toán.';}
 }
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{if(b.dataset.view==='law'){document.getElementById('sidebar').classList.remove('mobile-open');return}switchView(b.dataset.view)});
 document.getElementById('lobbyHome').onclick=()=>switchView('lobby');

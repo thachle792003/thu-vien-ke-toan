@@ -489,5 +489,26 @@
     "legalReviewStatus": "Công cụ xử lý tệp tại trình duyệt; cần lưu ý các thư viện xử lý bên thứ ba được tải từ CDN.",
     "legalReferences": [],
     "legalTopics": []
+  },
+  {
+    "id": "tieng-anh-ke-toan",
+    "name": "TIẾNG ANH KẾ TOÁN",
+    "displayName": "Tiếng Anh Kế toán",
+    "group": "Đào tạo & phát triển",
+    "category": "Đào tạo & phát triển",
+    "version": "1.0",
+    "ext": ".html",
+    "filename": "index.html",
+    "path": "./tools/tieng-anh-ke-toan/index.html",
+    "desc": "Từ điển thuật ngữ kế toán Anh–Việt và số hiệu tài khoản; flashcard, phát âm, mẫu email kế toán, trắc nghiệm, ghim từ, tự thêm thuật ngữ và sao lưu/khôi phục dữ liệu học.",
+    "icon": "EN",
+    "legalReviewRequired": false,
+    "legalCoverageLevel": "unreviewed",
+    "legalBasisStatus": "Không áp dụng",
+    "legalReviewStatus": "Công cụ học tập; thuật ngữ và cách diễn đạt cần đối chiếu với ngữ cảnh, chuẩn mực và quy định áp dụng tại đơn vị.",
+    "legalReferences": [],
+    "legalTopics": [],
+    "image": "./assets/tool-covers.svg#tieng-anh-ke-toan",
+    "lastReviewedAt": null
   }
 ]
