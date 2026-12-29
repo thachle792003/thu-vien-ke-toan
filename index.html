@@ -160,8 +160,9 @@ html.dark{color-scheme:dark;--bg:#18212B;--panel:rgba(31,43,57,.97);--panel2:rgb
 html,body{min-height:100%;background:var(--bg)!important}body{position:relative;isolation:isolate;background-image:none!important;color:var(--text)}
 /* Wallpaper Mèo Mỡ: đặt trên lớp nền của #app, phía sau nội dung để tránh bị canvas/stacking context của body che khuất. */
 body{background-color:var(--bg)!important;background-image:none!important}
-#app.app::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("./assets/finhub-cat-cutout.webp");background-repeat:no-repeat;background-position:center bottom;background-size:auto min(48vh,420px)}
-@media(max-width:680px){#app.app::before{background-size:min(78vw,390px) auto;background-position:center bottom}}
+/* Mèo Mỡ: ảnh PNG/WebP đã tách nền, đặt như watermark ở vùng nội dung dưới. */
+#app.app::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("./assets/finhub-meo-mo-transparent.webp");background-repeat:no-repeat;background-position:center 86%;background-size:auto min(25vh,220px)}
+@media(max-width:680px){#app.app::before{background-position:center 91%;background-size:min(82vw,390px) auto}}
 #app.app{position:relative;z-index:1;isolation:isolate;background:transparent}
 #app.app>*{position:relative;z-index:1}#app>.sidebar{background:var(--sidebar)!important;backdrop-filter:blur(14px)}
 #app>.main>.topbar,.library-page .topbar{background:color-mix(in srgb,var(--panel) 88%,transparent)!important;backdrop-filter:blur(14px)}#app>.main,.library-page,.library-page .main,.library-page .content,.lobby-page,.category-page{background:transparent}

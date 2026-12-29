@@ -4,7 +4,7 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 
 **Website:** https://thachle792003.github.io/thu-vien-ke-toan/
 
-**Phiên bản:** 1.11.4
+**Phiên bản:** 1.11.5
 
 ## Cấu trúc repository
 
@@ -19,7 +19,7 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 - `laws-data.json`: dữ liệu văn bản cho mục Tra cứu luật.
 - `legal-lookup/`: công cụ tra cứu văn bản pháp luật, hiển thị trong vùng nội dung FinHub.
 - `tools/tieng-anh-ke-toan/`: công cụ học tiếng Anh chuyên ngành kế toán, hiển thị trong vùng nội dung FinHub.
-- `assets/finhub-cat-cutout.webp`: ảnh Mèo Mỡ nền trong suốt, hiển thị thành lớp riêng phía sau nội dung.
+- `assets/finhub-meo-mo-transparent.webp`: ảnh Mèo Mỡ gốc đã tách nền, hiển thị như watermark phía sau nội dung.
 
 ## Phiên bản
 
