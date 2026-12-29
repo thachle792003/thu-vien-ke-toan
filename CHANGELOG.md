@@ -1,5 +1,11 @@
 # Lịch sử phiên bản FinHub
 
+## [1.7.0] — 2026-12-29
+- Tích hợp Xưởng xử lý Tài liệu & File vào mục Tiện ích khác; giữ nguyên các chức năng PDF, ảnh, OCR, văn bản và QR.
+- Bổ sung hướng dẫn sử dụng, biểu tượng riêng và theo dõi công cụ đã mở qua lịch sử gần đây của FinHub.
+- Làm mềm vùng chuyển màu quanh nền mèo để ảnh hòa vào màu nền website trên desktop và điện thoại.
+
+
 ## [1.6.2] — 2026-12-28
 - Tích hợp công cụ theo dõi hợp đồng, chứng từ, ĐNTT, thanh toán và OCR.
 - Bổ sung cảnh báo giới hạn Maker/Checker, thông báo đồng bộ không xác thực máy chủ và lọc URL HTTP(S).
