@@ -112,11 +112,10 @@ fetch('./data/daily-english.json').then(function(r){if(!r.ok)throw Error('Englis
  paw.addEventListener('click',function(){root.classList.remove('collapsed');try{localStorage.setItem(KEY,'0')}catch(_){}showRandomPhrase()});
  document.addEventListener('pointermove',function(e){if(!main||root.classList.contains('collapsed'))return;var r=main.getBoundingClientRect(),dx=Math.max(-1.4,Math.min(1.4,(e.clientX-r.left-r.width/2)/95)),dy=Math.max(-1.2,Math.min(1.2,(e.clientY-r.top-r.height*.42)/95));main.querySelectorAll('.mo-pupil').forEach(function(p){p.style.transform='translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px)'})},{passive:true});
  var search=document.getElementById('searchInput');if(search){search.addEventListener('focus',function(){main.querySelector('.mo-head').style.transform='translateZ(18px) rotate(-3deg)'});search.addEventListener('blur',function(){main.querySelector('.mo-head').style.transform=''})}
- document.addEventListener('pointerover',function(e){var card=e.target.closest&&e.target.closest('.tool-entry');if(!card||card===lastCard||root.classList.contains('collapsed'))return;clearTimeout(hoverTimer);lastCard=card;hoverTimer=setTimeout(function(){var name=card.querySelector('.tool-name-toggle'),desc=card.querySelector('.tool-short-desc');if(name)say(name.textContent.trim()+(desc&&desc.textContent.trim()?' — '+desc.textContent.trim():''),2500)},180)},true);
- document.addEventListener('pointerout',function(e){if(e.target.closest&&e.target.closest('.tool-entry')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.tool-entry'))){clearTimeout(hoverTimer);lastCard=null;bubble.classList.remove('show')}},true);
+
  placeMascot();
  window.addEventListener('resize',schedulePlacement,{passive:true});
- window.addEventListener('scroll',schedulePlacement,{passive:true,capture:true});
+
  if(window.MutationObserver){var observer=new MutationObserver(function(records){if(records.some(function(record){return !root.contains(record.target)}))schedulePlacement()});observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});}
  if(window.ResizeObserver){var resizeObserver=new ResizeObserver(schedulePlacement);resizeObserver.observe(document.body);}
 }
