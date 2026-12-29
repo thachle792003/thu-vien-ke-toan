@@ -33,7 +33,7 @@ try {
   await page.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), toolCount, { timeout: 15000 });
 
   const cacheCheck = await page.evaluate(async () => {
-    const cache = await caches.open("finhub-shell-v1.9.0-r1");
+    const cache = await caches.open("finhub-shell-v1.10.0-r1");
     const paths = (await cache.keys()).map(request => new URL(request.url).pathname);
     return {
       tools: paths.some(path => path.endsWith("/tools.json")),
@@ -43,7 +43,8 @@ try {
       legal: paths.some(path => path.endsWith("/legal-monitor/latest.json")),
       lawTool: paths.some(path => path.endsWith("/legal-lookup/index.html")),
       lawData: paths.some(path => path.endsWith("/laws-data.json")),
-      wallpaper: paths.some(path => path.endsWith("/assets/finhub-cat-background.webp"))
+      legacyWallpaper: paths.some(path => path.endsWith("/assets/finhub-cat-background.webp")),
+      transparentCat: paths.some(path => path.endsWith("/assets/finhub-cat-overlay.svg"))
     };
   });
   if (Object.values(cacheCheck).some(value => !value)) throw new Error("PWA precache is missing required shell data: " + JSON.stringify(cacheCheck));
@@ -53,12 +54,19 @@ try {
   await page.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), toolCount, { timeout: 15000 });
   await page.locator("#searchInput").fill("opera-vat-control");
   if (await page.locator(".tool-entry").count() !== 1) throw new Error("Offline tool catalog search failed.");
+  await page.locator('[data-view="law"]').click();
+  await page.waitForFunction(() => !document.querySelector("#categoryPage")?.classList.contains("hidden") && !document.querySelector("#lawLookupFrame")?.classList.contains("hidden"));
+  const embeddedLawCount = await page.frameLocator("#lawLookupFrame").locator("#lawGrid .law-card").count();
+  if (embeddedLawCount < 1) throw new Error("Embedded law lookup did not render law records.");
+  await page.locator('[data-view="english"]').click();
+  await page.waitForFunction(() => !document.querySelector("#accountingEnglishFrame")?.classList.contains("hidden"));
+  await page.waitForFunction(() => document.querySelector("#accountingEnglishFrame")?.contentDocument?.title.includes("Tiếng Anh"));
   const lawPage = await context.newPage();
   await lawPage.goto(base + "/legal-lookup/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
   await lawPage.waitForSelector("#lawGrid .law-card", { timeout: 10000 });
   if (await lawPage.locator("#lawGrid .law-card").count() < 1) throw new Error("Offline law lookup did not render law records.");
   if (errors.length) throw new Error("PWA offline page runtime: " + errors.join(" | "));
-  console.log("PASS: FinHub shell, law lookup and data, wallpaper precache, offline navigation and catalog search (" + toolCount + " tools).");
+  console.log("PASS: FinHub shell, embedded law/English tools, transparent cat and legacy wallpaper precache, offline navigation and catalog search (" + toolCount + " tools).");
 } finally {
   await context.setOffline(false).catch(() => {});
   await browser.close();
