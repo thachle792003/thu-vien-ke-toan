@@ -1,5 +1,10 @@
 # Lịch sử phiên bản FinHub
 
+## [1.11.5] — 2026-12-29
+- Tách nền trực tiếp ảnh Mèo Mỡ người dùng cung cấp; thêm ảnh trong suốt mới và đặt ở vùng nội dung dưới như ảnh tham chiếu.
+- Cập nhật PWA cache để tải ảnh mới; giữ nguyên màu nền và chức năng.
+
+
 ## [1.11.4] — 2026-12-29
 - Sửa lỗi xếp lớp: ảnh Mèo Mỡ dùng lớp nền z-index dương trong stacking context của ứng dụng; các vùng nội dung được đặt phía trên ảnh.
 - Giữ nguyên màu nền, bố cục và chức năng công cụ; cập nhật cache PWA.
