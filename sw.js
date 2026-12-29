@@ -1,11 +1,11 @@
-const CACHE_NAME='finhub-shell-v1.7.1-r1';
+const CACHE_NAME='finhub-shell-v1.8.0-r1';
 const SHELL=[
-  './','./index.html','./tools.json','./guides.json','./manifest.webmanifest',
+  './','./index.html','./tools.json','./guides.json','./laws-data.json','./tools/tra-cuu-luat/index.html','./manifest.webmanifest',
   './config.js','./settings.html','./settings.js','./services/githubSync.js',
   './session.html','./session-manager.js','./mascot-mo.js',
   './data/lobby-config.json','./data/daily-tips.json','./data/daily-english.json',
   './legal-monitor/latest.json',
-  './assets/favicon.svg','./assets/app-icon.svg','./assets/finhub-social.svg','./assets/tool-covers.svg'
+  './assets/favicon.svg','./assets/app-icon.svg','./assets/finhub-social.svg','./assets/tool-covers.svg','./assets/finhub-cat-background.webp'
 ];
 const SHELL_PATHS=new Set(SHELL.map(path=>new URL(path,self.registration.scope).pathname));
 function cacheKey(requestUrl){
