@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "Một câu tiếng Anh giao tiếp cơ bản mỗi ngày; nội dung xoay vòng theo ngày lịch Việt Nam.",
+  "version": 2,
+  "description": "Kho câu tiếng Anh giao tiếp đa chủ đề; mỗi lần tải lại hoặc quay về sảnh sẽ chọn ngẫu nhiên một câu và tránh lặp ngay câu vừa hiển thị.",
   "phrases": [
     {
       "topic": "Chào hỏi",
@@ -181,6 +181,570 @@
       "sentence": "Have a nice day!",
       "meaning": "Chúc bạn một ngày tốt lành!",
       "usage": "Dùng khi kết thúc cuộc gặp hoặc cuộc trò chuyện."
+    },
+    {
+      "topic": "Chào hỏi",
+      "sentence": "Hi! It's nice to see you again.",
+      "meaning": "Chào bạn! Rất vui được gặp lại bạn.",
+      "usage": "Dùng khi gặp lại người quen."
+    },
+    {
+      "topic": "Chào hỏi",
+      "sentence": "How have you been lately?",
+      "meaning": "Dạo này bạn thế nào?",
+      "usage": "Cách hỏi thăm tự nhiên sau một thời gian không gặp."
+    },
+    {
+      "topic": "Trò chuyện",
+      "sentence": "What have you been up to?",
+      "meaning": "Gần đây bạn đang làm gì?",
+      "usage": "Dùng để bắt đầu một cuộc trò chuyện thân mật."
+    },
+    {
+      "topic": "Trò chuyện",
+      "sentence": "It's been a busy week, hasn't it?",
+      "meaning": "Tuần này bận rộn nhỉ?",
+      "usage": "Mở đầu câu chuyện với đồng nghiệp."
+    },
+    {
+      "topic": "Trò chuyện",
+      "sentence": "The weather is lovely today.",
+      "meaning": "Hôm nay thời tiết thật đẹp.",
+      "usage": "Câu xã giao đơn giản."
+    },
+    {
+      "topic": "Trò chuyện",
+      "sentence": "Did you have a good weekend?",
+      "meaning": "Cuối tuần của bạn vui chứ?",
+      "usage": "Dùng vào đầu tuần khi gặp đồng nghiệp."
+    },
+    {
+      "topic": "Trò chuyện",
+      "sentence": "Do you come here often?",
+      "meaning": "Bạn có thường đến đây không?",
+      "usage": "Dùng khi làm quen tại một địa điểm."
+    },
+    {
+      "topic": "Trò chuyện",
+      "sentence": "That's interesting. Tell me more.",
+      "meaning": "Thú vị đấy. Kể thêm cho tôi nghe nhé.",
+      "usage": "Thể hiện sự quan tâm đến câu chuyện."
+    },
+    {
+      "topic": "Trò chuyện",
+      "sentence": "I haven't seen you in a while.",
+      "meaning": "Lâu rồi tôi chưa gặp bạn.",
+      "usage": "Dùng khi gặp lại người quen."
+    },
+    {
+      "topic": "Trò chuyện",
+      "sentence": "What do you usually do after work?",
+      "meaning": "Bạn thường làm gì sau giờ làm?",
+      "usage": "Trò chuyện ngoài công việc."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "I usually wake up early.",
+      "meaning": "Tôi thường thức dậy sớm.",
+      "usage": "Nói về thói quen hằng ngày."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "I need to get ready for work.",
+      "meaning": "Tôi cần chuẩn bị đi làm.",
+      "usage": "Nói về kế hoạch trước giờ làm."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "I'm on my way.",
+      "meaning": "Tôi đang trên đường đến.",
+      "usage": "Báo mình đang di chuyển."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "I'll be there in ten minutes.",
+      "meaning": "Tôi sẽ đến đó trong mười phút nữa.",
+      "usage": "Cập nhật thời gian đến."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "I haven't had breakfast yet.",
+      "meaning": "Tôi vẫn chưa ăn sáng.",
+      "usage": "Nói về sinh hoạt thường ngày."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "I'm a little tired today.",
+      "meaning": "Hôm nay tôi hơi mệt.",
+      "usage": "Chia sẻ trạng thái tự nhiên."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "I need a short break.",
+      "meaning": "Tôi cần nghỉ một lát.",
+      "usage": "Dùng khi muốn tạm nghỉ."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "Let's grab a coffee sometime.",
+      "meaning": "Hôm nào chúng ta đi uống cà phê nhé.",
+      "usage": "Lời đề nghị thân thiện."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "I'm free after six.",
+      "meaning": "Tôi rảnh sau sáu giờ.",
+      "usage": "Nói về thời gian rảnh."
+    },
+    {
+      "topic": "Sinh hoạt",
+      "sentence": "That sounds like a good plan.",
+      "meaning": "Nghe có vẻ là một kế hoạch hay.",
+      "usage": "Phản hồi tích cực với đề xuất."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "Could we reschedule our meeting?",
+      "meaning": "Chúng ta có thể đổi lịch họp không?",
+      "usage": "Khi cần thay đổi lịch hẹn."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "Does Friday work for you?",
+      "meaning": "Thứ Sáu có phù hợp với bạn không?",
+      "usage": "Đề xuất ngày hẹn."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "I'm running a few minutes late.",
+      "meaning": "Tôi sẽ đến muộn vài phút.",
+      "usage": "Báo trước khi bị trễ."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "Thanks for being flexible.",
+      "meaning": "Cảm ơn bạn đã linh động.",
+      "usage": "Khi người khác hỗ trợ đổi lịch."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "I'll send a calendar invitation.",
+      "meaning": "Tôi sẽ gửi lời mời lịch.",
+      "usage": "Xác nhận gửi lịch họp."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "Could we meet a little earlier?",
+      "meaning": "Chúng ta có thể gặp sớm hơn một chút không?",
+      "usage": "Đề nghị điều chỉnh giờ gặp."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "Let me check my schedule first.",
+      "meaning": "Để tôi kiểm tra lịch trước đã.",
+      "usage": "Trước khi xác nhận thời gian."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "The meeting has been moved to Monday.",
+      "meaning": "Cuộc họp đã được chuyển sang thứ Hai.",
+      "usage": "Thông báo lịch họp thay đổi."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "I'll confirm the time shortly.",
+      "meaning": "Tôi sẽ xác nhận thời gian ngay sau đây.",
+      "usage": "Khi chưa thể xác nhận ngay."
+    },
+    {
+      "topic": "Lịch hẹn",
+      "sentence": "Sorry, I have another appointment.",
+      "meaning": "Xin lỗi, tôi có một lịch hẹn khác.",
+      "usage": "Từ chối lịch sự vì bận."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "Could you give me a quick update?",
+      "meaning": "Bạn có thể cập nhật nhanh cho tôi không?",
+      "usage": "Yêu cầu cập nhật tiến độ."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "I'll take care of it.",
+      "meaning": "Tôi sẽ xử lý việc đó.",
+      "usage": "Nhận một nhiệm vụ."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "I'll keep you posted.",
+      "meaning": "Tôi sẽ tiếp tục cập nhật cho bạn.",
+      "usage": "Cập nhật khi có thông tin mới."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "Please let me know if anything changes.",
+      "meaning": "Vui lòng báo tôi nếu có thay đổi.",
+      "usage": "Theo dõi thông tin."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "I've attached the file for your reference.",
+      "meaning": "Tôi đã đính kèm tệp để bạn tham khảo.",
+      "usage": "Dùng trong email gửi tài liệu."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "Could you review this when you have time?",
+      "meaning": "Khi có thời gian, bạn xem giúp nội dung này nhé?",
+      "usage": "Nhờ kiểm tra tài liệu lịch sự."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "There seems to be a small issue.",
+      "meaning": "Có vẻ đang có một vấn đề nhỏ.",
+      "usage": "Mở đầu khi thông báo vấn đề."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "Let me look into it.",
+      "meaning": "Để tôi tìm hiểu và kiểm tra việc này.",
+      "usage": "Khi cần xác minh nguyên nhân."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "We need a little more information.",
+      "meaning": "Chúng ta cần thêm một chút thông tin.",
+      "usage": "Nêu nhu cầu bổ sung dữ liệu."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "I'll share the results by email.",
+      "meaning": "Tôi sẽ gửi kết quả qua email.",
+      "usage": "Thông báo cách gửi kết quả."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "Could you clarify the deadline?",
+      "meaning": "Bạn có thể làm rõ thời hạn không?",
+      "usage": "Hỏi lại hạn hoàn thành."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "I'm waiting for the final approval.",
+      "meaning": "Tôi đang chờ phê duyệt cuối cùng.",
+      "usage": "Cập nhật trạng thái công việc."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "The document is ready for your review.",
+      "meaning": "Tài liệu đã sẵn sàng để bạn kiểm tra.",
+      "usage": "Thông báo tài liệu hoàn tất."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "I'll follow up with the team.",
+      "meaning": "Tôi sẽ trao đổi và theo dõi tiếp với nhóm.",
+      "usage": "Phối hợp nhiều người."
+    },
+    {
+      "topic": "Giao tiếp công việc",
+      "sentence": "Let's go through the details together.",
+      "meaning": "Chúng ta cùng xem qua các chi tiết nhé.",
+      "usage": "Đề nghị rà soát nội dung chung."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "Would it be possible to extend the deadline?",
+      "meaning": "Có thể gia hạn thời hạn được không?",
+      "usage": "Đề nghị gia hạn lịch sự."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "I appreciate your help with this.",
+      "meaning": "Tôi rất cảm kích sự hỗ trợ của bạn.",
+      "usage": "Cảm ơn khi được hỗ trợ."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "Sorry to bother you.",
+      "meaning": "Xin lỗi vì đã làm phiền bạn.",
+      "usage": "Mở đầu khi cần nhờ người khác."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "Whenever you have a moment is fine.",
+      "meaning": "Khi nào bạn có chút thời gian cũng được.",
+      "usage": "Giảm áp lực thời gian cho người nghe."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "Thank you for your patience.",
+      "meaning": "Cảm ơn bạn đã kiên nhẫn chờ đợi.",
+      "usage": "Khi người khác phải chờ."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "I completely understand your concern.",
+      "meaning": "Tôi hoàn toàn hiểu mối lo ngại của bạn.",
+      "usage": "Thể hiện sự thấu hiểu."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "Please feel free to contact me.",
+      "meaning": "Đừng ngần ngại liên hệ với tôi.",
+      "usage": "Câu kết trong trao đổi công việc."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "I hope this helps.",
+      "meaning": "Hy vọng điều này hữu ích.",
+      "usage": "Khi gửi hướng dẫn hoặc thông tin."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "That works perfectly for me.",
+      "meaning": "Như vậy hoàn toàn phù hợp với tôi.",
+      "usage": "Đồng ý với phương án đề xuất."
+    },
+    {
+      "topic": "Lịch sự",
+      "sentence": "I apologize for any inconvenience.",
+      "meaning": "Tôi xin lỗi vì những bất tiện có thể gây ra.",
+      "usage": "Lời xin lỗi trang trọng."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Welcome to our hotel.",
+      "meaning": "Chào mừng quý khách đến khách sạn của chúng tôi.",
+      "usage": "Câu chào khách tại quầy lễ tân."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "May I have your booking name, please?",
+      "meaning": "Tôi có thể xin tên đặt phòng của quý khách không?",
+      "usage": "Khi tìm thông tin đặt phòng."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Could I see your identification, please?",
+      "meaning": "Tôi có thể xem giấy tờ tùy thân của quý khách không?",
+      "usage": "Trong quy trình nhận phòng."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Your room is ready.",
+      "meaning": "Phòng của quý khách đã sẵn sàng.",
+      "usage": "Thông báo tình trạng phòng."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Breakfast is served from six to ten.",
+      "meaning": "Bữa sáng được phục vụ từ sáu đến mười giờ.",
+      "usage": "Thông báo giờ phục vụ bữa sáng."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Would you like any assistance with your luggage?",
+      "meaning": "Quý khách có cần hỗ trợ hành lý không?",
+      "usage": "Đề nghị hỗ trợ khách."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "I'll check that with the front desk.",
+      "meaning": "Tôi sẽ kiểm tra việc đó với lễ tân.",
+      "usage": "Phối hợp với bộ phận khác."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "We will arrange that for you.",
+      "meaning": "Chúng tôi sẽ sắp xếp việc đó cho quý khách.",
+      "usage": "Xác nhận tiếp nhận yêu cầu."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Is there anything else I can help you with?",
+      "meaning": "Tôi có thể hỗ trợ quý khách thêm điều gì không?",
+      "usage": "Hỏi khách trước khi kết thúc trao đổi."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "I hope you enjoy your stay.",
+      "meaning": "Chúc quý khách có kỳ nghỉ vui vẻ.",
+      "usage": "Câu chúc khách lưu trú."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "I'm sorry for the inconvenience. We'll fix it right away.",
+      "meaning": "Xin lỗi vì sự bất tiện. Chúng tôi sẽ xử lý ngay.",
+      "usage": "Phản hồi khi có vấn đề dịch vụ."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Could you please wait in the lobby?",
+      "meaning": "Quý khách vui lòng chờ tại sảnh được không?",
+      "usage": "Hướng dẫn khách chờ."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Your invoice will be sent to your email.",
+      "meaning": "Hóa đơn sẽ được gửi đến email của quý khách.",
+      "usage": "Thông báo cách nhận hóa đơn."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Would you prefer to pay by cash or card?",
+      "meaning": "Quý khách muốn thanh toán bằng tiền mặt hay thẻ?",
+      "usage": "Hỏi phương thức thanh toán."
+    },
+    {
+      "topic": "Khách sạn",
+      "sentence": "Thank you for choosing to stay with us.",
+      "meaning": "Cảm ơn quý khách đã lựa chọn lưu trú tại khách sạn.",
+      "usage": "Cảm ơn khi khách trả phòng."
+    },
+    {
+      "topic": "Nhà hàng",
+      "sentence": "Do you have a table for two?",
+      "meaning": "Bạn có bàn cho hai người không?",
+      "usage": "Hỏi bàn tại nhà hàng."
+    },
+    {
+      "topic": "Nhà hàng",
+      "sentence": "Could I see the menu, please?",
+      "meaning": "Cho tôi xem thực đơn được không?",
+      "usage": "Yêu cầu thực đơn."
+    },
+    {
+      "topic": "Nhà hàng",
+      "sentence": "What would you recommend?",
+      "meaning": "Bạn gợi ý món nào?",
+      "usage": "Hỏi nhân viên phục vụ."
+    },
+    {
+      "topic": "Nhà hàng",
+      "sentence": "Could we have the bill, please?",
+      "meaning": "Cho chúng tôi xin hóa đơn thanh toán.",
+      "usage": "Yêu cầu tính tiền."
+    },
+    {
+      "topic": "Nhà hàng",
+      "sentence": "Does this dish contain nuts?",
+      "meaning": "Món này có chứa các loại hạt không?",
+      "usage": "Hỏi thành phần món ăn."
+    },
+    {
+      "topic": "Di chuyển",
+      "sentence": "How long does it take to get there?",
+      "meaning": "Đi đến đó mất bao lâu?",
+      "usage": "Hỏi thời gian di chuyển."
+    },
+    {
+      "topic": "Di chuyển",
+      "sentence": "Could you drop me off here, please?",
+      "meaning": "Bạn có thể cho tôi xuống ở đây không?",
+      "usage": "Dùng khi đi taxi hoặc xe công nghệ."
+    },
+    {
+      "topic": "Di chuyển",
+      "sentence": "Is this the right way to the station?",
+      "meaning": "Đây có phải đường đến nhà ga không?",
+      "usage": "Hỏi đường."
+    },
+    {
+      "topic": "Di chuyển",
+      "sentence": "I think we're going in the wrong direction.",
+      "meaning": "Tôi nghĩ chúng ta đang đi sai hướng.",
+      "usage": "Thông báo khi nghi ngờ đi nhầm đường."
+    },
+    {
+      "topic": "Di chuyển",
+      "sentence": "How far is it from here?",
+      "meaning": "Từ đây đến đó bao xa?",
+      "usage": "Hỏi khoảng cách."
+    },
+    {
+      "topic": "Mua sắm",
+      "sentence": "Can I try this on?",
+      "meaning": "Tôi có thể thử món này không?",
+      "usage": "Dùng khi mua quần áo."
+    },
+    {
+      "topic": "Mua sắm",
+      "sentence": "Do you have this in another size?",
+      "meaning": "Bạn còn mẫu này ở kích cỡ khác không?",
+      "usage": "Hỏi kích cỡ khác."
+    },
+    {
+      "topic": "Mua sắm",
+      "sentence": "Is there a discount available?",
+      "meaning": "Sản phẩm này có được giảm giá không?",
+      "usage": "Hỏi về ưu đãi."
+    },
+    {
+      "topic": "Mua sắm",
+      "sentence": "I'll think about it, thank you.",
+      "meaning": "Tôi sẽ suy nghĩ thêm, cảm ơn bạn.",
+      "usage": "Từ chối mua ngay lịch sự."
+    },
+    {
+      "topic": "Cảm xúc",
+      "sentence": "That made my day.",
+      "meaning": "Điều đó khiến hôm nay của tôi vui hơn hẳn.",
+      "usage": "Phản hồi khi nhận tin vui."
+    },
+    {
+      "topic": "Cảm xúc",
+      "sentence": "I'm glad to hear that.",
+      "meaning": "Tôi rất vui khi nghe điều đó.",
+      "usage": "Phản hồi trước tin tốt."
+    },
+    {
+      "topic": "Cảm xúc",
+      "sentence": "I see what you mean.",
+      "meaning": "Tôi hiểu ý bạn.",
+      "usage": "Thể hiện đã hiểu quan điểm."
+    },
+    {
+      "topic": "Cảm xúc",
+      "sentence": "That must have been difficult.",
+      "meaning": "Chắc hẳn việc đó đã rất khó khăn.",
+      "usage": "Thể hiện sự cảm thông."
+    },
+    {
+      "topic": "Cảm xúc",
+      "sentence": "I'm not sure yet, but I'll let you know.",
+      "meaning": "Tôi vẫn chưa chắc, nhưng tôi sẽ báo bạn.",
+      "usage": "Khi chưa có quyết định."
+    },
+    {
+      "topic": "Kết thúc",
+      "sentence": "It was great talking to you.",
+      "meaning": "Rất vui được trò chuyện với bạn.",
+      "usage": "Kết thúc cuộc trò chuyện."
+    },
+    {
+      "topic": "Kết thúc",
+      "sentence": "I'll talk to you soon.",
+      "meaning": "Tôi sẽ sớm trao đổi lại với bạn.",
+      "usage": "Tạm biệt thân thiện."
+    },
+    {
+      "topic": "Kết thúc",
+      "sentence": "Have a safe trip home.",
+      "meaning": "Chúc bạn về nhà an toàn.",
+      "usage": "Lời chúc khi chia tay."
+    },
+    {
+      "topic": "Kết thúc",
+      "sentence": "Take care and see you tomorrow.",
+      "meaning": "Giữ gìn sức khỏe, hẹn gặp bạn ngày mai.",
+      "usage": "Tạm biệt đồng nghiệp hoặc bạn bè."
+    },
+    {
+      "topic": "Kết thúc",
+      "sentence": "Thanks again for your support.",
+      "meaning": "Một lần nữa cảm ơn sự hỗ trợ của bạn.",
+      "usage": "Kết thúc trao đổi lịch sự."
     }
   ]
 }

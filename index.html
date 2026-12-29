@@ -85,7 +85,7 @@ body::before{display:none}
 .lobby-tasks h2{margin:0 0 15px}.today-notes{display:grid;gap:12px}.note-row{display:grid;grid-template-columns:18px minmax(0,1fr) 24px;gap:9px;align-items:start;font-size:13px;line-height:1.5}.note-row input{appearance:none;width:16px;height:16px;border:1px solid #bdb6aa;border-radius:5px;margin:2px 0 0;cursor:pointer}.note-row input:checked{background:var(--green);border-color:var(--green)}.note-row input:checked:after{content:"✓";display:block;color:white;font-size:11px;text-align:center;line-height:14px}.note-row.done span{text-decoration:line-through;color:var(--muted)}.note-delete{opacity:0;border:0;background:none;color:var(--muted);font-size:17px;cursor:pointer;line-height:1}.note-row:hover .note-delete,.note-delete:focus{opacity:1}.note-form{display:flex;gap:7px;margin-top:15px;border-bottom:1px solid var(--line);padding-bottom:8px}.note-form input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:12px}.note-form button{border:0;background:none;color:var(--green);font-size:21px;line-height:1}.maintenance-note{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
 .category-page{min-height:100vh;padding:70px 55px}.category-placeholder{max-width:720px;border-bottom:1px solid var(--line);padding-bottom:22px}.category-placeholder h1{font-size:24px;font-weight:600}.category-placeholder p{color:var(--muted);font-size:14px}
 .library-page{min-width:0;flex:1}#app:has(> .library-page:not(.hidden)) > .main{display:none}.library-page .main{width:100%}.library-page .topbar{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:none}.library-page .content{padding-top:26px}.library-page .welcome{background:var(--panel2);border:0}.library-page .tool-card,.library-page .category-group,.library-page .guide-card{box-shadow:none;border-color:var(--line)}.library-page .primary,.library-page .chip.active{background:var(--green);border-color:var(--green)}
-.sidebar.collapsed .side-name,.sidebar.collapsed .brand-dot,.sidebar.collapsed .nav-label{display:none}.sidebar.collapsed .side-head{height:78px;justify-content:center;padding:0}.sidebar.collapsed .side-brand{font-size:18px}.sidebar.collapsed .nav{padding-top:15px}.sidebar.collapsed .nav-btn{justify-content:center;padding:0}.sidebar.collapsed .side-foot-row{height:96px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px}.sidebar.collapsed .mascot-slot{order:0;height:40px}.sidebar.collapsed .avatar-wrap{order:1}.sidebar.collapsed #settingsQuickBtn{display:none}
+.sidebar.collapsed .side-name,.sidebar.collapsed .brand-dot,.sidebar.collapsed .nav-label{display:none}.sidebar.collapsed .side-head{height:78px;justify-content:center;padding:0}.sidebar.collapsed .side-brand{font-size:18px}.sidebar.collapsed .nav{padding-top:15px}.sidebar.collapsed .nav-btn{justify-content:center;padding:0}.sidebar.collapsed .side-foot-row{height:96px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px}.sidebar.collapsed .mascot-slot{order:0;height:40px}.sidebar.collapsed .avatar-wrap{order:1}
 .mascot-slot{height:42px;min-width:0;position:relative}.mascot-slot #finhub-mo{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%) scale(.5)!important;transform-origin:center center!important;z-index:2}.mascot-slot #finhub-mo.collapsed{transform:translate(-50%,-50%) scale(.82)!important}.mascot-slot #finhub-mo .mo-main{filter:none!important}.mascot-slot #finhub-mo .mo-bubble{left:0!important;right:auto!important;bottom:100%!important;transform:translateY(6px)!important;max-width:220px}.mascot-slot #finhub-mo .mo-bubble.show{transform:translateY(0)!important}
 .library-page.hidden,.lobby-page.hidden,.category-page.hidden{display:none!important}.mobile-menu-btn{display:none;border:0;background:transparent;color:var(--text);font-size:19px;padding:4px 8px;cursor:pointer}@media(max-width:680px){.mobile-menu-btn{display:block}.lobby-head{align-items:center}.lobby-head h1{flex:1}}
 @media(max-width:900px){.lobby-page{padding:38px 28px}.lobby-columns{gap:28px}.lobby-rates{grid-template-columns:1fr 1fr;row-gap:15px}}
@@ -128,6 +128,25 @@ body::before{display:none}
 .home-brand svg,.back-home svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .home-brand:hover,.back-home:hover{background:var(--panel2);color:var(--text)}
 .sidebar.collapsed .home-brand{display:none}
+
+/* FinHub lobby UX refinements */
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.side-head .icon-btn{display:grid!important;place-items:center;width:30px;height:30px;flex:0 0 30px;padding:0}
+.sidebar.collapsed{width:76px!important;flex-basis:76px!important;padding-left:6px!important;padding-right:6px!important}
+.sidebar.collapsed .side-head{height:64px!important;min-height:64px!important;justify-content:space-between!important;gap:4px!important;padding:0!important}
+.sidebar.collapsed .github-mark-link{width:30px;height:30px;flex:0 0 30px}
+.sidebar.collapsed .github-mark-link svg{width:22px;height:22px}
+.sidebar.collapsed .side-head .icon-btn{display:grid!important;width:26px;height:30px;flex:0 0 26px}
+.side-foot-row{grid-template-columns:38px minmax(0,1fr)!important}
+.sidebar.collapsed .side-foot-row{height:auto!important;min-height:92px;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.sidebar.collapsed .mascot-slot{width:100%;height:40px;order:0}
+.sidebar.collapsed .avatar-wrap{order:1}
+.mascot-slot #finhub-mo{transform:translate(-50%,-50%) scale(.4)!important}
+.mascot-slot #finhub-mo.collapsed{transform:translate(-50%,-50%) scale(.82)!important}
+.mascot-slot #finhub-mo .mo-bubble{left:0!important;right:auto!important;bottom:100%!important;min-width:250px!important;max-width:460px!important;font-size:15px!important;line-height:1.5!important;padding:11px 14px!important;transform:translateY(6px) scale(2.5)!important;transform-origin:bottom left!important;z-index:20!important}
+.mascot-slot #finhub-mo .mo-bubble.show{transform:translateY(0) scale(2.5)!important}
+@media(max-width:680px){.sidebar{padding-left:14px!important;padding-right:14px!important}.sidebar.collapsed{padding-left:6px!important;padding-right:6px!important}.sidebar .side-head .icon-btn{display:grid!important}}
+
 </style>
 <link rel="stylesheet" href="./assets/css/finhub-typography.css">
 
@@ -155,7 +174,7 @@ body::before{display:none}
           </div>
         </div>
         <div class="mascot-slot" aria-label="Mèo Mỡ"></div>
-        <button id="settingsQuickBtn" class="icon-btn" type="button" title="Cài đặt" aria-label="Cài đặt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 1 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 1 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 1 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 1 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 1 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 1 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 1 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 1 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9z"/></svg></button>
+        
       </div>
     </div>
   </aside>
@@ -209,7 +228,7 @@ body::before{display:none}
 <script src="./config.js"></script>
 <script>
 /* FinHub UI – GitHub Pages, không yêu cầu tài khoản đăng nhập. */
-const FAV_KEY='finhub_favorites_v1', THEME_KEY='finhub_dark_v1', PROFILE_KEY='finhub_profile_v1', RECENT_KEY='finhub_recent_v1', WORKSETS_KEY='finhub_worksets_v1', BACKUP_KEY='finhub_last_backup_v1', BACKUP_DISMISS_KEY='finhub_backup_dismiss_v1', LEGAL_REVIEW_KEY='finhub_legal_review_daily_v1';
+const FAV_KEY='finhub_favorites_v1', THEME_KEY='finhub_dark_v1', PROFILE_KEY='finhub_profile_v1', RECENT_KEY='finhub_recent_v1', WORKSETS_KEY='finhub_worksets_v1', BACKUP_KEY='finhub_last_backup_v1', BACKUP_DISMISS_KEY='finhub_backup_dismiss_v1', LEGAL_REVIEW_KEY='finhub_legal_review_daily_v1', SIDEBAR_KEY='finhub_sidebar_collapsed_v1';
 let tools=[], guides=[], legalMonitorData=null, favorites=read(FAV_KEY,[]), profile=read(PROFILE_KEY,{name:'Pin',image:''}), recentTools=read(RECENT_KEY,[]), workSets=read(WORKSETS_KEY,[]), editingWorkSetId=null, activeView='lobby', activeGroup='Tất cả', toastTimer;const categoryOrder=()=>[...new Set(tools.map(t=>t.category||'Khác'))];const expandedCategories=new Set();
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
@@ -276,6 +295,7 @@ function switchView(view){
  const lobby=document.getElementById('lobbyPage'),library=document.getElementById('libraryPage'),category=document.getElementById('categoryPage');
  if(!['lobby','all','law','english','other'].includes(view))view='lobby';
  activeView=view;
+ if(view==='lobby'&&dailyEnglish)renderDailyEnglish();
  lobby.classList.toggle('hidden',view!=='lobby');library.classList.toggle('hidden',view!=='all');category.classList.toggle('hidden',!['law','english','other'].includes(view));
  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
  document.getElementById('sidebar').classList.remove('mobile-open');
@@ -292,11 +312,11 @@ document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>switchView(b.data
 document.getElementById('lobbyHome').onclick=()=>switchView('lobby');
 document.getElementById('favoritesViewBtn').onclick=()=>{activeView=activeView==='favorites'?'all':'favorites';document.getElementById('favoritesViewBtn').textContent=activeView==='favorites'?'Xem tất cả công cụ':'Xem công cụ đã ghim';render()};
 document.getElementById('mobileMenuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');document.getElementById('libraryMobileMenuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('mobile-open');
-document.getElementById('settingsQuickBtn').onclick=()=>location.href='./settings.html';
+
 document.getElementById('exportSettingsMenuBtn').onclick=()=>{document.getElementById('avatarMenu').classList.add('hidden');document.getElementById('exportSettingsBtn').click()};
 document.getElementById('importSettingsMenuBtn').onclick=()=>{document.getElementById('avatarMenu').classList.add('hidden');document.getElementById('importSettingsBtn').click()};
 document.getElementById('searchInput').addEventListener('input',render);
-document.addEventListener('keydown',e=>{if((e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable)||(e.ctrlKey&&e.key.toLowerCase()==='k')){e.preventDefault();document.getElementById('searchInput').focus();document.getElementById('searchInput').select()}});document.getElementById('collapseBtn').onclick=()=>{const s=document.getElementById('sidebar');if(window.matchMedia('(max-width:680px)').matches){s.classList.toggle('mobile-open');document.getElementById('collapseBtn').title=s.classList.contains('mobile-open')?'Đóng thanh điều hướng':'Mở thanh điều hướng'}else{s.classList.toggle('collapsed');document.getElementById('collapseBtn').title=s.classList.contains('collapsed')?'Mở rộng thanh điều hướng':'Thu gọn thanh điều hướng'}};
+document.addEventListener('keydown',e=>{if((e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable)||(e.ctrlKey&&e.key.toLowerCase()==='k')){e.preventDefault();document.getElementById('searchInput').focus();document.getElementById('searchInput').select()}});const sidebarEl=document.getElementById('sidebar');try{if(localStorage.getItem(SIDEBAR_KEY)==='1'&&!window.matchMedia('(max-width:680px)').matches)sidebarEl.classList.add('collapsed')}catch{}document.getElementById('collapseBtn').onclick=()=>{const s=document.getElementById('sidebar');if(window.matchMedia('(max-width:680px)').matches){s.classList.toggle('mobile-open');document.getElementById('collapseBtn').title=s.classList.contains('mobile-open')?'Đóng thanh điều hướng':'Mở thanh điều hướng'}else{s.classList.toggle('collapsed');try{localStorage.setItem(SIDEBAR_KEY,s.classList.contains('collapsed')?'1':'0')}catch{}document.getElementById('collapseBtn').title=s.classList.contains('collapsed')?'Mở rộng thanh điều hướng':'Thu gọn thanh điều hướng'}};
 document.getElementById('avatarBtn').onclick=()=>document.getElementById('avatarMenu').classList.toggle('hidden');document.getElementById('settingsMenuBtn').onclick=()=>location.href='./settings.html';
 function applyProfile(){const name=(profile.name||'Pin').trim()||'Pin';document.getElementById('avatarBtn').innerHTML=profile.image?`<img src="${profile.image}" alt="Avatar">`:escapeHtml(name.slice(0,1).toUpperCase());document.getElementById('profileDisplayName').textContent=name;document.getElementById('profilePreview').src=profile.image||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" fill="#dbeafe"/><text x="50%" y="57%" text-anchor="middle" font-size="42" fill="#174ea6" font-family="Arial">'+name.slice(0,1).toUpperCase()+'</text></svg>');const h=document.querySelector('.welcome h1');if(h)h.textContent='Xin chào, '+name;}
 function openProfile(){document.getElementById('avatarMenu').classList.add('hidden');document.getElementById('profileName').value=profile.name||'Pin';document.getElementById('profileImage').value='';document.getElementById('profileToolCount').textContent=tools.length;document.getElementById('profileFavCount').textContent=favorites.length;document.getElementById('profileGroupCount').textContent=new Set(tools.map(t=>t.group||'Chung')).size;applyProfile();document.getElementById('profileOverlay').classList.remove('hidden')}
@@ -335,8 +355,10 @@ function renderDailyTip(){
 function renderDailyEnglish(){
  const phrases=Array.isArray(dailyEnglish?.phrases)?dailyEnglish.phrases:[],sentence=document.getElementById('dailyEnglishSentence'),meaning=document.getElementById('dailyEnglishMeaning'),usage=document.getElementById('dailyEnglishUsage');
  if(!phrases.length){sentence.textContent='Chưa có câu tiếng Anh được cấu hình.';meaning.textContent='';usage.textContent='';return}
- const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000),phrase=phrases[((day%phrases.length)+phrases.length)%phrases.length];
+ let previous='';try{previous=localStorage.getItem('finhub_lobby_english_last_v1')||''}catch{}
+ const pool=phrases.filter(p=>p.sentence&&p.sentence!==previous),choices=pool.length?pool:phrases,phrase=choices[Math.floor(Math.random()*choices.length)];
  sentence.textContent=phrase.sentence||'';meaning.textContent=phrase.meaning||'';usage.textContent=phrase.usage||phrase.topic||'';
+ try{localStorage.setItem('finhub_lobby_english_last_v1',phrase.sentence||'')}catch{}
 }
 async function loadAutomaticNews(){
  const section=document.getElementById('newsSection'),box=document.getElementById('lobbyNews');

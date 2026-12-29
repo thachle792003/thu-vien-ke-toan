@@ -2,7 +2,7 @@
 'use strict';
 if (window.__finhubMo3D) return;
 window.__finhubMo3D = true;
-var KEY='finhub_mo_collapsed_v1',root,bubble,timer,hoverTimer,lastCard,lastPhrase=-1,englishPhrases=[];
+var KEY='finhub_mo_collapsed_v1',PHRASE_KEY='finhub_mo_last_phrase_v1',root,bubble,timer,hoverTimer,lastCard,englishPhrases=[];
 var lines=['Hello! Have a great day! — Xin chào! Chúc bạn một ngày tốt lành!','You are doing great! — Bạn đang làm rất tốt!','Keep going! — Tiếp tục cố gắng nhé!','Take your time. — Cứ thong thả, không cần vội.'];
 function node(tag,cls,html){var el=document.createElement(tag);if(cls)el.className=cls;if(html)el.innerHTML=html;return el;}
 function say(message,duration){if(!bubble)return;bubble.textContent=message;bubble.classList.add('show');clearTimeout(timer);if(duration)timer=setTimeout(function(){bubble.classList.remove('show');},duration);}
@@ -92,7 +92,7 @@ function init(){
  var paw=node('button','mo-paw-button','<svg viewBox="0 0 28 28" width="25" height="25" aria-hidden="true"><ellipse cx="14" cy="18" rx="7" ry="5.5" fill="currentColor"/><ellipse cx="6.5" cy="10" rx="3" ry="4" fill="currentColor"/><ellipse cx="13" cy="6.5" rx="3" ry="4" fill="currentColor"/><ellipse cx="20" cy="7.5" rx="3" ry="4" fill="currentColor"/><ellipse cx="24" cy="13" rx="2.5" ry="3.5" fill="currentColor"/></svg>');paw.type='button';paw.setAttribute('aria-label','Mở Mèo Mỡ');
  root.append(bubble,main,close,paw);var slot=document.querySelector('.mascot-slot');(slot||document.body).appendChild(root);
  try{if(localStorage.getItem(KEY)==='1')root.classList.add('collapsed')}catch(_){}
- main.addEventListener('click',function(){main.classList.remove('jump','wink');void main.offsetWidth;main.classList.add('jump','wink');setTimeout(function(){main.classList.remove('wink')},450);var message;if(englishPhrases.length){var n=englishPhrases.length>1?Math.floor(Math.random()*(englishPhrases.length-1)):0;if(englishPhrases.length>1&&n>=lastPhrase)n++;lastPhrase=n;var p=englishPhrases[n];message=p.sentence+(p.meaning?' — '+p.meaning:'')+(p.usage?'\n'+p.usage:'')}else{message=lines[Math.floor(Math.random()*lines.length)]}say(message,5200)});
+ main.addEventListener('click',function(){main.classList.remove('jump','wink');void main.offsetWidth;main.classList.add('jump','wink');setTimeout(function(){main.classList.remove('wink')},450);var message;if(englishPhrases.length){var previous='';try{previous=localStorage.getItem(PHRASE_KEY)||''}catch(_){}var pool=englishPhrases.filter(function(p){return p.sentence&&p.sentence!==previous});if(!pool.length)pool=englishPhrases;var p=pool[Math.floor(Math.random()*pool.length)];try{localStorage.setItem(PHRASE_KEY,p.sentence)}catch(_){}message=p.sentence+(p.meaning?' — '+p.meaning:'')+(p.usage?'\n'+p.usage:'')}else{message=lines[Math.floor(Math.random()*lines.length)]}say(message,10000)});
  close.addEventListener('click',function(e){e.stopPropagation();root.classList.add('collapsed');try{localStorage.setItem(KEY,'1')}catch(_){}});
  paw.addEventListener('click',function(){root.classList.remove('collapsed');try{localStorage.setItem(KEY,'0')}catch(_){}say('Mèo Mỡ đã quay lại!',2200)});
  document.addEventListener('pointermove',function(e){if(!main||root.classList.contains('collapsed'))return;var r=main.getBoundingClientRect(),dx=Math.max(-1.4,Math.min(1.4,(e.clientX-r.left-r.width/2)/95)),dy=Math.max(-1.2,Math.min(1.2,(e.clientY-r.top-r.height*.42)/95));main.querySelectorAll('.mo-pupil').forEach(function(p){p.style.transform='translate('+dx.toFixed(2)+'px,'+dy.toFixed(2)+'px)'})},{passive:true});
