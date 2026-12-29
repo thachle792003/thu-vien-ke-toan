@@ -1,7 +1,7 @@
 {
   "name": "FinHub",
-  "version": "1.11.3",
+  "version": "1.11.4",
   "releaseDate": "2026-12-29",
   "releaseType": "patch",
-  "notes": "Sửa lớp hiển thị hình nền Mèo Mỡ phía sau nội dung FinHub; giữ nguyên màu nền và bố cục."
+  "notes": "Sửa thứ tự xếp lớp hình nền Mèo Mỡ để ảnh nằm trên nền ứng dụng và dưới nội dung; giữ nguyên màu nền và bố cục."
 }
