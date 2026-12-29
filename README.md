@@ -14,12 +14,18 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 - `backups/`: bản sao lưu giao diện cũ.
 - `tools.json`: danh mục công cụ.
 - `guides.json`: hướng dẫn theo từng công cụ.
+- `laws-data.json`: dữ liệu văn bản cho mục Tra cứu luật.
+- `legal-lookup/`: công cụ tra cứu văn bản pháp luật, mở độc lập từ thanh điều hướng.
 
 ## Phiên bản
 
-- Phiên bản hiện tại: **1.7.1** (`VERSION.json`).
+- Phiên bản hiện tại: **1.8.0** (`VERSION.json`).
 - Lịch sử thay đổi: `CHANGELOG.md`; Git commit là mốc khôi phục.
 - Dùng Semantic Versioning: MAJOR thay đổi không tương thích, MINOR thêm tính năng, PATCH sửa lỗi.
+
+## Tra cứu luật
+
+Mục **Tra cứu luật** trên thanh điều hướng mở công cụ Tra cứu Luật Thuế & Kế toán trong tab riêng. Dữ liệu văn bản nằm tại `laws-data.json`; ghi chú, văn bản ghim và văn bản người dùng tự thêm được lưu cục bộ trong trình duyệt.
 
 ## Cấu hình tùy chọn
 

@@ -37,7 +37,7 @@ function schedulePlacement(){
 function init(){
  if(root||!document.body)return;
  var css=String.raw`
-#finhub-mo{position:fixed;left:0;top:0;z-index:40;width:92px;height:108px;font-family:Arial,sans-serif;pointer-events:none;isolation:isolate;animation:none;will-change:left,top}
+#finhub-mo{position:absolute;left:0;top:0;z-index:40;width:92px;height:108px;font-family:Arial,sans-serif;pointer-events:none;isolation:isolate;animation:none;will-change:left,top}
 #finhub-mo *{box-sizing:border-box}
 #finhub-mo.mo-obstructed{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #finhub-mo .mo-main{position:absolute;inset:0;width:92px;height:108px;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 8px 7px rgba(25,28,35,.18));transform-origin:50% 82%;transition:transform .2s ease}
