@@ -53,7 +53,7 @@ try {
   await page.locator("#searchInput").fill("opera-vat-control");
   if (await page.locator(".tool-entry").count() !== 1) throw new Error("Offline tool catalog search failed.");
   const lawPage = await context.newPage();
-  await lawPage.goto(base + "/tools/tra-cuu-luat/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
+  await lawPage.goto(base + "/legal-lookup/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
   await lawPage.waitForSelector("#lawGrid .law-card", { timeout: 10000 });
   if (await lawPage.locator("#lawGrid .law-card").count() < 1) throw new Error("Offline law lookup did not render law records.");
   if (errors.length) throw new Error("PWA offline page runtime: " + errors.join(" | "));
