@@ -114,7 +114,8 @@ try {
     await home.locator('[data-view="all"]').click();
     await home.locator("#searchInput").fill("xuong-xu-ly-tai-lieu");
     if (await home.locator(".tool-entry").count() !== 1 || !(await home.locator(".tool-original-name").first().innerText()).includes("XƯỞNG XỬ LÝ TÀI LIỆU")) throw new Error("Document workshop must appear in the unified tool library.");
-    if (!(await home.locator(".tool-entry").first().innerText()).includes("Tài liệu & tiện ích")) throw new Error("Document workshop is not classified inside the unified library.");
+    await home.locator('[data-tool-toggle="xuong-xu-ly-tai-lieu"]').click();
+    if (!(await home.locator('[data-tool-detail="xuong-xu-ly-tai-lieu"]').innerText()).includes("Nhóm chi tiết: Tài liệu & tiện ích")) throw new Error("Document workshop is not classified inside the unified library.");
     await home.locator("#searchInput").fill("");
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (homeConsoleErrors.length) throw new Error("Homepage console errors: " + homeConsoleErrors.join(" | "));
