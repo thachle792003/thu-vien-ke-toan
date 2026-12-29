@@ -16,7 +16,7 @@ function showRandomPhrase(){
  if(englishPhrases.length>1&&index>=previous)index++;
  var phrase=englishPhrases[index];
  try{localStorage.setItem(LAST_PHRASE_KEY,String(index))}catch(_){}
- say(phrase.sentence+(phrase.meaning?'\\n'+phrase.meaning:'')+(phrase.usage?'\\n'+phrase.usage:''),10000);
+ say(phrase.sentence+(phrase.meaning?'\n'+phrase.meaning:'')+(phrase.usage?'\n'+phrase.usage:''),10000);
 }
 var placementFrame=0;
 function placeMascot(){
