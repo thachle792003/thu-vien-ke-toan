@@ -1,7 +1,7 @@
 {
   "name": "FinHub",
-  "version": "1.11.2",
+  "version": "1.11.3",
   "releaseDate": "2026-12-29",
   "releaseType": "patch",
-  "notes": "Khắc phục HTML injection từ dữ liệu nhập không tin cậy trong Tiếng Anh kế toán và POS 3-way reconciliation; bổ sung kiểm thử bảo mật trình duyệt."
+  "notes": "Sửa lớp hiển thị hình nền Mèo Mỡ phía sau nội dung FinHub; giữ nguyên màu nền và bố cục."
 }

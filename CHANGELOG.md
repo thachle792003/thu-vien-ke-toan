@@ -1,5 +1,10 @@
 # Lịch sử phiên bản FinHub
 
+## [1.11.3] — 2026-12-29
+- Sửa lớp hiển thị Mèo Mỡ: chuyển ảnh sang lớp nền riêng của ứng dụng, phía sau nội dung; xử lý trang danh mục để không che ảnh.
+- Giữ nguyên màu nền, bố cục và chức năng các công cụ; cập nhật cache PWA.
+
+
 ## [1.11.2] — 2026-12-29
 - Khắc phục HTML injection khi dữ liệu từ file JSON thuật ngữ kế toán tiếng Anh được hiển thị.
 - Khắc phục HTML injection từ tiêu đề/cell trong file Excel của công cụ POS 3-way reconciliation.
