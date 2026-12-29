@@ -1,5 +1,12 @@
 # Lịch sử phiên bản FinHub
 
+## [1.11.0] — 2026-12-29
+- Tích hợp Công cụ so sánh giá và Công cụ upload giá vào Smile.
+- Bỏ danh sách NCC cố định; người dùng tự nhập danh bạ theo công ty.
+- Tách cấu hình danh bạ Smile theo tên công ty trên trình duyệt hiện tại.
+- Thay lớp mèo SVG vẽ lại bằng ảnh Mèo Mỡ gốc đã tách nền; giữ nguyên màu nền FinHub.
+
+
 ## [1.10.0] — 2026-12-29
 - Đưa Tra cứu luật và Tiếng Anh kế toán vào vùng nội dung FinHub; điều hướng nội bộ, không mở tab mới.
 - Duy trì hai trang công cụ trong iframe cùng origin để giữ dữ liệu localStorage và chức năng riêng của từng công cụ.

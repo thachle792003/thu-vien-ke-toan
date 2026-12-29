@@ -942,6 +942,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "price-comparison",
+      "overview": "Nhập báo giá của nhà cung cấp và so sánh giá theo mặt hàng.",
+      "sections": [
+        {
+          "title": "Nhập và so sánh",
+          "steps": [
+            "Tải mẫu Market List của công ty nếu cần.",
+            "Nhập file báo giá Excel/CSV.",
+            "Kiểm tra nhà cung cấp, mã hàng, tên hàng, đơn vị tính và đơn giá.",
+            "Rà soát các dòng chưa khớp, sau đó xem và xuất kết quả so sánh."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smile-price-upload",
+      "overview": "Nhập danh bạ nhà cung cấp của công ty, ánh xạ mã Vendor và xuất Marketlist Smile PUR.",
+      "sections": [
+        {
+          "title": "Thiết lập công ty",
+          "steps": [
+            "Nhập tên công ty và bấm Áp dụng công ty.",
+            "Danh bạ, quy tắc ghép và cấu hình được lưu riêng theo tên công ty trên trình duyệt hiện tại.",
+            "Nhập danh bạ NCC từ Excel hoặc thêm từng nhà cung cấp."
+          ]
+        },
+        {
+          "title": "Xuất Smile",
+          "steps": [
+            "Tải bảng giá và kiểm tra mã Vendor, mã hàng, đơn vị tính và giá.",
+            "Xử lý các dòng thiếu thông tin.",
+            "Xem trước và xuất file theo mẫu Smile PUR."
+          ]
+        }
+      ]
     }
   ]
 }
