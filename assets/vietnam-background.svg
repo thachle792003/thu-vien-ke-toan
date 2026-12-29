@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080">
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 <defs>
- <filter id="paper" x="-10%" y="-10%" width="120%" height="120%">
-  <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="8" result="noise"/>
-  <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
-  <feComponentTransfer in="mono" result="grain"><feFuncA type="table" tableValues="0 .10"/></feComponentTransfer>
-  <feBlend in="SourceGraphic" in2="grain" mode="multiply"/>
- </filter>
- <filter id="sharpen" x="-5%" y="-5%" width="110%" height="110%">
-  <feConvolveMatrix order="3" kernelMatrix="0 -0.55 0 -0.55 3.2 -0.55 0 -0.55 0" preserveAlpha="true" result="sharp"/>
-  <feComponentTransfer in="sharp"><feFuncR type="linear" slope="1.06" intercept="-.025"/><feFuncG type="linear" slope="1.06" intercept="-.025"/><feFuncB type="linear" slope="1.06" intercept="-.025"/></feComponentTransfer>
- </filter>
- <linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".20"/></linearGradient>
+<radialGradient id="red" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#a51f1b"/><stop offset=".48" stop-color="#851714"/><stop offset="1" stop-color="#3c090b"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="48%" r="52%"><stop offset="0" stop-color="#e7b34a" stop-opacity=".18"/><stop offset="1" stop-color="#e7b34a" stop-opacity="0"/></radialGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" seed="17" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+<filter id="star" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset=".5" stop-color="#f6c85e"/><stop offset="1" stop-color="#d99a32"/></linearGradient>
 </defs>
-<rect width="1920" height="1080" fill="#eee8dc" filter="url(#paper)"/>
-<rect width="1920" height="1080" fill="url(#veil)"/>
-<image x="741" y="150" width="438" height="780" xlink:href="data:image/webp;base64,UklGRvIEAABXRUJQVlA4WAoAAAAQAAAAbQAAwwAAQUxQSAoAAAABB1CViAhERP8DVlA4IMIEAAAwGQCdASpuAMQAPtVoq1EoJaOnJrQ4qQAaiWNt6brOR9t9B6bmFRt0OeS00Dedn6wYu3/Vi/Da4olmXQNveThidGR/hBY8IDBPfrPPnlmR9F5GOVUKtG+7kWPOqh8oddRj7myHj2ij193iB+ZzUf71n/Wh4qxxUe7QB9bmpbBLf7jl5/3c0hrZWwihsa9TUCDoASKXl0ysexIUuxfzGC14t8mZfd41LTm4UHP++2AqKwho5hhiQvMR2j6uZ2+G8LoUTS+lnZ9U1oA91pXDC62pXPAA/vYjICnVh6mTU8bejF1z12oi1lvyauThTiExvD8Fo6Oy7NquWqd9QB5IEeGJ9MLQgpTltjmN+v6NivWPZYBRa35R8x3bXD7t0+Vf/8AkZ20Hfpv7PtFZZ0Ri5FXvDOXmOeLxaTLGtBuSFftw5QdJ8xHy3wwJaPk3Mfr31x3B8HTCaerMdawkkyAI3V4MUov4WVn0yYQ4R8Eg5mWkixE2nP7U3sBAIeT5bD2xYX5koPVdeIfToGF6llj7m7EEaQury913O07FWX0/aemyv6UGDGfG6fA+E9/nGs8mDXcmf/V5DXxdFkvaeQ1Vee7meCOTSlPnVT1k8dep9uLJeK/nXUz2E00FMrwAVAVOlTKedEgKaqEW7NIatDBzCZBj1LE7IQLPU2LqVFqFhlSPHCtv6anCgX57kJSRzhF0SEU0UgegcFXTuO2xVLqosPOYmw4lgCEdB5hY8NGv4R1+9go7KE6hCACcRxTaI2HX7c4Xofiv+cYUPQ0Bcfxk96+pl4Gm5FckXe+RbpZbwgk51H8i/EHRLEC6wnSShGJEpJ9MwRAzBjrcieu/x2hwIES1ibaU9nX8J4HYqN3sE9BmfALexjhT/aVDfMptvSOznIN7835oINzA5M8L2dFC9Km0XqgM5xR1H64qygNdUhoDlM04A6Ktnt9p8GWmSq+in81uLW7n98E+NMTR0cKG9P6OWMJaP2ZcNGGnnPYVHTwhpXGdB9OB0Ut0GB8METnQeAefSJF45EtFi96JK8vrTNdbc0K4Q0P6io5eaT32kZsBjXZiz3N7MkqReUaCThbDPmjsfmfp76xJ/Hfrt187psnZCRDB815FhSVpaB0nEO4M0ndrtxmQNJQOxqKXCSWm269dLd9ChaWo8TbwYEmulbBXwMQg5jSZOaO5k7HY+QAqlUIt1tM44Y2MUK6romb1nExF1vUxm9O9sov/fsR4Xov6XVEsboP1neurgsQ8eOSSQVo+/ctjV3Bx/BrgOk5YvPahEGCAN+61UAXmag5hl690thcW7Lff5iR1K7DMWnQrM7kq6P+heKcTSqOc0A5N0rKw4mr1EFhy7t8Wk1sXzcKmaLXKbX5+vY9jVTXqIfjiVDJt4yH/k8VxrmKPwojno9Ee+CqdPbJoKI2vVBroPSuULxQ3P3MQoFXkwaS5eadIOJQyCqZCS0fgTIrtVnYFfAj43YC535zZ4XX7xCmVFb9ML9wD7st8oD0cFkSh7ByPGOLgdEuvIJCv8ivOCGreZLGCOJJ/zaJgiZ8AxBzoEjh3h2JT6MD4oPQNXoTBiEOirw8T53A6gvjUFIzl5WL45aPj26JQQ0Q+HayRTiFcNjAAAAA=" opacity=".82" preserveAspectRatio="none" filter="url(#sharpen)"/>
+<rect width="1920" height="1080" fill="url(#red)"/><rect width="1920" height="1080" fill="url(#glow)"/>
+<g opacity=".16" fill="none" stroke="#24080a" stroke-width="5" stroke-linecap="round">
+<path d="M0 240 L180 195 260 230 340 155 480 170 555 95 700 130 770 60"/><path d="M1920 180 L1780 220 1690 175 1600 245 1490 210 1400 300 1300 260"/><path d="M80 1080 L150 950 125 850 230 760 205 650 310 575"/><path d="M1840 1080 L1770 970 1805 865 1700 770 1745 660 1640 570"/><path d="M400 0 L440 105 405 185 500 270 470 355"/><path d="M1510 0 L1470 110 1515 205 1420 290 1450 390"/>
+</g>
+<rect width="1920" height="1080" fill="#8c1b18" opacity=".22" filter="url(#grain)"/>
+<path d="M960 205 L1044 465 L1318 465 L1097 625 L1182 888 L960 726 L738 888 L823 625 L602 465 L876 465 Z" fill="url(#gold)" filter="url(#star)"/>
+<path d="M960 205 L1044 465 L1318 465 L1097 625 L1182 888 L960 726 L738 888 L823 625 L602 465 L876 465 Z" fill="none" stroke="#ffe6a0" stroke-opacity=".42" stroke-width="7"/>
+<rect width="1920" height="1080" fill="none" stroke="#260608" stroke-opacity=".24" stroke-width="90"/>
 </svg>
