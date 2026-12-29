@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "Một câu tiếng Anh giao tiếp cơ bản mỗi ngày; nội dung xoay vòng theo ngày lịch Việt Nam.",
+  "version": 2,
+  "description": "Kho câu giao tiếp tiếng Anh theo chủ đề đời sống, công việc và khách sạn; mỗi lần mở sảnh hoặc làm mới trang sẽ chọn câu khác câu vừa hiển thị.",
   "phrases": [
     {
       "topic": "Chào hỏi",
@@ -181,6 +181,450 @@
       "sentence": "Have a nice day!",
       "meaning": "Chúc bạn một ngày tốt lành!",
       "usage": "Dùng khi kết thúc cuộc gặp hoặc cuộc trò chuyện."
+    },
+    {
+      "topic": "Chào khách sạn",
+      "sentence": "Welcome to our hotel. How may I help you?",
+      "meaning": "Chào mừng quý khách đến khách sạn. Tôi có thể hỗ trợ gì?",
+      "usage": "Câu chào mở đầu khi tiếp đón khách."
+    },
+    {
+      "topic": "Nhận phòng",
+      "sentence": "May I have your reservation name, please?",
+      "meaning": "Tôi có thể xin tên đặt phòng của quý khách không?",
+      "usage": "Dùng khi tìm thông tin đặt phòng."
+    },
+    {
+      "topic": "Nhận phòng",
+      "sentence": "Could you please show me your ID?",
+      "meaning": "Quý khách vui lòng cho tôi xem giấy tờ tùy thân được không?",
+      "usage": "Dùng khi xác minh thông tin nhận phòng."
+    },
+    {
+      "topic": "Nhận phòng",
+      "sentence": "Your room is ready.",
+      "meaning": "Phòng của quý khách đã sẵn sàng.",
+      "usage": "Dùng để thông báo phòng đã được chuẩn bị."
+    },
+    {
+      "topic": "Nhận phòng",
+      "sentence": "Check-in starts at 3 p.m.",
+      "meaning": "Giờ nhận phòng bắt đầu lúc 3 giờ chiều.",
+      "usage": "Dùng để thông báo giờ nhận phòng."
+    },
+    {
+      "topic": "Trả phòng",
+      "sentence": "What time would you like to check out?",
+      "meaning": "Quý khách muốn trả phòng lúc mấy giờ?",
+      "usage": "Dùng khi xác nhận thời gian trả phòng."
+    },
+    {
+      "topic": "Trả phòng",
+      "sentence": "Would you like me to arrange a taxi?",
+      "meaning": "Quý khách có muốn tôi gọi taxi không?",
+      "usage": "Dùng khi hỗ trợ khách rời khách sạn."
+    },
+    {
+      "topic": "Dịch vụ khách sạn",
+      "sentence": "Breakfast is served from 6 to 10 a.m.",
+      "meaning": "Bữa sáng được phục vụ từ 6 đến 10 giờ sáng.",
+      "usage": "Dùng để thông báo giờ phục vụ bữa sáng."
+    },
+    {
+      "topic": "Dịch vụ khách sạn",
+      "sentence": "The restaurant is on the second floor.",
+      "meaning": "Nhà hàng nằm ở tầng hai.",
+      "usage": "Dùng để chỉ vị trí tiện ích."
+    },
+    {
+      "topic": "Dịch vụ khách sạn",
+      "sentence": "Please let us know if you need anything.",
+      "meaning": "Vui lòng cho chúng tôi biết nếu quý khách cần hỗ trợ.",
+      "usage": "Câu lịch sự khi kết thúc trao đổi với khách."
+    },
+    {
+      "topic": "Dịch vụ khách sạn",
+      "sentence": "I will contact housekeeping for you.",
+      "meaning": "Tôi sẽ liên hệ bộ phận buồng phòng giúp quý khách.",
+      "usage": "Dùng khi tiếp nhận yêu cầu liên quan đến phòng."
+    },
+    {
+      "topic": "Dịch vụ khách sạn",
+      "sentence": "We will take care of it right away.",
+      "meaning": "Chúng tôi sẽ xử lý việc này ngay.",
+      "usage": "Dùng để xác nhận đã tiếp nhận yêu cầu."
+    },
+    {
+      "topic": "Phàn nàn của khách",
+      "sentence": "I apologize for the inconvenience.",
+      "meaning": "Tôi xin lỗi vì sự bất tiện này.",
+      "usage": "Dùng khi phản hồi phàn nàn."
+    },
+    {
+      "topic": "Phàn nàn của khách",
+      "sentence": "Thank you for bringing this to our attention.",
+      "meaning": "Cảm ơn quý khách đã thông báo cho chúng tôi.",
+      "usage": "Dùng để ghi nhận phản ánh."
+    },
+    {
+      "topic": "Phàn nàn của khách",
+      "sentence": "Let me check this with my supervisor.",
+      "meaning": "Để tôi kiểm tra việc này với quản lý.",
+      "usage": "Dùng khi cần xác nhận trước khi phản hồi."
+    },
+    {
+      "topic": "Điện thoại",
+      "sentence": "May I put you on hold for a moment?",
+      "meaning": "Tôi có thể xin phép giữ máy trong giây lát không?",
+      "usage": "Dùng khi cần kiểm tra thông tin trong lúc gọi."
+    },
+    {
+      "topic": "Điện thoại",
+      "sentence": "May I know who is calling?",
+      "meaning": "Tôi có thể hỏi ai đang gọi đến không?",
+      "usage": "Dùng để xác định người gọi."
+    },
+    {
+      "topic": "Điện thoại",
+      "sentence": "I will transfer your call to the right department.",
+      "meaning": "Tôi sẽ chuyển cuộc gọi đến đúng bộ phận.",
+      "usage": "Dùng khi kết nối khách với bộ phận phụ trách."
+    },
+    {
+      "topic": "Đặt phòng",
+      "sentence": "Do you have any rooms available tonight?",
+      "meaning": "Tối nay khách sạn còn phòng trống không?",
+      "usage": "Dùng khi hỏi tình trạng phòng."
+    },
+    {
+      "topic": "Đặt phòng",
+      "sentence": "Would you prefer a king bed or twin beds?",
+      "meaning": "Quý khách muốn giường đôi lớn hay hai giường đơn?",
+      "usage": "Dùng khi xác nhận loại giường."
+    },
+    {
+      "topic": "Đặt phòng",
+      "sentence": "Your booking is confirmed.",
+      "meaning": "Đặt phòng của quý khách đã được xác nhận.",
+      "usage": "Dùng để xác nhận hoàn tất đặt phòng."
+    },
+    {
+      "topic": "Thanh toán",
+      "sentence": "How would you like to pay?",
+      "meaning": "Quý khách muốn thanh toán bằng hình thức nào?",
+      "usage": "Dùng khi hỏi phương thức thanh toán."
+    },
+    {
+      "topic": "Thanh toán",
+      "sentence": "We accept cash and credit cards.",
+      "meaning": "Chúng tôi chấp nhận tiền mặt và thẻ tín dụng.",
+      "usage": "Dùng để thông báo phương thức thanh toán."
+    },
+    {
+      "topic": "Thanh toán",
+      "sentence": "Could you please sign here?",
+      "meaning": "Quý khách vui lòng ký tại đây.",
+      "usage": "Dùng khi cần chữ ký xác nhận."
+    },
+    {
+      "topic": "Thanh toán",
+      "sentence": "Here is your receipt.",
+      "meaning": "Đây là biên lai của quý khách.",
+      "usage": "Dùng khi giao biên lai sau thanh toán."
+    },
+    {
+      "topic": "Thanh toán",
+      "sentence": "The payment has been received.",
+      "meaning": "Chúng tôi đã nhận được khoản thanh toán.",
+      "usage": "Dùng để xác nhận đã nhận tiền."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "Could you send us the invoice, please?",
+      "meaning": "Bạn vui lòng gửi hóa đơn cho chúng tôi được không?",
+      "usage": "Dùng khi yêu cầu nhà cung cấp gửi hóa đơn."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "The invoice is missing some information.",
+      "meaning": "Hóa đơn đang thiếu một số thông tin.",
+      "usage": "Dùng khi phản hồi hóa đơn chưa đầy đủ."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "The amount does not match our records.",
+      "meaning": "Số tiền không khớp với dữ liệu của chúng tôi.",
+      "usage": "Dùng khi phát hiện chênh lệch đối chiếu."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "Could you confirm the outstanding balance?",
+      "meaning": "Bạn có thể xác nhận số dư còn phải thanh toán không?",
+      "usage": "Dùng khi xác nhận công nợ còn lại."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "This payment is still pending.",
+      "meaning": "Khoản thanh toán này vẫn đang chờ xử lý.",
+      "usage": "Dùng để cập nhật tình trạng thanh toán."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "We have not received the bank transfer yet.",
+      "meaning": "Chúng tôi vẫn chưa nhận được khoản chuyển khoản.",
+      "usage": "Dùng khi kiểm tra khoản tiền về."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "Please find the statement attached.",
+      "meaning": "Vui lòng xem bảng đối chiếu đính kèm.",
+      "usage": "Dùng khi gửi bảng kê hoặc sao kê."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "Could you clarify this transaction?",
+      "meaning": "Bạn có thể làm rõ giao dịch này không?",
+      "usage": "Dùng khi cần giải thích một giao dịch."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "I will reconcile the balance today.",
+      "meaning": "Tôi sẽ đối chiếu số dư trong hôm nay.",
+      "usage": "Dùng khi thông báo kế hoạch đối chiếu."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "There is a difference of fifty dollars.",
+      "meaning": "Có chênh lệch năm mươi đô la.",
+      "usage": "Dùng để nêu số tiền chênh lệch cụ thể."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "The document has been approved.",
+      "meaning": "Chứng từ đã được phê duyệt.",
+      "usage": "Dùng để thông báo trạng thái phê duyệt."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "We need the supporting documents.",
+      "meaning": "Chúng tôi cần các chứng từ hỗ trợ.",
+      "usage": "Dùng khi yêu cầu hồ sơ chứng minh."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "Please revise and resend the invoice.",
+      "meaning": "Vui lòng điều chỉnh và gửi lại hóa đơn.",
+      "usage": "Dùng khi đề nghị sửa hóa đơn."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "The payment is due next week.",
+      "meaning": "Khoản thanh toán đến hạn vào tuần tới.",
+      "usage": "Dùng khi thông báo hạn thanh toán."
+    },
+    {
+      "topic": "Kế toán khách sạn",
+      "sentence": "I have attached the payment confirmation.",
+      "meaning": "Tôi đã đính kèm xác nhận thanh toán.",
+      "usage": "Dùng khi gửi bằng chứng thanh toán."
+    },
+    {
+      "topic": "Email công việc",
+      "sentence": "Please see my comments below.",
+      "meaning": "Vui lòng xem ý kiến của tôi bên dưới.",
+      "usage": "Dùng khi phản hồi trực tiếp trong email."
+    },
+    {
+      "topic": "Email công việc",
+      "sentence": "I am following up on my previous email.",
+      "meaning": "Tôi đang hỏi lại về email trước đó.",
+      "usage": "Dùng khi nhắc lại nội dung chưa được phản hồi."
+    },
+    {
+      "topic": "Email công việc",
+      "sentence": "Please let me know if you have any questions.",
+      "meaning": "Vui lòng cho tôi biết nếu bạn có câu hỏi nào.",
+      "usage": "Dùng ở cuối email công việc."
+    },
+    {
+      "topic": "Email công việc",
+      "sentence": "I have received your message.",
+      "meaning": "Tôi đã nhận được tin nhắn của bạn.",
+      "usage": "Dùng để xác nhận đã nhận thông tin."
+    },
+    {
+      "topic": "Email công việc",
+      "sentence": "Thank you for the quick response.",
+      "meaning": "Cảm ơn bạn đã phản hồi nhanh.",
+      "usage": "Dùng để cảm ơn người trả lời sớm."
+    },
+    {
+      "topic": "Email công việc",
+      "sentence": "I will share the update by the end of the day.",
+      "meaning": "Tôi sẽ gửi cập nhật trước cuối ngày.",
+      "usage": "Dùng khi hẹn thời điểm phản hồi."
+    },
+    {
+      "topic": "Tiến độ công việc",
+      "sentence": "The task is taking longer than expected.",
+      "meaning": "Công việc đang mất nhiều thời gian hơn dự kiến.",
+      "usage": "Dùng khi báo có chậm trễ."
+    },
+    {
+      "topic": "Tiến độ công việc",
+      "sentence": "I have completed the first review.",
+      "meaning": "Tôi đã hoàn thành lần rà soát đầu tiên.",
+      "usage": "Dùng khi báo tiến độ kiểm tra."
+    },
+    {
+      "topic": "Tiến độ công việc",
+      "sentence": "We are waiting for approval.",
+      "meaning": "Chúng tôi đang chờ phê duyệt.",
+      "usage": "Dùng khi công việc phụ thuộc vào phê duyệt."
+    },
+    {
+      "topic": "Tiến độ công việc",
+      "sentence": "I will update you as soon as I know more.",
+      "meaning": "Tôi sẽ cập nhật ngay khi có thêm thông tin.",
+      "usage": "Dùng khi chưa có kết quả cuối cùng."
+    },
+    {
+      "topic": "Họp và lịch hẹn",
+      "sentence": "Could we reschedule the meeting?",
+      "meaning": "Chúng ta có thể đổi lịch họp không?",
+      "usage": "Dùng khi cần thay đổi lịch."
+    },
+    {
+      "topic": "Họp và lịch hẹn",
+      "sentence": "The meeting has been moved to Friday.",
+      "meaning": "Cuộc họp đã được chuyển sang thứ Sáu.",
+      "usage": "Dùng để thông báo lịch mới."
+    },
+    {
+      "topic": "Họp và lịch hẹn",
+      "sentence": "Could you share the meeting minutes?",
+      "meaning": "Bạn có thể chia sẻ biên bản cuộc họp không?",
+      "usage": "Dùng khi yêu cầu biên bản họp."
+    },
+    {
+      "topic": "Họp và lịch hẹn",
+      "sentence": "Let us go through the main points.",
+      "meaning": "Chúng ta hãy xem qua các ý chính.",
+      "usage": "Dùng để bắt đầu rà soát nội dung."
+    },
+    {
+      "topic": "Họp và lịch hẹn",
+      "sentence": "I would like to add one more point.",
+      "meaning": "Tôi muốn bổ sung thêm một ý.",
+      "usage": "Dùng khi muốn phát biểu bổ sung."
+    },
+    {
+      "topic": "Làm rõ thông tin",
+      "sentence": "Could you be more specific?",
+      "meaning": "Bạn có thể nói cụ thể hơn không?",
+      "usage": "Dùng khi thông tin chưa đủ rõ."
+    },
+    {
+      "topic": "Làm rõ thông tin",
+      "sentence": "Let me make sure I understood correctly.",
+      "meaning": "Để tôi chắc rằng mình đã hiểu đúng.",
+      "usage": "Dùng để nhắc lại và xác nhận thông tin."
+    },
+    {
+      "topic": "Làm rõ thông tin",
+      "sentence": "Could you give me an example?",
+      "meaning": "Bạn có thể cho tôi một ví dụ không?",
+      "usage": "Dùng khi cần ví dụ minh họa."
+    },
+    {
+      "topic": "Làm rõ thông tin",
+      "sentence": "I am not sure I follow.",
+      "meaning": "Tôi chưa chắc mình hiểu được ý này.",
+      "usage": "Dùng lịch sự khi chưa theo kịp nội dung."
+    },
+    {
+      "topic": "Giao tiếp thường ngày",
+      "sentence": "It depends on the situation.",
+      "meaning": "Điều đó còn tùy tình huống.",
+      "usage": "Dùng khi câu trả lời phụ thuộc điều kiện."
+    },
+    {
+      "topic": "Giao tiếp thường ngày",
+      "sentence": "That sounds good to me.",
+      "meaning": "Nghe có vẻ ổn với tôi.",
+      "usage": "Dùng để đồng ý với đề xuất."
+    },
+    {
+      "topic": "Giao tiếp thường ngày",
+      "sentence": "No problem at all.",
+      "meaning": "Hoàn toàn không có vấn đề gì.",
+      "usage": "Dùng để trấn an hoặc đồng ý giúp đỡ."
+    },
+    {
+      "topic": "Giao tiếp thường ngày",
+      "sentence": "I will keep that in mind.",
+      "meaning": "Tôi sẽ ghi nhớ điều đó.",
+      "usage": "Dùng khi tiếp nhận lời khuyên hoặc lưu ý."
+    },
+    {
+      "topic": "Giao tiếp thường ngày",
+      "sentence": "Please feel free to ask.",
+      "meaning": "Cứ tự nhiên đặt câu hỏi nhé.",
+      "usage": "Dùng để khuyến khích người khác hỏi thêm."
+    },
+    {
+      "topic": "Giao tiếp thường ngày",
+      "sentence": "I am afraid I cannot make it today.",
+      "meaning": "Rất tiếc hôm nay tôi không thể tham gia.",
+      "usage": "Dùng để từ chối lịch hẹn một cách lịch sự."
+    },
+    {
+      "topic": "Chỉ đường",
+      "sentence": "Please take the elevator to the third floor.",
+      "meaning": "Vui lòng đi thang máy lên tầng ba.",
+      "usage": "Dùng để hướng dẫn khách di chuyển."
+    },
+    {
+      "topic": "Chỉ đường",
+      "sentence": "The meeting room is next to the lobby.",
+      "meaning": "Phòng họp nằm cạnh sảnh.",
+      "usage": "Dùng để chỉ vị trí trong khách sạn hoặc văn phòng."
+    },
+    {
+      "topic": "Nhà hàng",
+      "sentence": "Would you like anything else?",
+      "meaning": "Quý khách có muốn dùng thêm gì không?",
+      "usage": "Dùng khi phục vụ tại nhà hàng."
+    },
+    {
+      "topic": "Nhà hàng",
+      "sentence": "Your order will be ready shortly.",
+      "meaning": "Món của quý khách sẽ sẵn sàng trong ít phút nữa.",
+      "usage": "Dùng để cập nhật thời gian phục vụ."
+    },
+    {
+      "topic": "Nhà hàng",
+      "sentence": "Do you have any dietary requirements?",
+      "meaning": "Quý khách có yêu cầu chế độ ăn đặc biệt nào không?",
+      "usage": "Dùng để hỏi về nhu cầu ăn uống."
+    },
+    {
+      "topic": "Xử lý vấn đề",
+      "sentence": "I understand your concern.",
+      "meaning": "Tôi hiểu mối quan ngại của bạn.",
+      "usage": "Dùng để thể hiện đã ghi nhận vấn đề."
+    },
+    {
+      "topic": "Xử lý vấn đề",
+      "sentence": "We are looking into the issue.",
+      "meaning": "Chúng tôi đang kiểm tra vấn đề này.",
+      "usage": "Dùng khi đang xác minh nguyên nhân."
+    },
+    {
+      "topic": "Xử lý vấn đề",
+      "sentence": "Thank you for your patience.",
+      "meaning": "Cảm ơn bạn đã kiên nhẫn chờ đợi.",
+      "usage": "Dùng khi người khác phải chờ xử lý."
     }
   ]
 }
