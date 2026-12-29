@@ -17,7 +17,7 @@ FinHub là thư viện các công cụ kế toán, kiểm toán, thuế và vậ
 
 ## Phiên bản
 
-- Phiên bản hiện tại: **1.6.2** (`VERSION.json`).
+- Phiên bản hiện tại: **1.7.1** (`VERSION.json`).
 - Lịch sử thay đổi: `CHANGELOG.md`; Git commit là mốc khôi phục.
 - Dùng Semantic Versioning: MAJOR thay đổi không tương thích, MINOR thêm tính năng, PATCH sửa lỗi.
 

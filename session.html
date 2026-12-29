@@ -66,6 +66,6 @@ document.getElementById('menuToggle').addEventListener('click',()=>sidebar.class
 document.addEventListener('click',e=>{if(window.matchMedia('(max-width:680px)').matches&&sidebar.classList.contains('mobile-open')&&!sidebar.contains(e.target)&&e.target.id!=='menuToggle')sidebar.classList.remove('mobile-open')});
 try{if(JSON.parse(localStorage.getItem('finhub_dark_v1')||'false'))document.documentElement.classList.add('dark')}catch(_){}
 </script>
-<script src="./session-manager.js"></script><script src="./mascot-mo.js"></script>
+<script src="./session-manager.js"></script>
 </body>
 </html>

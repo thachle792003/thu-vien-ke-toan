@@ -1,5 +1,12 @@
 # Lịch sử phiên bản FinHub
 
+## [1.7.1] — 2026-12-29
+- Bỏ mục “Tiện ích khác” khỏi thanh điều hướng; tất cả công cụ, kể cả công cụ tiện ích, được hiển thị tập trung trong Thư viện công cụ.
+- Phân loại Xưởng xử lý Tài liệu & File vào nhóm “Tài liệu & tiện ích” bên trong thư viện, không tạo khu vực điều hướng riêng.
+- Mở công cụ trực tiếp trong tab riêng, bỏ lớp iframe trung gian; giữ nguyên tab FinHub.
+- Đồng bộ nền trang và sửa vị trí Mèo Mỡ để không che nội dung thao tác.
+- Cập nhật phiên bản FinHub và cache PWA.
+
 ## [1.7.0] — 2026-12-29
 - Tích hợp Xưởng xử lý Tài liệu & File vào mục Tiện ích khác; giữ nguyên các chức năng PDF, ảnh, OCR, văn bản và QR.
 - Bổ sung hướng dẫn sử dụng, biểu tượng riêng và theo dõi công cụ đã mở qua lịch sử gần đây của FinHub.

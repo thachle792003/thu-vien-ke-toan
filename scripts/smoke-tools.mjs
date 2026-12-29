@@ -55,7 +55,8 @@ try {
     if (!homeFont.includes("Be Vietnam Pro")) throw new Error("Homepage shell is not using the shared FinHub font.");
     await home.waitForFunction(expected => document.querySelector("#totalCount")?.textContent.trim() === String(expected), expectedToolCount, { timeout: 15000 });
     await home.waitForSelector("#lobbyPage:not(.hidden)", { timeout: 5000 });
-    if (await home.locator(".nav-btn").count() !== 4) throw new Error("Sidebar must contain exactly four primary navigation items");
+    if (await home.locator(".nav-btn").count() !== 3) throw new Error("Sidebar must contain exactly three primary navigation items.");
+    if (await home.locator('[data-view="other"]').count()) throw new Error("Separate Utilities navigation must be removed.");
     if (await home.locator("#searchInput:visible").count()) throw new Error("Search must not appear on the lobby");
     if (await home.locator(".home-panel,.shortcut-card,.lobby-shortcut").count()) throw new Error("Lobby must not contain duplicate shortcut cards");
     if (!/\d{4}/.test(await home.locator("#lobbyDate").innerText())) throw new Error("Lobby date is missing or has no year.");
@@ -111,11 +112,11 @@ try {
     await home.locator("#finhub-mo .mo-paw-button").click({ force: true });
     if (await home.locator("#finhub-mo").evaluate(el => el.classList.contains("collapsed"))) throw new Error("Mascot paw restore failed");
     await home.locator('[data-view="all"]').click();
-    await home.locator('[data-view="other"]').click();
-    if (await home.locator("#libraryPage").evaluate(el => el.classList.contains("hidden"))) throw new Error("Utilities navigation did not open the tool library.");
-    if (await home.locator(".tool-entry").count() !== 1 || !(await home.locator(".tool-original-name").first().innerText()).includes("XƯỞNG XỬ LÝ TÀI LIỆU")) throw new Error("Utilities view did not isolate the imported document workshop.");
-    if (!(await home.locator("#pageTitle").innerText()).includes("Tiện ích khác")) throw new Error("Utilities page title is missing.");
-    await home.locator('[data-view="all"]').click();
+    await home.locator("#searchInput").fill("xuong-xu-ly-tai-lieu");
+    if (await home.locator(".tool-entry").count() !== 1 || !(await home.locator(".tool-original-name").first().innerText()).includes("XƯỞNG XỬ LÝ TÀI LIỆU")) throw new Error("Document workshop must appear in the unified tool library.");
+    await home.locator('[data-tool-toggle="xuong-xu-ly-tai-lieu"]').click();
+    if (!(await home.locator('[data-tool-detail="xuong-xu-ly-tai-lieu"]').innerText()).includes("Nhóm chi tiết: Tài liệu & tiện ích")) throw new Error("Document workshop is not classified inside the unified library.");
+    await home.locator("#searchInput").fill("");
     if (homeErrors.length) throw new Error("Homepage runtime: " + homeErrors.join(" | "));
     if (homeConsoleErrors.length) throw new Error("Homepage console errors: " + homeConsoleErrors.join(" | "));
     if (!(await home.locator("#whatsNew").count())) throw new Error("Missing release notes panel");
@@ -211,24 +212,9 @@ try {
     sessionPage.on("pageerror", e => sessionErrors.push(e.message));
     await sessionPage.addInitScript(() => localStorage.setItem("finhub_ap_suite_clean_v2", JSON.stringify({suppliers:[{id:"legacy-ci"}],invoices:[],contracts:[],dntts:[],payments:[],auditLog:[]})));
     await sessionPage.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
-    const sessionFont = await sessionPage.evaluate(() => getComputedStyle(document.body).fontFamily);
-    if (!sessionFont.includes("Be Vietnam Pro")) throw new Error("Tool session is not using the shared FinHub font.");
-    await sessionPage.waitForFunction(() => !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
-    await sessionPage.waitForSelector("#finhub-mo", { timeout: 10000 });
-    const sessionFrame = sessionPage.locator("#toolFrame");
-    if (!(await sessionFrame.getAttribute("src"))?.includes("tools/smart-query/index.html")) throw new Error("Session did not resolve the selected tool path.");
-    if (!(await sessionPage.locator("#toolName").innerText()).trim()) throw new Error("Session header did not show the selected tool name.");
-    const shellMetrics = await sessionPage.evaluate(() => ({ sidebarWidth: getComputedStyle(document.querySelector("#sidebar")).width, background: getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(), activeNavColor: getComputedStyle(document.querySelector(".nav-link.active")).color }));
-    if (shellMetrics.sidebarWidth !== "248px") throw new Error("Session sidebar width does not match FinHub lobby: " + shellMetrics.sidebarWidth);
-    if (shellMetrics.background !== "#f6f8fa" || shellMetrics.activeNavColor !== "rgb(9, 105, 218)") throw new Error("Session color tokens do not match the FinHub lobby design system.");
-    if (!(await sessionPage.locator(".mascot-slot #finhub-mo").count())) throw new Error("Session mascot is not mounted in the shared sidebar.");
-    await sessionPage.setViewportSize({ width: 390, height: 844 });
-    if (!(await sessionPage.locator("#menuToggle").isVisible())) throw new Error("Session mobile navigation toggle is missing.");
-    await sessionPage.locator("#menuToggle").click();
-    if (!(await sessionPage.locator("#sidebar").evaluate(el => el.classList.contains("mobile-open")))) throw new Error("Session mobile navigation drawer did not open.");
-    await sessionPage.locator("#toolName").click();
-    if (await sessionPage.locator("#sidebar").evaluate(el => el.classList.contains("mobile-open"))) throw new Error("Session mobile navigation drawer did not close after outside click.");
-    if (!(await sessionFrame.isVisible())) throw new Error("Tool iframe is not visible in the session workspace.");
+    await sessionPage.waitForURL("**/tools/smart-query/index.html", { timeout: 15000 });
+    if (!(await sessionPage.title()).includes("SMART QUERY")) throw new Error("Session did not open SMART QUERY as a standalone page.");
+    if (await sessionPage.locator("iframe, #finhub-mo, #toolFrame").count()) throw new Error("Standalone tool page must not contain an iframe or floating mascot.");
     const legacyWorkspace = await sessionPage.evaluate(() => JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"));
     if (legacyWorkspace?.suppliers?.[0]?.id !== "legacy-ci") throw new Error("Session startup deleted legacy contract workspace data before migration.");
     if (sessionErrors.length) throw new Error("Session access runtime: " + sessionErrors.join(" | "));
@@ -259,7 +245,7 @@ try {
     const guestSessionErrors = [];
     guestSession.on("pageerror", e => guestSessionErrors.push(e.message));
     await guestSession.goto("http://127.0.0.1:4173/session.html?id=smart-query", { waitUntil: "domcontentloaded", timeout: 30000 });
-    await guestSession.waitForFunction(() => !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    await guestSession.waitForURL("**/tools/smart-query/index.html", { timeout: 15000 });
     const guestDataDuring = await guestSession.evaluate(async () => ({
       legacy: JSON.parse(localStorage.getItem("finhub_ap_suite_clean_v2") || "null"),
       prefs: JSON.parse(localStorage.getItem("smartaudit_user_prefs") || "null"),
@@ -284,7 +270,7 @@ try {
 
     const auditSession = await dataContext.newPage();
     await auditSession.goto("http://127.0.0.1:4173/session.html?id=smart-audit", { waitUntil: "domcontentloaded", timeout: 30000 });
-    await auditSession.waitForFunction(() => !!document.getElementById("toolFrame")?.getAttribute("src"), { timeout: 15000 });
+    await auditSession.waitForURL("**/tools/smart-audit/index.html", { timeout: 15000 });
     await auditSession.close();
     const afterAuditClose = await dataContext.newPage();
     await afterAuditClose.goto("http://127.0.0.1:4173/index.html", { waitUntil: "domcontentloaded", timeout: 30000 });
