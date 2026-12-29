@@ -32,7 +32,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#totalCount")?.textContent.trim() === "18", { timeout: 15000 });
 
   const cacheCheck = await page.evaluate(async () => {
-    const cache = await caches.open("finhub-shell-v1.7.0-r1");
+    const cache = await caches.open("finhub-shell-v1.7.1-r1");
     const paths = (await cache.keys()).map(request => new URL(request.url).pathname);
     return {
       tools: paths.some(path => path.endsWith("/tools.json")),
