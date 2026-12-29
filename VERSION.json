@@ -1,7 +1,7 @@
 {
   "name": "FinHub",
-  "version": "1.11.6",
+  "version": "1.11.7",
   "releaseDate": "2026-12-29",
   "releaseType": "patch",
-  "notes": "Dùng trực tiếp ảnh Mèo Mỡ gốc trên GitHub, cân chỉnh kích thước và hòa màu với nền; không tách nền hay vẽ lại."
+  "notes": "Cân chỉnh chiều rộng và chiều cao công cụ Tra cứu luật, Tiếng Anh kế toán khi nhúng trong FinHub; phủ kín vùng hiển thị, tránh lộ hình nền phía sau."
 }
