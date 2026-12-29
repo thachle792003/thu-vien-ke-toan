@@ -40,7 +40,7 @@ try {
       guides: paths.some(path => path.endsWith("/guides.json")),
       english: paths.some(path => path.endsWith("/data/daily-english.json")),
       legal: paths.some(path => path.endsWith("/legal-monitor/latest.json")),
-      lawTool: paths.some(path => path.endsWith("/tools/tra-cuu-luat/index.html")),
+      lawTool: paths.some(path => path.endsWith("/legal-lookup/index.html")),
       lawData: paths.some(path => path.endsWith("/laws-data.json")),
       wallpaper: paths.some(path => path.endsWith("/assets/finhub-cat-background.webp"))
     };
