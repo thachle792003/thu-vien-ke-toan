@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Theo dõi Báo giá Nhà cung cấp — Tự động mở rộng</title>
+  <title>Công cụ so sánh giá</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -955,6 +955,14 @@
       state.tplBuffer = bytes;
       state.tplSheetName = ws.name;
 
+      if (isDefault) {
+        // Blank company-specific supplier and item values while preserving the original workbook layout/styles.
+        for (let col = 14; col <= 28; col++) ws.getCell(2, col).value = null;
+        for (let row = 4; row <= 703; row++) {
+          for (let col = 1; col <= 7; col++) ws.getCell(row, col).value = null;
+          for (let col = 14; col <= 28; col++) ws.getCell(row, col).value = null;
+        }
+      }
       if (isDefault || ws.name === 'MKL 12') {
         state.supNameRow = 2;
         state.headerRow = 3;

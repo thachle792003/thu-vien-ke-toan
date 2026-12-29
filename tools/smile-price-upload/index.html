@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marketlist Smile PUR — Bản Final</title>
+  <title>Công cụ upload giá vào Smile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -606,7 +606,7 @@
     const STORAGE_PREFS_KEY = 'smilepur_mkt_prefs_v1';
     const COMPANY_SCOPE_KEY = 'smilepur_active_company_name_v1';
     let activeCompanyName = localStorage.getItem(COMPANY_SCOPE_KEY) || 'Công ty của tôi';
-    const companyStorageKey = key => key + '__' + (activeCompanyName.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'cong-ty');
+    const companyStorageKey = key => key + '__' + (activeCompanyName.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'cong-ty');
 
     const PUR_HEADERS = [
       'Code', 'Item', 'PrintName', 'Qty', 'UnitCode', 'Unit',
