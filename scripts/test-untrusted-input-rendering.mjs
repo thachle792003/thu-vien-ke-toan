@@ -64,7 +64,7 @@ try {
   await smart.locator("#impInputFiles").setInputFiles({
     name: "security-probe.csv",
     mimeType: "text/csv",
-    buffer: Buffer.from('<img src=x data-xss-probe="smart-head" onerror="window.__smartXss=1">,<img src=x data-xss-probe="smart-cell" onerror="window.__smartXss=1">\\nrow1,row2', "utf8")
+    buffer: Buffer.from('<img src=x data-xss-probe="smart-head" onerror="window.__smartXss=1">,<img src=x data-xss-probe="smart-cell" onerror="window.__smartXss=1">\nrow1,row2', "utf8")
   });
   await smart.locator("#impList .sq-file-item").waitFor({ timeout: 10000 });
   await smart.locator("#impList .sq-btn-preview").click();
