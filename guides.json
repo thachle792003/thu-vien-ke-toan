@@ -885,6 +885,63 @@
           ]
         }
       ]
+    },
+    {
+      "id": "tieng-anh-ke-toan",
+      "overview": "Công cụ học tiếng Anh chuyên ngành kế toán gồm từ điển Anh–Việt, số hiệu tài khoản, flashcard, phát âm, mẫu email, trắc nghiệm và danh sách từ học cá nhân.",
+      "sections": [
+        {
+          "title": "1. Tra cứu thuật ngữ và số hiệu tài khoản",
+          "intro": "Tìm theo từ tiếng Anh, nghĩa tiếng Việt hoặc số hiệu tài khoản.",
+          "steps": [
+            "Mở mục Từ điển & TK.",
+            "Nhập từ khóa tiếng Anh, tiếng Việt hoặc số hiệu tài khoản vào ô tìm kiếm.",
+            "Lọc theo nhóm thuật ngữ nếu cần; mở thẻ để xem giải thích, ví dụ và số hiệu tài khoản liên quan.",
+            "Dùng chức năng phát âm hoặc sao chép khi cần."
+          ],
+          "notes": [
+            "Thuật ngữ tiếng Anh có thể thay đổi theo ngữ cảnh và chuẩn mực áp dụng; kiểm tra lại cách dùng trong tài liệu chính thức của đơn vị."
+          ]
+        },
+        {
+          "title": "2. Luyện Flashcard và trắc nghiệm",
+          "intro": "Ôn tập chủ động bằng thẻ ghi nhớ và câu hỏi ngắn.",
+          "steps": [
+            "Chọn Flashcard để lật thẻ và xem nghĩa.",
+            "Dùng nút Trước/Tiếp hoặc phím mũi tên để chuyển thẻ.",
+            "Đánh dấu Đã thuộc sau khi nắm chắc thuật ngữ.",
+            "Mở Trắc nghiệm để làm bài và xem phản hồi từng câu."
+          ],
+          "notes": [
+            "Kết quả học là công cụ tự luyện tập, không phải đánh giá năng lực chuyên môn chính thức."
+          ]
+        },
+        {
+          "title": "3. Mẫu Email kế toán",
+          "intro": "Tham khảo mẫu email tiếng Anh cho các tình huống công việc.",
+          "steps": [
+            "Chọn Mẫu Email.",
+            "Chọn tình huống phù hợp như xác nhận công nợ, yêu cầu hóa đơn hoặc gửi chứng từ.",
+            "Sao chép mẫu và thay các nội dung trong dấu ngoặc vuông trước khi gửi."
+          ],
+          "notes": [
+            "Rà soát tên, số tiền, ngày tháng, hạn thanh toán và tệp đính kèm trước khi gửi."
+          ]
+        },
+        {
+          "title": "4. Ghim từ, thêm từ và sao lưu",
+          "intro": "Quản lý danh sách học cá nhân trên trình duyệt.",
+          "steps": [
+            "Ghim thuật ngữ để lưu vào danh sách riêng.",
+            "Dùng Thêm từ mới để bổ sung thuật ngữ phù hợp với công việc.",
+            "Trong Đã ghim & Từ tự thêm, xuất JSON định kỳ để sao lưu.",
+            "Dùng Nhập JSON để khôi phục dữ liệu trên trình duyệt khác."
+          ],
+          "notes": [
+            "Dữ liệu học lưu cục bộ trên trình duyệt/thiết bị hiện tại; xóa dữ liệu trang hoặc đổi thiết bị có thể làm mất dữ liệu nếu chưa xuất bản sao lưu."
+          ]
+        }
+      ]
     }
   ]
 }
