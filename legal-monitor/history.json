@@ -263,5 +263,146 @@
         "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
       }
     ]
+  },
+  {
+    "runAt": "2026-12-29T03:59:32.442Z",
+    "status": "warning",
+    "counts": {
+      "monitoredSources": 3,
+      "successfulChecks": 14,
+      "failedChecks": 0,
+      "alerts": 10,
+      "newSearchResults": 9
+    },
+    "coverage": {
+      "sourcesConfigured": 3,
+      "queriesConfigured": 13,
+      "successfulChecks": 14,
+      "failedChecks": 0,
+      "officialApiConnected": false,
+      "officialApiNote": "Chưa có thông tin cấp quyền/đầu mối NDXP hoặc API credentials để kết nối trực tiếp CSDLQGPL. Bing RSS chỉ là lớp phát hiện công khai dự phòng."
+    },
+    "alerts": [
+      {
+        "type": "source_content_changed",
+        "severity": "warning",
+        "sourceId": "tt-89-2026",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Nội dung trang nguồn đã thay đổi",
+        "detail": "Phát hiện khác biệt kỹ thuật so với lần trước. Đây có thể là thay đổi trình bày hoặc nội dung; cần mở văn bản gốc để xác minh hiệu lực và tác động.",
+        "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Thông tư số 89/2026/TT-BTC của Bộ Tài chính: Quy định chi tiết một số ... · Tue, 29 Dec 2026 00:31:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218974&classid=1&orggroupid=4"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Thông tư số 89/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo: Sửa đổi, bổ ... · Mon, 28 Dec 2026 18:48:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220070"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Nghị định số 89/2026/NĐ-CP của Chính phủ: Quy định về điều kiện kinh ... · Mon, 28 Dec 2026 10:12:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=217357"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ · Mon, 28 Dec 2026 11:53:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1&typegroupid=6"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Thông tư số 90/2026/TT-BTC của Bộ Tài chính: Quy định về đăng ký thuế · Mon, 28 Dec 2026 21:18:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218839&classid=1"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ · Mon, 28 Dec 2026 23:05:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=0&mode=1&maxresults=50"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Nghị định số 252/2026/NĐ-CP của Chính phủ: Quy định chi tiết một số ... · Tue, 29 Dec 2026 00:31:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218690"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ · Mon, 28 Dec 2026 18:33:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1"
+      },
+      {
+        "type": "new_official_search_result",
+        "severity": "warning",
+        "queryId": "q-tt89",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Có kết quả mới từ tên miền chính thức",
+        "detail": "Thông tư số 18/2026/TT-BTC của Bộ Tài chính: Quy định về hồ sơ, thủ tục ... · Tue, 29 Dec 2026 00:53:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+        "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=217174"
+      }
+    ]
   }
 ]

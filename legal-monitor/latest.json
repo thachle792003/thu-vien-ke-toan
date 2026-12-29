@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "runAt": "2026-12-29T01:05:14.966Z",
+  "runAt": "2026-12-29T03:59:32.442Z",
   "timezone": "UTC (07:00 Asia/Ho_Chi_Minh theo lịch GitHub Actions)",
   "status": "warning",
   "baseline": false,
@@ -19,8 +19,8 @@
     "monitoredSources": 3,
     "successfulChecks": 14,
     "failedChecks": 0,
-    "alerts": 1,
-    "newSearchResults": 0
+    "alerts": 10,
+    "newSearchResults": 9
   },
   "alerts": [
     {
@@ -34,6 +34,114 @@
       "title": "Nội dung trang nguồn đã thay đổi",
       "detail": "Phát hiện khác biệt kỹ thuật so với lần trước. Đây có thể là thay đổi trình bày hoặc nội dung; cần mở văn bản gốc để xác minh hiệu lực và tác động.",
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Thông tư số 89/2026/TT-BTC của Bộ Tài chính: Quy định chi tiết một số ... · Tue, 29 Dec 2026 00:31:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218974&classid=1&orggroupid=4"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Thông tư số 89/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo: Sửa đổi, bổ ... · Mon, 28 Dec 2026 18:48:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220070"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Nghị định số 89/2026/NĐ-CP của Chính phủ: Quy định về điều kiện kinh ... · Mon, 28 Dec 2026 10:12:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=217357"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ · Mon, 28 Dec 2026 11:53:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1&typegroupid=6"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Thông tư số 90/2026/TT-BTC của Bộ Tài chính: Quy định về đăng ký thuế · Mon, 28 Dec 2026 21:18:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218839&classid=1"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ · Mon, 28 Dec 2026 23:05:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=0&mode=1&maxresults=50"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Nghị định số 252/2026/NĐ-CP của Chính phủ: Quy định chi tiết một số ... · Tue, 29 Dec 2026 00:31:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218690"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ · Mon, 28 Dec 2026 18:33:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1"
+    },
+    {
+      "type": "new_official_search_result",
+      "severity": "warning",
+      "queryId": "q-tt89",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Có kết quả mới từ tên miền chính thức",
+      "detail": "Thông tư số 18/2026/TT-BTC của Bộ Tài chính: Quy định về hồ sơ, thủ tục ... · Tue, 29 Dec 2026 00:53:00 GMT — kết quả tìm kiếm chỉ là tín hiệu, cần mở văn bản gốc.",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=217174"
     }
   ],
   "sources": [
@@ -46,8 +154,8 @@
       ],
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
       "status": "content_changed",
-      "checkedAt": "2026-12-29T01:05:14.966Z",
-      "hash": "44663e816ce345cb5e6e697c003403e0568e4314fb69f76a85082992fda3d1ff"
+      "checkedAt": "2026-12-29T03:59:32.442Z",
+      "hash": "ee058c15315958446848e3eae05e01524225471ab3f60794737ada1b44012fbb"
     },
     {
       "id": "nd-398-2026",
@@ -57,7 +165,7 @@
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
       "status": "discovery_only",
-      "checkedAt": "2026-12-29T01:05:14.966Z",
+      "checkedAt": "2026-12-29T03:59:32.442Z",
       "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     },
     {
@@ -68,10 +176,128 @@
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
       "status": "discovery_only",
-      "checkedAt": "2026-12-29T01:05:14.966Z",
+      "checkedAt": "2026-12-29T03:59:32.442Z",
       "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     }
   ],
-  "searchResults": [],
+  "searchResults": [
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Thông tư số 89/2026/TT-BTC của Bộ Tài chính: Quy định chi tiết một số ...",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218974&classid=1&orggroupid=4",
+      "pubDate": "Tue, 29 Dec 2026 00:31:00 GMT",
+      "description": "Thông tư số 89/2026/TT-BTC của Bộ Tài chính: Quy định chi tiết một số điều của Luật Quản lý thuế và Nghị định số 252/2026/NĐ-CP của Chính phủ quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Quản lý thuế Chi tiết văn bản ban hành",
+      "isNew": true
+    },
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Thông tư số 89/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo: Sửa đổi, bổ ...",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220070",
+      "pubDate": "Mon, 28 Dec 2026 18:48:00 GMT",
+      "description": "Thông tư số 89/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo: Sửa đổi, bổ sung một số điều của Quy định đánh giá học sinh tiểu học ban hàn",
+      "isNew": true
+    },
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Nghị định số 89/2026/NĐ-CP của Chính phủ: Quy định về điều kiện kinh ...",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=217357",
+      "pubDate": "Mon, 28 Dec 2026 10:12:00 GMT",
+      "description": "Nghị định số 89/2026/NĐ-CP của Chính phủ: Quy định về điều kiện kinh doanh dịch vụ kiểm định xe cơ giới; tổ chức, hoạt động của cơ sở đăng kiểm; niên hạn sử dụng của xe cơ giới",
+      "isNew": true
+    },
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ",
+      "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1&typegroupid=6",
+      "pubDate": "Mon, 28 Dec 2026 11:53:00 GMT",
+      "description": "Hệ thống văn bản cung cấp thông tin và tài liệu pháp lý từ các cơ quan nhà nước tại Việt Nam.",
+      "isNew": true
+    },
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Thông tư số 90/2026/TT-BTC của Bộ Tài chính: Quy định về đăng ký thuế",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218839&classid=1",
+      "pubDate": "Mon, 28 Dec 2026 21:18:00 GMT",
+      "description": "Ghi rõ nguồn 'Cục Thông tin và Truyền thông Chính phủ' hoặc 'www.chinhphu.vn' khi phát hành lại thông tin từ các nguồn này.",
+      "isNew": true
+    },
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ",
+      "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=0&mode=1&maxresults=50",
+      "pubDate": "Mon, 28 Dec 2026 23:05:00 GMT",
+      "description": "Số ký hiệu Ngày ban hành Trích yếu 82/2026/TT-BCT 26/12/2026 Bãi bỏ một số văn bản quy phạm pháp luật do Bộ trưởng Bộ Công Thương ban hành thuộc lĩnh vực tổ chức cán bộ",
+      "isNew": true
+    },
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Nghị định số 252/2026/NĐ-CP của Chính phủ: Quy định chi tiết một số ...",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218690",
+      "pubDate": "Tue, 29 Dec 2026 00:31:00 GMT",
+      "description": "Nghị định số 252/2026/NĐ-CP của Chính phủ: Quy định chi tiết một số điều và biện pháp để tổ chức, hướng dẫn thi hành Luật Quản lý thuế",
+      "isNew": true
+    },
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Hệ thống văn bản - Cổng Thông tin điện tử Chính phủ",
+      "url": "https://vanban.chinhphu.vn/he-thong-van-ban?classid=1&mode=1",
+      "pubDate": "Mon, 28 Dec 2026 18:33:00 GMT",
+      "description": "Hệ thống văn bản cung cấp thông tin về các văn bản pháp luật và nghị định được ban hành bởi Chính phủ Việt Nam.",
+      "isNew": true
+    },
+    {
+      "queryId": "q-tt89",
+      "queryLabel": "Thông tư 89/2026/TT-BTC và văn bản liên quan",
+      "toolIds": [
+        "tncn-tax-return",
+        "tax-return-summary"
+      ],
+      "title": "Thông tư số 18/2026/TT-BTC của Bộ Tài chính: Quy định về hồ sơ, thủ tục ...",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=217174",
+      "pubDate": "Tue, 29 Dec 2026 00:53:00 GMT",
+      "description": "Thông tư số 18/2026/TT-BTC của Bộ Tài chính: Quy định về hồ sơ, thủ tục quản lý thuế đối với hộ kinh doanh, cá nhân kinh doanh",
+      "isNew": true
+    }
+  ],
   "errors": []
 }
