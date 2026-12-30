@@ -47,6 +47,7 @@ assert.equal(context.lookupPriceForItem(item, { col: 14, quotes: [q1, q2] }), 11
 assert.equal(item.priceSources[14].candidates.length, 3);
 assert.equal(item.priceSources[14].selected.fileName, 'BaoGiaA.xlsx');
 assert.equal(context.lookupPriceForItem({code:'HH002',normName:'trà'}, {col:14,quotes:[q1]}), undefined);
+assert.equal(context.lookupPriceForItem({code:'HH001',normName:'cà phê',unit:'Thùng'}, {col:14,quotes:[q1,q2]}), undefined, 'incompatible units are not compared');
 assert.ok(html.includes('const price = lookupPriceForItem(it, entry);'));
 assert.ok(!html.includes('IFERROR(INDEX('));
 assert.ok(html.includes('Leave priceCol=0'));
