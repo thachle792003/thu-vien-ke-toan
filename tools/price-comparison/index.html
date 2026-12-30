@@ -1139,7 +1139,8 @@
           bestScore = score; headerRow = r + 1; codeCol = cCode; nameCol = cName; unitCol = cUnit; priceCol = cPrice;
         }
       }
-      if (!priceCol) priceCol = Math.min(rows[headerRow - 1]?.length || 3, 4);
+      // Never guess a price column by position: incorrect silent mapping can corrupt comparisons.
+      // Leave priceCol=0 so the user can explicitly map it during review.
       return {
         headerRow,
         codeCol: codeCol || 0,
@@ -1167,10 +1168,9 @@
 
     function computeQuoteMaps(q) {
       const rows = q.rows;
-      const codeMap = new Map();
-      const nameMap = new Map();
-      const rawNameByNorm = new Map();
-      const validEntries = [];
+      const codeMap = new Map(), nameMap = new Map(), rawNameByNorm = new Map();
+      const validEntries = [], invalidEntries = [];
+      const duplicateCodeRows = new Map(), duplicateNameRows = new Map();
       let lastRow = q.headerRow;
 
       for (let r = q.headerRow; r < rows.length; r++) {
@@ -1189,13 +1189,14 @@
         if (!codeStr && !nameStr) continue;
         lastRow = r + 1;
 
-        if (codeStr && price !== null && !codeMap.has(codeStr)) codeMap.set(codeStr, price);
-        if (normN && price !== null && !nameMap.has(normN)) {
-          nameMap.set(normN, price);
-          rawNameByNorm.set(normN, nameStr);
-        }
-        if (price !== null || ($('chkKeepZeroRows').checked && (codeStr || nameStr))) {
-          validEntries.push({ code: codeStr, name: nameStr, normName: normN, unit: unitStr, price, rowNum: r + 1 });
+        const entry = { code: codeStr, name: nameStr, normName: normN, unit: unitStr, price, rowNum: r + 1, fileName: q.fileName, sheetName: q.srcSheetName };
+        if (price !== null) {
+          if (codeStr) { if (!codeMap.has(codeStr)) codeMap.set(codeStr, []); codeMap.get(codeStr).push(entry); if (codeMap.get(codeStr).length > 1) duplicateCodeRows.set(codeStr, codeMap.get(codeStr).length); }
+          if (normN) { if (!nameMap.has(normN)) nameMap.set(normN, []); nameMap.get(normN).push(entry); rawNameByNorm.set(normN, nameStr); if (nameMap.get(normN).length > 1) duplicateNameRows.set(normN, nameMap.get(normN).length); }
+          validEntries.push(entry);
+        } else {
+          invalidEntries.push({ ...entry, reason: rawPrice == null || String(rawPrice).trim() === '' ? 'Thiếu đơn giá' : 'Đơn giá không hợp lệ hoặc không dương' });
+          if ($('chkKeepZeroRows').checked && (codeStr || nameStr)) validEntries.push(entry);
         }
       }
 
@@ -1203,6 +1204,9 @@
       q.nameMap = nameMap;
       q.rawNameByNorm = rawNameByNorm;
       q.validEntries = validEntries;
+      q.invalidEntries = invalidEntries;
+      q.duplicateCodeRows = duplicateCodeRows;
+      q.duplicateNameRows = duplicateNameRows;
       q.dataStartRow = q.headerRow + 1;
       q.dataEndRow = Math.max(q.headerRow + 1, lastRow);
     }
@@ -1234,11 +1238,9 @@
 
         for (const it of combined) {
           if (useNameOnly) {
-            if (it.normName && q.nameMap.has(it.normName)) matchedItems.add(it);
-          } else {
-            if (it.code && q.codeMap.has(it.code)) matchedItems.add(it);
-            else if (it.normName && q.nameMap.has(it.normName)) matchedItems.add(it);
-          }
+            if (!it.code && it.normName && q.nameMap.has(it.normName)) matchedItems.add(it);
+          } else if (it.code && q.codeMap.has(it.code)) matchedItems.add(it);
+          else if (!it.code && it.normName && q.nameMap.has(it.normName)) matchedItems.add(it);
         }
 
         // Check each quote entry for exact / fuzzy match / truly new item
@@ -1246,20 +1248,16 @@
           const hasCode = Boolean(ent.code);
           const hasName = Boolean(ent.normName);
           const exactCodeHit = !useNameOnly && hasCode && codeSet.has(ent.code);
-          const exactNameHit = hasName && nameSet.has(ent.normName);
+          const exactNameHit = !hasCode && hasName && nameSet.has(ent.normName);
           if (exactCodeHit || exactNameHit) continue;
-
-          // Try fuzzy name match before creating a new duplicate row!
-          if (useFuzzy && hasName) {
+          if (useFuzzy && hasName && !hasCode) {
             const fm = findBestFuzzyMatch(ent.normName, tokenIndex, threshold);
-            if (fm) {
+            if (fm && (!ent.unit || !fm.item.unit || normText(ent.unit) === normText(fm.item.unit))) {
               const targetItem = fm.item;
-              if (!matchedItems.has(targetItem)) {
-                matchedItems.add(targetItem);
-                q.fuzzyCount++;
-                q.fuzzyRowLookup.set(targetItem, { rawName: ent.name, price: ent.price, score: fm.score });
-                fuzzyLog.push({ sheet: q.outSheetName, quoteName: ent.name, targetName: targetItem.name, score: fm.score });
-              }
+              matchedItems.add(targetItem); q.fuzzyCount++;
+              if (!q.fuzzyRowLookup.has(targetItem)) q.fuzzyRowLookup.set(targetItem, []);
+              q.fuzzyRowLookup.get(targetItem).push({ rawName: ent.name, price: ent.price, score: fm.score, rowNum: ent.rowNum });
+              fuzzyLog.push({ sheet: q.outSheetName, quoteName: ent.name, targetName: targetItem.name, score: fm.score });
               continue;
             }
           }
@@ -1633,7 +1631,7 @@
             <td><input type="number" data-idx="${idx}" data-f="headerRow" value="${q.headerRow}" min="1" max="50" style="width:48px;" /></td>
             <td><select data-idx="${idx}" data-f="codeCol" style="max-width:118px;">${colOpts(q.codeCol, true)}</select></td>
             <td><select data-idx="${idx}" data-f="nameCol" style="max-width:118px;">${colOpts(q.nameCol, true)}</select></td>
-            <td><select data-idx="${idx}" data-f="priceCol" style="max-width:118px;">${colOpts(q.priceCol, false)}</select></td>
+            <td><select data-idx="${idx}" data-f="priceCol" style="max-width:118px;">${colOpts(q.priceCol, true)}</select></td>
             <td class="num" style="white-space:nowrap;">
               <span class="badge badge-accent">${q.matchedCount}</span>
               ${q.fuzzyCount > 0 ? `<span class="badge badge-warn">~${q.fuzzyCount}</span>` : ''}
@@ -1699,21 +1697,27 @@
     });
 
     function lookupPriceForItem(it, colGroup) {
-      const qs = colGroup.quotes || [colGroup.quote];
+      const qs = colGroup.quotes || [colGroup.quote], candidates = [];
       for (const q of qs) {
         const useName = q.keyMode === 'name' || q.codeCol === 0 || !it.code;
-        if (!useName && it.code) {
-          const p = q.codeMap.get(it.code);
-          if (p !== undefined) return p;
+        let entries = [];
+        if (!useName && it.code && q.codeMap.has(it.code)) entries = q.codeMap.get(it.code);
+        else if (!it.code && it.normName && q.nameMap.has(it.normName)) entries = q.nameMap.get(it.normName);
+        const compatible = entries.filter(e => Number.isFinite(e.price) && e.price > 0 && (!e.unit || !it.unit || normText(e.unit) === normText(it.unit)));
+        if (entries.length && !compatible.length && it.unit) {
+          if (!it.unitMismatchSources) it.unitMismatchSources = [];
+          it.unitMismatchSources.push({ supplier: colGroup.name, quote: q.fileName, units: [...new Set(entries.map(e => e.unit).filter(Boolean))] });
         }
-        if (it.normName) {
-          const p2 = q.nameMap.get(it.normName);
-          if (p2 !== undefined) return p2;
-        }
-        const fm = q.fuzzyRowLookup && q.fuzzyRowLookup.get(it);
-        if (fm && fm.price !== null && fm.price !== undefined) return fm.price;
+        candidates.push(...compatible);
+        const fuzzy = q.fuzzyRowLookup && q.fuzzyRowLookup.get(it);
+        if (Array.isArray(fuzzy)) candidates.push(...fuzzy.filter(e => Number.isFinite(e.price) && e.price > 0));
       }
-      return undefined;
+      if (!candidates.length) return undefined;
+      candidates.sort((a,b) => a.price-b.price || a.rowNum-b.rowNum);
+      const selected = candidates[0];
+      if (!it.priceSources) it.priceSources = {};
+      it.priceSources[colGroup.col] = { selected, candidates };
+      return selected.price;
     }
 
     function renderPreview(combined, newCount, cols, extraCount) {
@@ -1746,14 +1750,12 @@
 
       const mergedCols = cols.filter(c => c.quotes && c.quotes.length > 1);
       const warnBox = $('exportWarnBox');
-      if (mergedCols.length) {
-        warnBox.classList.remove('hidden');
-        warnBox.className = 'info-box';
-        warnBox.innerHTML = `Đã tự động <strong>gộp nhiều sheet vào chung 1 cột NCC</strong> (dùng công thức lồng <code>IFERROR</code>): ${mergedCols.map(c => `<strong>${c.letter} (${esc(c.name)}: ${c.quotes.length} sheet)</strong>`).join(', ')}.`;
-      } else {
-        warnBox.classList.add('hidden');
-        warnBox.className = 'note-box hidden';
-      }
+      const duplicateCount = state.quotes.reduce((n,q)=>n+[...(q.duplicateCodeRows||new Map()).values()].reduce((a,v)=>a+v-1,0),0);
+      const invalidCount = state.quotes.reduce((n,q)=>n+(q.invalidEntries||[]).length,0);
+      if (mergedCols.length || duplicateCount || invalidCount) {
+        warnBox.classList.remove('hidden'); warnBox.className = invalidCount ? 'note-box' : 'info-box';
+        warnBox.innerHTML = `Giá NCC lấy mức thấp nhất hợp lệ trên mọi nguồn. Có <strong>${duplicateCount}</strong> dòng trùng mã và <strong>${invalidCount}</strong> dòng thiếu/không hợp lệ; dữ liệu gốc vẫn được giữ.`;
+      } else { warnBox.classList.add('hidden'); warnBox.className = 'note-box hidden'; }
 
       const showCols = cols.slice(0, 10);
       $('previewThead').innerHTML = `
@@ -1917,51 +1919,15 @@
           }
         }
 
-        // 5. Write dynamic INDEX/MATCH formulas (nested IFERROR if a supplier merges multiple sheets!)
-        const startColLetter = colLetter(state.supStartCol);
-        const lastColLetter = colLetter(maxSupCol);
-
-        for (const entry of cols) {
-          const qs = entry.quotes;
-          const sheetMeta = qs.map(q => {
-            const snEsc = `'${q.finalSheetName.replace(/'/g, "''")}'`;
-            const rStart = q.dataStartRow;
-            const rEnd = q.dataEndRow;
-            const refPriceRange = `${snEsc}!$${colLetter(q.priceCol)}$${rStart}:$${colLetter(q.priceCol)}$${rEnd}`;
-            const hasCodeInQuote = q.codeCol > 0;
-            const hasNameInQuote = q.nameCol > 0;
-            const refCodeRange = hasCodeInQuote ? `${snEsc}!$${colLetter(q.codeCol)}$${rStart}:$${colLetter(q.codeCol)}$${rEnd}` : '';
-            const refNameRange = hasNameInQuote ? `${snEsc}!$${colLetter(q.nameCol)}$${rStart}:$${colLetter(q.nameCol)}$${rEnd}` : '';
-            return { q, refPriceRange, refCodeRange, refNameRange, hasCodeInQuote, hasNameInQuote };
-          });
-
-          for (const it of combined) {
-            const cell = ws.getCell(it.row, entry.col);
-            if (entry.isNew && !it.isNew) {
-              cell.style = cloneStyle(ws.getCell(it.row, state.supEndCol).style) || {};
-              if (highlightNew) cell.fill = newFill;
-            }
-            const exprs = [];
-            for (const sm of sheetMeta) {
-              const fm = sm.q.fuzzyRowLookup && sm.q.fuzzyRowLookup.get(it);
-              if (fm && sm.refNameRange) {
-                const qText = String(fm.rawName || '').replace(/"/g, '""');
-                exprs.push(`INDEX(${sm.refPriceRange},MATCH("${qText}",${sm.refNameRange},0))`);
-              } else {
-                const useName = sm.q.keyMode === 'name' || !sm.hasCodeInQuote || !it.code;
-                const keyRange = useName ? sm.refNameRange : sm.refCodeRange;
-                const lookupCell = useName ? `${colLetter(state.nameCol)}${it.row}` : `${colLetter(state.codeCol)}${it.row}`;
-                if (keyRange) exprs.push(`INDEX(${sm.refPriceRange},MATCH(${lookupCell},${keyRange},0))`);
-              }
-            }
-            if (!exprs.length) continue;
-            // Nest cleanly: IFERROR(expr1, IFERROR(expr2, ""))
-            let formula = '""';
-            for (let i = exprs.length - 1; i >= 0; i--) {
-              formula = `IFERROR(${exprs[i]},${formula})`;
-            }
-            cell.value = { formula };
+        // 5. Write computed prices to guarantee exact parity with the preview.
+        for (const entry of cols) for (const it of combined) {
+          const cell = ws.getCell(it.row, entry.col);
+          if (entry.isNew && !it.isNew) {
+            cell.style = cloneStyle(ws.getCell(it.row, state.supEndCol).style) || {};
+            if (highlightNew) cell.fill = newFill;
           }
+          const price = lookupPriceForItem(it, entry);
+          cell.value = price === undefined ? null : price;
         }
 
         // 6. Write / expand summary formulas I (MIN>0), J (Change), K (% Change), M (Winning Supplier)

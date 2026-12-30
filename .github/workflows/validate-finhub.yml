@@ -65,6 +65,8 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs
         run: node scripts/smoke-tools.mjs
+      - name: Test supplier price aggregation and export parity
+        run: node scripts/test-price-comparison-logic.mjs
       - name: Test untrusted imported text rendering
         env:
           PLAYWRIGHT_MODULE: /tmp/finhub-playwright/node_modules/playwright/index.mjs
