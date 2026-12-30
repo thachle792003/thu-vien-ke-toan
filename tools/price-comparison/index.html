@@ -1139,7 +1139,8 @@
           bestScore = score; headerRow = r + 1; codeCol = cCode; nameCol = cName; unitCol = cUnit; priceCol = cPrice;
         }
       }
-      if (!priceCol) priceCol = Math.min(rows[headerRow - 1]?.length || 3, 4);
+      // Never guess a price column by position: incorrect silent mapping can corrupt comparisons.
+      // Leave priceCol=0 so the user can explicitly map it during review.
       return {
         headerRow,
         codeCol: codeCol || 0,
