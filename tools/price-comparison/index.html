@@ -1703,7 +1703,12 @@
         let entries = [];
         if (!useName && it.code && q.codeMap.has(it.code)) entries = q.codeMap.get(it.code);
         else if (!it.code && it.normName && q.nameMap.has(it.normName)) entries = q.nameMap.get(it.normName);
-        candidates.push(...entries.filter(e => Number.isFinite(e.price) && e.price > 0));
+        const compatible = entries.filter(e => Number.isFinite(e.price) && e.price > 0 && (!e.unit || !it.unit || normText(e.unit) === normText(it.unit)));
+        if (entries.length && !compatible.length && it.unit) {
+          if (!it.unitMismatchSources) it.unitMismatchSources = [];
+          it.unitMismatchSources.push({ supplier: colGroup.name, quote: q.fileName, units: [...new Set(entries.map(e => e.unit).filter(Boolean))] });
+        }
+        candidates.push(...compatible);
         const fuzzy = q.fuzzyRowLookup && q.fuzzyRowLookup.get(it);
         if (Array.isArray(fuzzy)) candidates.push(...fuzzy.filter(e => Number.isFinite(e.price) && e.price > 0));
       }
