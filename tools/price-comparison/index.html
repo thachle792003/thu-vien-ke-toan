@@ -1631,7 +1631,7 @@
             <td><input type="number" data-idx="${idx}" data-f="headerRow" value="${q.headerRow}" min="1" max="50" style="width:48px;" /></td>
             <td><select data-idx="${idx}" data-f="codeCol" style="max-width:118px;">${colOpts(q.codeCol, true)}</select></td>
             <td><select data-idx="${idx}" data-f="nameCol" style="max-width:118px;">${colOpts(q.nameCol, true)}</select></td>
-            <td><select data-idx="${idx}" data-f="priceCol" style="max-width:118px;">${colOpts(q.priceCol, false)}</select></td>
+            <td><select data-idx="${idx}" data-f="priceCol" style="max-width:118px;">${colOpts(q.priceCol, true)}</select></td>
             <td class="num" style="white-space:nowrap;">
               <span class="badge badge-accent">${q.matchedCount}</span>
               ${q.fuzzyCount > 0 ? `<span class="badge badge-warn">~${q.fuzzyCount}</span>` : ''}
