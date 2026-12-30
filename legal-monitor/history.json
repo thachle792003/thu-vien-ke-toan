@@ -647,5 +647,38 @@
         "url": "https://congbao.chinhphu.vn/van-ban-dang-cong-bao/bo-tai-chinh-c10.htm"
       }
     ]
+  },
+  {
+    "runAt": "2026-12-30T00:38:15.681Z",
+    "status": "warning",
+    "counts": {
+      "monitoredSources": 3,
+      "successfulChecks": 14,
+      "failedChecks": 0,
+      "alerts": 1,
+      "newSearchResults": 0
+    },
+    "coverage": {
+      "sourcesConfigured": 3,
+      "queriesConfigured": 13,
+      "successfulChecks": 14,
+      "failedChecks": 0,
+      "officialApiConnected": false,
+      "officialApiNote": "Chưa có thông tin cấp quyền/đầu mối NDXP hoặc API credentials để kết nối trực tiếp CSDLQGPL. Bing RSS chỉ là lớp phát hiện công khai dự phòng."
+    },
+    "alerts": [
+      {
+        "type": "source_content_changed",
+        "severity": "warning",
+        "sourceId": "tt-89-2026",
+        "toolIds": [
+          "tncn-tax-return",
+          "tax-return-summary"
+        ],
+        "title": "Nội dung trang nguồn đã thay đổi",
+        "detail": "Phát hiện khác biệt kỹ thuật so với lần trước. Đây có thể là thay đổi trình bày hoặc nội dung; cần mở văn bản gốc để xác minh hiệu lực và tác động.",
+        "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160"
+      }
+    ]
   }
 ]
