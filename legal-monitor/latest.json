@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "runAt": "2027-01-01T00:40:45.035Z",
+  "runAt": "2027-01-02T00:37:48.857Z",
   "timezone": "UTC (07:00 Asia/Ho_Chi_Minh theo lịch GitHub Actions)",
   "status": "warning",
   "baseline": false,
@@ -46,8 +46,8 @@
       ],
       "url": "https://vanban.chinhphu.vn/default.aspx?docid=218974&pageid=27160",
       "status": "content_changed",
-      "checkedAt": "2027-01-01T00:40:45.035Z",
-      "hash": "75481061e4d95a5d69e13962b65e7eb711b8919abf9e65146ec87496fbf5726b"
+      "checkedAt": "2027-01-02T00:37:48.857Z",
+      "hash": "ba9e5f995d8856cb41b1e0af32826adaf27c34de117b482f2216ab44a222a0c2"
     },
     {
       "id": "nd-398-2026",
@@ -57,7 +57,7 @@
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/quy-dinh-chi-tiet-ve-giam-thue-thu-nhap-voi-ca-nhan-va-doanh-nghiep-theo-nghi-quyet-432026qh16",
       "status": "discovery_only",
-      "checkedAt": "2027-01-01T00:40:45.035Z",
+      "checkedAt": "2027-01-02T00:37:48.857Z",
       "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     },
     {
@@ -68,7 +68,7 @@
       ],
       "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/tu-ngay-01012027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-2percent-tro-lai-muc-10percent",
       "status": "discovery_only",
-      "checkedAt": "2027-01-01T00:40:45.035Z",
+      "checkedAt": "2027-01-02T00:37:48.857Z",
       "note": "Không tải/hash nội dung trang này; chỉ có truy vấn phát hiện liên quan. Không tính là đã xác minh tình trạng hiệu lực."
     }
   ],
